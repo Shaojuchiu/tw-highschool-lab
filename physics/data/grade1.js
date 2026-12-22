@@ -413,12 +413,12 @@ window.PHYSICS_DATA_G1 = {
               focus: "熟練等加速度運動三大公式、靜／動摩擦力曲線，以及萬有引力定律計算",
               keyPoints: [
                 {
-                  heading: "等加速度直線運動三大公式與自由落體",
+                  heading: "摩擦力曲線與等加速度運動（靜摩擦 vs. 動摩擦）",
                   content:
-                    "物體受固定淨力時作等加速度運動（a = 定值），由 v-t 圖梯形面積與斜率可導出三大核心公式。自由落體與鉛直上拋皆屬 a = g（向下，約 9.8 或 10 m/s²）的等加速運動；鉛直上拋至最高點時速度為 0，但加速度仍為 g 向下。",
+                    "物體受固定淨力時作等加速度運動（a = 定值），由 v-t 圖面積與斜率可導出三大核心公式；在粗糙水平面上推動靜止木塊時，未滑動前靜摩擦力 fₛ 隨水平外力 F 線性增加（fₛ = F），達最大靜摩擦力 fₛ,max = μₛN 後開始滑動，轉為定值動摩擦力 fₖ = μₖN，此時合力 F − fₖ = ma 推動等加速運動。",
                   formula:
-                    '<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi><mspace width="0.6em"/><mo>;</mo><mspace width="0.6em"/><mi>Δ</mi><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup><mspace width="0.6em"/><mo>;</mo><mspace width="0.6em"/><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>a</mi><mi>Δ</mi><mi>x</mi></mrow></math>',
-                  svgCaption: "摩擦力隨外力變化曲線：靜摩擦 f_s = F → 最大靜摩擦 f_s,max = μ_s N → 動摩擦 f_k = μ_k N",
+                    '<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mrow><mi>s</mi><mo>,</mo><mi>max</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mi>s</mi></msub><mi>N</mi><mspace width="0.5em"/><mo>;</mo><mspace width="0.5em"/><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>k</mi></msub><mi>N</mi><mspace width="0.5em"/><mo>;</mo><mspace width="0.5em"/><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi><mspace width="0.5em"/><mo>;</mo><mspace width="0.5em"/><mi>Δ</mi><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></math>',
+                  svgCaption: "摩擦力隨外力變化曲線：靜摩擦 fₛ = F → 最大靜摩擦 fₛ,max = μₛN → 動摩擦 fₖ = μₖN",
                   svgDiagram:
                     '<svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="靜摩擦力與動摩擦力隨外力變化圖" font-family="system-ui, -apple-system, \'Noto Sans TC\', sans-serif"><defs><marker id="phys-p1-1-u2-s1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#334155"/></marker></defs><rect width="480" height="260" rx="10" fill="#f8fafc" stroke="#e2e8f0"/><line x1="68" y1="210" x2="438" y2="210" stroke="#334155" stroke-width="1.8" marker-end="url(#phys-p1-1-u2-s1-arr)"/><line x1="68" y1="216" x2="68" y2="42" stroke="#334155" stroke-width="1.8" marker-end="url(#phys-p1-1-u2-s1-arr)"/><polyline points="68,210 210,68 210,116 420,116" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/><line x1="210" y1="68" x2="210" y2="210" stroke="#e11d48" stroke-dasharray="4 3" stroke-width="1.4"/><line x1="68" y1="68" x2="210" y2="68" stroke="#94a3b8" stroke-dasharray="3 3"/><line x1="68" y1="116" x2="210" y2="116" stroke="#94a3b8" stroke-dasharray="3 3"/><circle cx="210" cy="68" r="4.5" fill="#e11d48"/><circle cx="210" cy="116" r="4" fill="#0d9488"/><g class="svg-anno" font-size="11" text-anchor="middle"><text x="240" y="26" font-size="13" font-weight="700" fill="#0f172a">摩擦力 f 與水平施力 F 之關係曲線</text><text x="58" y="48" text-anchor="end" font-weight="700" fill="#334155">f</text><text x="442" y="214" text-anchor="start" font-weight="700" fill="#334155">F</text><text x="58" y="72" text-anchor="end" font-weight="700" fill="#be123c">fs,max</text><text x="58" y="120" text-anchor="end" font-weight="700" fill="#0f766e">fk</text><text x="140" y="164" font-weight="700" fill="#1d4ed8">靜止區：fs ＝ F</text><text x="140" y="180" font-size="10.5" fill="#475569">（45° 斜直線）</text><text x="274" y="68" font-weight="700" fill="#be123c">臨界滑動 fs,max = μs N</text><text x="326" y="106" font-weight="700" fill="#0f766e">滑動區：fk ＝ μk N（定值）</text><text x="326" y="142" font-size="10.5" fill="#475569">合力 F − fk = ma（加速滑動）</text><text x="240" y="242" font-size="10.5" fill="#475569">通常 μs &gt; μk，故推動靜止物體所需最小力大於維持等速滑動之力</text></g></svg>'
                 },
@@ -484,13 +484,13 @@ window.PHYSICS_DATA_G1 = {
               compareTable: {
                 headers: ["摩擦力類型", "大小計算方式", "常見致命陷阱"],
                 rows: [
-                  ["靜摩擦力 f_s", "隨外力自動調整，由平衡條件求得（f_s ≤ μ_s N）", "直接套用 f_s = μ_s N 算尚未滑動的物體"],
-                  ["最大靜摩擦力 f_s,max", "臨界啟動瞬間：f_s,max = μ_s N", "忽略斜面或斜拉時正向力 N ≠ mg"],
+                  ["靜摩擦力 fₛ", "隨外力自動調整，由平衡條件求得（fₛ ≤ μₛN）", "直接套用 fₛ = μₛN 算尚未滑動的物體"],
+                  ["最大靜摩擦力 fₛ,max", "臨界啟動瞬間：fₛ,max = μₛN", "忽略斜面或斜拉時正向力 N ≠ mg"],
                   ["動摩擦力 f_k", "滑動中為定值：f_k = μ_k N，與速率及接觸面積無關", "誤以為推力變大或速率變快時動摩擦力會增加"]
                 ]
               },
               trapAlert:
-                "靜止物體所受靜摩擦力「不一定」等於 μ_s N！若最大靜摩擦力為 15 N 而水平推力僅 6 N，靜摩擦力就是 6 N。"
+                "靜止物體所受靜摩擦力「不一定」等於 μₛN！若最大靜摩擦力為 15 N 而水平推力僅 6 N，靜摩擦力就是 6 N。"
             }
           ],
           questions: [
@@ -583,7 +583,7 @@ window.PHYSICS_DATA_G1 = {
               difficulty: "standard",
               isExtended: false,
               sourceTag: "學測核心・靜摩擦與動摩擦",
-              stem: "質量 5 kg 的木箱靜置於粗糙水平地面上，已知木箱與地面間靜摩擦係數 μ_s = 0.4、動摩擦係數 μ_k = 0.3（取 g = 10 m/s²）。若先後以 15 N 與 30 N 的水平力推此靜止木箱，木箱所受摩擦力大小分別為何？",
+              stem: "質量 5 kg 的木箱靜置於粗糙水平地面上，已知木箱與地面間靜摩擦係數 μₛ = 0.4、動摩擦係數 μₖ = 0.3（取 g = 10 m/s²）。若先後以 15 N 與 30 N 的水平力推此靜止木箱，木箱所受摩擦力大小分別為何？",
               options: [
                 { label: "A", text: "20 N；15 N" },
                 { label: "B", text: "15 N；20 N" },
@@ -593,11 +593,11 @@ window.PHYSICS_DATA_G1 = {
               answer: "D",
               explanation: {
                 steps: [
-                  "步驟 1：正向力 N = mg = 5 × 10 = 50 N，最大靜摩擦力 f_s,max = μ_s N = 0.4 × 50 = 20 N。",
-                  "步驟 2：施力 15 N ＜ 20 N，木箱維持靜止，靜摩擦力等於外力 f_s = 15 N。",
+                  "步驟 1：正向力 N = mg = 5 × 10 = 50 N，最大靜摩擦力 fₛ,max = μₛN = 0.4 × 50 = 20 N。",
+                  "步驟 2：施力 15 N ＜ 20 N，木箱維持靜止，靜摩擦力等於外力 fₛ = 15 N。",
                   "步驟 3：施力 30 N ＞ 20 N，木箱開始滑動，改受動摩擦力 f_k = μ_k N = 0.3 × 50 = 15 N。"
                 ],
-                conceptBasis: "靜摩擦力隨外力調整至 f_s,max，超過後轉為定值動摩擦力 f_k = μ_k N。",
+                conceptBasis: "靜摩擦力隨外力調整至 fₛ,max，超過後轉為定值動摩擦力 fₖ = μₖN。",
                 optionAnalysis: {
                   A: "錯誤：施力 15 N 時尚未達最大靜摩擦力，摩擦力應為 15 N 而非 20 N。",
                   B: "錯誤：施力 30 N 已滑動，應受動摩擦力 15 N 而非最大靜摩擦力 20 N。",

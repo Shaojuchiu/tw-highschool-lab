@@ -297,6 +297,8 @@
                 <p class="phys-lab-desc">即時調整初速、仰角、重力加速度與初始高度，觀察拋物線軌跡、最高點與初／末速度向量分解。</p>
               </div>
               <div class="phys-lab-btn-row">
+                <button type="button" id="projSaveTrailBtn" class="ds-btn ds-btn-sm">＋ 保留軌跡對照（0/3）</button>
+                <button type="button" id="projClearTrailBtn" class="ds-btn ds-btn-sm">清除對照</button>
                 <button type="button" id="projPlayBtn" class="ds-btn ds-btn-primary ds-btn-sm">暫停模擬</button>
                 <button type="button" id="projResetBtn" class="ds-btn ds-btn-sm">重設參數</button>
               </div>
@@ -328,6 +330,10 @@
                   <button type="button" class="ds-btn ds-btn-sm proj-g-preset" data-g="1.6">月球 1.6</button>
                   <button type="button" class="ds-btn ds-btn-sm proj-g-preset" data-g="3.7">火星 3.7</button>
                 </div>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;color:var(--ds-ink-secondary);cursor:pointer;">
+                  <input type="checkbox" id="projShowComp" checked />
+                  <span>顯示水平 vₓ（綠）／鉛直 vᵧ（橘）分量箭頭</span>
+                </label>
                 <div class="phys-lab-metrics">
                   <div class="phys-metric-box"><span class="phys-metric-label">飛行總時間 T</span><span id="projTimeOut" class="phys-metric-value">—</span></div>
                   <div class="phys-metric-box"><span class="phys-metric-label">最大高度 Hmax</span><span id="projHmaxOut" class="phys-metric-value">—</span></div>
@@ -1577,8 +1583,15 @@
         var padL = 48, padR = 26, padT = 26, padB = 38;
         var plotW = w - padL - padR;
         var plotH = h - padT - padB;
-        var maxX = Math.max(20, R * 1.15);
-        var maxY = Math.max(15, Hmax * 1.22);
+        if (!labAnim.projTrails) labAnim.projTrails = [];
+        var maxRAll = R;
+        var maxHAll = Hmax;
+        labAnim.projTrails.forEach(function (tr) {
+          if (tr.R > maxRAll) maxRAll = tr.R;
+          if (tr.Hmax > maxHAll) maxHAll = tr.Hmax;
+        });
+        var maxX = Math.max(20, maxRAll * 1.15);
+        var maxY = Math.max(15, maxHAll * 1.24);
         var scale = Math.min(plotW / maxX, plotH / maxY);
 
         function toX(x) { return padL + x * scale; }
@@ -1605,6 +1618,29 @@
           ctx.fillRect(padL - 12, toY(h0), 16, toY(0) - toY(h0));
         }
 
+        /* 保留對照軌跡（Ghost Trails，方便比較 30° vs 45° vs 60° 互餘角射程） */
+        var ghostColors = ['#a78bfa', '#34d399', '#fb923c'];
+        labAnim.projTrails.forEach(function (tr, idx) {
+          var gc = ghostColors[idx % ghostColors.length];
+          ctx.save();
+          ctx.strokeStyle = gc;
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          for (var gi = 0; gi <= 60; gi++) {
+            var gti = (tr.T * gi) / 60;
+            var gpx = toX(tr.vx0 * gti);
+            var gpy = toY(tr.h0 + tr.vy0 * gti - 0.5 * tr.g * gti * gti);
+            if (gi === 0) ctx.moveTo(gpx, gpy); else ctx.lineTo(gpx, gpy);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = gc;
+          ctx.font = '10.5px system-ui, sans-serif';
+          ctx.fillText('#' + (idx + 1) + ' ' + tr.deg + '° (R=' + tr.R.toFixed(1) + 'm)', padL + 6, padT + 14 + idx * 15);
+          ctx.restore();
+        });
+
         /* 完整拋物線軌跡 */
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 2.4;
@@ -1626,22 +1662,29 @@
         ctx.font = '11px system-ui, sans-serif';
         ctx.fillText('Hmax ' + Hmax.toFixed(1) + 'm', Math.min(peakX + 6, w - 95), Math.max(peakY - 8, 16));
 
-        /* 落點標記 */
+        /* 落點標記（避開末速紅箭頭，零重疊） */
         var landX = toX(R);
         var landY = toY(0);
         ctx.fillStyle = '#34d399';
         ctx.beginPath(); ctx.arc(landX, landY, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillText('R=' + R.toFixed(1) + 'm', Math.min(landX - 24, w - 76), landY + 16);
+        ctx.fillText('R=' + R.toFixed(1) + 'm', Math.max(padL + 6, Math.min(landX - 58, w - 82)), landY + 18);
 
         /* 初速向量與末速向量 */
         var vecScale = 1.4;
         drawArrow(ctx, toX(0), toY(h0), toX(0) + vx0 * vecScale, toY(h0) - vy0 * vecScale, '#f472b6', 2.2);
         drawArrow(ctx, landX, landY, landX + vx0 * vecScale * 0.75, landY - vyf * vecScale * 0.75, '#fb7185', 2);
 
-        /* 動態質點與即時速度向量 */
+        /* 動態質點與即時速度向量（含可切換 vₓ / vᵧ 分量分解） */
         var curX = toX(vx0 * curT);
         var curY = toY(Math.max(0, h0 + vy0 * curT - 0.5 * g * curT * curT));
         var curVy = vy0 - g * curT;
+        var showCompEl = document.getElementById('projShowComp');
+        if (showCompEl && showCompEl.checked) {
+          drawArrow(ctx, curX, curY, curX + vx0 * vecScale * 0.9, curY, '#34d399', 1.8);
+          if (Math.abs(curVy) > 0.4) {
+            drawArrow(ctx, curX, curY, curX, curY - curVy * vecScale * 0.9, '#fb923c', 1.8);
+          }
+        }
         drawArrow(ctx, curX, curY, curX + vx0 * vecScale * 0.9, curY - curVy * vecScale * 0.9, '#facc15', 2.2);
         ctx.fillStyle = '#ffffff';
         ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
@@ -1650,7 +1693,7 @@
         ctx.stroke();
 
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText('粉紅: v₀｜黃色: 即時 v(t)｜t = ' + curT.toFixed(2) + ' s', padL, h - 10);
+        ctx.fillText('黃: 合速 v(t)｜綠: vₓ 等速｜橘: vᵧ｜t = ' + curT.toFixed(2) + ' s', padL, h - 10);
       }
 
       /* --- 實驗 2：簡諧運動與能量守恆 --- */
@@ -2323,6 +2366,39 @@
           document.getElementById('slitWl').value = btn.getAttribute('data-wl');
         });
       });
+
+      /* 斜拋對照軌跡（Ghost Trail）儲存與清除 */
+      function updateProjTrailBtnLabel() {
+        var btn = document.getElementById('projSaveTrailBtn');
+        var cnt = (labAnim.projTrails || []).length;
+        if (btn) btn.textContent = '＋ 保留軌跡對照（' + cnt + '/3）';
+      }
+      var projSaveBtn = document.getElementById('projSaveTrailBtn');
+      if (projSaveBtn) {
+        projSaveBtn.addEventListener('click', function () {
+          var v0 = parseFloat(document.getElementById('projV0').value);
+          var deg = parseFloat(document.getElementById('projAngle').value);
+          var g = parseFloat(document.getElementById('projG').value);
+          var h0 = parseFloat(document.getElementById('projH0').value);
+          var rad = (deg * Math.PI) / 180;
+          var vx0 = v0 * Math.cos(rad);
+          var vy0 = v0 * Math.sin(rad);
+          var T = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h0)) / g;
+          var Hmax = h0 + (vy0 * vy0) / (2 * g);
+          var R = vx0 * T;
+          if (!labAnim.projTrails) labAnim.projTrails = [];
+          if (labAnim.projTrails.length >= 3) labAnim.projTrails.shift();
+          labAnim.projTrails.push({ deg: deg, v0: v0, g: g, h0: h0, vx0: vx0, vy0: vy0, T: T, Hmax: Hmax, R: R });
+          updateProjTrailBtnLabel();
+        });
+      }
+      var projClearBtn = document.getElementById('projClearTrailBtn');
+      if (projClearBtn) {
+        projClearBtn.addEventListener('click', function () {
+          labAnim.projTrails = [];
+          updateProjTrailBtnLabel();
+        });
+      }
 
       /* 刷題工具列事件 */
       document.getElementById('btnQuizModeRound').addEventListener('click', function () {

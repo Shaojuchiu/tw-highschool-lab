@@ -305,9 +305,11 @@
         var vmax = a * t1;
         var d1 = (vmax * t1) / 2;
         var d2 = vmax * t2;
-        var total = d1 + d2;
+        var totalA = d1 + d2;
         var tEnd = t1 + t2;
-        var vRef = Math.round(vmax / 2);
+        var vRef = vmax / 2;
+        var totalB = vRef * tEnd;
+        var diffDist = totalA - totalB;
         var expSvg = (typeof window !== "undefined" && window.TW_STEM_SVG)
           ? window.TW_STEM_SVG.lineChart({
               title: "實驗組甲車 vs 對照組乙車 v-t 實測對照圖",
@@ -321,49 +323,43 @@
               yTicks: [0, vRef, vmax],
               series: [
                 { name: "甲車（加速→等速）", color: "#2563eb", points: [[0, 0], [t1, vmax], [tEnd, vmax]] },
-                { name: "乙車（對照組等速）", color: "#64748b", dashed: true, points: [[0, vRef], [tEnd, vRef]] }
+                { name: "乙車（等速對照組）", color: "#64748b", dashed: true, points: [[0, vRef], [tEnd, vRef]] }
               ]
             })
           : "";
         var stem =
-          "附圖為感測器記錄實驗組甲車與對照組乙車沿同一直線運動的 v-t 實驗折線圖。甲車由靜止以固定加速度 a = " +
-          a +
-          " m/s² 加速 " +
-          t1 +
-          " 秒達最大速度後，維持等速前進至 t = " +
+          "附圖為光電感測器實測甲、乙兩車沿同一直線運動的 v-t 實驗折線圖（兩車皆於 t = 0 s 自同一出發點啟程）。請由圖中數據刻度判讀：在 0～" +
           tEnd +
-          " 秒。請問甲車在 0～" +
-          tEnd +
-          " 秒內的總位移為多少公尺？";
+          " 秒內，甲車的總位移比乙車多出多少公尺？";
         return packQ(
           makeId(tid, v, s),
           "basic",
           false,
-          "實驗圖表題・v-t 雙車對照",
+          "實驗圖表題・v-t 雙車對照判讀",
           tid,
           stem,
-          fmtNum(total) + " m",
-          "正確：前段末速 v = " + vmax + " m/s，三角形位移 " + fmtNum(d1) + " m 加上矩形位移 " + fmtNum(d2) + " m ＝ " + fmtNum(total) + " m。",
+          fmtNum(diffDist) + " m",
+          "正確：由圖讀出甲車位移 Δx甲 = 1/2×" + t1 + "×" + vmax + " + " + vmax + "×" + t2 + " = " + fmtNum(totalA) + " m；乙車等速位移 Δx乙 = " + fmtNum(vRef) + "×" + tEnd + " = " + fmtNum(totalB) + " m；兩者相差 " + fmtNum(diffDist) + " m。",
           [
             {
-              text: fmtNum(vmax * (t1 + t2)) + " m",
-              reason: "錯誤：將前段加速過程也誤當成以 " + vmax + " m/s 等速運動（忘記乘 1/2）。"
+              text: fmtNum(totalA) + " m",
+              reason: "錯誤：這是甲車單獨的總位移，忘記減去對照組乙車的位移 " + fmtNum(totalB) + " m。"
             },
             {
-              text: fmtNum(d2) + " m",
-              reason: "錯誤：僅算後段等速位移，漏算前段等加速階段的 " + fmtNum(d1) + " m。"
+              text: fmtNum(totalB) + " m",
+              reason: "錯誤：這是對照組乙車的位移，並非甲、乙兩車的位移差。"
             },
             {
-              text: fmtNum(d1) + " m",
-              reason: "錯誤：僅算前段加速三角形面積，漏算後段等速位移 " + fmtNum(d2) + " m。"
+              text: fmtNum(totalA - d1) + " m",
+              reason: "錯誤：僅計算甲車後段等速區位移，未與乙車進行雙組對照扣減。"
             }
           ],
           [
-            "步驟 1：由圖讀出甲車前 " + t1 + " 秒末速度 v = a·t₁ = " + a + " × " + t1 + " = " + vmax + " m/s。",
-            "步驟 2：加速段位移（三角形面積）Δx₁ = (1/2) × " + t1 + " × " + vmax + " = " + fmtNum(d1) + " m。",
-            "步驟 3：等速段位移（矩形面積）Δx₂ = " + vmax + " × " + t2 + " = " + fmtNum(d2) + " m，總位移 = " + fmtNum(total) + " m。"
+            "步驟 1：由圖讀出關鍵刻度：甲車在 t = " + t1 + " s 加速達 v = " + vmax + " m/s 並等速至 t = " + tEnd + " s；乙車全程維持 v = " + fmtNum(vRef) + " m/s。",
+            "步驟 2：甲車位移（圖下面積）Δx甲 = (1/2)×" + t1 + "×" + vmax + " + " + vmax + "×" + t2 + " = " + fmtNum(totalA) + " m。",
+            "步驟 3：乙車位移 Δx乙 = " + fmtNum(vRef) + " × " + tEnd + " = " + fmtNum(totalB) + " m，故甲車比乙車多走 " + fmtNum(totalA) + " − " + fmtNum(totalB) + " = " + fmtNum(diffDist) + " m。"
           ],
-          "v-t 實驗圖與時間軸所圍面積代表位移（三角形＋矩形）。",
+          "v-t 實驗圖與時間軸所圍面積代表位移，雙曲線對照可由面積差求相對位移。",
           v + s,
           expSvg
         );
@@ -383,12 +379,14 @@
         var aList = [2, 4, 5, 6, 3, 4];
         var v0 = v0List[(v + s) % v0List.length];
         var a = aList[(v + s * 2) % aList.length];
-        var dist = (v0 * v0) / (2 * a);
+        var distDry = (v0 * v0) / (2 * a);
         var tStop = v0 / a;
         var tWet = tStop * 1.5;
+        var distWet = (v0 * tWet) / 2;
+        var extraDist = distWet - distDry;
         var brakeSvg = (typeof window !== "undefined" && window.TW_STEM_SVG)
           ? window.TW_STEM_SVG.lineChart({
-              title: "乾燥 vs 濕滑路面煞車減速多變因實驗圖",
+              title: "乾燥 vs 濕滑路面緊急煞車 v-t 多變因實測圖",
               xLabel: "煞車時間 t (s)",
               yLabel: "車速 v (m/s)",
               xMin: 0,
@@ -398,46 +396,42 @@
               xTicks: [0, Math.round(tStop * 10) / 10, Math.round(tWet * 10) / 10],
               yTicks: [0, Math.round(v0 / 2), v0],
               series: [
-                { name: "乾燥路面（a = −" + a + " m/s²）", color: "#dc2626", points: [[0, v0], [tStop, 0]] },
-                { name: "濕滑對照組", color: "#0284c7", dashed: true, points: [[0, v0], [tWet, 0]] }
+                { name: "乾燥路面", color: "#dc2626", points: [[0, v0], [tStop, 0]] },
+                { name: "濕滑路面", color: "#0284c7", dashed: true, points: [[0, v0], [tWet, 0]] }
               ]
             })
           : "";
         var stem =
-          "附圖為同款測試車以相同初速 v₀ = " +
-          v0 +
-          " m/s 在乾燥與濕滑兩種路面進行緊急煞車的 v-t 對照實驗圖。已知乾燥路面之減速度大小為 " +
-          a +
-          " m/s²，請問該車在乾燥路面煞車至完全靜止所滑行的距離為多少公尺？";
+          "附圖為同款測試車以相同初速在「乾燥」與「濕滑」兩種路面進行緊急煞車至完全靜止的 v-t 實測對照圖。請直接由圖上座標刻度判讀：該車在濕滑路面煞停的滑行距離，比乾燥路面多出多少公尺？";
         return packQ(
           makeId(tid, v, s),
           "standard",
           false,
-          "實驗圖表題・煞車多變因對照",
+          "實驗圖表題・煞車多變因判讀",
           tid,
           stem,
-          fmtNum(dist) + " m",
-          "正確：由 0 = " + v0 + "² − 2(" + a + ")Δx 得 Δx = " + fmtNum(dist) + " m。",
+          fmtNum(extraDist) + " m",
+          "正確：由圖讀出初速 v₀ = " + v0 + " m/s，乾燥煞停時間 " + fmtNum(tStop) + " s（距離 " + fmtNum(distDry) + " m）、濕滑煞停時間 " + fmtNum(tWet) + " s（距離 " + fmtNum(distWet) + " m），濕滑比乾燥多滑行 " + fmtNum(extraDist) + " m。",
           [
             {
-              text: fmtNum(dist * 2) + " m",
-              reason: "錯誤：套用 v² = v₀² + 2aΔx 時忘記除以係數 2。"
+              text: fmtNum(distDry) + " m",
+              reason: "錯誤：這是乾燥路面的煞停距離，題目詢問的是濕滑與乾燥兩組的「距離差」。"
             },
             {
-              text: fmtNum(v0 / a) + " m",
-              reason: "錯誤：算出的是煞車所需時間 t = v₀/a，而非滑行距離。"
+              text: fmtNum(distWet) + " m",
+              reason: "錯誤：這是濕滑路面的總煞停距離，忘記扣除乾燥路面距離 " + fmtNum(distDry) + " m。"
             },
             {
-              text: fmtNum(dist / 2) + " m",
-              reason: "錯誤：多除以 2，誤算成 v₀² / (4a)。"
+              text: fmtNum(extraDist * 2) + " m",
+              reason: "錯誤：計算 v-t 三角形面積差時忘記乘以係數 1/2。"
             }
           ],
           [
-            "步驟 1：由乾燥路面實驗曲線可知初速 v₀ = " + v0 + " m/s、末速 v = 0、減速度 a = −" + a + " m/s²。",
-            "步驟 2：套用等加速公式 v² = v₀² + 2aΔx（或直接計算圖中乾燥曲線下方三角形面積）。",
-            "步驟 3：解得 Δx = " + v0 + "² / (2 × " + a + ") = " + fmtNum(dist) + " m。"
+            "步驟 1：由圖讀出初速 v₀ = " + v0 + " m/s，乾燥路面煞停時間 t乾 = " + fmtNum(tStop) + " s，濕滑路面煞停時間 t濕 = " + fmtNum(tWet) + " s。",
+            "步驟 2：v-t 圖三角形面積即為煞停距離：Δx乾 = (1/2) × " + v0 + " × " + fmtNum(tStop) + " = " + fmtNum(distDry) + " m；Δx濕 = (1/2) × " + v0 + " × " + fmtNum(tWet) + " = " + fmtNum(distWet) + " m。",
+            "步驟 3：兩組距離差 = " + fmtNum(distWet) + " − " + fmtNum(distDry) + " = " + fmtNum(extraDist) + " m（亦可直接由兩線所夾三角形面積 (1/2)·v₀·(t濕−t乾) 求得）。"
           ],
-          "等加速度運動公式 v² = v₀² + 2aΔx 與 v-t 曲線面積。",
+          "v-t 實驗圖面積判讀與兩組控制變因對照：Δx差 = (1/2)·v₀·(t濕 − t乾)。",
           v + s + 1,
           brakeSvg
         );
