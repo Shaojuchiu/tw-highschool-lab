@@ -67,12 +67,19 @@ function walkFiles(dir, exts, out = []) {
   return out;
 }
 
+const SHARED_STEM_SVG_CODE = fs.existsSync(path.join(ROOT, 'shared/stem-diagram.js'))
+  ? fs.readFileSync(path.join(ROOT, 'shared/stem-diagram.js'), 'utf8')
+  : '';
+
 function loadGlobalScript(relPath, globalName) {
   const code = readText(relPath);
   if (code == null) return null;
   const ctx = { window: {}, console, Math, Date, JSON, Number, String, Array, Object, Boolean, RegExp, parseInt, parseFloat, isNaN, isFinite };
   ctx.globalThis = ctx.window;
   try {
+    if (SHARED_STEM_SVG_CODE) {
+      vm.runInNewContext(SHARED_STEM_SVG_CODE, ctx, { filename: 'shared/stem-diagram.js' });
+    }
     vm.runInNewContext(code, ctx, { filename: relPath });
   } catch (err) {
     fail(`[SYNTAX] ${relPath} 載入失敗：${err.message}`);
@@ -225,6 +232,55 @@ function validateQuestion(q, ctxLabel) {
       : '';
   if (hasBadToken(expText)) {
     fail(`[Q] ${ctxLabel} 詳解含 NaN/undefined`);
+  }
+  if (typeof q.svgDiagram === 'string' && q.svgDiagram.includes('<svg')) {
+    if (!/viewBox\s*=\s*["'][^"']+["']/i.test(q.svgDiagram)) {
+      fail(`[Q-SVG] ${ctxLabel} 動態實驗圖缺少 viewBox`);
+    }
+    if (hasBadToken(q.svgDiagram)) {
+      fail(`[Q-SVG] ${ctxLabel} 動態實驗圖含 NaN/undefined`);
+    }
+  }
+}
+
+function verifySharedEngines() {
+  console.log('\n=== 1C. 驗證共用 SRS 推題引擎與多變因實驗圖表引擎 ===');
+  const srs = loadGlobalScript('shared/srs-engine.js', 'TW_SRS');
+  if (srs) {
+    const t0 = Date.UTC(2026, 0, 1);
+    const r1 = srs.recordAnswer(null, true, t0);
+    const r2 = srs.recordAnswer(r1, true, t0 + srs.DAY_MS);
+    const r3 = srs.recordAnswer(r2, true, t0 + 4 * srs.DAY_MS);
+    const rWrong = srs.recordAnswer(r3, false, t0 + 10 * srs.DAY_MS);
+    if (r1.intervalDays !== 1 || r2.intervalDays !== 3 || r3.intervalDays !== 6 || rWrong.intervalDays !== 0 || rWrong.reps !== 0) {
+      fail(`[SRS] SM-2 間隔推算異常：${JSON.stringify({ r1: r1.intervalDays, r2: r2.intervalDays, r3: r3.intervalDays, rWrong: rWrong.intervalDays })}`);
+    }
+    /* 驗證同模板防連抽（3 種模板各 4 題，抽 10 題不可相鄰重複 templateId） */
+    const mockPool = [];
+    for (let t = 0; t < 3; t++) {
+      for (let k = 0; k < 4; k++) {
+        mockPool.push({ id: `t${t}-v${k}`, templateId: `tpl-${t}` });
+      }
+    }
+    const picked = srs.selectSmartRound(mockPool, {}, { limit: 10, rng: () => 0.42, nowMs: t0 });
+    for (let i = 1; i < picked.length; i++) {
+      if (picked[i].templateId === picked[i - 1].templateId) {
+        fail(`[SRS] 防同模板連抽失效：第 ${i} 與 ${i + 1} 題皆為 ${picked[i].templateId}`);
+        break;
+      }
+    }
+    console.log('  [OK] shared/srs-engine.js (SM-2 記憶曲線 1→3→6 天 & 防同模板連抽驗證通過)');
+  }
+
+  const stemSvg = loadGlobalScript('shared/stem-diagram.js', 'TW_STEM_SVG');
+  if (stemSvg) {
+    const lc = stemSvg.lineChart({ title: 'Test', xLabel: 't', yLabel: 'v', xMin: 0, xMax: 10, yMin: 0, yMax: 20, series: [{ name: 'A', points: [[0, 0], [5, 10], [10, 10]] }] });
+    const bc = stemSvg.barChart({ title: 'TestBar', yLabel: 'a', bars: [{ label: '組1', value: 2 }, { label: '組2', value: 4 }] });
+    if (!lc.includes('viewBox="0 0 480 240"') || hasBadToken(lc) || !bc.includes('viewBox="0 0 480 240"') || hasBadToken(bc)) {
+      fail('[STEM-SVG] 動態圖表輸出異常或含 NaN');
+    } else {
+      console.log('  [OK] shared/stem-diagram.js (lineChart & barChart 輸出驗證通過)');
+    }
   }
 }
 
@@ -396,6 +452,8 @@ function verifyStaticAndData() {
   }
 
   console.log(`  合計（國中部）：units=${jhTotalUnits}, staticQ=${jhTotalStaticQ}, generatorVariantsChecked=${jhTotalGenVariants}, svgs=${jhTotalSvgs}`);
+
+  verifySharedEngines();
 
   console.log('\n=== 2. 掃描離線安全（零外部 CDN、零本機路徑洩漏、零斷鏈、雙軌非商頁尾） ===');
   const allCodeFiles = walkFiles(ROOT, ['.html', '.js', '.css']);

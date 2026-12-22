@@ -66,8 +66,10 @@ description: >-
   - 可隱藏標註置於 `<g class="svg-anno">`，CSS 必設 `.is-hide-anno .svg-anno { opacity: 0 !important; visibility: hidden !important; }`。
   - 所有 `<defs>` 內 `id` 必加單元前綴全域唯一（如 `<subj>-<unitId>-arr1`）。
   - Lightbox 開啟時必須對複製進燈箱的 `<defs>` `id` 與 `url(#...)` / `href="#..."` 做唯一前綴重寫去重，關閉時清空容器 DOM。
-- **刷題與 RWD 防呆**：
+- **刷題、SRS 間隔重複與多變因圖表題防呆**：
   - 採回合制（10/20/30 題）＋分頁瀏覽全部（15/頁），禁止一次塞數百題進 DOM。
+  - **共用 SRS 記憶曲線與防同模板連抽（`shared/srs-engine.js`）**：新科與升級頁面統一引入 `TW_SRS`（`recordAnswer` 維護 SM-2 間隔 1→3→6 天、`selectSmartRound` 依「曾錯 > 到期複習 > 未做 > 已排程」排序並強制分散相同 `templateId`，根治同產生器連刷顯露句式規律）。
+  - **多變因數理實驗圖表題（`shared/stem-diagram.js`）**：數理化生地科產生器優先引入 `TW_STEM_SVG.lineChart` / `barChart` 依當下參數動態輸出實驗組 vs 對照組 `<svg>` 圖表至 `q.svgDiagram`，提升大考素養判圖真實度。
   - 預設選項隨機洗牌，同步重映 `answer`、`optionAnalysis` 鍵名與詳解內文字母引用（`remapOptionRefs`）；出題時詳解內文應直接寫觀念與數值，避免字面「選項 A」。
   - 產生器 `variantIndex = 0..29` 必保 0 `NaN`、陣列索引 `% arr.length` 防越界、四選項天生嚴格互異（禁止「誤算 1」類露餡後綴）。
   - `[hidden] { display: none !important; }`；390px 手機版 `.ds-diff-switcher` 改 2×2 Grid、卡片網格採 `minmax(0, 1fr)` 與 `min-width: 0`，達成 0 水平溢位。

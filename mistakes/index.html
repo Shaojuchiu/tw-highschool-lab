@@ -1817,6 +1817,9 @@
   <!-- 狀態提示 Toast -->
   <div class="ds-toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- 共用 SRS 記憶曲線引擎 -->
+  <script src="../shared/srs-engine.js"></script>
+
   <script>
     (function () {
       'use strict';
@@ -2942,6 +2945,10 @@
               const isMistake = wrongCount > 0 || isLastWrong;
               if (!isMistake) return;
 
+              const srsInfo = (window.TW_SRS && typeof window.TW_SRS.formatDueBadge === 'function')
+                ? window.TW_SRS.formatDueBadge(typeof entry === 'object' ? entry : { status: status, wrongCount: wrongCount, correctCount: correctCount, updatedAt: updatedAtMs })
+                : { due: isLastWrong, tone: isLastWrong ? 'danger' : 'neutral', text: isLastWrong ? '待複習' : '' };
+
               const rec = {
                 subject: subjKey,
                 storageKey: storageKey,
@@ -2951,6 +2958,9 @@
                 wrongCount: Math.max(1, wrongCount),
                 correctCount: Math.max(0, correctCount),
                 isLastWrong: isLastWrong,
+                srsDue: Boolean(srsInfo.due),
+                srsText: srsInfo.text || '',
+                srsTone: srsInfo.tone || 'neutral',
                 updatedAtMs: updatedAtMs
               };
               const reviewed = isQhistRecordReviewed(rec);
@@ -2973,6 +2983,7 @@
 
         allWrongRecords.sort(function (a, b) {
           if (a.reviewed !== b.reviewed) return a.reviewed ? 1 : -1;
+          if (a.srsDue !== b.srsDue) return a.srsDue ? -1 : 1;
           if (b.updatedAtMs !== a.updatedAtMs) return b.updatedAtMs - a.updatedAtMs;
           return b.wrongCount - a.wrongCount;
         });
@@ -2994,9 +3005,10 @@
 
         const totalWrong = state.qhistRecords.length;
         const totalUnreviewed = state.qhistRecords.filter(function (r) { return !r.reviewed; }).length;
+        const totalSrsDue = state.qhistRecords.filter(function (r) { return !r.reviewed && r.srsDue; }).length;
         dom.qhistTotalBadge.textContent =
           totalWrong > 0
-            ? '共 ' + totalWrong + ' 題曾錯（待複習 ' + totalUnreviewed + ' 題）'
+            ? '共 ' + totalWrong + ' 題曾錯（待複習 ' + totalUnreviewed + '・SRS 到期 ' + totalSrsDue + ' 題）'
             : '目前 0 筆刷題錯題紀錄';
 
         dom.btnQhistOnlyUnreviewed.classList.toggle('ds-btn-primary', state.qhistOnlyUnreviewed);
@@ -3092,6 +3104,10 @@
               ? '<span class="mk-qhist-wrong-pill">待複習（最近答錯）</span>'
               : '<span class="ds-badge ds-badge-neutral">曾答錯・最近已答對</span>');
 
+          const srsPill = !rec.reviewed && rec.srsText
+            ? '<span class="ds-badge ' + (rec.srsTone === 'danger' ? 'ds-badge-random' : rec.srsTone === 'warning' ? 'ds-badge-random' : 'ds-badge-basic') + '">' + escapeHtml(rec.srsText) + '</span>'
+            : '';
+
           return (
             '<article class="mk-qhist-item' + (rec.reviewed ? ' is-reviewed' : '') + '" style="--qhist-color:' + meta.color + ';">' +
               '<div class="mk-qhist-item-main">' +
@@ -3100,6 +3116,7 @@
                   '<span class="mk-qhist-qid">' + escapeHtml(rec.qid) + '</span>' +
                   '<span class="mk-unit-badge">' + escapeHtml(rec.unitLabel) + '</span>' +
                   statusPill +
+                  srsPill +
                 '</div>' +
                 (rec.title ? '<div style="font-size:0.86rem; font-weight:700; color:var(--ds-ink);">' + escapeHtml(rec.title) + '</div>' : '') +
                 '<div class="mk-qhist-meta-row">' +

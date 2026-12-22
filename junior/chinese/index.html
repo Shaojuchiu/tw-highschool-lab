@@ -493,6 +493,9 @@
     </div>
   </footer>
 
+  <!-- 共用 SRS 記憶曲線推題引擎（防同模板連抽） -->
+  <script src="../../shared/srs-engine.js"></script>
+
   <!-- 分冊講義與 5 倍混合題庫腳本（離線 file:// 友善，缺檔安全降級） -->
   <script src="data/grade7.js"></script>
   <script src="data/grade8.js"></script>
@@ -915,14 +918,17 @@
          進度寫入契約（tw_jh_progress_chinese & tw_jh_chinese_qhist）
          ====================================================================== */
       function recordAnswerToHistory(qId, isCorrect) {
-        var prev = state.qhist[qId] || { status: 'unseen', correctCount: 0, wrongCount: 0 };
-        var next = {
-          status: isCorrect ? 'correct' : 'wrong',
-          correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
-          wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
-          updatedAt: Date.now()
-        };
-        state.qhist[qId] = next;
+        if (window.TW_SRS && typeof window.TW_SRS.recordAnswer === 'function') {
+          state.qhist[qId] = window.TW_SRS.recordAnswer(state.qhist[qId], isCorrect);
+        } else {
+          var prev = state.qhist[qId] || { status: 'unseen', correctCount: 0, wrongCount: 0 };
+          state.qhist[qId] = {
+            status: isCorrect ? 'correct' : 'wrong',
+            correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
+            wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
+            updatedAt: Date.now()
+          };
+        }
         writeJsonStorage(STORAGE_QHIST, state.qhist);
 
         var keys = Object.keys(state.qhist);
@@ -1437,29 +1443,42 @@
         var pool = getFilteredQuizPool();
         var rng = mulberry32(hashStr('jh-zh-quiz:' + state.roundSeed + ':' + state.variantSeed + ':' + state.level));
 
+        var srsNote = '';
         if (state.quizMode === 'round') {
-          var ordered = pool.slice();
-          if (state.prioritizeUnseen) {
-            ordered.sort(function (a, b) {
-              function rank(q) {
-                var h = state.qhist[q.id];
-                if (!h) return 0;
-                if (h.status === 'wrong') return 1;
-                return 2;
-              }
-              var diff = rank(a) - rank(b);
-              if (diff !== 0) return diff;
-              return rng() - 0.5;
+          var pickedRound;
+          if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+            var srsStat = window.TW_SRS.summarizePool(pool, state.qhist);
+            srsNote = '｜SRS 到期 ' + (srsStat.dueWrong + srsStat.dueReview) + ' 題（防同模板連抽）';
+            pickedRound = window.TW_SRS.selectSmartRound(pool, state.qhist, {
+              limit: state.roundSize,
+              prioritizeSrs: state.prioritizeUnseen,
+              rng: rng
             });
           } else {
-            for (var i = ordered.length - 1; i > 0; i--) {
-              var j = Math.floor(rng() * (i + 1));
-              var tmp = ordered[i];
-              ordered[i] = ordered[j];
-              ordered[j] = tmp;
+            var ordered = pool.slice();
+            if (state.prioritizeUnseen) {
+              ordered.sort(function (a, b) {
+                function rank(q) {
+                  var h = state.qhist[q.id];
+                  if (!h) return 0;
+                  if (h.status === 'wrong') return 1;
+                  return 2;
+                }
+                var diff = rank(a) - rank(b);
+                if (diff !== 0) return diff;
+                return rng() - 0.5;
+              });
+            } else {
+              for (var i = ordered.length - 1; i > 0; i--) {
+                var j = Math.floor(rng() * (i + 1));
+                var tmp = ordered[i];
+                ordered[i] = ordered[j];
+                ordered[j] = tmp;
+              }
             }
+            pickedRound = ordered.slice(0, state.roundSize);
           }
-          state.currentQuestions = ordered.slice(0, state.roundSize).map(function (q) {
+          state.currentQuestions = pickedRound.map(function (q) {
             return prepareQuestionDisplay(q, state.shuffleOptions, state.roundSeed + state.variantSeed * 31);
           });
         } else {
@@ -1472,7 +1491,7 @@
         }
 
         document.getElementById('quizPoolSummary').textContent =
-          '範圍共 ' + pool.length + ' 題｜顯示 ' + state.currentQuestions.length + ' 題';
+          '範圍共 ' + pool.length + ' 題｜顯示 ' + state.currentQuestions.length + ' 題' + srsNote;
         document.getElementById('quizVariantHint').textContent = '變體批次 #' + (state.variantSeed + 1);
         renderQuizList(pool.length);
       }
