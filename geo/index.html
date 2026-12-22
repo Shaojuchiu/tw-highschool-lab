@@ -611,6 +611,7 @@
   <div id="toast" class="ds-toast" role="status" aria-live="polite"></div>
 
   <!-- 依序載入三份分冊資料與 5 倍混合擴充題庫（file:// 離線無 CORS） -->
+  <script src="../shared/srs-engine.js"></script>
   <script src="data/grade1.js"></script>
   <script src="data/grade2.js"></script>
   <script src="data/grade3.js"></script>
@@ -1499,6 +1500,10 @@
 
       function recordQuestionHistory(qid, isCorrect) {
         if (!qid) return;
+        if (window.TW_SRS && typeof window.TW_SRS.recordAnswer === 'function') {
+          state.qhist[qid] = window.TW_SRS.recordAnswer(state.qhist[qid], isCorrect);
+          return;
+        }
         var prev = state.qhist[qid];
         var prevCorrect = (prev && typeof prev === 'object' && Number(prev.correctCount)) || 0;
         var prevWrong = (prev && typeof prev === 'object' && Number(prev.wrongCount)) || 0;
@@ -1768,6 +1773,12 @@
         var limit = getRoundLimitFromMode(state.quizDisplayMode);
         if (limit === null) {
           return (state.level === 'random' || explicitShuffle) ? shuffleArray(pool) : pool.slice();
+        }
+        if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+          return window.TW_SRS.selectSmartRound(pool, state.qhist, {
+            limit: limit,
+            prioritizeSrs: state.prioritizeUnseenWrong
+          });
         }
         if (state.prioritizeUnseenWrong) {
           var wrongList = [];

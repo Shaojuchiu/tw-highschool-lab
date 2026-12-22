@@ -436,6 +436,7 @@
   </div>
 
   <!-- 分冊講義與 5 倍參數化題庫腳本（離線 file:// 可直接掛載，缺檔自動安全降級） -->
+  <script src="../shared/srs-engine.js"></script>
   <script src="data/grade1.js"></script>
   <script src="data/grade2.js"></script>
   <script src="data/grade3.js"></script>
@@ -1218,16 +1219,20 @@
 
       function recordQuestionHistory(q, isCorrect) {
         var qhist = safeReadJson(STORAGE_QHIST, {});
-        var rec = qhist[q.id] || { status: 'unseen', correctCount: 0, wrongCount: 0, updatedAt: 0 };
-        if (isCorrect) {
-          rec.correctCount += 1;
-          rec.status = 'correct';
+        if (window.TW_SRS && typeof window.TW_SRS.recordAnswer === 'function') {
+          qhist[q.id] = window.TW_SRS.recordAnswer(qhist[q.id], isCorrect);
         } else {
-          rec.wrongCount += 1;
-          rec.status = 'wrong';
+          var rec = qhist[q.id] || { status: 'unseen', correctCount: 0, wrongCount: 0, updatedAt: 0 };
+          if (isCorrect) {
+            rec.correctCount += 1;
+            rec.status = 'correct';
+          } else {
+            rec.wrongCount += 1;
+            rec.status = 'wrong';
+          }
+          rec.updatedAt = Date.now();
+          qhist[q.id] = rec;
         }
-        rec.updatedAt = Date.now();
-        qhist[q.id] = rec;
         safeWriteJson(STORAGE_QHIST, qhist);
 
         var prog = safeReadJson(STORAGE_PROGRESS, { score: 0, total: 0, correct: 0, answered: 0 });
@@ -1264,25 +1269,46 @@
         document.getElementById('tabCountQuiz').textContent = filtered.length;
 
         var qhist = safeReadJson(STORAGE_QHIST, {});
-        if (state.priorityUnsolved) {
-          filtered.sort(function (a, b) {
-            function rank(item) {
-              var h = qhist[item.id];
-              if (!h) return 0;
-              if (h.status === 'wrong') return 1;
-              return 2;
-            }
-            var d = rank(a) - rank(b);
-            if (d !== 0) return d;
-            return hashStr(a.id + ':' + state.variantSeed) - hashStr(b.id + ':' + state.variantSeed);
+        var targetLimit = state.quizMode === 'round' ? state.roundSize : filtered.length;
+        var srsTag = '';
+        var selected;
+        if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+          var srsStat = window.TW_SRS.summarizePool(filtered, qhist);
+          srsTag = '｜SRS 到期 ' + (srsStat.dueWrong + srsStat.dueReview) + ' 題（防同模板連抽）';
+          var seedRng = (function () {
+            var a = hashStr('hist-pool:' + state.level + ':' + state.variantSeed) || 1;
+            return function () {
+              a |= 0; a = (a + 0x6D2B79F5) | 0;
+              var t = Math.imul(a ^ (a >>> 15), 1 | a);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          })();
+          selected = window.TW_SRS.selectSmartRound(filtered, qhist, {
+            limit: targetLimit,
+            prioritizeSrs: state.priorityUnsolved,
+            rng: seedRng
           });
         } else {
-          filtered.sort(function (a, b) {
-            return hashStr(a.id + ':' + state.variantSeed) - hashStr(b.id + ':' + state.variantSeed);
-          });
+          if (state.priorityUnsolved) {
+            filtered.sort(function (a, b) {
+              function rank(item) {
+                var h = qhist[item.id];
+                if (!h) return 0;
+                if (h.status === 'wrong') return 1;
+                return 2;
+              }
+              var d = rank(a) - rank(b);
+              if (d !== 0) return d;
+              return hashStr(a.id + ':' + state.variantSeed) - hashStr(b.id + ':' + state.variantSeed);
+            });
+          } else {
+            filtered.sort(function (a, b) {
+              return hashStr(a.id + ':' + state.variantSeed) - hashStr(b.id + ':' + state.variantSeed);
+            });
+          }
+          selected = filtered.slice(0, targetLimit);
         }
-
-        var selected = state.quizMode === 'round' ? filtered.slice(0, state.roundSize) : filtered;
         state.currentQuestions = selected.map(function (q) {
           return prepareQuestionDisplay(q, state.shuffleOptions, state.variantSeed);
         });
@@ -1291,7 +1317,7 @@
           ? ('自訂範圍（' + targetIds.length + ' 單元）')
           : (unitMap[state.activeUnitId] ? unitMap[state.activeUnitId].title : '未選取單元');
         document.getElementById('quizScopeText').textContent =
-          '範圍：' + scopeName + '｜符合題池 ' + filtered.length + ' 題｜本批顯示 ' + state.currentQuestions.length + ' 題';
+          '範圍：' + scopeName + '｜符合題池 ' + filtered.length + ' 題｜本批顯示 ' + state.currentQuestions.length + ' 題' + srsTag;
 
         renderQuiz();
       }

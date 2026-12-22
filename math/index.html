@@ -554,6 +554,7 @@
   <div id="toast" class="ds-toast" role="status" aria-live="polite"></div>
 
   <!-- 經典標籤依序載入三份分冊資料（支援 file:// 直接雙擊開啟，無 CORS 阻擋） -->
+  <script src="../shared/srs-engine.js"></script>
   <script src="data/grade1.js"></script>
   <script src="data/grade2.js"></script>
   <script src="data/grade3.js"></script>
@@ -1452,6 +1453,10 @@
 
       function recordQuestionHistory(qid, isCorrect) {
         if (!qid) return;
+        if (window.TW_SRS && typeof window.TW_SRS.recordAnswer === 'function') {
+          state.qhist[qid] = window.TW_SRS.recordAnswer(state.qhist[qid], isCorrect);
+          return;
+        }
         var prev = state.qhist[qid];
         var prevCorrect = (prev && typeof prev === 'object' && Number(prev.correctCount)) || 0;
         var prevWrong = (prev && typeof prev === 'object' && Number(prev.wrongCount)) || 0;
@@ -1730,6 +1735,13 @@
             return shuffleArray(pool);
           }
           return pool.slice();
+        }
+
+        if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+          return window.TW_SRS.selectSmartRound(pool, state.qhist, {
+            limit: limit,
+            prioritizeSrs: state.prioritizeUnseenWrong
+          });
         }
 
         if (state.prioritizeUnseenWrong) {

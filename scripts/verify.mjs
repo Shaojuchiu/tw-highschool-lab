@@ -486,6 +486,9 @@ function verifyStaticAndData() {
     if (!html.includes('PolyForm Noncommercial 1.0.0') || !html.includes('CC BY-NC-SA 4.0')) {
       fail(`[LICENSE-FOOTER] ${page} 缺少雙軌非商業授權聲明（PolyForm Noncommercial 1.0.0 + CC BY-NC-SA 4.0）`);
     }
+    if (page !== 'index.html' && page !== 'junior/index.html' && !html.includes('shared/srs-engine.js')) {
+      fail(`[SRS-WIRE] ${page} 尚未載入共用 shared/srs-engine.js`);
+    }
   }
 
   // 檢查首頁、錯題本與國中部頁面的相對連結存在性
