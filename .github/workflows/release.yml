@@ -1,0 +1,69 @@
+name: Publish Offline Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify full site before release
+        run: node scripts/verify.mjs
+
+      - name: Package clean 100% offline ZIP bundle
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          STAGE="tw-highschool-lab-${TAG}-offline"
+          mkdir -p "${STAGE}"
+          cp -r index.html shared mistakes chinese english math physics chem bio earth history geo civics assets README.md README.zh-CN.md LICENSE LICENSE-CONTENT.md "${STAGE}/"
+          zip -r "${STAGE}.zip" "${STAGE}"
+
+      - name: Create GitHub Release with offline ZIP
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ZIP_FILE="tw-highschool-lab-${TAG}-offline.zip"
+          node -e '
+            const fs = require("fs");
+            const tag = process.env.GITHUB_REF_NAME;
+            const zip = `tw-highschool-lab-${tag}-offline.zip`;
+            const notes = [
+              `## 台灣高中全科互動學習網（108 課綱全 10 科 v2）｜${tag} 正式開源發布`,
+              ``,
+              `> **繁體中文 ／ 简体中文**：免費、純前端、100% 離線可用、無廣告的高中全 10 科互動視覺化學習與刷題平台，對齊聯合國 **UN SDG 4（優質教育）** 與 **UN SDG 10（減少不平等）**。`,
+              ``,
+              `### 立即使用`,
+              `- **線上直接開啟（GitHub Pages）**：https://shaojuchiu.github.io/tw-highschool-lab/`,
+              `- **100% 離線版下載**：直接下載下方附件 \`${zip}\`，解壓後雙擊 \`index.html\` 即可免網路、免註冊完整使用（適合偏鄉校園、宿舍與機房環境）。`,
+              ``,
+              `### 核心亮點`,
+              `- **全 10 科完整模組化**：國文、英文、數學、物理、化學、生物、地科、歷史、地理、公民與社會（共 **180 單元**）。`,
+              `- **高密度視覺化與實驗室**：**1,133 張** 離線內嵌 \`<svg>\` 互動教學圖（支援一鍵隱藏標註自我抽考與 Lightbox 放大）、原生 HTML5 MathML 公式、**35+ 座** Canvas 互動實驗室。`,
+              `- **5 倍混合題庫與閱讀強化**：**7,170+ 預設題池**（含國文 186 題＋英文 186 題長文／雙文本閱讀測驗）與 **540 組參數化題目產生器**（上萬種變體，預設選項洗牌與錯題優先重練）。`,
+              `- **跨 10 科自動錯題本＋一鍵 JSON 跨裝置備份**：進度僅存本機瀏覽器，零追蹤、零個資外傳。`,
+              `- **繁／簡雙語文件與兩岸課綱對照**：附完整 [README.zh-CN.md](https://github.com/Shaojuchiu/tw-highschool-lab/blob/main/README.zh-CN.md) 造福兩岸三地與海外華文師生。`,
+              ``,
+              `### 非商業雙軌授權聲明`,
+              `- 程式碼採 **PolyForm Noncommercial 1.0.0**；講義、題庫、詳解與 SVG 圖解採 **CC BY-NC-SA 4.0**。`,
+              `- 歡迎個人自學、校園公益教學與開源社群貢獻；**任何形式之商業使用均須事先取得原作者書面同意**。`
+            ].join("\n");
+            fs.writeFileSync("release_notes.md", notes, "utf8");
+          '
+          gh release create "${TAG}" "${ZIP_FILE}" \
+            --title "台灣高中全科互動學習網 ${TAG}（全 10 科離線打包版）" \
+            --notes-file release_notes.md \
+            --latest
