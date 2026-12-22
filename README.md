@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <code>HTML5 / CSS3 / Vanilla JS</code> · <code>零外部 CDN</code> · <code>file:// 離線直開</code> · <code>180 單元</code> · <code>7,170+ 預設題池</code> · <code>1,000+ 互動 SVG</code>
+  <code>HTML5 / CSS3 / Vanilla JS</code> · <code>零外部 CDN</code> · <code>file:// 離線直開</code> · <code>180 單元</code> · <code>7,170+ 預設題池</code> · <code>1,100+ 互動 SVG</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
 </div>
@@ -22,6 +22,7 @@
 
 ## 目錄
 
+- [聯合國永續發展目標（UN SDGs）對齊](#聯合國永續發展目標un-sdgs對齊)
 - [專案特色](#專案特色)
 - [全 10 科與錯題專區總覽](#全-10-科與錯題專區總覽)
 - [兩岸課綱與用語快速對照](#兩岸課綱與用語快速對照)
@@ -30,6 +31,19 @@
 - [版權清潔與原創原則](#版權清潔與原創原則)
 - [授權條款與商業使用說明（非 MIT）](#授權條款與商業使用說明非-mit)
 - [參與貢獻](#參與貢獻)
+
+---
+
+## 聯合國永續發展目標（UN SDGs）對齊
+
+本專案作為免費開放教育資源（OER, Open Educational Resources），直接回應聯合國 **SDGs 目標 4（優質教育）** 與 **目標 10（減少不平等）**：
+
+| UN SDG 目標 | 對應細項（Targets） | 本專案的具體實踐 |
+| :--- | :--- | :--- |
+| **SDG 4：優質教育**<br>*(Quality Education)* | **Target 4.1 / 4.5**（免費公平的優質中等教育、弭平學習資源落差） | 涵蓋高中全 10 科 180 單元、1,133 張可抽考互動 SVG、35+ 座 Canvas 實驗室與 7,170+ 題逐項詳解；**100% 離線 `file://` 可運行、免註冊、無廣告**，偏鄉校園與網路受限環境也能享有同等視覺化互動教學品質。 |
+| **SDG 10：減少不平等**<br>*(Reduced Inequalities)* | **Target 10.2 / 10.3**（消除經濟門檻、促進教育機會均等） | 降低高中階段對昂貴補習班與參考書的經濟依賴，提供免費跨裝置備份與自學錯題本；透過 **PolyForm Noncommercial 1.0.0 ＋ CC BY-NC-SA 4.0** 雙軌非商業授權，確保資源永續免費回饋一般家庭與公益校園。 |
+
+> *In alignment with **UN SDG 4 (Quality Education)** and **SDG 10 (Reduced Inequalities)**, this zero-dependency, offline-first OER platform delivers free, interactive high-school STEM, humanities, and language labs to bridge socioeconomic and rural-urban education gaps.*
 
 ---
 

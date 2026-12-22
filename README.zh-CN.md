@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <code>HTML5 / CSS3 / Vanilla JS</code> · <code>零外部 CDN</code> · <code>file:// 离线直开</code> · <code>180 单元</code> · <code>7,170+ 默认题池</code> · <code>1,000+ 互动 SVG</code>
+  <code>HTML5 / CSS3 / Vanilla JS</code> · <code>零外部 CDN</code> · <code>file:// 离线直开</code> · <code>180 单元</code> · <code>7,170+ 默认题池</code> · <code>1,100+ 互动 SVG</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
 </div>
@@ -22,6 +22,7 @@
 
 ## 目录
 
+- [联合国可持续发展目标（UN SDGs）对齐](#联合国可持续发展目标un-sdgs对齐)
 - [项目亮点](#项目亮点)
 - [全 10 科与错题专区总览](#全-10-科与错题专区总览)
 - [两岸课纲、考制与术语对照表](#两岸课纲考制与术语对照表)
@@ -30,6 +31,19 @@
 - [版权清洁与原创原则](#版权清洁与原创原则)
 - [开源协议与商业使用声明（非 MIT）](#开源协议与商业使用声明非-mit)
 - [参与贡献](#参与贡献)
+
+---
+
+## 联合国可持续发展目标（UN SDGs）对齐
+
+本项目作为免费开放教育资源（OER, Open Educational Resources），直接践行联合国 **SDG 4（优质教育）** 与 **SDG 10（减少不平等）**：
+
+| UN SDG 目标 | 对应具体目标（Targets） | 本项目的具体实践 |
+| :--- | :--- | :--- |
+| **SDG 4：优质教育**<br>*(Quality Education)* | **Target 4.1 / 4.5**（免费公平的优质中等教育、弥合城乡与群体学习差距） | 覆盖高中全 10 科 180 单元、1,133 张可挖空抽考 SVG、35+ 个 Canvas 交互实验室与 7,170+ 题逐项解析；**100% 离线 `file://` 可运行、免注册、无广告**，偏远地区学校、宿舍机房或弱网环境同样可享同等可视化互动教学体验。 |
+| **SDG 10：减少不平等**<br>*(Reduced Inequalities)* | **Target 10.2 / 10.3**（消除经济门槛、促进教育机会均等） | 降低普通家庭对高价教辅与培训机构的经济依赖，提供免费跨设备备份与个人错题本；采用 **PolyForm Noncommercial 1.0.0 ＋ CC BY-NC-SA 4.0** 双轨非商业协议，确保资源永久免费服务于公益教育与自主学习。 |
+
+> *In alignment with **UN SDG 4 (Quality Education)** and **SDG 10 (Reduced Inequalities)**, this zero-dependency, offline-first OER platform delivers free, interactive high-school STEM, humanities, and language labs to bridge socioeconomic and rural-urban education gaps.*
 
 ---
 
