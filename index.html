@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣高中全科互動學習網｜108 課綱全 10 科互動實驗與素養導覽</title>
-  <meta name="description" content="台灣高中全 10 科純前端離線互動學習平台（對齊聯合國 UN SDG 4 優質教育與 SDG 10 減少不平等）：涵蓋國、英、數、物、化、生、地科、歷史、地理與公民，支援四段難度同步、互動 SVG、Canvas 實驗室與跨裝置備份。" />
+  <title>台灣國高中全科互動學習網｜108 課綱 7–12 年級完全中學互動實驗室（高中部）</title>
+  <meta name="description" content="台灣國高中全科純前端離線互動學習平台（7–12 年級完全中學｜對齊聯合國 UN SDG 4 優質教育與 SDG 10 減少不平等）：高中部全 10 科與國中部會考雙學部切換，支援四段難度同步、互動 SVG、Canvas 實驗室與跨裝置備份。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="台灣高中全科互動學習網｜108 課綱全 10 科免費離線互動實驗室" />
-  <meta property="og:description" content="免費、純前端、100% 離線可用、無廣告的高中全 10 科互動視覺化學習與刷題平台（對齊 UN SDG 4 &amp; SDG 10｜180 單元・7,170+ 題・1,133 張互動 SVG・35+ Canvas 實驗室）。" />
+  <meta property="og:title" content="台灣國高中全科互動學習網｜108 課綱 7–12 年級免費離線互動實驗室" />
+  <meta property="og:description" content="免費、純前端、100% 離線可用、無廣告的 7–12 年級完全中學互動視覺化學習與刷題平台（高中全 10 科＋國中部會考與 A++ 高中先修｜對齊 UN SDG 4 &amp; SDG 10）。" />
   <meta property="og:url" content="https://shaojuchiu.github.io/tw-highschool-lab/" />
   <meta property="og:image" content="https://shaojuchiu.github.io/tw-highschool-lab/assets/social-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="台灣高中全科互動學習網｜108 課綱全 10 科免費離線互動實驗室" />
-  <meta name="twitter:description" content="對齊 UN SDG 4 &amp; SDG 10：免費、純前端、100% 離線可用的高中全 10 科互動實驗與素養刷題平台（附大陸高考對照）。" />
+  <meta name="twitter:title" content="台灣國高中全科互動學習網｜108 課綱 7–12 年級免費離線互動實驗室" />
+  <meta name="twitter:description" content="對齊 UN SDG 4 &amp; SDG 10：免費、純前端、100% 離線可用的國高中全科互動實驗與素養刷題平台（附大陸初高中／中高考對照）。" />
   <meta name="twitter:image" content="https://shaojuchiu.github.io/tw-highschool-lab/assets/social-preview.png" />
   <script>
     /* 預渲染難度初始化：URL ?level= → localStorage(tw_hs_difficulty) → 預設 standard */
@@ -893,6 +893,52 @@
       transform: translateX(3px);
     }
 
+    /* 雙學部切換膠囊 */
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    .stage-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--ds-bg-subtle);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-pill);
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--ds-radius-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ds-ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--ds-transition), color var(--ds-transition), box-shadow var(--ds-transition);
+    }
+
+    .stage-pill:hover {
+      color: var(--ds-ink);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .stage-pill.is-active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
+    }
+
     /* RWD 微調 */
     @media (max-width: 960px) {
       .hero-grid {
@@ -912,6 +958,18 @@
       .ds-diff-switcher {
         flex-wrap: wrap;
         border-radius: var(--ds-radius-md);
+      }
+
+      .stage-switcher {
+        width: 100%;
+        border-radius: var(--ds-radius-md);
+      }
+
+      .stage-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.78rem;
+        padding: 6px 10px;
       }
 
       .hero-card {
@@ -939,7 +997,7 @@
   <!-- 頂部黏性導覽列與全局四段難度切換器 -->
   <header class="ds-topbar">
     <div class="ds-topbar-inner">
-      <a class="ds-brand" href="./index.html" aria-label="台灣高中全科互動學習網首頁">
+      <a class="ds-brand" href="./index.html" aria-label="台灣國高中全科互動學習網首頁">
         <span class="ds-brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 10l10-5 10 5-10 5-10-5z" />
@@ -947,30 +1005,37 @@
           </svg>
         </span>
         <span class="ds-brand-text">
-          <span class="ds-brand-title">台灣高中全科互動學習網</span>
-          <span class="ds-brand-sub">108 課綱 × 最新學測／分科素養互動實驗室</span>
+          <span class="ds-brand-title">台灣國高中全科互動學習網</span>
+          <span class="ds-brand-sub">108 課綱 7–12 年級完全中學 × 高中部（學測／分科）</span>
         </span>
       </a>
 
-      <div class="ds-diff-wrap">
-        <span class="ds-diff-label" id="globalDiffLabel">全局難度模式</span>
-        <div class="ds-diff-switcher" role="group" aria-labelledby="globalDiffLabel" id="globalDiffSwitcher">
-          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
-            <span class="ds-diff-dot" aria-hidden="true"></span>
-            <span>基礎觀念</span>
-          </button>
-          <button type="button" class="ds-diff-btn is-active" data-level-btn="standard" aria-pressed="true">
-            <span class="ds-diff-dot" aria-hidden="true"></span>
-            <span>標準段考／學測</span>
-          </button>
-          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
-            <span class="ds-diff-dot" aria-hidden="true"></span>
-            <span>進階／分科與超綱</span>
-          </button>
-          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
-            <span class="ds-diff-dot" aria-hidden="true"></span>
-            <span>隨機</span>
-          </button>
+      <div class="topbar-controls">
+        <nav class="stage-switcher" aria-label="學部切換">
+          <span class="stage-pill is-active" aria-current="page">高中部（10–12 年級）</span>
+          <a class="stage-pill stage-link" data-base-href="./junior/index.html" href="./junior/index.html?level=standard">國中部（7–9 年級・會考）</a>
+        </nav>
+
+        <div class="ds-diff-wrap">
+          <span class="ds-diff-label" id="globalDiffLabel">全局難度模式</span>
+          <div class="ds-diff-switcher" role="group" aria-labelledby="globalDiffLabel" id="globalDiffSwitcher">
+            <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>基礎觀念</span>
+            </button>
+            <button type="button" class="ds-diff-btn is-active" data-level-btn="standard" aria-pressed="true">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>標準段考／學測</span>
+            </button>
+            <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>進階／分科與超綱</span>
+            </button>
+            <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>隨機</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1230,8 +1295,8 @@
   <footer class="site-footer" role="contentinfo">
     <div class="ds-container footer-inner" style="flex-direction:column;align-items:flex-start;gap:6px;">
       <div style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div><strong>台灣高中全科互動學習網</strong> · 108 課綱至最新學測／分科素養互動平台 · 響應 UN SDG 4（優質教育）&amp; SDG 10（減少不平等）</div>
-        <div>純前端靜態建置 · 零外部追蹤與 CDN · 學習進度僅儲存於本機瀏覽器（支援跨裝置 JSON 備份）</div>
+        <div><strong>台灣國高中全科互動學習網（7–12 年級完全中學）</strong> · 108 課綱高中部與國中部雙學部平台 · 響應 UN SDG 4（優質教育）&amp; SDG 10（減少不平等）</div>
+        <div>純前端靜態建置 · 零外部追蹤與 CDN · 學習進度僅儲存於本機瀏覽器（支援高中／國中跨裝置 JSON 備份）</div>
       </div>
       <div style="font-size:0.79rem;color:var(--ds-ink-muted);line-height:1.6;">
         雙軌非商業開源授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解、閱讀文本與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學、校園公益教學與開源社群貢獻；<strong>任何形式之商業使用（含營利補習班、付費課程、廣告變現站點、商業出版或整合進收費產品）均須事先取得原作者書面同意</strong>。
@@ -1572,6 +1637,7 @@
 
       /* DOM 參照 */
       var diffButtons = Array.prototype.slice.call(document.querySelectorAll('[data-level-btn]'));
+      var stageLinks = Array.prototype.slice.call(document.querySelectorAll('a.stage-link'));
       var domainButtons = Array.prototype.slice.call(document.querySelectorAll('[data-domain]'));
       var mistakesLinks = Array.prototype.slice.call(document.querySelectorAll('a.mistakes-link'));
       var mistakesModeFocusLabel = document.getElementById('mistakesModeFocusLabel');
@@ -1946,6 +2012,14 @@
         metricLevelBadge.textContent = meta.label;
         metricLevelNote.textContent = '全 10 科與錯題專區連結已同步 ?level=' + safeLevel;
 
+        /* 更新雙學部切換連結 href 加上 ?level=<currentLevel> */
+        for (var s = 0; s < stageLinks.length; s++) {
+          var stBaseHref = stageLinks[s].getAttribute('data-base-href');
+          if (stBaseHref) {
+            stageLinks[s].setAttribute('href', stBaseHref + '?level=' + encodeURIComponent(safeLevel));
+          }
+        }
+
         /* 更新個人錯題與考前衝刺專區連結與難度學習焦點 */
         for (var m = 0; m < mistakesLinks.length; m++) {
           var mkBaseHref = mistakesLinks[m].getAttribute('data-base-href');
@@ -2273,14 +2347,14 @@
         applyFilterAndSearch();
       });
 
-      /* 全站 localStorage（tw_hs_*）一鍵匯出／匯入 JSON 備份 */
+      /* 全站 localStorage（同步涵蓋 tw_hs_* 與 tw_jh_*）一鍵匯出／匯入 JSON 備份 */
       function exportAllSiteBackup() {
         var keys = {};
         var count = 0;
         try {
           for (var i = 0; i < window.localStorage.length; i++) {
             var k = window.localStorage.key(i);
-            if (k && k.indexOf('tw_hs_') === 0) {
+            if (k && (k.indexOf('tw_hs_') === 0 || k.indexOf('tw_jh_') === 0)) {
               keys[k] = window.localStorage.getItem(k);
               count++;
             }
@@ -2291,7 +2365,7 @@
         }
         var payload = {
           app: 'tw-hs-interactive-learning',
-          schemaVersion: 1,
+          schemaVersion: 2,
           exportedAt: new Date().toISOString(),
           keyCount: count,
           keys: keys
@@ -2306,7 +2380,7 @@
         a.click();
         document.body.removeChild(a);
         window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        var msg = '已匯出全站學習備份（共 ' + count + ' 項 tw_hs_* 紀錄）';
+        var msg = '已匯出全站學習備份（共 ' + count + ' 項高中／國中紀錄）';
         announce(msg);
         showToast(msg);
       }
@@ -2325,13 +2399,13 @@
             }
             var imported = 0;
             Object.keys(map).forEach(function (k) {
-              if (k.indexOf('tw_hs_') === 0 && typeof map[k] === 'string') {
+              if ((k.indexOf('tw_hs_') === 0 || k.indexOf('tw_jh_') === 0) && typeof map[k] === 'string') {
                 window.localStorage.setItem(k, map[k]);
                 imported++;
               }
             });
             if (imported === 0) {
-              showToast('未在檔案中找到有效的 tw_hs_* 學習紀錄');
+              showToast('未在檔案中找到有效的 tw_hs_* 或 tw_jh_* 學習紀錄');
               return;
             }
             var latestLevel = resolveInitialLevel();

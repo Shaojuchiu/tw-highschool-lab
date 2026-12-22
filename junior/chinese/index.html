@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣國中國文全年級互動學習網（國七～國九・108課綱會考）</title>
+  <meta name="description" content="台灣國中國文全年級互動學習網（108課綱國七至國九・國中教育會考）：四段會考難度切換、跨冊自訂總複習、可抽考 SVG 結構圖解、高中銜接預告、四大國中國文純 Canvas 互動實驗室與 5 倍混合閱讀題庫逐項詳解。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../shared/design-system.css" />
+  <link rel="stylesheet" href="./chinese.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與會考四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner zh-topbar-inner">
+      <div class="zh-nav-left">
+        <div class="zh-nav-links">
+          <a href="../index.html" class="zh-back-link">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>返回國中部總覽</span>
+          </a>
+          <a href="../../chinese/index.html" class="zh-senior-link" title="前往高中部國文互動學習網">
+            <span>高中部國文</span>
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="ds-brand">
+          <span class="ds-brand-mark zh-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <line x1="9" y1="7" x2="16" y2="7"></line>
+              <line x1="9" y1="11" x2="16" y2="11"></line>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣國中國文全年級互動學習網</span>
+            <span class="ds-brand-sub">國七～國九會考・經典古文、雙文本閱讀與寫作測驗</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="會考學習難度切換">
+        <span class="ds-diff-label">會考難度</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種會考難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="zh-ui-icon zh-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎打底 C→B</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="zh-ui-icon zh-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>會考精熟 B+→A</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="zh-ui-icon zh-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>拔尖銜接 A++</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="zh-ui-icon zh-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機抽測</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container zh-main">
+    <!-- 分冊載入降級提示條 -->
+    <div id="loadBanner" class="zh-load-banner" hidden role="status"></div>
+
+    <!-- Hero 總覽與會考難度導引 -->
+    <section class="zh-hero" aria-label="國中國文學習總覽">
+      <div class="zh-hero-grid">
+        <div>
+          <div class="zh-hero-eyebrow">
+            <span class="zh-hero-pill">108 課綱國中教育會考・經典古文・白話雙文本與圖表閱讀</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：會考精熟 B+→A</span>
+          </div>
+          <h1 class="zh-hero-title">台灣國中國文全年級互動學習網（國七～國九・會考導向）</h1>
+          <p class="zh-hero-desc">
+            完整涵蓋七上至九下核心古文、近體詩詞、成語字形、應用文與會考長篇雙文本閱讀，搭配可抽考 SVG 結構圖解、國高中六年一貫銜接預告、四大國中專屬純 Canvas 互動實驗室與 5 倍混合題庫逐項詳解。
+          </p>
+          <div id="heroStatsRow" class="zh-stats-row"></div>
+        </div>
+
+        <aside class="zh-hero-panel" aria-label="目前難度導引與刷題進度">
+          <div class="zh-hero-panel-head">
+            <h2 id="modeGuideTitle" class="zh-hero-panel-title">會考精熟 B+→A 模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="zh-hero-panel-text"></p>
+          <div id="heroProgressMini" class="zh-progress-mini">
+            <span>尚無國中國文刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選＋自訂範圍總複習 -->
+    <section class="ds-card zh-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="zh-scope-header">
+        <div class="zh-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="zh-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="zh-mode-btn" role="tab" aria-selected="false">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="zh-mode-badge">跨冊多選</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="zh-search-box">
+          <span class="zh-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="zh-search-input" type="search" placeholder="搜尋單元、愛蓮說、岳陽樓記、近體詩、春聯、成語、雙文本、會考寫作…" autocomplete="off" aria-label="搜尋國中國文單元" />
+          <button type="button" id="unitSearchClear" class="zh-search-clear" hidden aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準篩選列 -->
+      <div id="standardFilterBox" class="zh-filter-rows">
+        <div class="zh-filter-row">
+          <span class="zh-filter-label">年級篩選</span>
+          <div id="gradeFilterGroup" class="zh-pill-group" role="group" aria-label="依年級篩選"></div>
+        </div>
+        <div class="zh-filter-row">
+          <span class="zh-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="zh-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂範圍跨冊總複習面板 -->
+      <div id="customFilterBox" class="zh-custom-box" hidden>
+        <div class="zh-custom-toolbar">
+          <span id="customScopeSummary" class="ds-badge ds-badge-standard">已勾選 0 個單元</span>
+          <div class="zh-custom-actions">
+            <button type="button" id="btnCustomAll" class="ds-btn ds-btn-sm">全選所有單元</button>
+            <button type="button" id="btnCustomG7" class="ds-btn ds-btn-sm">僅選國七</button>
+            <button type="button" id="btnCustomG8" class="ds-btn ds-btn-sm">僅選國八</button>
+            <button type="button" id="btnCustomG9" class="ds-btn ds-btn-sm">僅選國九</button>
+            <button type="button" id="btnCustomClear" class="ds-btn ds-btn-sm">清空勾選</button>
+            <button type="button" id="btnCustomGoQuiz" class="ds-btn ds-btn-primary ds-btn-sm">開始自訂範圍刷題</button>
+          </div>
+        </div>
+        <div id="customUnitGrid" class="zh-custom-grid"></div>
+      </div>
+    </section>
+
+    <!-- 主學習工作區 -->
+    <section class="zh-workspace" aria-label="國中國文學習工作區">
+      <!-- 左側單元目錄 -->
+      <aside class="ds-card zh-sidebar" aria-label="單元章節目錄">
+        <div class="zh-sidebar-head">
+          <h2 class="zh-sidebar-title">章節單元列表</h2>
+          <span id="unitCountBadge" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="unitList" class="zh-unit-list"></div>
+      </aside>
+
+      <!-- 右側核心學習區 -->
+      <div class="zh-content">
+        <!-- 單元標頭卡 -->
+        <article id="unitHeaderCard" class="ds-card zh-unit-header">
+          <div id="unitBadges" class="zh-unit-badges"></div>
+          <h2 id="unitTitle" class="zh-unit-title">載入中…</h2>
+          <p id="unitSubtitle" class="zh-unit-subtitle"></p>
+          <p id="unitSummary" class="zh-unit-summary"></p>
+          <div id="unitExamTags" class="zh-exam-tags"></div>
+        </article>
+
+        <!-- 四大分頁切換 -->
+        <nav class="zh-tabs" role="tablist" aria-label="單元學習分頁">
+          <button type="button" class="zh-tab-btn is-active" data-tab="lessons" role="tab" aria-selected="true">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>核心講義與圖解</span>
+            <span id="tabCountLessons" class="zh-tab-count">0</span>
+          </button>
+          <button type="button" class="zh-tab-btn" data-tab="confusions" role="tab" aria-selected="false">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>易混淆與陷阱</span>
+            <span id="tabCountConfusions" class="zh-tab-count">0</span>
+          </button>
+          <button type="button" class="zh-tab-btn" data-tab="labs" role="tab" aria-selected="false">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8 12h8"></path>
+              <path d="M12 8v8"></path>
+            </svg>
+            <span>四大互動實驗室</span>
+            <span class="zh-tab-count">4</span>
+          </button>
+          <button type="button" class="zh-tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>互動刷題與詳解</span>
+            <span id="tabCountQuiz" class="zh-tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- 分頁 1：核心講義與可抽考 SVG 圖解 + 高中銜接預告卡片 -->
+        <section id="panelLessons" role="tabpanel" aria-label="核心講義與圖解">
+          <div class="zh-panel-toolbar">
+            <span id="lessonModeHint" class="ds-badge ds-badge-standard">目前講義難度：會考精熟 B+→A</span>
+            <button type="button" id="btnToggleAllAnno" class="ds-btn ds-btn-sm">全局隱藏標註（抽考模式）</button>
+          </div>
+          <div id="lessonList" class="zh-lesson-list"></div>
+          <div id="seniorBridgeSlot"></div>
+        </section>
+
+        <!-- 分頁 2：易混淆與陷阱分析 -->
+        <section id="panelConfusions" role="tabpanel" aria-label="易混淆與陷阱分析" hidden>
+          <div id="confusionList" class="zh-confusion-list"></div>
+        </section>
+
+        <!-- 分頁 3：四大國中國文純 Canvas 互動實驗室 -->
+        <section id="panelLabs" role="tabpanel" aria-label="四大國中國文互動實驗室" hidden>
+          <div class="zh-lab-selector" role="tablist" aria-label="切換國中國文互動實驗室">
+            <button type="button" class="zh-lab-tab is-active" data-lab="writing" role="tab" aria-selected="true">
+              <span class="zh-lab-tab-num">實驗室 01</span>
+              <span class="zh-lab-tab-name">會考六級分寫作結構診斷</span>
+            </button>
+            <button type="button" class="zh-lab-tab" data-lab="poetry" role="tab" aria-selected="false">
+              <span class="zh-lab-tab-num">實驗室 02</span>
+              <span class="zh-lab-tab-name">近體詩與春聯對聯平仄檢核</span>
+            </button>
+            <button type="button" class="zh-lab-tab" data-lab="dualtext" role="tab" aria-selected="false">
+              <span class="zh-lab-tab-num">實驗室 03</span>
+              <span class="zh-lab-tab-name">會考雙文本與圖表推論室</span>
+            </button>
+            <button type="button" class="zh-lab-tab" data-lab="idiom" role="tab" aria-selected="false">
+              <span class="zh-lab-tab-num">實驗室 04</span>
+              <span class="zh-lab-tab-name">成語字形與應用文題辭診斷</span>
+            </button>
+          </div>
+
+          <div class="zh-lab-card">
+            <div class="zh-lab-head">
+              <h3 id="labTitle" class="zh-lab-title">會考六級分寫作結構與審題診斷室</h3>
+              <p id="labDesc" class="zh-lab-desc">切換會考寫作測驗題型與目標級分滑桿，即時拆解立意取材、結構組織、遣詞造句與錯別字四大評分規準。</p>
+            </div>
+
+            <!-- 實驗 1 控制列：會考六級分寫作 -->
+            <div id="ctrlWriting" class="zh-lab-controls">
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labWritePrompt">會考寫作題型模擬</label>
+                <select id="labWritePrompt" class="zh-select">
+                  <option value="narrative">經驗敘事型：〈那一刻，我學會了傾聽〉</option>
+                  <option value="argument">觀點思辨型：〈未成功的嘗試是否值得〉</option>
+                  <option value="chart-prompt">圖表引導型：〈青少年閱讀媒介調查省思〉</option>
+                  <option value="observation">生活觀察型：〈巷口燈火裡的一道風景〉</option>
+                </select>
+              </div>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labWriteTier">
+                  <span>目標級分診斷</span>
+                  <span id="labWriteTierVal" class="zh-ctrl-val">5 級分（精熟佳作）</span>
+                </label>
+                <input id="labWriteTier" class="zh-range" type="range" min="1" max="6" step="1" value="5" />
+              </div>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labWriteStage">
+                  <span>審題結構節點</span>
+                  <span id="labWriteStageVal" class="zh-ctrl-val">第 1 段（起・破題）</span>
+                </label>
+                <input id="labWriteStage" class="zh-range" type="range" min="0" max="3" step="1" value="0" />
+              </div>
+            </div>
+
+            <!-- 實驗 2 控制列：近體詩與春聯對聯 -->
+            <div id="ctrlPoetry" class="zh-lab-controls" hidden>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labPoetryMeter">體式選擇（近體詩／春聯對聯）</label>
+                <select id="labPoetryMeter" class="zh-select">
+                  <option value="5-jue">五言絕句（4 句 × 5 字）</option>
+                  <option value="7-jue" selected>七言絕句（4 句 × 7 字）</option>
+                  <option value="5-lv">五言律詩（8 句 × 5 字）</option>
+                  <option value="7-lv">七言律詩（8 句 × 7 字）</option>
+                  <option value="couplet-5">五言春聯對聯（上下聯平仄與貼法）</option>
+                  <option value="couplet-7">七言春聯對聯（上下聯平仄與貼法）</option>
+                </select>
+              </div>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labPoetryForm" id="labPoetryFormLabel">首句平仄四式／春聯範例</label>
+                <select id="labPoetryForm" class="zh-select">
+                  <option value="ze-no">仄起・首句不入韻（春聯組 1）</option>
+                  <option value="ze-yes">仄起・首句入韻（春聯組 2）</option>
+                  <option value="ping-no">平起・首句不入韻（春聯組 3）</option>
+                  <option value="ping-yes" selected>平起・首句入韻（春聯組 4）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 實驗 3 控制列：會考雙文本與圖表推論 -->
+            <div id="ctrlDualtext" class="zh-lab-controls" hidden>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labDualTopic">會考圖表與雙文本素養主題</label>
+                <select id="labDualTopic" class="zh-select">
+                  <option value="reading-habit">主題一：青少年紙本與數位閱讀統計 × 專欄雙文</option>
+                  <option value="eco-bag">主題二：校園減塑政策數據圖表 × 環保立場對讀</option>
+                  <option value="sleep-study">主題三：國中生睡眠時數圖表 × 專注力研究短文</option>
+                </select>
+              </div>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labDualDim">
+                  <span>推論檢核維度</span>
+                  <span id="labDualDimVal" class="zh-ctrl-val">1. 擷取圖表數據</span>
+                </label>
+                <input id="labDualDim" class="zh-range" type="range" min="0" max="3" step="1" value="0" />
+              </div>
+            </div>
+
+            <!-- 實驗 4 控制列：成語字形與應用文題辭診斷台 -->
+            <div id="ctrlIdiom" class="zh-lab-controls" hidden>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labIdiomCat">診斷主題類別</label>
+                <select id="labIdiomCat" class="zh-select">
+                  <option value="typo" selected>會考高頻錯別字與部首辨析</option>
+                  <option value="idiom">易誤用成語與褒貶語境檢核</option>
+                  <option value="epigraph">婚喪喜慶與商界題辭速查</option>
+                  <option value="letter">書信稱謂、提稱語與啟封詞</option>
+                </select>
+              </div>
+              <div class="zh-ctrl-group">
+                <label class="zh-ctrl-label" for="labIdiomIdx">
+                  <span>診斷題組切換</span>
+                  <span id="labIdiomIdxVal" class="zh-ctrl-val">第 1 / 5 組</span>
+                </label>
+                <input id="labIdiomIdx" class="zh-range" type="range" min="0" max="4" step="1" value="0" />
+              </div>
+              <div class="zh-ctrl-group">
+                <span class="zh-ctrl-label">快速抽測</span>
+                <div class="zh-ctrl-btn-row">
+                  <button type="button" id="btnIdiomPrev" class="ds-btn ds-btn-sm">上一組</button>
+                  <button type="button" id="btnIdiomNext" class="ds-btn ds-btn-sm">下一組</button>
+                  <button type="button" id="btnIdiomRandom" class="ds-btn ds-btn-primary ds-btn-sm">隨機抽診斷</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="zh-canvas-wrap">
+              <canvas id="zhLabCanvas" aria-label="國中國文互動實驗室視覺畫布"></canvas>
+            </div>
+            <div id="labReadout" class="zh-lab-readout"></div>
+          </div>
+        </section>
+
+        <!-- 分頁 4：互動刷題與高密度閱讀測驗 -->
+        <section id="panelQuiz" role="tabpanel" aria-label="互動刷題與詳解" hidden>
+          <div class="zh-quiz-toolbar">
+            <div class="zh-quiz-row">
+              <div class="zh-quiz-controls">
+                <button type="button" class="ds-btn ds-btn-sm zh-qmode-btn is-active" data-qmode="round">回合抽題</button>
+                <button type="button" class="ds-btn ds-btn-sm zh-qmode-btn" data-qmode="browse">分頁瀏覽全部</button>
+                <select id="roundSizeSelect" class="zh-select" style="width:auto;" aria-label="每回合題數">
+                  <option value="10">每回合 10 題</option>
+                  <option value="20">每回合 20 題</option>
+                  <option value="30">每回合 30 題</option>
+                </select>
+                <button type="button" id="btnNewRound" class="ds-btn ds-btn-sm">重新抽題</button>
+                <button type="button" id="btnNextVariant" class="ds-btn ds-btn-sm">切換數值／情境變體</button>
+              </div>
+              <div class="zh-quiz-controls">
+                <button type="button" id="btnSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">全部交卷批改</button>
+                <button type="button" id="btnResetQuiz" class="ds-btn ds-btn-sm">重置本頁作答</button>
+              </div>
+            </div>
+
+            <div class="zh-quiz-row">
+              <div class="zh-quiz-controls">
+                <label class="zh-check-pill">
+                  <input type="checkbox" id="chkShuffleOpts" checked />
+                  <span>選項隨機洗牌（同步重映詳解）</span>
+                </label>
+                <label class="zh-check-pill">
+                  <input type="checkbox" id="chkPrioritize" checked />
+                  <span>優先抽未做／曾錯題</span>
+                </label>
+                <label class="zh-check-pill is-passage-filter">
+                  <input type="checkbox" id="chkPassageOnly" />
+                  <span id="passageOnlyLabel">僅練閱讀測驗</span>
+                </label>
+              </div>
+              <span id="quizPoolSummary" class="ds-badge ds-badge-neutral">題庫載入中</span>
+            </div>
+
+            <div id="quizScoreboard" class="zh-quiz-scoreboard">
+              <span id="quizScoreText">本頁已批改 0 題・答對 0 題</span>
+              <span id="quizVariantHint">變體批次 #1</span>
+            </div>
+          </div>
+
+          <div id="quizList" class="zh-quiz-list"></div>
+          <div id="quizPagination" class="zh-pagination" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- SVG Lightbox 燈箱（關閉時清空 DOM，開啟時對 defs ID 加 jh_zh_lb_ 前綴去重） -->
+  <div id="svgLightbox" class="zh-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="zh-lightbox-dialog">
+      <div class="zh-lightbox-bar">
+        <span id="lightboxTitle" class="zh-lightbox-title">SVG 教學圖解放大檢視</span>
+        <div class="zh-lightbox-tools">
+          <button type="button" id="lbZoomIn" class="zh-lightbox-btn">放大 ＋</button>
+          <button type="button" id="lbZoomOut" class="zh-lightbox-btn">縮小 －</button>
+          <button type="button" id="lbZoomReset" class="zh-lightbox-btn">重設 100%</button>
+          <button type="button" id="lbToggleAnno" class="zh-lightbox-btn">隱藏標註（抽考）</button>
+          <button type="button" id="lbClose" class="zh-lightbox-btn">關閉 Esc</button>
+        </div>
+      </div>
+      <div id="lightboxStage" class="zh-lightbox-stage">
+        <div id="lightboxInner" class="zh-lightbox-inner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾非商業開源版權聲明 -->
+  <footer class="zh-footer" role="contentinfo">
+    <div>
+      <strong>台灣國中部全科互動學習網・國中國文</strong>｜108 課綱會考純前端離線開源教學資源（零外部依賴、無廣告・UN SDG 4 &amp; SDG 10）
+    </div>
+    <div>
+      雙軌非商業授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與公益教學；任何形式之商業使用均須事先取得原作者書面同意。
+    </div>
+  </footer>
+
+  <!-- 分冊講義與 5 倍混合題庫腳本（離線 file:// 友善，缺檔安全降級） -->
+  <script src="data/grade7.js"></script>
+  <script src="data/grade8.js"></script>
+  <script src="data/grade9.js"></script>
+  <script src="data/qbank_g7.js"></script>
+  <script src="data/qbank_g8.js"></script>
+  <script src="data/qbank_g9.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.title = '台灣國中國文全年級互動學習網（國七～國九・108課綱會考）';
+
+      /* ======================================================================
+         常數、工具與國中部狀態契約
+         ====================================================================== */
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var VALID_LEVELS = { basic: true, standard: true, advanced: true, random: true };
+      var LEVEL_META = {
+        basic: {
+          label: '基礎打底 C→B',
+          badgeClass: 'ds-badge-basic',
+          tag: '扶弱補底',
+          desc: '紮穩形音義、成語基礎、古文核心詞義與句意理解，幫助從待加強（C）穩健邁向基礎精熟（B）。'
+        },
+        standard: {
+          label: '會考精熟 B+→A',
+          badgeClass: 'ds-badge-standard',
+          tag: '預設模式',
+          desc: '精準對齊國中教育會考命題趨勢，強化文言轉譯、白話長文推論、圖表資訊整合與常見錯題陷阱辨析。'
+        },
+        advanced: {
+          label: '拔尖銜接 A++',
+          badgeClass: 'ds-badge-advanced',
+          tag: '拔尖與高中銜接',
+          desc: '挑戰高難度陌生文言文、跨篇雙文本思辨與 [超綱延伸] 觀念，直攻會考 A++ 並無縫對接高中核心古文。'
+        },
+        random: {
+          label: '隨機抽測',
+          badgeClass: 'ds-badge-warning',
+          tag: '綜合檢核',
+          desc: '混合基礎、精熟與拔尖三階講義與題型，模擬會考臨場快速切換文體與思考節奏的真實體感。'
+        }
+      };
+
+      var STORAGE_DIFF = 'tw_hs_difficulty';
+      var STORAGE_PROGRESS = 'tw_jh_progress_chinese';
+      var STORAGE_QHIST = 'tw_jh_chinese_qhist';
+
+      function escHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function hashStr(s) {
+        var h = 2166136261 >>> 0;
+        var str = String(s || '');
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function normCompareToken(s) {
+        return String(s || '').replace(/國文/g, '').replace(/\s+/g, '').trim();
+      }
+
+      function stripPrefix(str, prefix) {
+        var a = String(str || '').trim();
+        var b = String(prefix || '').trim();
+        if (!a || !b) return a;
+        if (a.indexOf(b) === 0) {
+          return a.slice(b.length).replace(/^[\s・·\-—:：]+/, '').trim();
+        }
+        return a;
+      }
+
+      function readJsonStorage(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJsonStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      /* SVG ID 去重重寫（Lightbox 開啟時一律加 jh_zh_lb_ 前綴） */
+      function rewriteSvgIds(svgMarkup, prefix) {
+        if (!svgMarkup || typeof svgMarkup !== 'string') return '';
+        var idMap = {};
+        var idx = 0;
+        var out = svgMarkup.replace(/\bid=(["'])([^"']+)\1/g, function (_, q, oldId) {
+          if (!idMap[oldId]) {
+            idMap[oldId] = prefix + '_' + (idx++) + '_' + oldId.replace(/[^A-Za-z0-9_-]/g, '');
+          }
+          return 'id=' + q + idMap[oldId] + q;
+        });
+        out = out.replace(/url\(#([^)\s'"]+)\)/g, function (m, oldId) {
+          return idMap[oldId] ? ('url(#' + idMap[oldId] + ')') : m;
+        });
+        out = out.replace(/(\b(?:xlink:)?href=)(["'])#([^"']+)\2/g, function (m, attr, q, oldId) {
+          return idMap[oldId] ? (attr + q + '#' + idMap[oldId] + q) : m;
+        });
+        return out;
+      }
+
+      /* ======================================================================
+         應用程式狀態
+         ====================================================================== */
+      var initialLevel = document.documentElement.dataset.level;
+      if (!VALID_LEVELS[initialLevel]) initialLevel = 'standard';
+
+      var state = {
+        level: initialLevel,
+        scopeMode: 'standard', // 'standard' | 'custom'
+        gradeFilter: 'all',
+        semesterFilter: 'all',
+        searchQuery: '',
+        activeUnitId: null,
+        customUnitIds: {},
+        activeTab: 'lessons', // 'lessons' | 'confusions' | 'labs' | 'quiz'
+        activeLab: 'writing', // 'writing' | 'poetry' | 'dualtext' | 'idiom'
+        hideAllAnno: false,
+        quizMode: 'round', // 'round' | 'browse'
+        roundSize: 10,
+        browsePage: 1,
+        browsePerPage: 15,
+        variantSeed: 0,
+        roundSeed: 1,
+        shuffleOptions: true,
+        prioritizeUnseen: true,
+        passageOnly: false,
+        passageFontScale: 1,
+        selected: {},
+        checked: {},
+        currentQuestions: [],
+        qhist: readJsonStorage(STORAGE_QHIST, {})
+      };
+
+      /* ======================================================================
+         載入分冊資料（JH_CHINESE_DATA_G7~9 與 JH_CHINESE_EXTRA_G7~9）與安全降級
+         ====================================================================== */
+      var DATA_SLOTS = [
+        { data: 'JH_CHINESE_DATA_G7', extra: 'JH_CHINESE_EXTRA_G7', label: '國七國文' },
+        { data: 'JH_CHINESE_DATA_G8', extra: 'JH_CHINESE_EXTRA_G8', label: '國八國文' },
+        { data: 'JH_CHINESE_DATA_G9', extra: 'JH_CHINESE_EXTRA_G9', label: '國九國文' }
+      ];
+
+      var grades = [];
+      var allUnits = [];
+      var unitMap = {};
+      var extraStaticByUnit = {};
+      var extraGeneratorsByUnit = {};
+      var missingLabels = [];
+
+      DATA_SLOTS.forEach(function (slot) {
+        var gData = window[slot.data];
+        if (!gData || !Array.isArray(gData.semesters)) {
+          missingLabels.push(slot.label);
+        } else {
+          grades.push(gData);
+          gData.semesters.forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var unitObj = Object.assign({}, u, {
+                gradeId: u.gradeId || gData.gradeId,
+                gradeLabel: u.gradeLabel || gData.gradeLabel,
+                semesterId: u.semesterId || sem.semesterId,
+                semesterLabel: u.semesterLabel || sem.semesterLabel,
+                bookTitle: sem.bookTitle || u.bookLabel || ''
+              });
+              allUnits.push(unitObj);
+              unitMap[unitObj.id] = unitObj;
+            });
+          });
+        }
+
+        var ex = window[slot.extra];
+        if (ex && ex.staticByUnit) {
+          Object.keys(ex.staticByUnit).forEach(function (uid) {
+            if (!extraStaticByUnit[uid]) extraStaticByUnit[uid] = [];
+            extraStaticByUnit[uid] = extraStaticByUnit[uid].concat(ex.staticByUnit[uid] || []);
+          });
+        }
+        if (ex && Array.isArray(ex.generators)) {
+          ex.generators.forEach(function (g) {
+            if (!g || !g.unitId) return;
+            if (typeof g.build !== 'function' && typeof g.generate !== 'function') return;
+            if (!extraGeneratorsByUnit[g.unitId]) extraGeneratorsByUnit[g.unitId] = [];
+            extraGeneratorsByUnit[g.unitId].push(g);
+          });
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        var loadBanner = document.getElementById('loadBanner');
+        loadBanner.hidden = false;
+        loadBanner.textContent = '部分國中部國文分冊資料尚未載入（' + missingLabels.join('、') + '），系統已自動安全降級，您仍可瀏覽已就緒分冊並操作四大國中國文互動實驗室。';
+      }
+
+      if (allUnits.length > 0) {
+        state.activeUnitId = allUnits[0].id;
+        allUnits.slice(0, 3).forEach(function (u) { state.customUnitIds[u.id] = true; });
+      }
+
+      /* ======================================================================
+         題庫正規化（含 passage 長文閱讀契約）、5 倍混合合成與選項洗牌重映
+         ====================================================================== */
+      function normalizePassage(rawPassage) {
+        if (!rawPassage) return null;
+        if (typeof rawPassage === 'string') {
+          var txt = rawPassage.trim();
+          if (!txt) return null;
+          return { title: '閱讀文本', meta: '', blocks: [{ label: '', body: txt }] };
+        }
+        if (typeof rawPassage === 'object') {
+          var blocks = [];
+          if (Array.isArray(rawPassage.blocks)) {
+            rawPassage.blocks.forEach(function (b) {
+              if (!b) return;
+              if (typeof b === 'string' && b.trim()) {
+                blocks.push({ label: '', body: b.trim() });
+              } else if (typeof b === 'object' && String(b.body || b.text || '').trim()) {
+                blocks.push({ label: String(b.label || '').trim(), body: String(b.body || b.text || '').trim() });
+              }
+            });
+          } else if (rawPassage.body || rawPassage.text) {
+            blocks.push({ label: String(rawPassage.label || '').trim(), body: String(rawPassage.body || rawPassage.text).trim() });
+          }
+          if (!blocks.length) return null;
+          return {
+            title: String(rawPassage.title || '閱讀文本').trim(),
+            meta: String(rawPassage.meta || '').trim(),
+            blocks: blocks
+          };
+        }
+        return null;
+      }
+
+      function normalizeQuestion(raw, unitId) {
+        if (!raw || !raw.stem) return null;
+        var opts = (raw.options || []).map(function (o, idx) {
+          if (typeof o === 'string') return { label: LETTERS[idx] || String(idx + 1), text: o };
+          return { label: o.label || LETTERS[idx] || String(idx + 1), text: o.text || '' };
+        });
+        if (opts.length < 2) return null;
+
+        var expObj = {};
+        if (typeof raw.explanation === 'string') {
+          expObj = {
+            steps: [raw.explanation],
+            conceptBasis: raw.conceptBasis || raw.keyConcept || '',
+            formula: raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.optionAnalysis || {})
+          };
+        } else if (raw.explanation && typeof raw.explanation === 'object') {
+          expObj = {
+            steps: Array.isArray(raw.explanation.steps) ? raw.explanation.steps.slice() : (raw.explanation.text ? [raw.explanation.text] : []),
+            conceptBasis: raw.explanation.conceptBasis || raw.conceptBasis || '',
+            formula: raw.explanation.formula || raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.explanation.optionAnalysis || raw.optionAnalysis || {})
+          };
+        } else {
+          expObj = { steps: [], conceptBasis: '', formula: '', optionAnalysis: Object.assign({}, raw.optionAnalysis || {}) };
+        }
+
+        var normP = normalizePassage(raw.passage);
+        return {
+          id: raw.id || (unitId + '-q-' + hashStr(raw.stem)),
+          unitId: raw.unitId || unitId,
+          difficulty: raw.difficulty || 'standard',
+          isExtended: Boolean(raw.isExtended),
+          sourceTag: raw.sourceTag || raw.examTag || '',
+          passage: normP,
+          hasPassage: Boolean(normP),
+          stem: raw.stem,
+          svgDiagram: raw.svgDiagram || '',
+          options: opts,
+          answer: String(raw.answer || 'A').trim().toUpperCase(),
+          explanation: expObj,
+          isGenerated: Boolean(raw.isGenerated)
+        };
+      }
+
+      function buildUnitQuestions(unitId, variantSeed) {
+        var unit = unitMap[unitId];
+        if (!unit) return [];
+        var list = [];
+        var seen = {};
+
+        function pushNorm(raw, isGen) {
+          var q = normalizeQuestion(raw, unitId);
+          if (!q || seen[q.id]) return;
+          if (isGen) q.isGenerated = true;
+          seen[q.id] = true;
+          list.push(q);
+        }
+
+        (unit.questions || []).forEach(function (q) { pushNorm(q, false); });
+        (extraStaticByUnit[unitId] || []).forEach(function (q) { pushNorm(q, false); });
+
+        (extraGeneratorsByUnit[unitId] || []).forEach(function (gen) {
+          var fn = typeof gen.build === 'function' ? gen.build : gen.generate;
+          if (typeof fn !== 'function') return;
+          var count = Math.max(1, Number(gen.defaultCount) || 3);
+          for (var i = 0; i < count; i++) {
+            try {
+              var idx = variantSeed * count + i;
+              var built = fn.call(gen, idx);
+              if (built) {
+                built.id = built.id || ((gen.templateId || gen.id || (unitId + '-gen')) + '-v' + idx);
+                built.difficulty = built.difficulty || gen.difficulty || 'standard';
+                built.isExtended = built.isExtended !== undefined ? built.isExtended : Boolean(gen.isExtended);
+                built.unitId = unitId;
+                pushNorm(built, true);
+              }
+            } catch (_) {}
+          }
+        });
+
+        return list;
+      }
+
+      function getUnitPoolCount(unitId) {
+        var u = unitMap[unitId];
+        if (!u) return 0;
+        var base = (u.questions || []).length + (extraStaticByUnit[unitId] || []).length;
+        var genCount = (extraGeneratorsByUnit[unitId] || []).reduce(function (acc, g) {
+          return acc + Math.max(1, Number(g.defaultCount) || 3);
+        }, 0);
+        return base + genCount;
+      }
+
+      function remapOptionRefs(text, oldToNew) {
+        if (!text || typeof text !== 'string') return text;
+        var out = text;
+        out = out.replace(/([\(（])([A-D])([\)）])/g, function (_, l, ch, r) {
+          return oldToNew[ch] ? (l + '__OPT_' + oldToNew[ch] + '__' + r) : (l + ch + r);
+        });
+        out = out.replace(/(選項|故選|應選|答案為|答案是|答案[:：]|正解為|正解[:：])\s*([A-D])(?![A-Za-z0-9])/g, function (_, pre, ch) {
+          return oldToNew[ch] ? (pre + ' __OPT_' + oldToNew[ch] + '__') : (pre + ch);
+        });
+        return out.replace(/__OPT_([A-D])__/g, '$1');
+      }
+
+      function prepareQuestionDisplay(q, shuffle, seedOffset) {
+        if (!shuffle || q.options.length !== 4) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.map(function (o, i) { return { label: LETTERS[i], text: o.text }; }),
+            displayAnswer: q.answer,
+            displayExplanation: q.explanation
+          });
+        }
+        var rng = mulberry32(hashStr(q.id + ':' + seedOffset));
+        var indices = [0, 1, 2, 3];
+        for (var i = indices.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        var oldToNew = {};
+        var displayOptions = indices.map(function (oldIdx, newIdx) {
+          var oldLabel = q.options[oldIdx].label || LETTERS[oldIdx];
+          var newLabel = LETTERS[newIdx];
+          oldToNew[oldLabel] = newLabel;
+          return { label: newLabel, text: q.options[oldIdx].text };
+        });
+
+        var newAns = oldToNew[q.answer] || q.answer;
+        var oldOA = (q.explanation && q.explanation.optionAnalysis) || {};
+        var newOA = {};
+        Object.keys(oldOA).forEach(function (k) {
+          var nk = oldToNew[k] || k;
+          newOA[nk] = remapOptionRefs(oldOA[k], oldToNew);
+        });
+
+        var newSteps = ((q.explanation && q.explanation.steps) || []).map(function (s) {
+          return remapOptionRefs(s, oldToNew);
+        });
+
+        return Object.assign({}, q, {
+          displayOptions: displayOptions,
+          displayAnswer: newAns,
+          displayExplanation: {
+            steps: newSteps,
+            conceptBasis: remapOptionRefs((q.explanation && q.explanation.conceptBasis) || '', oldToNew),
+            formula: (q.explanation && q.explanation.formula) || '',
+            optionAnalysis: newOA
+          }
+        });
+      }
+
+      /* ======================================================================
+         進度寫入契約（tw_jh_progress_chinese & tw_jh_chinese_qhist）
+         ====================================================================== */
+      function recordAnswerToHistory(qId, isCorrect) {
+        var prev = state.qhist[qId] || { status: 'unseen', correctCount: 0, wrongCount: 0 };
+        var next = {
+          status: isCorrect ? 'correct' : 'wrong',
+          correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
+          wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
+          updatedAt: Date.now()
+        };
+        state.qhist[qId] = next;
+        writeJsonStorage(STORAGE_QHIST, state.qhist);
+
+        var keys = Object.keys(state.qhist);
+        var answered = keys.length;
+        var correct = keys.filter(function (k) { return state.qhist[k] && state.qhist[k].status === 'correct'; }).length;
+        writeJsonStorage(STORAGE_PROGRESS, {
+          score: correct,
+          total: answered,
+          correct: correct,
+          answered: answered,
+          updatedAt: Date.now(),
+          level: state.level
+        });
+        renderHeroProgress();
+      }
+
+      /* ======================================================================
+         Hero 統計、難度切換與導引
+         ====================================================================== */
+      function extractLevelKeyPoints(lessonNode, lvlKey) {
+        if (!lessonNode) return [];
+        var arr = Array.isArray(lessonNode)
+          ? lessonNode
+          : (Array.isArray(lessonNode.keyPoints) ? lessonNode.keyPoints : []);
+        return arr.map(function (kp) {
+          return Object.assign({}, kp, { _level: lvlKey || '' });
+        });
+      }
+
+      function renderHeroStats() {
+        var totalUnits = allUnits.length;
+        var totalLessons = 0;
+        var totalPool = 0;
+        var totalPassages = 0;
+        allUnits.forEach(function (u) {
+          var ls = u.lessons || {};
+          totalLessons +=
+            extractLevelKeyPoints(ls.basic, 'basic').length +
+            extractLevelKeyPoints(ls.standard, 'standard').length +
+            extractLevelKeyPoints(ls.advanced, 'advanced').length;
+          var qs = buildUnitQuestions(u.id, 0);
+          totalPool += qs.length;
+          totalPassages += qs.filter(function (q) { return q.hasPassage; }).length;
+        });
+
+        var row = document.getElementById('heroStatsRow');
+        row.innerHTML =
+          '<span class="zh-stat-chip"><strong>' + totalUnits + '</strong> 個會考單元</span>' +
+          '<span class="zh-stat-chip"><strong>' + totalLessons + '</strong> 則分級講義</span>' +
+          '<span class="zh-stat-chip"><strong>' + totalPool + '+</strong> 題混合題庫</span>' +
+          '<span class="zh-stat-chip"><strong>' + totalPassages + '+</strong> 題閱讀測驗</span>' +
+          '<span class="zh-stat-chip"><strong>4</strong> 座國中實驗室</span>';
+      }
+
+      function renderHeroProgress() {
+        var box = document.getElementById('heroProgressMini');
+        var keys = Object.keys(state.qhist);
+        var answered = keys.length;
+        if (!answered) {
+          box.innerHTML = '<span>尚無國中國文刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>';
+          return;
+        }
+        var correct = keys.filter(function (k) { return state.qhist[k] && state.qhist[k].status === 'correct'; }).length;
+        var rate = Math.round((correct / answered) * 100);
+        box.innerHTML =
+          '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+            '<span>累積作答：<strong>' + answered + '</strong> 題（答對 ' + correct + ' 題）</span>' +
+            '<span>正確率 <strong>' + rate + '%</strong></span>' +
+          '</div>' +
+          '<div class="zh-progress-bar-track"><div class="zh-progress-bar-fill" style="width:' + rate + '%"></div></div>';
+      }
+
+      function applyDifficulty(lvl, save) {
+        if (!VALID_LEVELS[lvl]) lvl = 'standard';
+        state.level = lvl;
+        document.documentElement.dataset.level = lvl;
+        if (save) {
+          try { window.localStorage.setItem(STORAGE_DIFF, lvl); } catch (_) {}
+        }
+
+        document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+          var active = btn.getAttribute('data-level-btn') === lvl;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        var meta = LEVEL_META[lvl];
+        var heroBadge = document.getElementById('heroLevelBadge');
+        heroBadge.className = 'ds-badge ' + meta.badgeClass;
+        heroBadge.textContent = '目前模式：' + meta.label;
+
+        document.getElementById('modeGuideTitle').textContent = meta.label + '模式';
+        var guideTag = document.getElementById('modeGuideTag');
+        guideTag.className = 'ds-badge ' + meta.badgeClass;
+        guideTag.textContent = meta.tag;
+        document.getElementById('modeGuideDesc').textContent = meta.desc;
+
+        var lessonHint = document.getElementById('lessonModeHint');
+        lessonHint.className = 'ds-badge ' + meta.badgeClass;
+        lessonHint.textContent = '目前講義難度：' + meta.label;
+
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') {
+          rebuildQuizAndRender(true);
+        } else {
+          updateTabCounts();
+        }
+      }
+
+      /* ======================================================================
+         範圍篩選、單元目錄與自訂總複習
+         ====================================================================== */
+      function getFilteredUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return allUnits.filter(function (u) {
+          if (state.gradeFilter !== 'all' && u.gradeId !== state.gradeFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (q) {
+            var hay = [u.title, u.subtitle, u.summary, u.code, u.bookLabel, u.track, (u.examTags || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        var gWrap = document.getElementById('gradeFilterGroup');
+        var gHtml = '<button type="button" class="zh-filter-pill' + (state.gradeFilter === 'all' ? ' is-active' : '') + '" data-grade="all">全年級（七～九）</button>';
+        grades.forEach(function (g) {
+          gHtml += '<button type="button" class="zh-filter-pill' + (state.gradeFilter === g.gradeId ? ' is-active' : '') + '" data-grade="' + escHtml(g.gradeId) + '">' + escHtml(g.gradeLabel) + '</button>';
+        });
+        gWrap.innerHTML = gHtml;
+
+        var sWrap = document.getElementById('semesterFilterGroup');
+        var sHtml = '<button type="button" class="zh-filter-pill' + (state.semesterFilter === 'all' ? ' is-active' : '') + '" data-sem="all">全部冊次</button>';
+        grades.forEach(function (g) {
+          if (state.gradeFilter !== 'all' && g.gradeId !== state.gradeFilter) return;
+          (g.semesters || []).forEach(function (sem) {
+            var label = sem.semesterLabel || sem.bookTitle || sem.semesterId;
+            sHtml += '<button type="button" class="zh-filter-pill' + (state.semesterFilter === sem.semesterId ? ' is-active' : '') + '" data-sem="' + escHtml(sem.semesterId) + '">' + escHtml(label) + '</button>';
+          });
+        });
+        sWrap.innerHTML = sHtml;
+      }
+
+      function renderUnitList() {
+        var list = getFilteredUnits();
+        document.getElementById('unitCountBadge').textContent = list.length + ' 單元';
+        var wrap = document.getElementById('unitList');
+        if (!list.length) {
+          wrap.innerHTML = '<div style="padding:14px;font-size:0.85rem;color:#64748b;">找不到符合條件的國中國文單元，請調整篩選或搜尋條件。</div>';
+          return;
+        }
+        if (!list.some(function (u) { return u.id === state.activeUnitId; })) {
+          state.activeUnitId = list[0].id;
+        }
+        wrap.innerHTML = list.map(function (u) {
+          var active = u.id === state.activeUnitId;
+          var cleanCode = stripPrefix(u.code, u.semesterLabel);
+          var metaLeft = [u.semesterLabel, cleanCode].filter(Boolean).join('・');
+          return (
+            '<button type="button" class="zh-unit-item' + (active ? ' is-active' : '') + '" data-uid="' + escHtml(u.id) + '">' +
+              '<span class="zh-unit-item-meta"><span>' + escHtml(metaLeft) + '</span><span>' + getUnitPoolCount(u.id) + ' 題</span></span>' +
+              '<span class="zh-unit-item-title">' + escHtml(u.title) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderCustomGrid() {
+        var grid = document.getElementById('customUnitGrid');
+        grid.innerHTML = grades.map(function (g) {
+          var unitsInGrade = [];
+          (g.semesters || []).forEach(function (sem) {
+            (sem.units || []).forEach(function (u) { unitsInGrade.push(u); });
+          });
+          var items = unitsInGrade.map(function (u) {
+            var checked = Boolean(state.customUnitIds[u.id]);
+            var cleanCode = stripPrefix(u.code, u.semesterLabel);
+            return (
+              '<label class="zh-custom-check-item">' +
+                '<input type="checkbox" data-custom-uid="' + escHtml(u.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                '<span>' + escHtml((u.semesterLabel ? u.semesterLabel + ' ' : '') + (cleanCode ? cleanCode + ' ' : '') + u.title) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+          return (
+            '<div class="zh-custom-grade-col">' +
+              '<h3 class="zh-custom-grade-title"><span>' + escHtml(g.gradeLabel) + '</span><span>' + unitsInGrade.length + ' 單元</span></h3>' +
+              '<div class="zh-custom-check-list">' + items + '</div>' +
+            '</div>'
+          );
+        }).join('');
+        updateCustomSummary();
+      }
+
+      function getSelectedCustomIds() {
+        return Object.keys(state.customUnitIds).filter(function (id) { return state.customUnitIds[id] && unitMap[id]; });
+      }
+
+      function updateCustomSummary() {
+        var ids = getSelectedCustomIds();
+        document.getElementById('customScopeSummary').textContent = '已勾選 ' + ids.length + ' 個單元';
+        document.getElementById('customCountBadge').textContent = ids.length ? ('已選 ' + ids.length) : '跨冊多選';
+      }
+
+      /* ======================================================================
+         單元標頭、核心講義、高中銜接卡片、易混淆比較表渲染（含前綴去重防呆）
+         ====================================================================== */
+      function getLessonsForUnit(unit, lvl) {
+        if (!unit || !unit.lessons) return [];
+        var ls = unit.lessons;
+        if (lvl === 'basic') return extractLevelKeyPoints(ls.basic, 'basic');
+        if (lvl === 'standard') return extractLevelKeyPoints(ls.standard, 'standard');
+        if (lvl === 'advanced') return extractLevelKeyPoints(ls.advanced, 'advanced');
+        return [].concat(
+          extractLevelKeyPoints(ls.basic, 'basic'),
+          extractLevelKeyPoints(ls.standard, 'standard'),
+          extractLevelKeyPoints(ls.advanced, 'advanced')
+        );
+      }
+
+      function getLessonMetaBlocks(unit, lvl) {
+        var focusList = [];
+        var quickCheckList = [];
+        if (!unit || !unit.lessons) return { focusList: focusList, quickCheckList: quickCheckList };
+        var ls = unit.lessons;
+        var keys = lvl === 'random' ? ['basic', 'standard', 'advanced'] : [lvl];
+        keys.forEach(function (k) {
+          var node = ls[k];
+          if (!node || Array.isArray(node)) return;
+          var tag = (LEVEL_META[k] && LEVEL_META[k].label) || k;
+          if (node.focus) focusList.push({ level: k, label: tag, text: node.focus });
+          if (node.quickCheck) quickCheckList.push({ level: k, label: tag, text: node.quickCheck });
+        });
+        return { focusList: focusList, quickCheckList: quickCheckList };
+      }
+
+      function getActiveScopeUnitIds() {
+        if (state.scopeMode === 'custom') {
+          var ids = getSelectedCustomIds();
+          return ids.length ? ids : (state.activeUnitId ? [state.activeUnitId] : []);
+        }
+        return state.activeUnitId ? [state.activeUnitId] : [];
+      }
+
+      function updateTabCounts() {
+        var u = unitMap[state.activeUnitId];
+        var lessons = u ? getLessonsForUnit(u, state.level) : [];
+        var confusions = u && Array.isArray(u.confusions) ? u.confusions : [];
+        var scopeIds = getActiveScopeUnitIds();
+        var poolCount = scopeIds.reduce(function (acc, uid) { return acc + getUnitPoolCount(uid); }, 0);
+
+        document.getElementById('tabCountLessons').textContent = String(lessons.length);
+        document.getElementById('tabCountConfusions').textContent = String(confusions.length);
+        document.getElementById('tabCountQuiz').textContent = String(poolCount);
+      }
+
+      function renderSeniorBridge(unit) {
+        var slot = document.getElementById('seniorBridgeSlot');
+        if (!unit || !unit.seniorBridge) {
+          slot.innerHTML = '';
+          return;
+        }
+        var b = unit.seniorBridge;
+        var baseHref = (b.href || '../../chinese/index.html').split('?')[0];
+        var isAPlusPlus = state.level === 'advanced';
+        /* 從國中 A++ 切入高中先修時，帶入 ?level=basic 讓國中生平順銜接高中核心觀念 */
+        var seniorHref = baseHref + '?level=basic';
+        var eyebrowText = isAPlusPlus
+          ? 'A++ 拔尖模式專屬｜高中先修與銜接直通車（7–12 年級六年一貫）'
+          : '高中先修與銜接預告（切至 A++ 拔尖模式可解鎖完整先修觀念）';
+        var ctaText = isAPlusPlus ? '以基礎模式先修高中部國文' : '預覽高中部國文';
+        var extraHint = isAPlusPlus
+          ? '<div style="margin-top:8px;font-size:0.82rem;color:var(--ds-ink-muted);">已開啟 A++ 高中先修模式：上方「拔尖銜接」重點已同步納入 [超綱延伸] 與高中預備觀念，點擊右側即可直通高中部對應教材（預設由高中基礎觀念切入）。</div>'
+          : '';
+        slot.innerHTML =
+          '<aside class="zh-senior-bridge' + (isAPlusPlus ? ' is-aplus-active' : '') + '" aria-label="A++ 高中先修與銜接">' +
+            '<div class="zh-senior-bridge-body">' +
+              '<div class="zh-senior-bridge-eyebrow">' +
+                '<svg class="zh-ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<path d="M5 12h14"></path>' +
+                  '<polyline points="12 5 19 12 12 19"></polyline>' +
+                '</svg>' +
+                '<span>' + escHtml(eyebrowText) + '</span>' +
+              '</div>' +
+              '<h3 class="zh-senior-bridge-title">' + escHtml(b.title || '銜接高中國文核心古文與閱讀素養') + '</h3>' +
+              '<p class="zh-senior-bridge-desc">' + escHtml(b.desc || '完成本單元會考精熟後，可提前探索高中部國文對應核心古文與進階思辨題型。') + '</p>' +
+              extraHint +
+            '</div>' +
+            '<a class="zh-senior-bridge-cta" href="' + escHtml(seniorHref) + '">' +
+              '<span>' + escHtml(ctaText) + '</span>' +
+              '<svg class="zh-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<polyline points="9 18 15 12 9 6"></polyline>' +
+              '</svg>' +
+            '</a>' +
+          '</aside>';
+      }
+
+      function renderActiveUnit() {
+        var u = unitMap[state.activeUnitId];
+        if (!u) {
+          document.getElementById('unitTitle').textContent = '尚無已載入之國中國文單元';
+          document.getElementById('unitSubtitle').textContent = '您可先切換至「四大互動實驗室」操作會考寫作、春聯平仄、雙文本圖表與成語題辭模組。';
+          document.getElementById('unitSummary').textContent = '';
+          document.getElementById('unitBadges').innerHTML = '';
+          document.getElementById('unitExamTags').innerHTML = '';
+          document.getElementById('lessonList').innerHTML = '<div class="zh-lesson-card">目前尚無分冊講義資料。</div>';
+          document.getElementById('seniorBridgeSlot').innerHTML = '';
+          document.getElementById('confusionList').innerHTML = '<div class="zh-confusion-card">目前尚無易混淆分析資料。</div>';
+          updateTabCounts();
+          return;
+        }
+
+        /* 單元標頭徽章：前綴去重防呆 */
+        var badges = [];
+        var seenNorm = {};
+        function pushBadge(text, cls) {
+          var t = String(text || '').trim();
+          if (!t) return;
+          var key = normCompareToken(t);
+          if (!key || seenNorm[key]) return;
+          seenNorm[key] = true;
+          badges.push('<span class="' + cls + '">' + escHtml(t) + '</span>');
+        }
+
+        var isElec = /拔尖|銜接|會考總複習/.test(String(u.track || ''));
+        pushBadge(u.bookLabel || u.semesterLabel, 'ds-badge ds-badge-neutral');
+        pushBadge(u.track, 'zh-badge-track' + (isElec ? ' is-elec' : ''));
+        var cleanCode = stripPrefix(u.code, u.semesterLabel);
+        if (cleanCode && normCompareToken(cleanCode) !== normCompareToken(u.bookLabel || '')) {
+          pushBadge(cleanCode, 'ds-badge ds-badge-standard');
+        }
+
+        document.getElementById('unitBadges').innerHTML = badges.join('');
+        document.getElementById('unitTitle').textContent = u.title || '';
+        document.getElementById('unitSubtitle').textContent = u.subtitle || '';
+        document.getElementById('unitSummary').textContent = u.summary || '';
+        document.getElementById('unitExamTags').innerHTML = (u.examTags || []).map(function (t) {
+          return '<span class="zh-exam-tag">#' + escHtml(t) + '</span>';
+        }).join('');
+
+        renderLessons(u);
+        renderSeniorBridge(u);
+        renderConfusions(u);
+        updateTabCounts();
+      }
+
+      function renderLessons(unit) {
+        var lessons = getLessonsForUnit(unit, state.level);
+        var metaBlocks = getLessonMetaBlocks(unit, state.level);
+        var wrap = document.getElementById('lessonList');
+        if (!lessons.length) {
+          wrap.innerHTML = '<div class="zh-lesson-card">此單元於目前難度下尚無講義卡片，請切換難度檢視。</div>';
+          return;
+        }
+
+        var focusHtml = '';
+        if (metaBlocks.focusList.length) {
+          focusHtml =
+            '<div class="zh-lesson-focus">' +
+              metaBlocks.focusList.map(function (f) {
+                var prefix = metaBlocks.focusList.length > 1 ? ('【' + escHtml(f.label) + '】') : '本級學習焦點：';
+                return '<div class="zh-lesson-focus-line"><strong>' + prefix + '</strong>' + escHtml(f.text) + '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        var cardsHtml = lessons.map(function (kp, idx) {
+          var heading = kp.heading || kp.title || ('核心重點 ' + (idx + 1));
+          var content = kp.content || kp.summary || kp.desc || '';
+          var formula = kp.formula || '';
+          var isExt = Boolean(kp.isExtended) ||
+            String(heading).indexOf('[超綱延伸]') !== -1 ||
+            String(content).indexOf('[超綱延伸]') !== -1 ||
+            String(formula).indexOf('[超綱延伸]') !== -1;
+
+          var badgeHtml = '';
+          if (isExt) badgeHtml += '<span class="zh-ext-pill">[超綱延伸]</span>';
+          if (state.level === 'random' && kp._level && LEVEL_META[kp._level]) {
+            badgeHtml += '<span class="ds-badge ' + LEVEL_META[kp._level].badgeClass + '">' + escHtml(LEVEL_META[kp._level].label) + '</span>';
+          }
+          if (kp.tag) badgeHtml += '<span class="ds-badge ds-badge-neutral">' + escHtml(kp.tag) + '</span>';
+
+          var bodyHtml = '';
+          if (content) {
+            bodyHtml += '<div class="zh-lesson-body">' + escHtml(content) + '</div>';
+          }
+          if (formula) {
+            bodyHtml += '<div class="zh-lesson-formula"><span class="zh-lesson-formula-label">會考解題公式</span><span>' + escHtml(formula) + '</span></div>';
+          }
+          if (kp.quote) {
+            bodyHtml += '<blockquote class="zh-quote-box">' + escHtml(kp.quote) + '</blockquote>';
+          }
+          if (Array.isArray(kp.points) && kp.points.length) {
+            bodyHtml += '<ul class="zh-lesson-points">' + kp.points.map(function (p) {
+              return '<li>' + escHtml(p) + '</li>';
+            }).join('') + '</ul>';
+          }
+          if (kp.examTip || kp.tip) {
+            bodyHtml += '<div class="zh-key-tip"><strong>會考實戰心法：</strong>' + escHtml(kp.examTip || kp.tip) + '</div>';
+          }
+
+          var svgHtml = '';
+          if (kp.svgDiagram && String(kp.svgDiagram).indexOf('<svg') !== -1) {
+            var caption = kp.svgCaption || (heading + '・結構圖解');
+            svgHtml =
+              '<div class="zh-svg-box" data-svg-card="' + idx + '">' +
+                '<div class="zh-svg-bar">' +
+                  '<span class="zh-svg-caption">' + escHtml(caption) + '</span>' +
+                  '<div class="zh-svg-actions">' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="toggle-anno">' + (state.hideAllAnno ? '顯示標註' : '隱藏標註抽考') + '</button>' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="open-lb" data-lb-title="' + escHtml(caption) + '">放大檢視</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="zh-svg-stage' + (state.hideAllAnno ? ' is-hide-anno' : '') + '">' + kp.svgDiagram + '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<article class="zh-lesson-card' + (isExt ? ' is-extended' : '') + '">' +
+              '<div class="zh-lesson-head">' +
+                '<h3 class="zh-lesson-title">' + escHtml(heading) + '</h3>' +
+                '<div class="zh-lesson-badges">' + badgeHtml + '</div>' +
+              '</div>' +
+              bodyHtml +
+              svgHtml +
+            '</article>'
+          );
+        }).join('');
+
+        var quickCheckHtml = '';
+        if (metaBlocks.quickCheckList.length) {
+          quickCheckHtml =
+            '<div class="zh-lesson-quickcheck">' +
+              '<div class="zh-lesson-qc-title">即時自我檢核（Quick Check）</div>' +
+              metaBlocks.quickCheckList.map(function (qc) {
+                var prefix = metaBlocks.quickCheckList.length > 1 ? ('【' + escHtml(qc.label) + '】') : '';
+                return '<div class="zh-lesson-qc-line">' + prefix + escHtml(qc.text) + '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        wrap.innerHTML = focusHtml + cardsHtml + quickCheckHtml;
+      }
+
+      function renderConfusions(unit) {
+        var list = Array.isArray(unit.confusions) ? unit.confusions : [];
+        var wrap = document.getElementById('confusionList');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="zh-confusion-card">此單元尚無易混淆觀念卡片。</div>';
+          return;
+        }
+
+        wrap.innerHTML = list.map(function (c, idx) {
+          var tbl = c.compareTable || c;
+          var tableHtml = '';
+          if (tbl && Array.isArray(tbl.headers) && tbl.headers.length && Array.isArray(tbl.rows) && tbl.rows.length) {
+            var thead = '<thead><tr>' + tbl.headers.map(function (h) { return '<th>' + escHtml(h) + '</th>'; }).join('') + '</tr></thead>';
+            var tbody = '<tbody>' + tbl.rows.map(function (row) {
+              return '<tr>' + (Array.isArray(row) ? row : [row]).map(function (cell) {
+                return '<td>' + escHtml(cell) + '</td>';
+              }).join('') + '</tr>';
+            }).join('') + '</tbody>';
+            tableHtml = '<div class="zh-table-wrap"><table class="zh-compare-table">' + thead + tbody + '</table></div>';
+          }
+
+          var trapText = c.trap || c.misconception || c.description || '';
+          var alertText = c.trapAlert || c.clarification || c.correction || c.tip || c.takeaway || '';
+          return (
+            '<article class="zh-confusion-card">' +
+              '<h3 class="zh-confusion-title">' + escHtml(c.title || ('易混淆陷阱 ' + (idx + 1))) + '</h3>' +
+              (trapText ? '<p class="zh-confusion-trap">' + escHtml(trapText) + '</p>' : '') +
+              tableHtml +
+              (alertText ? '<div class="zh-confusion-fix"><strong>會考陷阱與辨析要訣：</strong>' + escHtml(alertText) + '</div>' : '') +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         互動刷題引擎（含書卷閱讀測驗 .zh-passage-box 與洗牌重映）
+         ====================================================================== */
+      function getFilteredQuizPool() {
+        var scopeIds = getActiveScopeUnitIds();
+        var pool = [];
+        scopeIds.forEach(function (uid) {
+          pool = pool.concat(buildUnitQuestions(uid, state.variantSeed));
+        });
+
+        var levelFiltered = pool.filter(function (q) {
+          if (state.level === 'random') return true;
+          return q.difficulty === state.level;
+        });
+        if (!levelFiltered.length) levelFiltered = pool;
+
+        var totalPassageInLevel = levelFiltered.filter(function (q) { return q.hasPassage; }).length;
+        document.getElementById('passageOnlyLabel').textContent = '僅練閱讀測驗（' + totalPassageInLevel + '）';
+
+        if (state.passageOnly) {
+          levelFiltered = levelFiltered.filter(function (q) { return q.hasPassage; });
+        }
+        return levelFiltered;
+      }
+
+      function rebuildQuizAndRender(resetAnswers) {
+        if (resetAnswers) {
+          state.selected = {};
+          state.checked = {};
+          state.browsePage = 1;
+        }
+        var pool = getFilteredQuizPool();
+        var rng = mulberry32(hashStr('jh-zh-quiz:' + state.roundSeed + ':' + state.variantSeed + ':' + state.level));
+
+        if (state.quizMode === 'round') {
+          var ordered = pool.slice();
+          if (state.prioritizeUnseen) {
+            ordered.sort(function (a, b) {
+              function rank(q) {
+                var h = state.qhist[q.id];
+                if (!h) return 0;
+                if (h.status === 'wrong') return 1;
+                return 2;
+              }
+              var diff = rank(a) - rank(b);
+              if (diff !== 0) return diff;
+              return rng() - 0.5;
+            });
+          } else {
+            for (var i = ordered.length - 1; i > 0; i--) {
+              var j = Math.floor(rng() * (i + 1));
+              var tmp = ordered[i];
+              ordered[i] = ordered[j];
+              ordered[j] = tmp;
+            }
+          }
+          state.currentQuestions = ordered.slice(0, state.roundSize).map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.roundSeed + state.variantSeed * 31);
+          });
+        } else {
+          var totalPages = Math.max(1, Math.ceil(pool.length / state.browsePerPage));
+          if (state.browsePage > totalPages) state.browsePage = totalPages;
+          var start = (state.browsePage - 1) * state.browsePerPage;
+          state.currentQuestions = pool.slice(start, start + state.browsePerPage).map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.variantSeed * 17);
+          });
+        }
+
+        document.getElementById('quizPoolSummary').textContent =
+          '範圍共 ' + pool.length + ' 題｜顯示 ' + state.currentQuestions.length + ' 題';
+        document.getElementById('quizVariantHint').textContent = '變體批次 #' + (state.variantSeed + 1);
+        renderQuizList(pool.length);
+      }
+
+      function renderPassageHtml(passage, qId) {
+        if (!passage || !passage.blocks || !passage.blocks.length) return '';
+        var isDual = passage.blocks.length >= 2;
+        var blocksHtml = passage.blocks.map(function (b) {
+          return (
+            '<div class="zh-passage-block">' +
+              (b.label ? '<span class="zh-passage-block-label">' + escHtml(b.label) + '</span>' : '') +
+              '<p class="zh-passage-block-text">' + escHtml(b.body) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="zh-passage-box" data-passage-for="' + escHtml(qId) + '">' +
+            '<div class="zh-passage-head">' +
+              '<div class="zh-passage-title-wrap">' +
+                '<span class="zh-passage-title">' + escHtml(passage.title || '閱讀文本') + '</span>' +
+                (passage.meta ? '<span class="zh-passage-meta">' + escHtml(passage.meta) + '</span>' : '') +
+              '</div>' +
+              '<div class="zh-passage-tools">' +
+                '<button type="button" class="zh-passage-btn" data-pact="font-down" aria-label="縮小文本字級">A-</button>' +
+                '<button type="button" class="zh-passage-btn" data-pact="font-up" aria-label="放大文本字級">A+</button>' +
+                '<button type="button" class="zh-passage-btn" data-pact="toggle-fold">摺疊文本</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="zh-passage-body' + (isDual ? ' is-dual' : '') + '">' + blocksHtml + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderQuizList(totalPoolLen) {
+        var wrap = document.getElementById('quizList');
+        if (!state.currentQuestions.length) {
+          wrap.innerHTML = '<div class="zh-q-card">此篩選條件下尚無題目（可關閉「僅練閱讀測驗」或擴大選取單元）。</div>';
+          document.getElementById('quizPagination').hidden = true;
+          updateQuizScoreboard();
+          return;
+        }
+
+        wrap.innerHTML = state.currentQuestions.map(function (q, idx) {
+          var sel = state.selected[q.id];
+          var isChecked = Boolean(state.checked[q.id]);
+          var isCorrect = isChecked && sel === q.displayAnswer;
+          var diffLabel = (LEVEL_META[q.difficulty] && LEVEL_META[q.difficulty].label) || '會考精熟 B+→A';
+          var diffBadgeCls = (LEVEL_META[q.difficulty] && LEVEL_META[q.difficulty].badgeClass) || 'ds-badge-standard';
+
+          var srcTag = String(q.sourceTag || '').trim();
+          var showSrc = Boolean(srcTag) && normCompareToken(srcTag) !== normCompareToken(diffLabel);
+
+          var statusHtml = '';
+          if (isChecked) {
+            statusHtml = isCorrect
+              ? '<span class="zh-q-status-badge is-correct">答對</span>'
+              : '<span class="zh-q-status-badge is-wrong">答錯（正解 ' + escHtml(q.displayAnswer) + '）</span>';
+          }
+
+          var optsHtml = q.displayOptions.map(function (opt) {
+            var cls = 'zh-opt-btn';
+            if (isChecked) {
+              if (opt.label === q.displayAnswer) cls += ' is-correct';
+              else if (opt.label === sel) cls += ' is-wrong';
+            } else if (opt.label === sel) {
+              cls += ' is-selected';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qopt="' + escHtml(opt.label) + '" data-qid="' + escHtml(q.id) + '"' + (isChecked ? ' disabled' : '') + '>' +
+                '<span class="zh-opt-label">' + escHtml(opt.label) + '</span>' +
+                '<span>' + escHtml(opt.text) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          var explainHtml = '';
+          if (isChecked) {
+            var exp = q.displayExplanation || {};
+            var stepsHtml = (exp.steps || []).length
+              ? '<ol class="zh-q-steps">' + exp.steps.map(function (s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol>'
+              : '';
+            var oaKeys = LETTERS.filter(function (k) { return exp.optionAnalysis && exp.optionAnalysis[k]; });
+            var oaHtml = oaKeys.length
+              ? '<div class="zh-q-oa-list">' + oaKeys.map(function (k) {
+                  return '<div class="zh-q-oa-item' + (k === q.displayAnswer ? ' is-ans' : '') + '"><strong>(' + k + ')</strong> ' + escHtml(exp.optionAnalysis[k]) + '</div>';
+                }).join('') + '</div>'
+              : '';
+
+            explainHtml =
+              '<div class="zh-q-explain">' +
+                '<div class="zh-q-explain-head">' +
+                  '<span>正確答案：' + escHtml(q.displayAnswer) + '</span>' +
+                  (exp.conceptBasis ? '<span class="ds-badge ds-badge-neutral">' + escHtml(exp.conceptBasis) + '</span>' : '') +
+                '</div>' +
+                stepsHtml +
+                oaHtml +
+              '</div>';
+          }
+
+          var svgBlock = '';
+          if (q.svgDiagram && String(q.svgDiagram).indexOf('<svg') !== -1) {
+            svgBlock = '<div class="zh-svg-box" style="margin-bottom:12px;"><div class="zh-svg-stage">' + q.svgDiagram + '</div></div>';
+          }
+
+          return (
+            '<article class="zh-q-card" data-qcard="' + escHtml(q.id) + '">' +
+              '<div class="zh-q-head">' +
+                '<div class="zh-q-meta">' +
+                  '<span class="zh-q-num">第 ' + (idx + 1) + ' 題</span>' +
+                  '<span class="ds-badge ' + diffBadgeCls + '">' + escHtml(diffLabel) + '</span>' +
+                  (q.hasPassage ? '<span class="zh-badge-track is-elec">閱讀測驗</span>' : '') +
+                  (q.isExtended ? '<span class="zh-ext-pill">[超綱延伸]</span>' : '') +
+                  (showSrc ? '<span class="ds-badge ds-badge-neutral">' + escHtml(srcTag) + '</span>' : '') +
+                '</div>' +
+                statusHtml +
+              '</div>' +
+              (q.hasPassage ? renderPassageHtml(q.passage, q.id) : '') +
+              svgBlock +
+              '<p class="zh-q-stem">' + escHtml(q.stem) + '</p>' +
+              '<div class="zh-options">' + optsHtml + '</div>' +
+              '<div class="zh-q-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-qcheck="' + escHtml(q.id) + '"' + (isChecked || !sel ? ' disabled' : '') + '>批改此題並看解析</button>' +
+                (q.isGenerated ? '<span style="font-size:0.75rem;color:#64748b;">參數化會考變體題</span>' : '') +
+              '</div>' +
+              explainHtml +
+            '</article>'
+          );
+        }).join('');
+
+        /* 分頁列（僅分頁瀏覽模式） */
+        var pag = document.getElementById('quizPagination');
+        if (state.quizMode === 'browse' && totalPoolLen > state.browsePerPage) {
+          var totalPages = Math.ceil(totalPoolLen / state.browsePerPage);
+          pag.hidden = false;
+          pag.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm" data-page="' + (state.browsePage - 1) + '"' + (state.browsePage <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span class="ds-badge ds-badge-neutral">第 ' + state.browsePage + ' / ' + totalPages + ' 頁</span>' +
+            '<button type="button" class="ds-btn ds-btn-sm" data-page="' + (state.browsePage + 1) + '"' + (state.browsePage >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        } else {
+          pag.hidden = true;
+          pag.innerHTML = '';
+        }
+
+        updateQuizScoreboard();
+      }
+
+      function updateQuizScoreboard() {
+        var checkedCount = 0;
+        var correctCount = 0;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) {
+            checkedCount++;
+            if (state.selected[q.id] === q.displayAnswer) correctCount++;
+          }
+        });
+        document.getElementById('quizScoreText').textContent =
+          '本頁已批改 ' + checkedCount + ' / ' + state.currentQuestions.length + ' 題・答對 ' + correctCount + ' 題';
+      }
+
+      /* ======================================================================
+         SVG Lightbox 燈箱（rewriteSvgIds 加 jh_zh_lb_ 前綴去重、關閉清空 DOM）
+         ====================================================================== */
+      var lbScale = 1;
+      var lbHideAnno = false;
+
+      function openLightbox(svgMarkup, title) {
+        var lb = document.getElementById('svgLightbox');
+        var inner = document.getElementById('lightboxInner');
+        lbScale = 1;
+        lbHideAnno = state.hideAllAnno;
+        document.getElementById('lightboxTitle').textContent = title || 'SVG 教學圖解放大檢視';
+        inner.innerHTML = rewriteSvgIds(svgMarkup, 'jh_zh_lb_' + Date.now());
+        inner.style.transform = 'scale(1)';
+        inner.classList.toggle('is-hide-anno', lbHideAnno);
+        document.getElementById('lbToggleAnno').textContent = lbHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+        lb.hidden = false;
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('svgLightbox');
+        var inner = document.getElementById('lightboxInner');
+        lb.hidden = true;
+        inner.innerHTML = '';
+      }
+
+      /* ======================================================================
+         四大國中國文純 Canvas 互動實驗室（DPR 清晰繪圖、零 NaN、390px 防溢出）
+         ====================================================================== */
+      var LAB_META = {
+        writing: {
+          title: '會考六級分寫作結構與審題診斷室',
+          desc: '切換會考寫作題型、目標級分與起承轉合段落節點，即時對照四大評分規準與審題破題範式。'
+        },
+        poetry: {
+          title: '近體詩與春聯對聯平仄格律檢核器',
+          desc: '檢視五／七言絕句與律詩之平仄交錯、押韻與對仗規則，並可切換「春聯對聯」實戰檢核上聯仄聲貼右、下聯平聲貼左！'
+        },
+        dualtext: {
+          title: '會考雙文本與圖表推論實驗室',
+          desc: '結合會考最常考的非連續統計圖表與甲乙雙文本，切換四種推論維度，即時診斷「合法推論」與「過度推論／數據誤讀」風險。'
+        },
+        idiom: {
+          title: '成語字形與應用文題辭診斷台',
+          desc: '聚焦國中會考高頻錯別字部首、易誤用成語、婚喪喜慶題辭與書信稱謂，一鍵對比常見誤寫與正確用法。'
+        }
+      };
+
+      /* 實驗 1：會考六級分寫作資料 */
+      var WRITE_PROMPTS = {
+        narrative: {
+          title: '〈那一刻，我學會了傾聽〉',
+          core: '核心審題：須鎖定「那一刻」的轉折瞬間，寫出從「急於反駁／忽略」到「靜心傾聽」的心理變化。',
+          stages: [
+            { phase: '起・破題定調', tip: '以具體場景或對話切入，避免空泛喊口號；點出原本不善傾聽的自己。' },
+            { phase: '承・衝突鋪陳', tip: '描寫一次與家人或同儕溝通受阻的具體事件，加入動作與神情白描。' },
+            { phase: '轉・關鍵頓悟', tip: '聚焦「那一刻」停下說話後的細微觀察（如對方的疲憊語氣），帶出情感轉折。' },
+            { phase: '合・回扣昇華', tip: '呼應首段意象，將傾聽從單一事件提升為理解他人的生命態度。' }
+          ]
+        },
+        argument: {
+          title: '〈未成功的嘗試是否值得〉',
+          core: '核心審題：明確表態「嘗試本身與失敗經驗的價值」，並以自身或歷史實例論證，兼顧反面思考。',
+          stages: [
+            { phase: '起・提出主張', tip: '開門見山界定「未成功」不等於「無意義」，立論清晰不模稜兩可。' },
+            { phase: '承・舉例論證', tip: '提出一段親身嘗試（如社團競賽、實驗改良）或名人史例，具體說明收穫。' },
+            { phase: '轉・反面設問', tip: '回應「浪費時間」的質疑，辨析盲目嘗試與「帶著反思的試錯」之差異。' },
+            { phase: '合・總結格局', tip: '收束於成長的累積效應，指出每一次跌倒都是校準方向的座標。' }
+          ]
+        },
+        'chart-prompt': {
+          title: '〈青少年閱讀媒介調查省思〉',
+          core: '核心審題：先精準摘述圖表趨勢（如紙本與手機閱讀比例差異），再進一步提出觀點與解方，不可只抄數據。',
+          stages: [
+            { phase: '起・解讀圖表', tip: '簡明概括統計圖表的核心現象，迅速切入「碎片閱讀 vs 深度思考」命題。' },
+            { phase: '承・剖析成因', tip: '結合國中生生活經驗，分析演算法推播與即時資訊如何改變專注習慣。' },
+            { phase: '轉・平衡思辨', tip: '不全面否定數位工具，提出「數位檢索＋紙本深讀」的互補策略。' },
+            { phase: '合・行動呼籲', tip: '呼應開頭數據，描繪重拾深度閱讀節奏後的自我成長願景。' }
+          ]
+        },
+        observation: {
+          title: '〈巷口燈火裡的一道風景〉',
+          core: '核心審題：「風景」不僅是視覺景物，更指向其中蘊含的人情溫度與日常堅守，忌寫成流水帳。',
+          stages: [
+            { phase: '起・五感勾勒', tip: '運用視覺、嗅覺與聽覺描寫巷口昏黃燈火與熟悉聲響，建立畫面感。' },
+            { phase: '承・人物特寫', tip: '聚焦燈火下的主角（如修鞋伯伯或麵攤老闆），以特寫鏡頭刻畫職人手勢。' },
+            { phase: '轉・情感共鳴', tip: '寫出自己在挫折放學途中被這盞燈撫慰的瞬間，讓「景」與「情」交融。' },
+            { phase: '合・餘韻收束', tip: '將巷口燈火昇華為城市裡不滅的微光，留下悠長感動。' }
+          ]
+        }
+      };
+
+      var WRITE_TIERS = {
+        1: { label: '1 級分（極待加強）', color: '#dc2626', scores: [22, 20, 25, 28], verdict: '嚴重偏題或字數過短、語句支離破碎，無法構成完整意思。' },
+        2: { label: '2 級分（尚待努力）', color: '#ea580c', scores: [38, 35, 40, 42], verdict: '僅能勉強點題，內容空洞重複、缺乏具體事例，段落分界模糊。' },
+        3: { label: '3 級分（基本成篇）', color: '#d97706', scores: [55, 52, 54, 58], verdict: '能切合題意並有基本段落，但素材平淡、缺乏轉折與深入刻畫。' },
+        4: { label: '4 級分（穩健通順）', color: '#2563eb', scores: [72, 70, 72, 76], verdict: '審題正確、結構完整、文句大致通順，為會考最大宗穩健表現。' },
+        5: { label: '5 級分（精熟佳作）', color: '#059669', scores: [88, 86, 85, 88], verdict: '取材具體生動、首尾呼應且具情感轉折，遣詞精準富畫面感。' },
+        6: { label: '6 級分（典範滿級）', color: '#1a3a30', scores: [98, 96, 97, 96], verdict: '立意深刻獨到、章法嚴謹自然、修辭靈活流暢，幾乎無錯別字與標點失誤。' }
+      };
+
+      /* 實驗 2：近體詩與春聯對聯資料 */
+      var POETRY_EXAMPLES = {
+        '5-jue': { title: '王之渙《登鸛雀樓》', lines: ['白日依山盡', '黃河入海流', '欲窮千里目', '更上一層樓'], note: '仄起首句不入韻，後兩句對仗工整，押「尤」韻（流、樓）。' },
+        '7-jue': { title: '李白《早發白帝城》', lines: ['朝辭白帝彩雲間', '千里江陵一日還', '兩岸猿聲啼不住', '輕舟已過萬重山'], note: '平起首句入韻，一、二、四句押「刪」韻（間、還、山）。' },
+        '5-lv': { title: '王維《山居秋暝》', lines: ['空山新雨後', '天氣晚來秋', '明月松間照', '清泉石上流', '竹喧歸浣女', '蓮動下漁舟', '隨意春芳歇', '王孫自可留'], note: '頷聯（3-4句）、頸聯（5-6句）嚴格對仗，二四六八句押「尤」韻。' },
+        '7-lv': { title: '杜甫《登高》', lines: ['風急天高猿嘯哀', '渚清沙白鳥飛迴', '無邊落木蕭蕭下', '不盡長江滾滾來', '萬里悲秋常作客', '百年多病獨登臺', '艱難苦恨繁霜鬢', '潦倒新停濁酒杯'], note: '全詩四聯皆對仗，首句入韻，押「灰」韻，氣勢沉鬱頓挫。' }
+      };
+
+      var COUPLET_EXAMPLES = {
+        'couplet-5': {
+          'ze-no':   { top: '春回大地', up: '爆竹報新歲', down: '梅花迎瑞春', upTone: '仄仄仄平仄', downTone: '平平平仄平', tip: '判斷上下聯看尾字！「爆竹報新歲（仄●）」貼面對大門右側為上聯，「梅花迎瑞春（平○）」貼左側為下聯，平仄逐字相反。' },
+          'ze-yes':  { top: '竹報平安', up: '春來花自發', down: '風暖鳥先啼', upTone: '平平平仄仄', downTone: '平仄仄平平', tip: '「發」古音入聲屬仄聲（上聯貼右），「啼」陽平屬平聲（下聯貼左）；詞性「春來／風暖」、「花／鳥」、「自發／先啼」工整相對。' },
+          'ping-no': { top: '海闊天空', up: '海闊憑魚躍', down: '天高任鳥飛', upTone: '仄仄平平仄', downTone: '平平仄仄平', tip: '經典勵志五言對聯：上聯尾字「躍」（仄聲●）貼面對大門右側，下聯尾字「飛」（平聲○）貼左側；海闊對天高、憑魚躍對任鳥飛，平仄字字相反！' },
+          'ping-yes':{ top: '五福臨門', up: '室雅何須大', down: '花香不在多', upTone: '仄仄平平仄', downTone: '平平仄仄平', tip: '經典五言對聯：上聯尾字「大」（仄聲●）貼面向大門右側；下聯尾字「多」（平聲○）貼左側，平仄兩兩相反。' }
+        },
+        'couplet-7': {
+          'ze-no':   { top: '萬象更新', up: '天增歲月人增壽', down: '春滿乾坤福滿門', upTone: '平平仄仄平平仄', downTone: '平仄平平仄仄平', tip: '會考最高頻春聯！「壽」（去聲＝仄●）為上聯貼右，「門」（陽平＝平○）為下聯貼左。' },
+          'ze-yes':  { top: '迎春接福', up: '爆竹一聲除舊歲', down: '桃符萬戶更新春', upTone: '仄仄仄平平仄仄', downTone: '平平仄仄仄平平', tip: '「歲」（去聲＝仄●）貼面對大門右側為上聯，「春」（陰平＝平○）貼左側為下聯；爆竹對桃符、舊歲對新春。' },
+          'ping-no': { top: '學海無涯', up: '書山有路勤為徑', down: '學海無涯苦作舟', upTone: '平平仄仄平平仄', downTone: '仄仄平平仄仄平', tip: '勸學名聯：上聯「徑」（去聲＝仄●）貼右，下聯「舟」（陰平＝平○）貼左；書山對學海、勤為徑對苦作舟。' },
+          'ping-yes':{ top: '政通人和', up: '門迎春夏秋冬福', down: '戶納東西南北財', upTone: '平平平仄平平仄', downTone: '仄仄平平平仄平', tip: '「福」古音屬入聲（仄聲●）為上聯貼右，「財」（陽平＝平○）為下聯貼左！注意國語二聲字若為古入聲（福、竹、發）仍判為仄聲。' }
+        }
+      };
+
+      function getPoetryGrid(meter, form) {
+        var is7 = meter.indexOf('7') === 0;
+        var isLv = meter.indexOf('lv') !== -1;
+        var base5 = {
+          'ze-no':    ['仄仄平平仄', '平平仄仄平', '平平平仄仄', '仄仄仄平平'],
+          'ze-yes':   ['仄仄仄平平', '平平仄仄平', '平平平仄仄', '仄仄仄平平'],
+          'ping-no':  ['平平平仄仄', '仄仄仄平平', '仄仄平平仄', '平平仄仄平'],
+          'ping-yes': ['平平仄仄平', '仄仄仄平平', '仄仄平平仄', '平平仄仄平']
+        };
+        var swap7 = { 'ze-no': 'ping-no', 'ze-yes': 'ping-yes', 'ping-no': 'ze-no', 'ping-yes': 'ze-yes' };
+        var key5 = is7 ? (swap7[form] || 'ze-yes') : form;
+        var seq4 = base5[key5] || base5['ping-yes'];
+        var tailKey5 = key5.replace('-yes', '-no');
+        var tail4 = base5[tailKey5] || seq4;
+        var lines = isLv ? seq4.concat(tail4) : seq4.slice();
+        if (is7) {
+          lines = lines.map(function (ln) {
+            var lead = ln[0] === '平' ? '仄仄' : '平平';
+            return lead + ln;
+          });
+        }
+        var rhymeFirst = form.indexOf('yes') !== -1;
+        return lines.map(function (ln, idx) {
+          var isRhyme = (idx === 0 && rhymeFirst) || (idx % 2 === 1);
+          return { chars: ln.split(''), isRhyme: isRhyme };
+        });
+      }
+
+      /* 實驗 3：會考雙文本與圖表推論資料 */
+      var DUALTEXT_DATA = {
+        'reading-habit': {
+          chartTitle: '國中生課外閱讀媒介比例（%）',
+          bars: [
+            { lbl: '紙本圖書', val: 38, color: '#245446' },
+            { lbl: '手機短文', val: 76, color: '#a8382c' },
+            { lbl: '電子長書', val: 24, color: '#357561' },
+            { lbl: '有聲書',   val: 18, color: '#b45309' }
+          ],
+          aTitle: '甲文：紙本翻頁的空間記憶優勢',
+          bTitle: '乙文：行動閱讀拓展資訊即時性',
+          dims: [
+            { name: '1. 擷取圖表數據（安全區）', risk: 12, status: '合法推論', color: '#059669', desc: '直接對應圖表：使用手機閱讀短文的比例（76%）恰為紙本圖書（38%）的兩倍，屬於忠實轉譯數據的正確選項。' },
+            { name: '2. 跨文觀點整合（高分考點）', risk: 30, status: '精熟整合', color: '#2563eb', desc: '整合甲乙兩文與圖表：手機雖便利普及，但甲文提醒深度理解仍須仰賴長篇專注，兩文呈現互補而非零和關係。' },
+            { name: '3. 過度推論陷阱（常見錯選）', risk: 84, status: '高危陷阱', color: '#d97706', desc: '錯誤選項示範：「因紙本比例僅 38%，故五年內實體書店將全面倒閉」。圖表僅呈現單次調查比例，無法推論未來全面倒閉！' },
+            { name: '4. 數據誤讀／倒果為因', risk: 94, status: '極高風險', color: '#dc2626', desc: '錯誤選項示範：「四項比例加總超過 100%，代表調查數據有誤」。其實這是「複選題」調查，學生可同時使用多種媒介！' }
+          ]
+        },
+        'eco-bag': {
+          chartTitle: '校園減塑實施前後一次用杯減量（%）',
+          bars: [
+            { lbl: '實施前',   val: 88, color: '#a8382c' },
+            { lbl: '宣導期',   val: 62, color: '#d97706' },
+            { lbl: '自備折價', val: 34, color: '#357561' },
+            { lbl: '循環杯站', val: 19, color: '#245446' }
+          ],
+          aTitle: '甲文：價格誘因促成行為改變',
+          bTitle: '乙文：循環杯清洗與衛生疑慮',
+          dims: [
+            { name: '1. 擷取圖表數據（安全區）', risk: 14, status: '合法推論', color: '#059669', desc: '圖表顯示導入自備折價與循環杯站後，一次用杯使用率由 88% 顯著降至 19%，降幅達 69 個百分點。' },
+            { name: '2. 跨文觀點整合（高分考點）', risk: 34, status: '精熟整合', color: '#2563eb', desc: '甲文證實經濟誘因有效，乙文補充「透明洗滌標示」是維持長期使用率的關鍵，兩文合看才能提出完整政策建議。' },
+            { name: '3. 過度推論陷阱（常見錯選）', risk: 82, status: '高危陷阱', color: '#d97706', desc: '錯誤選項示範：「乙文認為循環杯比一次性塑膠杯更不環保」。乙文僅提出衛生管理課題，並未主張放棄減塑。' },
+            { name: '4. 數據誤讀／倒果為因', risk: 92, status: '極高風險', color: '#dc2626', desc: '錯誤選項示範：「因為學生都不買飲料了，一次用杯才大幅下降」。圖表反映的是容器替代比例，而非飲料消費量歸零。' }
+          ]
+        },
+        'sleep-study': {
+          chartTitle: '國中生平日睡眠時數分布（%）',
+          bars: [
+            { lbl: '未滿6時', val: 16, color: '#dc2626' },
+            { lbl: '6–7小時', val: 44, color: '#d97706' },
+            { lbl: '7–8小時', val: 28, color: '#357561' },
+            { lbl: '8時以上', val: 12, color: '#245446' }
+          ],
+          aTitle: '甲文：睡眠不足影響記憶固化',
+          bTitle: '乙文：睡前藍光延後褪黑激素分泌',
+          dims: [
+            { name: '1. 擷取圖表數據（安全區）', risk: 15, status: '合法推論', color: '#059669', desc: '圖表中未滿 6 小時（16%）與 6–7 小時（44%）合計達 60%，超過半數受訪國中生平日睡眠不足 7 小時。' },
+            { name: '2. 跨文觀點整合（高分考點）', risk: 32, status: '精熟整合', color: '#2563eb', desc: '甲文指出熬夜背書反降學習效率，乙文從生理機制點出睡前滑手機是晚睡元凶，兩文共同支持「提早關螢幕就寢」。' },
+            { name: '3. 過度推論陷阱（常見錯選）', risk: 86, status: '高危陷阱', color: '#d97706', desc: '錯誤選項示範：「只要每天睡滿 8 小時，段考成績必然名列前茅」。睡眠有助記憶固化，但非成績優異的唯一充分條件。' },
+            { name: '4. 數據誤讀／倒果為因', risk: 95, status: '極高風險', color: '#dc2626', desc: '錯誤選項示範：「圖表證明 60% 國中生熬夜皆因補習過多」。圖表並未調查晚睡原因，切忌自行腦補無根據的因果！' }
+          ]
+        }
+      };
+
+      /* 實驗 4：成語字形與應用文題辭診斷台資料 */
+      var IDIOM_DATA = {
+        typo: [
+          { wrong: '再接再「勵」', right: '再接再「厲」', rule: '「厲」原指磨刀石（厂部），引申為奮勉磨練；不可誤寫為勉勵的「勵」。', ctx: '例句：他在會考模擬考後檢討錯題，決定再接再厲。' },
+          { wrong: '迫不「急」待', right: '迫不「及」待', rule: '「及」是來得及、趕得上的意思，指急迫得來不及等待；非「著急」的急。', ctx: '例句：拿到新出版的小說，她迫不及待地翻開第一頁。' },
+          { wrong: '「墨」守成規', right: '「墨」守成規（易錯：默守）', rule: '典出戰國墨子善守城（墨守），形容固守舊法不知變通，嚴禁寫成「默」守。', ctx: '例句：面對新課綱素養題，我們不能墨守成規只死背注釋。' },
+          { wrong: '一「籌」莫展（易錯：一愁）', right: '一「籌」莫展', rule: '「籌」指計數用的竹籤（竹部），引申為計策；一點辦法都想不出來，非「憂愁」的愁。', ctx: '例句：這道幾何輔助線讓大家一籌莫展，直到老師點破關鍵。' },
+          { wrong: '「名」列前茅（易錯：名列前矛）', right: '「名」列前茅', rule: '「茅」指古代行軍前導的茅草旌旗（艸部），比喻成績位居前列，不可誤寫成兵器「矛」。', ctx: '例句：他平日穩紮穩打，國文閱讀測驗總是名列前茅。' }
+        ],
+        idiom: [
+          { wrong: '「差強人意」＝令人不滿意 ✕', right: '「差強人意」＝大致還算令人滿意 ✓', rule: '「差」在此讀 ㄔㄚ，意為稍微、尚可；「強」為振奮。會考最高頻褒貶誤用成語！', ctx: '例句：這次班際合唱雖有小失誤，但整體表現仍差強人意。' },
+          { wrong: '「美輪美奐」形容食物美味或文章優美 ✕', right: '「美輪美奐」專用於形容「建築物」高大華美 ✓', rule: '典出《禮記》讚美新屋落成，不可用來形容風景、服飾或餐點。', ctx: '例句：新落成的市立圖書館外觀美輪美奐，成為社區新地標。' },
+          { wrong: '「炙手可熱」形容商品熱銷受歡迎 ✕', right: '「炙手可熱」形容權勢氣焰盛大（偏貶義） ✓', rule: '出自杜甫〈麗人行〉諷刺楊國忠權勢燻天，不可誤用於正面稱讚熱門商品或景點。', ctx: '例句：權臣當年炙手可熱，如今卻落得門前冷落的下場。' },
+          { wrong: '「首當其衝」＝衝鋒陷陣搶第一 ✕', right: '「首當其衝」＝最先承受災難或衝擊 ✓', rule: '「衝」指要道，比喻最先受到攻擊或波及，並非褒義的「帶頭領先」。', ctx: '例句：颱風登陸時，東海岸的農田與果園首當其衝。' },
+          { wrong: '「不刊之論」＝不能刊登的言論 ✕', right: '「不刊之論」＝不可刪改的精闢至理名言 ✓', rule: '「刊」古義為削去竹簡錯字（刪改），「不刊」即無須刪改，極度推崇其正確性。', ctx: '例句：韓愈〈師說〉中「聞道有先後」的見解，實為千古不刊之論。' }
+        ],
+        epigraph: [
+          { wrong: '賀長輩大壽寫「福壽全歸」 ✕', right: '祝壽宜用「松柏長青／南極星輝／萱堂日永」 ✓', rule: '「福壽全歸」是用於高壽逝者的「哀輓題辭」！男壽用南極星輝，女壽用萱堂日永。', ctx: '會考陷阱：看見「歸、駕鶴、音容、典範」皆屬喪輓，嚴禁用於慶賀！' },
+          { wrong: '賀新店開幕寫「杏壇之光」 ✕', right: '商界開業用「駿業宏開／近悅遠來」 ✓', rule: '「杏壇」指教育界（孔子講學處）；「杏林」才指醫界（董奉種杏）；商界用駿業宏開。', ctx: '口訣：杏「壇」教書（講壇）、杏「林」看病（樹林）、商界「駿業」。' },
+          { wrong: '賀朋友結婚寫「弄璋之喜」 ✕', right: '新婚誌喜用「天作之合／琴瑟和鳴／宜室宜家」 ✓', rule: '「弄璋」賀生男、「弄瓦」賀生女；「之子于歸」專用於嫁女（女方），不可混用。', ctx: '口訣：璋＝玉圭（男）、瓦＝紡磚（女）、于歸＝女子出嫁。' },
+          { wrong: '賀醫師診所開幕寫「懸壺濟世」＋「美輪美奐」✕', right: '醫界開業宜用「杏林春暖／妙手回春／仁心仁術」 ✓', rule: '「美輪美奐」用於喬遷或建築落成，醫界專用「杏林、橘井、懸壺、華佗」。', ctx: '例句：祝賀陳醫師診所開幕，致贈「杏林春暖」匾額最為得體。' },
+          { wrong: '賀喬遷新居寫「近悅遠來」 ✕', right: '喬遷落成用「鶯遷喬木／瑞靄華堂／美輪美奐」 ✓', rule: '「近悅遠來」用於餐飲、旅宿或商店招攬顧客；住家搬遷要用「鶯遷喬木」。', ctx: '口訣：鳥遷喬木＝搬新家，華堂＝華美居室。' }
+        ],
+        letter: [
+          { wrong: '給老師寫信封用「敬啟」 ✕', right: '給師長用「道啟／鈞啟」，絕不可用「敬啟」 ✓', rule: '啟封詞是請對方拆信，「敬啟」意為「請你恭敬地拆開我的信」，極度失禮！', ctx: '口訣：師長「道啟」、父母「安啟／福啟」、平輩「台啟／大啟」。' },
+          { wrong: '信內給父母提稱語用「足下」 ✕', right: '對父母／祖父母用「膝下／尊前」 ✓', rule: '「膝下」表依戀親長之情；「足下／台鑒」用於平輩，「函丈／壇席」用於師長。', ctx: '例句：父親大人膝下（尊前），敬請福安。' },
+          { wrong: '信封中間寫「王老師 雅文 敬啟」＋左寫「學生敬緘」 ✕', right: '信封中間「王雅文 老師 道啟」＋左寫「學生〇〇緘」 ✓', rule: '信封是給郵差看的，稱呼對方用禮貌職稱（不寫「家父」），自稱姓名＋「緘／寄」。', ctx: '會考常考：信封中間稱呼對象不可加上「吾師」或自稱「愚」。' },
+          { wrong: '對師長結尾問候語用「順頌時綏」 ✕', right: '對師長宜用「敬請 教安／敬請 鐸安」 ✓', rule: '「順頌時綏／近安」用於平輩；「敬請教安／道安」用於師長；「敬請福安／金安」用於父母長輩。', ctx: '口訣：長輩「敬請」、平輩「順頌」、晚輩「順詢」。' },
+          { wrong: '對他人稱自己父親為「令尊」 ✕', right: '稱自己親長用「家父／家母」，稱對方親長用「令尊／令堂」 ✓', rule: '「家」謙稱比自己輩分高或年長者，「舍」謙稱比自己小者（舍弟）；「令」敬稱對方親屬。', ctx: '口訣：家大舍小、稱人用令（令尊、令堂、令嬡）。' }
+        ]
+      };
+
+      function setupCanvas() {
+        var canvas = document.getElementById('zhLabCanvas');
+        var rect = canvas.getBoundingClientRect();
+        var w = Math.max(300, Math.floor(rect.width || 680));
+        var h = Math.max(260, Math.floor(rect.height || 340));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      /* 繪圖輔助：自動截斷或縮字防溢位 */
+      function drawClippedText(ctx, text, x, y, maxW, baseSize, weight, color, align) {
+        ctx.fillStyle = color;
+        ctx.textAlign = align || 'left';
+        var size = baseSize;
+        ctx.font = weight + ' ' + size + 'px sans-serif';
+        while (size > 9 && ctx.measureText(text).width > maxW) {
+          size -= 0.5;
+          ctx.font = weight + ' ' + size + 'px sans-serif';
+        }
+        var out = String(text || '');
+        if (ctx.measureText(out).width > maxW) {
+          while (out.length > 1 && ctx.measureText(out + '…').width > maxW) {
+            out = out.slice(0, -1);
+          }
+          out += '…';
+        }
+        ctx.fillText(out, x, y);
+        ctx.textAlign = 'left';
+      }
+
+      function drawWritingLab() {
+        var pKey = document.getElementById('labWritePrompt').value;
+        var tier = Math.max(1, Math.min(6, Number(document.getElementById('labWriteTier').value) || 5));
+        var stIdx = Math.max(0, Math.min(3, Number(document.getElementById('labWriteStage').value) || 0));
+        var prompt = WRITE_PROMPTS[pKey] || WRITE_PROMPTS.narrative;
+        var tierObj = WRITE_TIERS[tier] || WRITE_TIERS[5];
+        var st = prompt.stages[stIdx] || prompt.stages[0];
+
+        document.getElementById('labWriteTierVal').textContent = tierObj.label;
+        document.getElementById('labWriteStageVal').textContent = '第 ' + (stIdx + 1) + ' 段（' + st.phase + '）';
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 520;
+        ctx.fillStyle = '#fffffa';
+        ctx.fillRect(0, 0, w, h);
+
+        /* 頂部標題與級分印章 */
+        drawClippedText(ctx, prompt.title + ' — 會考六級分診斷', 16, 26, w - 130, isNarrow ? 12 : 14, '800', '#11241e', 'left');
+        var badgeW = 92, badgeH = 26;
+        ctx.fillStyle = tierObj.color;
+        ctx.fillRect(w - badgeW - 14, 10, badgeW, badgeH);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(tier + ' 級分模擬', w - badgeW / 2 - 14, 27);
+        ctx.textAlign = 'left';
+
+        /* 上半部：起承轉合 4 節點結構流 */
+        var flowY = 74;
+        var padX = isNarrow ? 26 : 44;
+        var stepW = (w - padX * 2) / 3;
+        var stageHeights = [0.68, 0.78, 0.96, 0.84];
+        var baseCurveY = flowY + 52;
+
+        ctx.strokeStyle = '#d8e1cf';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, baseCurveY);
+        ctx.lineTo(w - padX, baseCurveY);
+        ctx.stroke();
+
+        var pts = prompt.stages.map(function (item, i) {
+          var mult = (tier / 6);
+          var x = padX + stepW * i;
+          var y = baseCurveY - Math.round(stageHeights[i] * 54 * mult);
+          return { x: x, y: y, item: item, idx: i };
+        });
+
+        ctx.strokeStyle = '#245446';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        pts.forEach(function (p, i) {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+
+        pts.forEach(function (p) {
+          var active = p.idx === stIdx;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, active ? 8 : 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = active ? '#a8382c' : '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = active ? '#7c251d' : '#245446';
+          ctx.stroke();
+
+          var shortLbl = p.item.phase.split('・')[0];
+          var subLbl = p.item.phase.split('・')[1] || '';
+          drawClippedText(ctx, shortLbl + '・' + subLbl, p.x, baseCurveY + 18, stepW - 6, isNarrow ? 10 : 11.5, active ? '800' : '700', active ? '#a8382c' : '#1a3a30', 'center');
+        });
+
+        /* 下半部：四大評分規準長條圖 */
+        var barTop = baseCurveY + 42;
+        var metrics = ['立意取材', '結構組織', '遣詞造句', '錯字標點'];
+        var labelW = isNarrow ? 64 : 78;
+        var barMaxW = Math.max(80, w - labelW - 70);
+        var rowH = Math.floor((h - barTop - 16) / 4);
+
+        metrics.forEach(function (m, i) {
+          var sc = tierObj.scores[i] || 50;
+          var ry = barTop + i * rowH;
+          ctx.fillStyle = '#1a3a30';
+          ctx.font = '700 ' + (isNarrow ? 11 : 12) + 'px sans-serif';
+          ctx.fillText(m, 16, ry + 14);
+
+          ctx.fillStyle = '#edf2ea';
+          ctx.fillRect(labelW + 14, ry + 3, barMaxW, 14);
+
+          ctx.fillStyle = i === stIdx ? '#a8382c' : tierObj.color;
+          ctx.fillRect(labelW + 14, ry + 3, Math.round(barMaxW * (sc / 100)), 14);
+
+          ctx.fillStyle = '#11241e';
+          ctx.font = '800 11px sans-serif';
+          ctx.fillText(sc + '%', labelW + 20 + barMaxW, ry + 14);
+        });
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>' + escHtml(tierObj.label) + '判準：</strong>' + escHtml(tierObj.verdict) + '</div>' +
+          '<div style="margin-top:6px;"><strong>' + escHtml(prompt.core) + '</strong></div>' +
+          '<div style="margin-top:4px;"><strong>目前聚焦【' + escHtml(st.phase) + '】：</strong>' + escHtml(st.tip) + '</div>';
+      }
+
+      function drawPoetryLab() {
+        var meter = document.getElementById('labPoetryMeter').value;
+        var form = document.getElementById('labPoetryForm').value;
+        var isCouplet = meter.indexOf('couplet-') === 0;
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 500;
+        ctx.fillStyle = '#fffffa';
+        ctx.fillRect(0, 0, w, h);
+
+        if (isCouplet) {
+          var cMap = COUPLET_EXAMPLES[meter] || COUPLET_EXAMPLES['couplet-7'];
+          var item = cMap[form] || cMap['ze-no'];
+          var upText = item.up5Fixed || item.up5 || item.up;
+          var downText = item.down5Fixed || item.down5 || item.down;
+          var upTone = item.fixedUpT || item.upTone;
+          var downTone = item.fixedDownT || item.downTone;
+
+          /* 繪製傳統門框與春聯貼法 */
+          drawClippedText(ctx, '春聯平仄與左右貼法檢核（面對大門：右貼上聯仄聲●、左貼下聯平聲○）', w / 2, 22, w - 20, isNarrow ? 10.5 : 12.5, '800', '#11241e', 'center');
+
+          /* 橫批 */
+          var topW = Math.min(200, w * 0.46);
+          var topX = (w - topW) / 2;
+          var topY = 36;
+          ctx.fillStyle = '#b82922';
+          ctx.fillRect(topX, topY, topW, 34);
+          ctx.strokeStyle = '#f5c542';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(topX + 2, topY + 2, topW - 4, 30);
+          ctx.fillStyle = '#fff5d6';
+          ctx.font = '800 15px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(item.top, w / 2, topY + 23);
+
+          /* 左右兩副對聯紙條 */
+          var stripW = isNarrow ? 44 : 54;
+          var stripH = h - 104;
+          var stripY = 82;
+          var leftX = Math.max(22, Math.floor(w * 0.16));
+          var rightX = Math.min(w - stripW - 22, Math.floor(w * 0.84 - stripW));
+
+          /* 左側：下聯（尾字平聲） */
+          ctx.fillStyle = '#b82922';
+          ctx.fillRect(leftX, stripY, stripW, stripH);
+          ctx.strokeStyle = '#f5c542';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(leftX + 2, stripY + 2, stripW - 4, stripH - 4);
+
+          /* 右側：上聯（尾字仄聲） */
+          ctx.fillStyle = '#b82922';
+          ctx.fillRect(rightX, stripY, stripW, stripH);
+          ctx.strokeStyle = '#f5c542';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(rightX + 2, stripY + 2, stripW - 4, stripH - 4);
+
+          /* 中央平仄對照提示 */
+          var midX = w / 2;
+          ctx.fillStyle = '#ecf6f1';
+          var midW = Math.max(88, rightX - (leftX + stripW) - 18);
+          ctx.fillRect(midX - midW / 2, stripY + 12, midW, stripH - 24);
+          ctx.strokeStyle = '#9bc9b7';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(midX - midW / 2, stripY + 12, midW, stripH - 24);
+
+          var len = upText.length;
+          var charStep = Math.floor((stripH - 20) / Math.max(len, 5));
+          for (var i = 0; i < len; i++) {
+            var cy = stripY + 22 + i * charStep;
+            var isLast = i === len - 1;
+
+            /* 下聯（左） */
+            ctx.fillStyle = isLast ? '#fef08a' : '#fffdf5';
+            ctx.font = '800 ' + (isNarrow ? 15 : 18) + 'px serif';
+            ctx.fillText(downText[i] || '', leftX + stripW / 2, cy);
+
+            /* 上聯（右） */
+            ctx.fillStyle = isLast ? '#fef08a' : '#fffdf5';
+            ctx.fillText(upText[i] || '', rightX + stripW / 2, cy);
+
+            /* 中央平仄標記 */
+            var dT = downTone[i] || '平';
+            var uT = upTone[i] || '仄';
+            ctx.font = (isLast ? '800 ' : '700 ') + (isNarrow ? 10 : 11.5) + 'px sans-serif';
+            ctx.fillStyle = isLast ? '#a8382c' : '#1a3a30';
+            ctx.fillText((dT === '平' ? '○平' : '●仄') + ' ⇄ ' + (uT === '平' ? '○平' : '●仄'), midX, cy - 2);
+          }
+
+          /* 底部標籤 */
+          ctx.font = '800 11.5px sans-serif';
+          ctx.fillStyle = '#245446';
+          ctx.fillText('下聯（尾字平○）', leftX + stripW / 2, h - 6);
+          ctx.fillStyle = '#a8382c';
+          ctx.fillText('上聯（尾字仄●）', rightX + stripW / 2, h - 6);
+          ctx.textAlign = 'left';
+
+          document.getElementById('labReadout').innerHTML =
+            '<div><strong>春聯貼法鐵則：</strong>面對大門，<strong>右側貼上聯（尾字仄聲●）</strong>、<strong>左側貼下聯（尾字平聲○）</strong>；本組上聯「' + escHtml(upText) + '」、下聯「' + escHtml(downText) + '」、橫批「' + escHtml(item.top) + '」。</div>' +
+            '<div style="margin-top:6px;"><strong>會考格律辨析：</strong>' + escHtml(item.tip) + '</div>';
+          return;
+        }
+
+        /* 近體詩格律棋盤 */
+        var grid = getPoetryGrid(meter, form);
+        var ex = POETRY_EXAMPLES[meter];
+        var cols = grid[0].chars.length;
+        var rows = grid.length;
+        var padL = isNarrow ? 50 : 72;
+        var padR = isNarrow ? 50 : 72;
+        var padT = 44, padB = 34;
+        var cellW = Math.min(54, Math.floor((w - padL - padR) / cols));
+        var cellH = Math.min(34, Math.floor((h - padT - padB) / rows));
+        var startX = Math.floor((w - cols * cellW) / 2);
+        var startY = padT;
+
+        drawClippedText(ctx, '近體詩格律棋盤（○＝平聲、●＝仄聲、紅框＝押韻位）', w / 2, 22, w - 16, isNarrow ? 11 : 13, '700', '#11241e', 'center');
+
+        ctx.font = '700 10.5px sans-serif';
+        ctx.textAlign = 'center';
+        for (var c = 0; c < cols; c++) {
+          var isStrict = (c % 2 === 1) || (c === cols - 1);
+          ctx.fillStyle = isStrict ? '#a8382c' : '#64748b';
+          ctx.fillText('第' + (c + 1) + (isStrict ? '嚴' : '寬'), startX + c * cellW + cellW / 2, startY - 8);
+        }
+
+        if (rows === 8) {
+          ctx.fillStyle = 'rgba(36, 84, 70, 0.08)';
+          ctx.fillRect(startX - 4, startY + 2 * cellH - 2, cols * cellW + 8, 2 * cellH + 4);
+          ctx.fillRect(startX - 4, startY + 4 * cellH - 2, cols * cellW + 8, 2 * cellH + 4);
+        }
+
+        grid.forEach(function (rowObj, r) {
+          var ry = startY + r * cellH;
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 10.5px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('第' + (r + 1) + '句', startX - 8, ry + cellH / 2 + 4);
+
+          rowObj.chars.forEach(function (ch, c) {
+            var rx = startX + c * cellW;
+            var isPing = ch === '平';
+            var isRhymeCell = rowObj.isRhyme && c === cols - 1;
+            ctx.fillStyle = isPing ? '#ecf6f1' : '#f4f2e8';
+            ctx.fillRect(rx + 2, ry + 2, cellW - 4, cellH - 4);
+            ctx.strokeStyle = isRhymeCell ? '#a8382c' : '#cbd5e1';
+            ctx.lineWidth = isRhymeCell ? 2.2 : 1;
+            ctx.strokeRect(rx + 2, ry + 2, cellW - 4, cellH - 4);
+
+            ctx.fillStyle = isPing ? '#1a3a30' : '#7c251d';
+            ctx.font = '800 ' + (isNarrow ? 10.5 : 12) + 'px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText((isPing ? '○' : '●') + ch, rx + cellW / 2, ry + cellH / 2 + 4);
+          });
+
+          ctx.textAlign = 'left';
+          if (rowObj.isRhyme) {
+            ctx.fillStyle = '#a8382c';
+            ctx.font = '800 10.5px sans-serif';
+            ctx.fillText('押韻', startX + cols * cellW + 6, ry + cellH / 2 + 4);
+          } else if (rows === 8 && (r === 2 || r === 4)) {
+            ctx.fillStyle = '#245446';
+            ctx.font = '700 10px sans-serif';
+            ctx.fillText(r === 2 ? '頷聯對仗' : '頸聯對仗', startX + cols * cellW + 6, ry + cellH + 4);
+          }
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 10.5px sans-serif';
+        ctx.fillText('偶數句必押平聲韻・一三五不論二四六分明・律詩頷頸兩聯必對仗', w / 2, h - 10);
+        ctx.textAlign = 'left';
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>格律規則：</strong>偶數句必押平聲韻（一韻到底），律詩頷聯（3–4 句）與頸聯（5–6 句）須嚴格對仗。</div>' +
+          '<div style="margin-top:6px;"><strong>公版唐詩對照（' + escHtml(ex.title) + '）：</strong>' + escHtml(ex.lines.join('／')) + '</div>' +
+          '<div style="margin-top:4px;"><strong>賞析重點：</strong>' + escHtml(ex.note) + '</div>';
+      }
+
+      function drawDualtextLab() {
+        var topicKey = document.getElementById('labDualTopic').value;
+        var dimIdx = Math.max(0, Math.min(3, Number(document.getElementById('labDualDim').value) || 0));
+        var topic = DUALTEXT_DATA[topicKey] || DUALTEXT_DATA['reading-habit'];
+        var dim = topic.dims[dimIdx] || topic.dims[0];
+
+        document.getElementById('labDualDimVal').textContent = dim.name.split('（')[0];
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 500;
+        ctx.fillStyle = '#fffffa';
+        ctx.fillRect(0, 0, w, h);
+
+        /* 左側：非連續統計長條圖 */
+        var leftW = Math.floor(w * (isNarrow ? 0.54 : 0.56));
+        drawClippedText(ctx, topic.chartTitle, 14, 24, leftW - 10, isNarrow ? 11 : 13, '800', '#11241e', 'left');
+
+        var chartX = 34;
+        var chartY = 44;
+        var chartW = leftW - 44;
+        var chartH = h - 102;
+
+        ctx.strokeStyle = '#d8e1cf';
+        ctx.lineWidth = 1;
+        [0, 25, 50, 75, 100].forEach(function (v) {
+          var y = chartY + chartH * (1 - v / 100);
+          ctx.beginPath();
+          ctx.moveTo(chartX, y);
+          ctx.lineTo(chartX + chartW, y);
+          ctx.stroke();
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 9.5px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(String(v), chartX - 4, y + 3);
+        });
+        ctx.textAlign = 'left';
+
+        var barCount = topic.bars.length;
+        var slotW = chartW / barCount;
+        var barW = Math.min(38, Math.max(18, Math.floor(slotW * 0.56)));
+
+        topic.bars.forEach(function (b, idx) {
+          var bx = chartX + idx * slotW + (slotW - barW) / 2;
+          var bh = Math.round(chartH * (b.val / 100));
+          var by = chartY + chartH - bh;
+          ctx.fillStyle = b.color;
+          ctx.fillRect(bx, by, barW, bh);
+
+          ctx.fillStyle = '#11241e';
+          ctx.font = '800 10.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(b.val + '%', bx + barW / 2, by - 5);
+          drawClippedText(ctx, b.lbl, bx + barW / 2, chartY + chartH + 15, slotW - 2, isNarrow ? 9.5 : 10.5, '700', '#334155', 'center');
+        });
+
+        /* 左下：甲乙雙文本銜接標籤 */
+        drawClippedText(ctx, '甲×乙對讀：' + topic.aTitle.replace('甲文：', '') + ' ／ ' + topic.bTitle.replace('乙文：', ''), 14, h - 14, w - 28, isNarrow ? 10 : 11, '700', '#245446', 'left');
+
+        /* 右側：推論誤判風險儀表板 */
+        var gx = leftW + Math.floor((w - leftW) / 2);
+        var gy = h * 0.55;
+        var gr = Math.min((w - leftW) * 0.38, h * 0.28, 70);
+
+        drawClippedText(ctx, '推論誤判風險儀表', gx, 24, w - leftW - 10, isNarrow ? 11 : 13, '800', '#11241e', 'center');
+
+        ctx.beginPath();
+        ctx.arc(gx, gy, gr, Math.PI, 0, false);
+        ctx.lineWidth = isNarrow ? 11 : 14;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.stroke();
+
+        var endAng = Math.PI + (dim.risk / 100) * Math.PI;
+        ctx.beginPath();
+        ctx.arc(gx, gy, gr, Math.PI, endAng, false);
+        ctx.lineWidth = isNarrow ? 11 : 14;
+        ctx.strokeStyle = dim.color;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = dim.color;
+        ctx.font = '800 ' + (isNarrow ? 18 : 22) + 'px sans-serif';
+        ctx.fillText(dim.risk + '%', gx, gy - 6);
+        ctx.font = '800 ' + (isNarrow ? 11 : 12) + 'px sans-serif';
+        ctx.fillText(dim.status, gx, gy + 18);
+        ctx.textAlign = 'left';
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>雙文本配置：</strong>' + escHtml(topic.aTitle) + ' × ' + escHtml(topic.bTitle) + '</div>' +
+          '<div style="margin-top:6px;"><strong>目前檢核維度：</strong>' + escHtml(dim.name) + '（誤判風險 ' + dim.risk + '%）</div>' +
+          '<div style="margin-top:4px;"><strong>會考判讀要領：</strong>' + escHtml(dim.desc) + '</div>';
+      }
+
+      function drawIdiomLab() {
+        var cat = document.getElementById('labIdiomCat').value;
+        var idx = Math.max(0, Math.min(4, Number(document.getElementById('labIdiomIdx').value) || 0));
+        var list = IDIOM_DATA[cat] || IDIOM_DATA.typo;
+        var item = list[idx] || list[0];
+
+        document.getElementById('labIdiomIdxVal').textContent = '第 ' + (idx + 1) + ' / ' + list.length + ' 組';
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 500;
+        ctx.fillStyle = '#fffffa';
+        ctx.fillRect(0, 0, w, h);
+
+        var pad = isNarrow ? 12 : 20;
+        var gap = isNarrow ? 10 : 16;
+        var boxH = isNarrow ? 94 : 112;
+
+        /* 頂部標頭 */
+        var catNames = {
+          typo: '會考高頻錯別字與部首診斷',
+          idiom: '易誤用成語與語境診斷',
+          epigraph: '婚喪喜慶與商界題辭診斷',
+          letter: '書信稱謂、提稱語與啟封詞診斷'
+        };
+        drawClippedText(ctx, (catNames[cat] || '語文診斷台') + '（第 ' + (idx + 1) + ' 組）', pad, 26, w - pad * 2, isNarrow ? 12 : 14, '800', '#11241e', 'left');
+
+        /* 雙欄對比卡（窄螢幕改上下堆疊避免字體過小） */
+        if (isNarrow) {
+          var cardW = w - pad * 2;
+          /* 紅卡：常見誤區 */
+          ctx.fillStyle = '#fdf3f1';
+          ctx.fillRect(pad, 38, cardW, 74);
+          ctx.strokeStyle = '#efc6bf';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(pad, 38, cardW, 74);
+          ctx.fillStyle = '#a8382c';
+          ctx.font = '800 11px sans-serif';
+          ctx.fillText('✕ 常見誤寫／誤用', pad + 10, 56);
+          drawClippedText(ctx, item.wrong, pad + 10, 88, cardW - 20, 15, '800', '#7c251d', 'left');
+
+          /* 綠卡：會考正解 */
+          ctx.fillStyle = '#ecf6f1';
+          ctx.fillRect(pad, 122, cardW, 74);
+          ctx.strokeStyle = '#9bc9b7';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(pad, 122, cardW, 74);
+          ctx.fillStyle = '#245446';
+          ctx.font = '800 11px sans-serif';
+          ctx.fillText('✓ 會考正確用法', pad + 10, 140);
+          drawClippedText(ctx, item.right, pad + 10, 172, cardW - 20, 15, '800', '#11241e', 'left');
+
+          /* 底部辨析口訣 */
+          var ruleY = 208;
+          ctx.fillStyle = '#f1f4ea';
+          ctx.fillRect(pad, ruleY, cardW, h - ruleY - 12);
+          ctx.strokeStyle = '#d8e1cf';
+          ctx.strokeRect(pad, ruleY, cardW, h - ruleY - 12);
+          ctx.fillStyle = '#1a3a30';
+          ctx.font = '800 11px sans-serif';
+          ctx.fillText('辨析核心要訣', pad + 10, ruleY + 20);
+          drawWrappedParagraph(ctx, item.rule, pad + 10, ruleY + 40, cardW - 20, 16, '600 11.5px sans-serif', '#222b25', 3);
+        } else {
+          var halfW = Math.floor((w - pad * 2 - gap) / 2);
+          /* 左卡：常見誤區 */
+          ctx.fillStyle = '#fdf3f1';
+          ctx.fillRect(pad, 42, halfW, boxH);
+          ctx.strokeStyle = '#efc6bf';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(pad, 42, halfW, boxH);
+          ctx.fillStyle = '#a8382c';
+          ctx.font = '800 12px sans-serif';
+          ctx.fillText('✕ 常見誤寫／誤用', pad + 14, 66);
+          drawClippedText(ctx, item.wrong, pad + 14, 110, halfW - 28, 18, '800', '#7c251d', 'left');
+
+          /* 右卡：會考正解 */
+          var rightX = pad + halfW + gap;
+          ctx.fillStyle = '#ecf6f1';
+          ctx.fillRect(rightX, 42, halfW, boxH);
+          ctx.strokeStyle = '#9bc9b7';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(rightX, 42, halfW, boxH);
+          ctx.fillStyle = '#245446';
+          ctx.font = '800 12px sans-serif';
+          ctx.fillText('✓ 會考正確用法', rightX + 14, 66);
+          drawClippedText(ctx, item.right, rightX + 14, 110, halfW - 28, 18, '800', '#11241e', 'left');
+
+          /* 下方：辨析核心要訣與實戰例句 */
+          var ruleY2 = 42 + boxH + 16;
+          var ruleH2 = h - ruleY2 - 14;
+          ctx.fillStyle = '#f1f4ea';
+          ctx.fillRect(pad, ruleY2, w - pad * 2, ruleH2);
+          ctx.strokeStyle = '#d8e1cf';
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(pad, ruleY2, w - pad * 2, ruleH2);
+
+          ctx.fillStyle = '#1a3a30';
+          ctx.font = '800 12.5px sans-serif';
+          ctx.fillText('核心辨析要訣與會考避雷指南', pad + 14, ruleY2 + 24);
+          drawWrappedParagraph(ctx, item.rule, pad + 14, ruleY2 + 48, w - pad * 2 - 28, 20, '700 13px sans-serif', '#222b25', 2);
+          drawWrappedParagraph(ctx, item.ctx, pad + 14, ruleY2 + 94, w - pad * 2 - 28, 19, '600 12.5px sans-serif', '#357561', 2);
+        }
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>誤區對照：</strong>' + escHtml(item.wrong) + ' → <strong>正解：' + escHtml(item.right) + '</strong></div>' +
+          '<div style="margin-top:6px;"><strong>辨析口訣：</strong>' + escHtml(item.rule) + '</div>' +
+          '<div style="margin-top:4px;"><strong>實戰應用：</strong>' + escHtml(item.ctx) + '</div>';
+      }
+
+      function drawWrappedParagraph(ctx, text, x, y, maxW, lineH, font, color, maxLines) {
+        ctx.fillStyle = color;
+        ctx.font = font;
+        var chars = String(text || '').split('');
+        var line = '';
+        var lineCount = 0;
+        for (var i = 0; i < chars.length; i++) {
+          var test = line + chars[i];
+          if (ctx.measureText(test).width > maxW && line.length > 0) {
+            lineCount++;
+            if (lineCount >= maxLines) {
+              ctx.fillText(line.slice(0, -1) + '…', x, y + (lineCount - 1) * lineH);
+              return;
+            }
+            ctx.fillText(line, x, y + (lineCount - 1) * lineH);
+            line = chars[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line && lineCount < maxLines) {
+          ctx.fillText(line, x, y + lineCount * lineH);
+        }
+      }
+
+      function renderActiveLab() {
+        var meta = LAB_META[state.activeLab] || LAB_META.writing;
+        document.getElementById('labTitle').textContent = meta.title;
+        document.getElementById('labDesc').textContent = meta.desc;
+
+        document.getElementById('ctrlWriting').hidden = state.activeLab !== 'writing';
+        document.getElementById('ctrlPoetry').hidden = state.activeLab !== 'poetry';
+        document.getElementById('ctrlDualtext').hidden = state.activeLab !== 'dualtext';
+        document.getElementById('ctrlIdiom').hidden = state.activeLab !== 'idiom';
+
+        document.querySelectorAll('.zh-lab-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-lab') === state.activeLab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (state.activeLab === 'writing') drawWritingLab();
+        else if (state.activeLab === 'poetry') drawPoetryLab();
+        else if (state.activeLab === 'dualtext') drawDualtextLab();
+        else if (state.activeLab === 'idiom') drawIdiomLab();
+      }
+
+      /* ======================================================================
+         事件委派與互動綁定
+         ====================================================================== */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.zh-tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.getElementById('panelLessons').hidden = tabName !== 'lessons';
+        document.getElementById('panelConfusions').hidden = tabName !== 'confusions';
+        document.getElementById('panelLabs').hidden = tabName !== 'labs';
+        document.getElementById('panelQuiz').hidden = tabName !== 'quiz';
+
+        if (tabName === 'labs') {
+          window.requestAnimationFrame(renderActiveLab);
+        } else if (tabName === 'quiz') {
+          rebuildQuizAndRender(false);
+        }
+      }
+
+      /* 難度切換器 */
+      document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyDifficulty(btn.getAttribute('data-level-btn'), true);
+        });
+      });
+
+      /* 瀏覽模式切換（標準 vs 自訂範圍） */
+      document.getElementById('btnModeStandard').addEventListener('click', function () {
+        state.scopeMode = 'standard';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        var btnC = document.getElementById('btnModeCustom');
+        btnC.classList.remove('is-active');
+        btnC.setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = false;
+        document.getElementById('standardSearchWrap').hidden = false;
+        document.getElementById('customFilterBox').hidden = true;
+        updateTabCounts();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnModeCustom').addEventListener('click', function () {
+        state.scopeMode = 'custom';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        var btnS = document.getElementById('btnModeStandard');
+        btnS.classList.remove('is-active');
+        btnS.setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = true;
+        document.getElementById('standardSearchWrap').hidden = true;
+        document.getElementById('customFilterBox').hidden = false;
+        renderCustomGrid();
+        updateTabCounts();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      /* 搜尋框 */
+      var searchInput = document.getElementById('unitSearchInput');
+      var searchClear = document.getElementById('unitSearchClear');
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = this.value;
+        searchClear.hidden = !this.value;
+        renderUnitList();
+        renderActiveUnit();
+      });
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClear.hidden = true;
+        renderUnitList();
+        renderActiveUnit();
+      });
+
+      /* 年級與學期篩選 */
+      document.getElementById('gradeFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-grade]');
+        if (!btn) return;
+        state.gradeFilter = btn.getAttribute('data-grade');
+        state.semesterFilter = 'all';
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('semesterFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sem]');
+        if (!btn) return;
+        state.semesterFilter = btn.getAttribute('data-sem');
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      /* 自訂範圍多選 */
+      document.getElementById('customUnitGrid').addEventListener('change', function (e) {
+        var cb = e.target.closest('[data-custom-uid]');
+        if (!cb) return;
+        state.customUnitIds[cb.getAttribute('data-custom-uid')] = cb.checked;
+        updateCustomSummary();
+        updateTabCounts();
+      });
+
+      document.getElementById('btnCustomAll').addEventListener('click', function () {
+        allUnits.forEach(function (u) { state.customUnitIds[u.id] = true; });
+        renderCustomGrid();
+        updateTabCounts();
+      });
+
+      function selectCustomByGrade(targetGradeId) {
+        state.customUnitIds = {};
+        allUnits.forEach(function (u) {
+          if (u.gradeId === targetGradeId) state.customUnitIds[u.id] = true;
+        });
+        renderCustomGrid();
+        updateTabCounts();
+      }
+
+      document.getElementById('btnCustomG7').addEventListener('click', function () { selectCustomByGrade('jh7'); });
+      document.getElementById('btnCustomG8').addEventListener('click', function () { selectCustomByGrade('jh8'); });
+      document.getElementById('btnCustomG9').addEventListener('click', function () { selectCustomByGrade('jh9'); });
+
+      document.getElementById('btnCustomClear').addEventListener('click', function () {
+        state.customUnitIds = {};
+        renderCustomGrid();
+        updateTabCounts();
+      });
+
+      document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        switchTab('quiz');
+        rebuildQuizAndRender(true);
+      });
+
+      /* 左側單元點選 */
+      document.getElementById('unitList').addEventListener('click', function (e) {
+        var item = e.target.closest('[data-uid]');
+        if (!item) return;
+        state.activeUnitId = item.getAttribute('data-uid');
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz' && state.scopeMode === 'standard') {
+          rebuildQuizAndRender(true);
+        }
+      });
+
+      /* 四大分頁切換 */
+      document.querySelectorAll('.zh-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* 全局抽考標註切換 */
+      document.getElementById('btnToggleAllAnno').addEventListener('click', function () {
+        state.hideAllAnno = !state.hideAllAnno;
+        this.textContent = state.hideAllAnno ? '全局顯示標註' : '全局隱藏標註（抽考模式）';
+        document.querySelectorAll('#lessonList .zh-svg-stage').forEach(function (st) {
+          st.classList.toggle('is-hide-anno', state.hideAllAnno);
+        });
+        document.querySelectorAll('#lessonList [data-act="toggle-anno"]').forEach(function (b) {
+          b.textContent = state.hideAllAnno ? '顯示標註' : '隱藏標註抽考';
+        });
+      });
+
+      /* 單圖抽考與 Lightbox 開啟 */
+      document.getElementById('lessonList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var box = btn.closest('.zh-svg-box');
+        if (!box) return;
+        var stage = box.querySelector('.zh-svg-stage');
+        var act = btn.getAttribute('data-act');
+        if (act === 'toggle-anno' && stage) {
+          var hiddenNow = stage.classList.toggle('is-hide-anno');
+          btn.textContent = hiddenNow ? '顯示標註' : '隱藏標註抽考';
+        } else if (act === 'open-lb' && stage) {
+          openLightbox(stage.innerHTML, btn.getAttribute('data-lb-title'));
+        }
+      });
+
+      /* Lightbox 控制 */
+      document.getElementById('lbZoomIn').addEventListener('click', function () {
+        lbScale = Math.min(2.4, +(lbScale + 0.2).toFixed(2));
+        document.getElementById('lightboxInner').style.transform = 'scale(' + lbScale + ')';
+      });
+      document.getElementById('lbZoomOut').addEventListener('click', function () {
+        lbScale = Math.max(0.6, +(lbScale - 0.2).toFixed(2));
+        document.getElementById('lightboxInner').style.transform = 'scale(' + lbScale + ')';
+      });
+      document.getElementById('lbZoomReset').addEventListener('click', function () {
+        lbScale = 1;
+        document.getElementById('lightboxInner').style.transform = 'scale(1)';
+      });
+      document.getElementById('lbToggleAnno').addEventListener('click', function () {
+        lbHideAnno = !lbHideAnno;
+        document.getElementById('lightboxInner').classList.toggle('is-hide-anno', lbHideAnno);
+        this.textContent = lbHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('svgLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !document.getElementById('svgLightbox').hidden) {
+          closeLightbox();
+        }
+      });
+
+      /* 實驗室切換與滑桿／按鈕綁定 */
+      document.querySelectorAll('.zh-lab-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeLab = btn.getAttribute('data-lab');
+          renderActiveLab();
+        });
+      });
+
+      [
+        'labWritePrompt', 'labWriteTier', 'labWriteStage',
+        'labPoetryMeter', 'labPoetryForm',
+        'labDualTopic', 'labDualDim',
+        'labIdiomCat', 'labIdiomIdx'
+      ].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', renderActiveLab);
+          el.addEventListener('change', renderActiveLab);
+        }
+      });
+
+      document.getElementById('btnIdiomPrev').addEventListener('click', function () {
+        var el = document.getElementById('labIdiomIdx');
+        var v = (Number(el.value) || 0) - 1;
+        el.value = String(v < 0 ? 4 : v);
+        renderActiveLab();
+      });
+
+      document.getElementById('btnIdiomNext').addEventListener('click', function () {
+        var el = document.getElementById('labIdiomIdx');
+        var v = ((Number(el.value) || 0) + 1) % 5;
+        el.value = String(v);
+        renderActiveLab();
+      });
+
+      document.getElementById('btnIdiomRandom').addEventListener('click', function () {
+        var cats = ['typo', 'idiom', 'epigraph', 'letter'];
+        var catEl = document.getElementById('labIdiomCat');
+        var idxEl = document.getElementById('labIdiomIdx');
+        catEl.value = cats[Math.floor(Math.random() * cats.length)];
+        idxEl.value = String(Math.floor(Math.random() * 5));
+        renderActiveLab();
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeTab === 'labs') renderActiveLab();
+      });
+
+      /* 刷題工具列事件 */
+      document.querySelectorAll('.zh-qmode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.quizMode = btn.getAttribute('data-qmode');
+          document.querySelectorAll('.zh-qmode-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          document.getElementById('roundSizeSelect').hidden = state.quizMode !== 'round';
+          rebuildQuizAndRender(true);
+        });
+      });
+
+      document.getElementById('roundSizeSelect').addEventListener('change', function () {
+        state.roundSize = Number(this.value) || 10;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnNewRound').addEventListener('click', function () {
+        state.roundSeed++;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnNextVariant').addEventListener('click', function () {
+        state.variantSeed++;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkShuffleOpts').addEventListener('change', function () {
+        state.shuffleOptions = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkPrioritize').addEventListener('change', function () {
+        state.prioritizeUnseen = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkPassageOnly').addEventListener('change', function () {
+        state.passageOnly = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      /* 全部交卷批改：嚴格跳過未作答或已批改題 */
+      document.getElementById('btnSubmitAll').addEventListener('click', function () {
+        var changed = false;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) return;
+          var sel = state.selected[q.id];
+          if (!sel) return;
+          state.checked[q.id] = true;
+          recordAnswerToHistory(q.id, sel === q.displayAnswer);
+          changed = true;
+        });
+        if (changed) {
+          renderQuizList(getFilteredQuizPool().length);
+        }
+      });
+
+      document.getElementById('btnResetQuiz').addEventListener('click', function () {
+        state.selected = {};
+        state.checked = {};
+        renderQuizList(getFilteredQuizPool().length);
+      });
+
+      /* 題目卡片事件委派（選選項、單題批改、閱讀文本 A+/A-/摺疊） */
+      document.getElementById('quizList').addEventListener('click', function (e) {
+        var pBtn = e.target.closest('[data-pact]');
+        if (pBtn) {
+          var pact = pBtn.getAttribute('data-pact');
+          if (pact === 'font-up') {
+            state.passageFontScale = Math.min(1.3, +(state.passageFontScale + 0.08).toFixed(2));
+            document.documentElement.style.setProperty('--zh-passage-font-size', (0.98 * state.passageFontScale).toFixed(2) + 'rem');
+          } else if (pact === 'font-down') {
+            state.passageFontScale = Math.max(0.84, +(state.passageFontScale - 0.08).toFixed(2));
+            document.documentElement.style.setProperty('--zh-passage-font-size', (0.98 * state.passageFontScale).toFixed(2) + 'rem');
+          } else if (pact === 'toggle-fold') {
+            var box = pBtn.closest('.zh-passage-box');
+            var body = box && box.querySelector('.zh-passage-body');
+            if (body) {
+              body.hidden = !body.hidden;
+              pBtn.textContent = body.hidden ? '展開文本' : '摺疊文本';
+            }
+          }
+          return;
+        }
+
+        var optBtn = e.target.closest('[data-qopt]');
+        if (optBtn && !optBtn.disabled) {
+          var qid = optBtn.getAttribute('data-qid');
+          var lbl = optBtn.getAttribute('data-qopt');
+          if (!state.checked[qid]) {
+            state.selected[qid] = lbl;
+            renderQuizList(getFilteredQuizPool().length);
+          }
+          return;
+        }
+
+        var chkBtn = e.target.closest('[data-qcheck]');
+        if (chkBtn && !chkBtn.disabled) {
+          var cid = chkBtn.getAttribute('data-qcheck');
+          if (state.checked[cid] || !state.selected[cid]) return;
+          var qObj = state.currentQuestions.find(function (item) { return item.id === cid; });
+          if (!qObj) return;
+          state.checked[cid] = true;
+          recordAnswerToHistory(cid, state.selected[cid] === qObj.displayAnswer);
+          renderQuizList(getFilteredQuizPool().length);
+        }
+      });
+
+      document.getElementById('quizPagination').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        state.browsePage = Math.max(1, Number(btn.getAttribute('data-page')) || 1);
+        rebuildQuizAndRender(false);
+        document.getElementById('panelQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      /* ======================================================================
+         初始啟動
+         ====================================================================== */
+      renderHeroStats();
+      renderHeroProgress();
+      renderFilters();
+      renderUnitList();
+      applyDifficulty(state.level, false);
+    })();
+  </script>
+</body>
+</html>

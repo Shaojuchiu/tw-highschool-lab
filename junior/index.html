@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣國高中全科互動學習網｜108 課綱 7–12 年級完全中學互動實驗室（國中部・會考）</title>
+  <meta name="description" content="台灣國高中全科互動學習網・國中部（7–9 年級會考專區｜對齊 UN SDG 4 優質教育與 SDG 10 減少不平等）：支援會考四段難度同步、互動 SVG 抽考、A++ 高中先修與銜接，以及跨裝置 JSON 備份。" />
+  <script>
+    /* 預渲染難度初始化：URL ?level= → localStorage(tw_hs_difficulty) → 預設 standard */
+    (function () {
+      var VALID_LEVELS = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID_LEVELS[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID_LEVELS[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/design-system.css" />
+  <style>
+    :root {
+      --ds-random: #d97706;
+      --ds-random-dark: #b45309;
+      --ds-random-soft: #fffbeb;
+      --ds-random-border: #fde68a;
+      --jh-chinese: #4338ca;
+      --jh-chinese-soft: #eef2ff;
+      --jh-math: #2563eb;
+      --jh-math-soft: #eff6ff;
+      --jh-science: #0d9488;
+      --jh-science-soft: #ccfbf1;
+      --jh-english: #0284c7;
+      --jh-english-soft: #e0f2fe;
+      --jh-bio-earth: #059669;
+      --jh-bio-earth-soft: #ecfdf5;
+      --jh-social: #9e2a2b;
+      --jh-social-soft: #fef2f2;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html[data-level="random"] {
+      --ds-active: var(--ds-random);
+      --ds-active-dark: var(--ds-random-dark);
+      --ds-active-soft: var(--ds-random-soft);
+      --ds-active-border: var(--ds-random-border);
+    }
+
+    html[data-level="random"] .only-basic,
+    html[data-level="random"] .only-standard,
+    html[data-level="random"] .only-advanced {
+      display: none !important;
+    }
+
+    .ds-diff-btn[data-level-btn="random"] .ds-diff-dot {
+      background: var(--ds-random);
+    }
+
+    .ds-diff-btn[data-level-btn="random"].is-active {
+      background: var(--ds-random);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+    }
+
+    .ds-badge-random {
+      background: var(--ds-random-soft);
+      color: var(--ds-random-dark);
+      border-color: var(--ds-random-border);
+    }
+
+    /* 雙學部切換膠囊 */
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    .stage-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--ds-bg-subtle);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-pill);
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--ds-radius-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ds-ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--ds-transition), color var(--ds-transition), box-shadow var(--ds-transition);
+    }
+
+    .stage-pill:hover {
+      color: var(--ds-ink);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .stage-pill.is-active {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.28);
+    }
+
+    .ds-brand-mark.is-junior {
+      background: linear-gradient(135deg, #0d9488 0%, #059669 55%, #0284c7 100%);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.24);
+    }
+
+    .main-wrap {
+      padding: 24px 0 56px;
+    }
+
+    /* Hero 學術微漸層主視覺 */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--ds-radius-lg);
+      border: 1px solid var(--ds-border);
+      background:
+        radial-gradient(circle at 92% 14%, rgba(13, 148, 136, 0.12), transparent 44%),
+        radial-gradient(circle at 8% 88%, rgba(2, 132, 199, 0.09), transparent 44%),
+        linear-gradient(135deg, #ffffff 0%, #f4fdfb 55%, #eff6ff 100%);
+      box-shadow: var(--ds-shadow-md);
+      padding: 32px 32px 28px;
+      margin-bottom: 24px;
+      transition: border-color var(--ds-transition);
+    }
+
+    html[data-level="basic"] .hero-card {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(5, 150, 105, 0.13), transparent 44%),
+        radial-gradient(circle at 8% 88%, rgba(13, 148, 136, 0.09), transparent 44%),
+        linear-gradient(135deg, #ffffff 0%, #f4fdf9 58%, #f0fdfa 100%);
+      border-color: var(--ds-basic-border);
+    }
+
+    html[data-level="advanced"] .hero-card {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(124, 58, 237, 0.14), transparent 45%),
+        radial-gradient(circle at 8% 88%, rgba(13, 148, 136, 0.09), transparent 44%),
+        linear-gradient(135deg, #ffffff 0%, #faf8ff 52%, #f3e8ff 100%);
+      border-color: var(--ds-advanced-border);
+    }
+
+    html[data-level="random"] .hero-card {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(217, 119, 6, 0.14), transparent 45%),
+        radial-gradient(circle at 8% 88%, rgba(245, 158, 11, 0.1), transparent 44%),
+        linear-gradient(135deg, #ffffff 0%, #fffdf5 55%, #fef3c7 100%);
+      border-color: var(--ds-random-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--ds-ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+      color: var(--ds-ink-secondary);
+      max-width: 62ch;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ds-ink-muted);
+    }
+
+    .hero-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--ds-radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--ds-border);
+    }
+
+    .mode-guide-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--ds-active-border);
+      border-top: 4px solid var(--ds-active);
+      border-radius: var(--ds-radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--ds-shadow-xs);
+    }
+
+    .mode-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-guide-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+    }
+
+    .mode-guide-desc {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--ds-ink-secondary);
+      line-height: 1.6;
+    }
+
+    .mode-guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--ds-ink-muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    .mode-unlock-hint {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--ds-radius-sm);
+      background: var(--ds-advanced-soft);
+      border: 1px dashed var(--ds-advanced-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #4c1d95;
+    }
+
+    .ext-overview-banner {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--ds-radius-md);
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border: 1px solid var(--ds-ext-border);
+      border-left: 5px solid var(--ds-ext);
+    }
+
+    .ext-overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .ext-overview-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+
+    .ext-overview-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ext-overview-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4c1d95;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--ds-ext-border);
+      padding: 4px 10px;
+      border-radius: var(--ds-radius-pill);
+    }
+
+    /* 儀表板 */
+    .dashboard-section {
+      margin-bottom: 26px;
+    }
+
+    .dashboard-card {
+      padding: 20px 22px;
+    }
+
+    .dashboard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dashboard-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--ds-ink-subtle);
+    }
+
+    .dashboard-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric-tile {
+      padding: 14px 16px;
+      border-radius: var(--ds-radius-sm);
+      background: var(--ds-surface-muted);
+      border: 1px solid var(--ds-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-label {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--ds-ink-subtle);
+    }
+
+    .metric-value {
+      font-size: 1.44rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ds-ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-note {
+      font-size: 0.78rem;
+      color: var(--ds-ink-muted);
+    }
+
+    /* 科目牆標題 */
+    .subjects-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .subjects-section-sub {
+      font-size: 0.84rem;
+      color: var(--ds-ink-muted);
+      font-weight: 600;
+    }
+
+    /* 6 大模組卡片 */
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-md);
+      box-shadow: var(--ds-shadow-sm);
+      transition: transform var(--ds-transition), box-shadow var(--ds-transition), border-color var(--ds-transition);
+    }
+
+    .subject-card:not(.is-upcoming):hover {
+      transform: translateY(-3px);
+      box-shadow: var(--ds-shadow-md);
+      border-color: var(--card-accent, var(--ds-active));
+    }
+
+    .subject-card.is-upcoming {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-style: dashed;
+      border-color: var(--ds-border-strong);
+      opacity: 0.92;
+    }
+
+    .subject-accent-bar {
+      height: 5px;
+      width: 100%;
+      background: var(--card-accent, var(--ds-brand));
+    }
+
+    .subject-card.is-upcoming .subject-accent-bar {
+      opacity: 0.45;
+    }
+
+    .subject-card-body {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .subject-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .subject-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .subject-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--card-accent-soft, var(--ds-brand-soft));
+      color: var(--card-accent, var(--ds-brand));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .subject-title-wrap {
+      min-width: 0;
+    }
+
+    .subject-name {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ds-ink);
+    }
+
+    .subject-name a {
+      text-decoration: none;
+    }
+
+    .subject-name a:hover {
+      color: var(--card-accent, var(--ds-active));
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .subject-en {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ds-ink-subtle);
+      letter-spacing: 0.02em;
+    }
+
+    .status-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--ds-radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-chip.is-live {
+      background: var(--ds-basic-soft);
+      color: var(--ds-basic-dark);
+      border: 1px solid var(--ds-basic-border);
+    }
+
+    .status-chip.is-soon {
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink-muted);
+      border: 1px solid var(--ds-border-strong);
+    }
+
+    .subject-summary {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ds-ink-secondary);
+      line-height: 1.6;
+    }
+
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .module-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--ds-radius-xs);
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink-secondary);
+      border: 1px solid var(--ds-border);
+    }
+
+    .subject-mode-focus {
+      padding: 10px 12px;
+      border-radius: var(--ds-radius-sm);
+      background: var(--ds-active-soft);
+      border: 1px solid var(--ds-active-border);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--ds-ink-secondary);
+    }
+
+    .subject-mode-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+      color: var(--ds-active-dark);
+      margin-bottom: 3px;
+    }
+
+    .subject-progress-box {
+      padding: 10px 12px;
+      border-radius: var(--ds-radius-sm);
+      background: var(--ds-surface-muted);
+      border: 1px solid var(--ds-border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .subject-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .subject-score-text {
+      font-weight: 800;
+      color: var(--ds-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .subject-score-empty {
+      color: var(--ds-ink-subtle);
+      font-weight: 600;
+    }
+
+    .subject-updated {
+      font-size: 0.74rem;
+      color: var(--ds-ink-subtle);
+    }
+
+    .subject-qhist-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--ds-ink-muted);
+    }
+
+    .subject-qhist-wrong {
+      color: #be123c;
+      font-weight: 700;
+    }
+
+    .subject-footer {
+      padding: 0 18px 18px;
+    }
+
+    .subject-cta {
+      width: 100%;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface-muted);
+      color: var(--ds-ink);
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--ds-transition), border-color var(--ds-transition), color var(--ds-transition), transform var(--ds-transition);
+    }
+
+    .subject-card:not(.is-upcoming):hover .subject-cta,
+    .subject-cta:not(:disabled):hover,
+    .subject-cta:not(:disabled):focus-visible {
+      background: var(--card-accent, var(--ds-active));
+      border-color: var(--card-accent, var(--ds-active));
+      color: #ffffff;
+    }
+
+    .subject-cta:disabled,
+    .subject-cta.is-disabled {
+      cursor: not-allowed;
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink-subtle);
+      border-color: var(--ds-border);
+      opacity: 0.85;
+    }
+
+    .subject-cta-arrow {
+      transition: transform var(--ds-transition);
+    }
+
+    .subject-card:not(.is-upcoming):hover .subject-cta-arrow {
+      transform: translateX(3px);
+    }
+
+    /* 頁尾 */
+    .site-footer {
+      border-top: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+      padding: 24px 0;
+      color: var(--ds-ink-subtle);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ds-diff-switcher {
+        flex-wrap: wrap;
+        border-radius: var(--ds-radius-md);
+      }
+
+      .stage-switcher {
+        width: 100%;
+        border-radius: var(--ds-radius-md);
+      }
+
+      .stage-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.78rem;
+        padding: 6px 10px;
+      }
+
+      .hero-card {
+        padding: 22px 18px 20px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#subjectsSection">跳至國中部會考科目導覽</a>
+
+  <!-- 頂部黏性導覽列：雙學部切換膠囊＋會考四段難度切換器 -->
+  <header class="ds-topbar">
+    <div class="ds-topbar-inner">
+      <a class="ds-brand" href="./index.html" aria-label="台灣國高中全科互動學習網・國中部首頁">
+        <span class="ds-brand-mark is-junior" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <path d="M9 8h6M9 12h4" />
+          </svg>
+        </span>
+        <span class="ds-brand-text">
+          <span class="ds-brand-title">台灣國高中全科互動學習網</span>
+          <span class="ds-brand-sub">108 課綱 7–12 年級完全中學 × 國中部（會考・A++ 高中先修）</span>
+        </span>
+      </a>
+
+      <div class="topbar-controls">
+        <nav class="stage-switcher" aria-label="學部切換">
+          <a class="stage-pill stage-link" data-base-href="../index.html" href="../index.html?level=standard">高中部（10–12 年級）</a>
+          <span class="stage-pill is-active" aria-current="page">國中部（7–9 年級・會考）</span>
+        </nav>
+
+        <div class="ds-diff-wrap">
+          <span class="ds-diff-label" id="globalDiffLabel">會考難度</span>
+          <div class="ds-diff-switcher" role="group" aria-labelledby="globalDiffLabel" id="globalDiffSwitcher">
+            <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>基礎打底（C→B）</span>
+            </button>
+            <button type="button" class="ds-diff-btn is-active" data-level-btn="standard" aria-pressed="true">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>會考精熟（B+→A）</span>
+            </button>
+            <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>拔尖銜接（A++）</span>
+            </button>
+            <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+              <span class="ds-diff-dot" aria-hidden="true"></span>
+              <span>隨機抽測</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="ds-container">
+      <!-- Hero 主視覺與會考難度指南 -->
+      <section class="hero-card" aria-labelledby="heroTitle">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="ds-badge ds-badge-basic">7–9 年級會考專區</span>
+              <span class="ds-badge ds-badge-standard" id="heroLevelBadge">目前模式：會考精熟（B+→A）</span>
+              <span class="ds-badge ds-badge-neutral" title="對齊聯合國永續發展目標 4（優質教育）與目標 10（減少不平等）">UN SDG 4 &amp; 10 開放教育</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">把國中會考核心科目，變成直觀好懂的互動實驗室</h1>
+            <p class="hero-lead">
+              依據台灣 108 課綱 7–9 年級與國中教育會考命題趨勢打造，串聯 7–12 年級完全中學知識圖譜。上方切換四段會考難度後，所有已上線學科與高中部切換連結皆自動同步 <code style="font-family: var(--ds-font-mono); font-size: 0.88em; background: rgba(15,23,42,0.06); padding: 1px 6px; border-radius: 5px;">?level=</code> 並儲存於本機。
+            </p>
+            <div class="hero-meta-row">
+              <span class="hero-meta-chip">純前端離線可用 · 零外部 CDN</span>
+              <span class="hero-meta-chip">每單元內嵌互動 SVG 標註抽考</span>
+              <span class="hero-meta-chip">內建國高中銜接（seniorBridge）提示</span>
+            </div>
+          </div>
+
+          <aside class="mode-guide-panel" aria-live="polite">
+            <div class="mode-guide-head">
+              <h2 class="mode-guide-title" id="modeGuideTitle">會考精熟（B+→A）模式指南</h2>
+              <span class="ds-badge ds-badge-standard" id="modeGuideTag">預設推薦</span>
+            </div>
+            <p class="mode-guide-desc" id="modeGuideDesc">
+              對準國中教育會考核心素養題型，強化長文閱讀推論、雙文本比較、圖表判讀與常見選項陷阱辨析。
+            </p>
+            <ul class="mode-guide-list" id="modeGuideList">
+              <li>聚焦會考高頻考點與跨冊整合，附完整 A–D 逐項錯因解析。</li>
+              <li>善用互動 SVG 隱藏標註抽考與易混淆觀念對照表快速補弱。</li>
+              <li>作答成績與刷題履歷將自動即時同步回本頁儀表板。</li>
+            </ul>
+
+            <div class="mode-unlock-hint hide-in-advanced">
+              <span>準備衝刺會考 A++ 並提早銜接高中 108 課綱核心？</span>
+              <button type="button" class="ds-btn ds-btn-sm" id="quickAdvancedBtn">切換至拔尖銜接 →</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 拔尖銜接模式橫幅 -->
+        <div class="ext-overview-banner only-advanced" id="extOverviewBanner" role="region" aria-label="拔尖銜接與高中對接預覽">
+          <div class="ext-overview-head">
+            <div class="ext-overview-title">
+              <span class="ds-ext-tag">[A++ 拔尖銜接]</span>
+              <span>已展開會考高階推論與高中部 6 年一貫銜接重點</span>
+            </div>
+            <span class="ds-badge ds-badge-advanced">會考 A++ × 高中先修</span>
+          </div>
+          <div class="ext-overview-chips">
+            <span class="ext-overview-chip">國中國文：陌生文言斷句還原、甲乙雙文本立場思辨、對接高中核心古文十五篇</span>
+            <span class="ext-overview-chip">後續擴充：國中數學、理化、英文、生物地科與社會將陸續上線並對接高中部</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 國中部即時學習進度儀表板 -->
+      <section class="dashboard-section" aria-labelledby="dashboardHeading">
+        <div class="ds-card dashboard-card">
+          <div class="dashboard-head">
+            <div>
+              <h2 class="section-heading" id="dashboardHeading">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="M7 15l4-4 3 3 6-7" />
+                </svg>
+                國中部學習進度儀表板
+              </h2>
+              <p class="dashboard-sub" id="dashboardSubtext">即時讀取本機國中部紀錄（localStorage: tw_jh_progress_* / tw_jh_*_qhist），備份同步涵蓋高中部與國中部</p>
+            </div>
+            <div class="dashboard-actions">
+              <button type="button" class="ds-btn ds-btn-sm" id="exportBackupBtn">匯出全站備份</button>
+              <button type="button" class="ds-btn ds-btn-sm" id="importBackupBtn">匯入備份</button>
+              <input type="file" id="importBackupFile" accept=".json,application/json" class="sr-only" aria-label="選擇全站學習紀錄 JSON 備份檔" />
+              <button type="button" class="ds-btn ds-btn-sm" id="refreshProgressBtn">重新同步進度</button>
+              <button type="button" class="ds-btn ds-btn-sm ds-btn-danger-outline" id="openClearModalBtn">清除國中進度</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">已挑戰科目（已上線）</span>
+              <span class="metric-value" id="metricChallenged">0 / 1 科</span>
+              <div class="ds-progress-track" aria-hidden="true">
+                <div class="ds-progress-fill" id="metricChallengedBar" style="width: 0%;"></div>
+              </div>
+              <span class="metric-note" id="metricChallengedNote">目前國中國文已上線，其餘 5 科建置中</span>
+            </div>
+
+            <div class="metric-tile">
+              <span class="metric-label">累計答對題數</span>
+              <span class="metric-value" id="metricCorrectTotal">0 / 0 題</span>
+              <span class="metric-note" id="metricCorrectNote">完成任一國中單元測驗即自動累計</span>
+            </div>
+
+            <div class="metric-tile">
+              <span class="metric-label">總體平均正確率</span>
+              <span class="metric-value" id="metricAccuracy">—</span>
+              <div class="ds-progress-track" aria-hidden="true">
+                <div class="ds-progress-fill" id="metricAccuracyBar" style="width: 0%;"></div>
+              </div>
+              <span class="metric-note" id="metricAccuracyNote">依已挑戰國中科目總答對率計算</span>
+            </div>
+
+            <div class="metric-tile">
+              <span class="metric-label">目前跨學部同步難度</span>
+              <div style="display: flex; align-items: center; gap: 8px; min-height: 30px;">
+                <span class="ds-badge ds-badge-standard" id="metricLevelBadge">會考精熟（B+→A）</span>
+              </div>
+              <span class="metric-note" id="metricLevelNote">與高中部共用 tw_hs_difficulty，連結已同步 ?level=standard</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 國中部會考 6 大模組卡片牆 -->
+      <section id="subjectsSection" aria-labelledby="subjectsHeading">
+        <div class="subjects-section-head">
+          <h2 class="section-heading" id="subjectsHeading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            國中教育會考 6 大模組
+          </h2>
+          <span class="subjects-section-sub">單科深耕推進中：1 科正式上線・5 科建置中</span>
+        </div>
+
+        <div class="ds-card-grid" id="subjectsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="ds-container footer-inner">
+      <div style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div><strong>台灣國高中全科互動學習網（7–12 年級完全中學・國中部）</strong> · 108 課綱會考與 A++ 高中先修互動平台 · 響應 UN SDG 4（優質教育）&amp; SDG 10（減少不平等）</div>
+        <div>純前端靜態建置 · 零外部追蹤與 CDN · 學習進度僅儲存於本機瀏覽器（支援高中／國中跨裝置 JSON 備份）</div>
+      </div>
+      <div style="font-size:0.79rem;color:var(--ds-ink-muted);line-height:1.6;">
+        雙軌非商業開源授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解、閱讀文本與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學、校園公益教學與開源社群貢獻；<strong>任何形式之商業使用（含營利補習班、付費課程、廣告變現站點、商業出版或整合進收費產品）均須事先取得原作者書面同意</strong>。
+      </div>
+    </div>
+  </footer>
+
+  <!-- 二次安全確認彈窗：清除國中部學習進度 -->
+  <div class="ds-modal-backdrop" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle" aria-describedby="clearModalDesc">
+    <div class="ds-modal">
+      <h3 class="ds-modal-title" id="clearModalTitle">確認清除國中部學習進度？</h3>
+      <p class="ds-modal-desc" id="clearModalDesc">
+        此動作將永久移除本機儲存的國中部答題成績紀錄（共 <strong id="modalRecordCount">0</strong> 筆紀錄），不影響高中部學習紀錄，清除後無法復原。
+      </p>
+      <label class="ds-modal-option">
+        <input type="checkbox" id="clearQhistCheck" checked />
+        <span>同時清除國中部刷題履歷（tw_jh_*_qhist）以將儀表板完整歸零</span>
+      </label>
+      <label class="ds-modal-option">
+        <input type="checkbox" id="resetDifficultyCheck" />
+        <span>同時將跨學部難度偏好重設為「會考精熟（B+→A）」</span>
+      </label>
+      <div class="ds-modal-actions">
+        <button type="button" class="ds-btn" id="cancelClearBtn">取消</button>
+        <button type="button" class="ds-btn ds-btn-danger" id="confirmClearBtn">確認清除國中進度</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="ds-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DIFFICULTY_STORAGE_KEY = 'tw_hs_difficulty';
+      var VALID_LEVELS = { basic: true, standard: true, advanced: true, random: true };
+
+      var LEVEL_META = {
+        basic: {
+          label: '基礎打底（C→B）',
+          shortLabel: '基礎打底',
+          badgeClass: 'ds-badge-basic',
+          guideTag: '扶弱補底',
+          guideTitle: '基礎打底（C→B）模式指南',
+          guideDesc: '鎖定 7–9 年級課本核心定義、必考文意與基礎觀念，搭配直觀圖解與入門演練，穩穩跨越會考基礎門檻。',
+          guideBullets: [
+            '優先強化基礎詞義、文體結構與一步一圖解的觀念建立。',
+            '透過互動 SVG 標註抽考檢核基本功，逐題釐清常見誤區。',
+            '適合段考預習、弱科補底或考前重新穩固核心架構。'
+          ]
+        },
+        standard: {
+          label: '會考精熟（B+→A）',
+          shortLabel: '會考精熟',
+          badgeClass: 'ds-badge-standard',
+          guideTag: '預設推薦',
+          guideTitle: '會考精熟（B+→A）模式指南',
+          guideDesc: '對準國中教育會考核心素養題型，強化長文閱讀推論、雙文本比較、圖表判讀與常見選項陷阱辨析。',
+          guideBullets: [
+            '聚焦會考高頻考點與跨冊整合，附完整 A–D 逐項錯因解析。',
+            '善用互動 SVG 隱藏標註抽考與易混淆觀念對照表快速補弱。',
+            '作答成績與刷題履歷將自動即時同步回本頁儀表板。'
+          ]
+        },
+        advanced: {
+          label: '拔尖銜接（A++）',
+          shortLabel: '拔尖銜接',
+          badgeClass: 'ds-badge-advanced',
+          guideTag: '衝刺 A++',
+          guideTitle: '拔尖銜接（A++ 與高中銜接）模式',
+          guideDesc: '強化陌生文言斷句、跨文本批判推論與高難度綜合應用，並結合各單元高中銜接（seniorBridge）超前布局。',
+          guideBullets: [
+            '展開各單元進階解析與高中部對應課綱銜接提示。',
+            '針對會考 A++ 關鍵鑑別題與跨領域非連續文本深度演練。',
+            '可直接跳轉高中部對應科目，建立 7–12 年級連貫視野。'
+          ]
+        },
+        random: {
+          label: '隨機抽測',
+          shortLabel: '隨機抽測',
+          badgeClass: 'ds-badge-random',
+          guideTag: '跨難度混抽',
+          guideTitle: '隨機抽測模式指南',
+          guideDesc: '混合基礎打底、會考精熟與拔尖銜接題型隨機出題，打破單元記憶慣性，模擬會考真實臨場節奏。',
+          guideBullets: [
+            '支援跨七～九年級自訂範圍與 5 倍混合題庫隨機抽測。',
+            '預設開啟選項洗牌並優先抽取未做或曾答錯題目。',
+            '適合模考與會考倒數階段快速檢核不穩定觀念。'
+          ]
+        }
+      };
+
+      var JUNIOR_SUBJECTS = [
+        {
+          id: 'chinese',
+          name: '國中國文',
+          en: 'Junior Chinese · Grade 7–9 CAP',
+          ready: true,
+          href: './chinese/index.html',
+          progressKey: 'tw_jh_progress_chinese',
+          qhistKey: 'tw_jh_chinese_qhist',
+          accentVar: 'var(--jh-chinese)',
+          accentSoftVar: 'var(--jh-chinese-soft)',
+          summary: '完整涵蓋七～九年級 18 單元（經典古文、近體詩、樂府詞曲、白話長文、甲乙雙文本與非連續圖表文本）、108 張互動 SVG 標註抽考、易混淆對照表、5 倍會考混合題庫與高中核心古文十五篇銜接。',
+          tags: ['七～九年級 18 單元', '108 張互動 SVG 抽考', '高密度會考閱讀雙文本', '5 倍混合題庫', '對接高中十五篇'],
+          modeFocus: {
+            basic: '穩固〈論語選〉、〈兒時記趣〉、〈愛蓮說〉等核心課文文意、常見修辭與應用文基礎格式。',
+            standard: '精練會考高頻長文推論、〈岳陽樓記〉／〈出師表〉章法脈絡、非連續圖表與文言虛詞判讀。',
+            advanced: '突破陌生文言斷句與主詞省略還原、跨篇觀點比較與六級分寫作審題，銜接高中核心古文。',
+            random: '跨七至九年級 18 單元隨機抽測知識卡與 5 倍閱讀／語文變體題庫，優先補齊曾錯題。'
+          },
+          bridgePreview: '每單元附 seniorBridge 銜接卡，直通高中部國文古文十五篇與高階閱讀思辨。',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>'
+        },
+        {
+          id: 'math',
+          name: '國中數學',
+          en: 'Junior Mathematics · Grade 7–9 CAP',
+          ready: false,
+          progressKey: 'tw_jh_progress_math',
+          qhistKey: 'tw_jh_math_qhist',
+          accentVar: 'var(--jh-math)',
+          accentSoftVar: 'var(--jh-math-soft)',
+          summary: '規劃涵蓋數與量、一元／二元聯立方程式、函數圖形、幾何全等相似、圓形性質與機率統計，結合動態幾何互動圖解與參數化無限變體題庫。',
+          tags: ['代數與函數', '平面幾何與圓', '機率統計素養', '參數化無限變體'],
+          modeFocus: {
+            basic: '建立四則運算、因式分解、畢氏定理與基本幾何作圖直觀觀念。',
+            standard: '強化會考生活情境數學建模、相似形比例推導與非選題解題脈絡。',
+            advanced: '挑戰綜合幾何輔助線與二次函數極值，銜接高中多項式與三角函數。',
+            random: '跨年級隨機混合代數、幾何與統計題組進行會考模擬抽測。'
+          },
+          bridgePreview: '規劃對接高中數學數與式、直線與圓、向量與機率統計核心單元。',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c2-8 4-12 6-12s4 12 6 12 4-8 6-12"/><path d="M3 12h18"/></svg>'
+        },
+        {
+          id: 'science',
+          name: '國中理化',
+          en: 'Junior Physics & Chemistry · Grade 8–9',
+          ready: false,
+          progressKey: 'tw_jh_progress_science',
+          qhistKey: 'tw_jh_science_qhist',
+          accentVar: 'var(--jh-science)',
+          accentSoftVar: 'var(--jh-science-soft)',
+          summary: '規劃涵蓋波動與光學、力與運動、功與能、電與磁、物質變化、酸鹼鹽與氧化還原，搭配互動 SVG 實驗裝置圖解與定量計算產生器。',
+          tags: ['力學與電磁學', '波動光學圖解', '酸鹼與氧化還原', '會考實驗探究'],
+          modeFocus: {
+            basic: '掌握密度、浮力、歐姆定律、化學式與酸鹼指示劑等核心定義。',
+            standard: '整合實驗變因控制、v-t 圖判讀、電路串並聯與反應速率素養題。',
+            advanced: '深化滑輪功與能轉換、莫耳計量與電磁感應，銜接高中物理化學。',
+            random: '跨八、九年級物理與化學核心觀念隨機混抽檢測。'
+          },
+          bridgePreview: '規劃對接高中物理力學電磁與高中化學計量、酸鹼滴定與反應平衡。',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.6L14 9.2V3"/><path d="M8.5 15h7"/></svg>'
+        },
+        {
+          id: 'english',
+          name: '國中英文',
+          en: 'Junior English · Grade 7–9 CAP',
+          ready: false,
+          progressKey: 'tw_jh_progress_english',
+          qhistKey: 'tw_jh_english_qhist',
+          accentVar: 'var(--jh-english)',
+          accentSoftVar: 'var(--jh-english-soft)',
+          summary: '規劃涵蓋會考 1,200 核心字彙、基礎至進階時態與三大子句句構 SVG 拆解、原創生活素養長篇閱讀與克漏字題組。',
+          tags: ['會考核心字彙', '時態與三大子句 SVG', '原創素養長篇閱讀', '克漏字解析'],
+          modeFocus: {
+            basic: '建立基本句型、時態變化、頻率副詞與核心字彙用法。',
+            standard: '精熟關係子句、被動語態、比較級與會考圖表廣告閱讀推論。',
+            advanced: '挑戰長難句拆解與跨段落主旨推論，銜接高中英文五大句型與長篇閱讀。',
+            random: '跨冊隨機抽測文法句構與原創閱讀理解題組。'
+          },
+          bridgePreview: '規劃對接高中英文十二時態、關係子句與 C1 學術長篇雙文本。',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>'
+        },
+        {
+          id: 'bio-earth',
+          name: '國中生物地科',
+          en: 'Junior Biology & Earth Science',
+          ready: false,
+          progressKey: 'tw_jh_progress_bio_earth',
+          qhistKey: 'tw_jh_bio_earth_qhist',
+          accentVar: 'var(--jh-bio-earth)',
+          accentSoftVar: 'var(--jh-bio-earth-soft)',
+          summary: '規劃整合七年級生物（細胞、消化循環、神經內分泌、遺傳演化、生態系）與九年級地球科學（地質板塊、天氣系統、天文日月食與潮汐）。',
+          tags: ['細胞與人體恆定', '遺傳演化與生態', '板塊與天氣系統', '天文日月食潮汐'],
+          modeFocus: {
+            basic: '建立動植物細胞構造、孟德爾遺傳與地球分層板塊基礎圖解。',
+            standard: '整合神經內分泌回饋、天氣圖判讀與日月食相位變化素養題。',
+            advanced: '深化減數分裂比較與地質事件先後順序判讀，銜接高中生物與地科。',
+            random: '跨生物與地科圖表題隨機混抽檢核。'
+          },
+          bridgePreview: '規劃對接高中生物遺傳生理與高中地科板塊、大氣及天文單元。',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>'
+        },
+        {
+          id: 'social',
+          name: '國中社會',
+          en: 'Junior History, Geography & Civics',
+          ready: false,
+          progressKey: 'tw_jh_progress_social',
+          qhistKey: 'tw_jh_social_qhist',
+          accentVar: 'var(--jh-social)',
+          accentSoftVar: 'var(--jh-social-soft)',
+          summary: '規劃整合國中歷史（台灣、中國與世界史脈絡）、地理（地形氣候、區域地理與地圖判讀）與公民（民主政治、民刑法責與基礎經濟）。',
+          tags: ['台灣／東亞／世界史', '地圖與區域地理', '憲政法責與經濟', '跨科整合素養題'],
+          modeFocus: {
+            basic: '掌握重要歷史時期分期、經緯度與氣候類型及基本法律權利義務。',
+            standard: '強化會考跨史地公整合情境題、史料判讀與經濟供需圖表分析。',
+            advanced: '深化跨區域比較視野與法治原則推論，銜接高中歷史、地理與公民。',
+            random: '跨歷史、地理與公民三科隨機綜合抽測。'
+          },
+          bridgePreview: '規劃對接高中歷史、地理與公民與社會三科獨立深化模組。',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M6 7l-3 7h6l-3-7z"/><path d="M18 7l-3 7h6l-3-7z"/><path d="M8 21h8"/></svg>'
+        }
+      ];
+
+      var state = {
+        level: 'standard',
+        progressMap: {},
+        qhistSummaryMap: {}
+      };
+
+      var diffButtons = Array.prototype.slice.call(document.querySelectorAll('[data-level-btn]'));
+      var stageLinks = Array.prototype.slice.call(document.querySelectorAll('a.stage-link'));
+      var subjectsGrid = document.getElementById('subjectsGrid');
+      var quickAdvancedBtn = document.getElementById('quickAdvancedBtn');
+      var exportBackupBtn = document.getElementById('exportBackupBtn');
+      var importBackupBtn = document.getElementById('importBackupBtn');
+      var importBackupFile = document.getElementById('importBackupFile');
+      var refreshProgressBtn = document.getElementById('refreshProgressBtn');
+      var openClearModalBtn = document.getElementById('openClearModalBtn');
+
+      var heroLevelBadge = document.getElementById('heroLevelBadge');
+      var modeGuideTitle = document.getElementById('modeGuideTitle');
+      var modeGuideTag = document.getElementById('modeGuideTag');
+      var modeGuideDesc = document.getElementById('modeGuideDesc');
+      var modeGuideList = document.getElementById('modeGuideList');
+
+      var metricChallenged = document.getElementById('metricChallenged');
+      var metricChallengedBar = document.getElementById('metricChallengedBar');
+      var metricChallengedNote = document.getElementById('metricChallengedNote');
+      var metricCorrectTotal = document.getElementById('metricCorrectTotal');
+      var metricCorrectNote = document.getElementById('metricCorrectNote');
+      var metricAccuracy = document.getElementById('metricAccuracy');
+      var metricAccuracyBar = document.getElementById('metricAccuracyBar');
+      var metricAccuracyNote = document.getElementById('metricAccuracyNote');
+      var metricLevelBadge = document.getElementById('metricLevelBadge');
+      var metricLevelNote = document.getElementById('metricLevelNote');
+
+      var clearModal = document.getElementById('clearModal');
+      var modalRecordCount = document.getElementById('modalRecordCount');
+      var clearQhistCheck = document.getElementById('clearQhistCheck');
+      var resetDifficultyCheck = document.getElementById('resetDifficultyCheck');
+      var cancelClearBtn = document.getElementById('cancelClearBtn');
+      var confirmClearBtn = document.getElementById('confirmClearBtn');
+      var liveRegion = document.getElementById('liveRegion');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function isValidLevel(lvl) {
+        return Boolean(lvl && VALID_LEVELS[lvl]);
+      }
+
+      function getQueryLevel() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get('level');
+          if (q && isValidLevel(q)) return q;
+        } catch (_) {}
+        return null;
+      }
+
+      function resolveInitialLevel() {
+        var q = getQueryLevel();
+        if (q) return q;
+        try {
+          var saved = window.localStorage.getItem(DIFFICULTY_STORAGE_KEY);
+          if (saved && isValidLevel(saved)) return saved;
+        } catch (_) {}
+        return 'standard';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function announce(msg) {
+        if (!liveRegion) return;
+        liveRegion.textContent = '';
+        window.setTimeout(function () {
+          liveRegion.textContent = msg;
+        }, 30);
+      }
+
+      function formatUpdatedAt(raw) {
+        if (!raw) return '';
+        var ts = raw;
+        if (typeof raw === 'number' && raw < 1e12) ts = raw * 1000;
+        var d = new Date(ts);
+        if (isNaN(d.getTime())) return '';
+        return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function parseProgressRecord(rawStr) {
+        if (!rawStr) return null;
+        try {
+          var obj = JSON.parse(rawStr);
+          if (!obj || typeof obj !== 'object') return null;
+          var score = Number(obj.score);
+          var total = Number(obj.total);
+          if (!isFinite(score) || !isFinite(total) || total <= 0 || score < 0) return null;
+          return {
+            score: Math.min(score, total),
+            total: total,
+            level: isValidLevel(obj.level) ? obj.level : 'standard',
+            updatedAt: obj.updatedAt || null
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function parseQhistSummary(rawStr) {
+        if (!rawStr) return null;
+        try {
+          var obj = JSON.parse(rawStr);
+          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+          var keys = Object.keys(obj);
+          if (keys.length === 0) return null;
+          var tracked = 0;
+          var correctItems = 0;
+          var wrongItems = 0;
+          var latestTs = 0;
+
+          keys.forEach(function (qid) {
+            var entry = obj[qid];
+            if (!entry) return;
+            tracked++;
+            if (typeof entry === 'string') {
+              if (entry === 'correct') correctItems++;
+              else if (entry === 'wrong') wrongItems++;
+              return;
+            }
+            if (typeof entry === 'object') {
+              var wCount = Number(entry.wrongCount != null ? entry.wrongCount : (entry.wrong != null ? entry.wrong : 0)) || 0;
+              var cCount = Number(entry.correctCount != null ? entry.correctCount : (entry.correct != null ? entry.correct : 0)) || 0;
+              var isLastWrong = entry.status === 'wrong' || entry.lastCorrect === false;
+              var isLastCorrect = entry.status === 'correct' || entry.lastCorrect === true || (!isLastWrong && cCount > 0 && wCount === 0);
+              if (isLastCorrect) correctItems++;
+              if (wCount > 0 || isLastWrong) wrongItems++;
+              var tsRaw = entry.updatedAt || entry.lastAt || entry.timestamp || 0;
+              var tsNum = typeof tsRaw === 'number' ? (tsRaw < 1e12 ? tsRaw * 1000 : tsRaw) : Date.parse(tsRaw);
+              if (isFinite(tsNum) && tsNum > latestTs) latestTs = tsNum;
+            }
+          });
+
+          if (tracked === 0) return null;
+          return {
+            tracked: tracked,
+            correctItems: correctItems,
+            wrongItems: wrongItems,
+            updatedAt: latestTs || null
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function loadAllProgress() {
+        var map = {};
+        var qhistMap = {};
+        JUNIOR_SUBJECTS.forEach(function (subj) {
+          var rec = null;
+          try {
+            rec = parseProgressRecord(window.localStorage.getItem(subj.progressKey));
+          } catch (_) {
+            rec = null;
+          }
+          var qSum = null;
+          if (subj.qhistKey) {
+            try {
+              qSum = parseQhistSummary(window.localStorage.getItem(subj.qhistKey));
+            } catch (_) {
+              qSum = null;
+            }
+          }
+          if (qSum) qhistMap[subj.id] = qSum;
+          if (rec) {
+            map[subj.id] = rec;
+          } else if (qSum && qSum.tracked > 0) {
+            map[subj.id] = {
+              score: Math.min(qSum.correctItems, qSum.tracked),
+              total: qSum.tracked,
+              level: state.level || 'standard',
+              updatedAt: qSum.updatedAt,
+              fromQhist: true
+            };
+          }
+        });
+        state.progressMap = map;
+        state.qhistSummaryMap = qhistMap;
+      }
+
+      function buildSubjectCards() {
+        var html = JUNIOR_SUBJECTS.map(function (subj) {
+          var tagsHtml = subj.tags
+            .map(function (t) {
+              return '<span class="module-tag">' + escapeHtml(t) + '</span>';
+            })
+            .join('');
+
+          var titleHtml = subj.ready
+            ? '<a class="subject-link" data-base-href="' + subj.href + '" href="' + subj.href + '?level=' + state.level + '">' + escapeHtml(subj.name) + '</a>'
+            : escapeHtml(subj.name);
+
+          var statusHtml = subj.ready
+            ? '<span class="status-chip is-live">正式上線</span>'
+            : '<span class="status-chip is-soon">建置中／即將上線</span>';
+
+          var footerHtml = subj.ready
+            ? '<a class="subject-cta subject-link" data-base-href="' + subj.href + '" href="' + subj.href + '?level=' + state.level + '">' +
+                '<span>進入' + escapeHtml(subj.name) + '互動學習</span>' +
+                '<span class="subject-cta-arrow" aria-hidden="true">→</span>' +
+              '</a>'
+            : '<button type="button" class="subject-cta is-disabled" disabled aria-disabled="true">' +
+                '<span>建置中 · 即將上線</span>' +
+                '<span aria-hidden="true">⏳</span>' +
+              '</button>';
+
+          return (
+            '<article class="subject-card' + (subj.ready ? '' : ' is-upcoming') + '" data-subject-id="' + subj.id + '" style="--card-accent: ' + subj.accentVar + '; --card-accent-soft: ' + subj.accentSoftVar + ';">' +
+              '<div class="subject-accent-bar" aria-hidden="true"></div>' +
+              '<div class="subject-card-body">' +
+                '<div class="subject-head">' +
+                  '<div class="subject-identity">' +
+                    '<span class="subject-icon" aria-hidden="true">' + subj.icon + '</span>' +
+                    '<div class="subject-title-wrap">' +
+                      '<h3 class="subject-name">' + titleHtml + '</h3>' +
+                      '<div class="subject-en">' + escapeHtml(subj.en) + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  statusHtml +
+                '</div>' +
+                '<p class="subject-summary">' + escapeHtml(subj.summary) + '</p>' +
+                '<div class="module-tags">' + tagsHtml + '</div>' +
+                '<div class="subject-mode-focus" data-mode-focus-box="' + subj.id + '">' +
+                  '<div class="subject-mode-label" data-mode-focus-label="' + subj.id + '"></div>' +
+                  '<div data-mode-focus-text="' + subj.id + '"></div>' +
+                '</div>' +
+                '<div class="ds-ext-box only-advanced" data-ext-box="' + subj.id + '">' +
+                  '<div class="ds-ext-box-head">' +
+                    '<span class="ds-ext-tag">[高中銜接]</span>' +
+                    '<span class="ds-ext-box-title">6 年一貫預覽</span>' +
+                  '</div>' +
+                  '<div>' + escapeHtml(subj.bridgePreview) + '</div>' +
+                '</div>' +
+                '<div class="subject-progress-box" data-progress-box="' + subj.id + '"></div>' +
+              '</div>' +
+              '<div class="subject-footer">' + footerHtml + '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        subjectsGrid.innerHTML = html;
+      }
+
+      function syncDifficultyUI(level, options) {
+        var opts = options || {};
+        var safeLevel = isValidLevel(level) ? level : 'standard';
+        state.level = safeLevel;
+
+        document.documentElement.dataset.level = safeLevel;
+
+        if (opts.persist !== false) {
+          try {
+            window.localStorage.setItem(DIFFICULTY_STORAGE_KEY, safeLevel);
+          } catch (_) {}
+        }
+
+        if (opts.updateUrl) {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            params.set('level', safeLevel);
+            window.history.replaceState(null, '', '?' + params.toString());
+          } catch (_) {}
+        }
+
+        diffButtons.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-level-btn') === safeLevel;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+
+        var meta = LEVEL_META[safeLevel];
+        heroLevelBadge.className = 'ds-badge ' + meta.badgeClass;
+        heroLevelBadge.textContent = '目前模式：' + meta.label;
+
+        modeGuideTitle.textContent = meta.guideTitle;
+        modeGuideTag.className = 'ds-badge ' + meta.badgeClass;
+        modeGuideTag.textContent = meta.guideTag;
+        modeGuideDesc.textContent = meta.guideDesc;
+        modeGuideList.innerHTML = meta.guideBullets
+          .map(function (item) {
+            return '<li>' + escapeHtml(item) + '</li>';
+          })
+          .join('');
+
+        metricLevelBadge.className = 'ds-badge ' + meta.badgeClass;
+        metricLevelBadge.textContent = meta.label;
+        metricLevelNote.textContent = '與高中部共用 tw_hs_difficulty，連結已同步 ?level=' + safeLevel;
+
+        for (var s = 0; s < stageLinks.length; s++) {
+          var stageHref = stageLinks[s].getAttribute('data-base-href');
+          if (stageHref) {
+            stageLinks[s].setAttribute('href', stageHref + '?level=' + encodeURIComponent(safeLevel));
+          }
+        }
+
+        var links = subjectsGrid.querySelectorAll('a.subject-link');
+        for (var i = 0; i < links.length; i++) {
+          var baseHref = links[i].getAttribute('data-base-href');
+          if (baseHref) {
+            links[i].setAttribute('href', baseHref + '?level=' + encodeURIComponent(safeLevel));
+          }
+        }
+
+        JUNIOR_SUBJECTS.forEach(function (subj) {
+          var labelEl = subjectsGrid.querySelector('[data-mode-focus-label="' + subj.id + '"]');
+          var textEl = subjectsGrid.querySelector('[data-mode-focus-text="' + subj.id + '"]');
+          if (labelEl) labelEl.textContent = meta.shortLabel + '重點';
+          if (textEl) textEl.textContent = subj.modeFocus[safeLevel] || subj.modeFocus.standard;
+        });
+
+        if (opts.notify) {
+          var msg = '已切換為「' + meta.label + '」模式，已上線科目與高中部連結已同步 ?level=' + safeLevel;
+          announce(msg);
+          showToast(msg);
+        }
+      }
+
+      function renderProgressUI() {
+        var readySubjects = JUNIOR_SUBJECTS.filter(function (s) { return s.ready; });
+        var challengedCount = 0;
+        var sumScore = 0;
+        var sumTotal = 0;
+
+        JUNIOR_SUBJECTS.forEach(function (subj) {
+          var rec = state.progressMap[subj.id];
+          var qSum = state.qhistSummaryMap[subj.id];
+          var box = subjectsGrid.querySelector('[data-progress-box="' + subj.id + '"]');
+
+          if (!subj.ready) {
+            if (box) {
+              box.innerHTML =
+                '<div class="subject-progress-row">' +
+                  '<span class="subject-score-empty">模組建置規劃中 · 採單科深耕驗證後陸續開放</span>' +
+                '</div>';
+            }
+            return;
+          }
+
+          if (rec) {
+            challengedCount++;
+            sumScore += rec.score;
+            sumTotal += rec.total;
+
+            if (box) {
+              var pct = Math.round((rec.score / rec.total) * 100);
+              var recMeta = LEVEL_META[rec.level] || LEVEL_META.standard;
+              var timeText = formatUpdatedAt(rec.updatedAt);
+              var scoreLabel = rec.fromQhist ? '履歷累計' : '最新得分';
+              var qhistMetaHtml = '';
+              if (qSum && qSum.tracked > 0) {
+                qhistMetaHtml =
+                  '<div class="subject-qhist-meta">' +
+                    '<span>刷題履歷：累計 ' + qSum.tracked + ' 題</span>' +
+                    (qSum.wrongItems > 0
+                      ? '<span class="subject-qhist-wrong">曾錯 ' + qSum.wrongItems + ' 題</span>'
+                      : '<span>零待補錯題</span>') +
+                  '</div>';
+              }
+
+              box.innerHTML =
+                '<div class="subject-progress-row">' +
+                  '<span class="subject-score-text">' + scoreLabel + '：' + rec.score + ' / ' + rec.total + '（' + pct + '%）</span>' +
+                  '<span class="ds-badge ' + recMeta.badgeClass + '">' + escapeHtml(recMeta.shortLabel) + '</span>' +
+                '</div>' +
+                '<div class="ds-progress-track" aria-hidden="true">' +
+                  '<div class="ds-progress-fill" style="width: ' + pct + '%; background: ' + subj.accentVar + ';"></div>' +
+                '</div>' +
+                qhistMetaHtml +
+                (timeText ? '<div class="subject-updated">最近更新：' + escapeHtml(timeText) + '</div>' : '');
+            }
+          } else if (box) {
+            box.innerHTML =
+              '<div class="subject-progress-row">' +
+                '<span class="subject-score-empty">尚未挑戰 · 點擊下方開始會考互動練習</span>' +
+              '</div>';
+          }
+        });
+
+        var readyTotal = Math.max(1, readySubjects.length);
+        var challengedPct = Math.round((challengedCount / readyTotal) * 100);
+        metricChallenged.textContent = challengedCount + ' / ' + readyTotal + ' 科';
+        metricChallengedBar.style.width = challengedPct + '%';
+        metricChallengedNote.textContent =
+          challengedCount === 0
+            ? '目前國中國文已上線，其餘 5 科建置中'
+            : '已開始演練目前已上線之國中部科目！';
+
+        metricCorrectTotal.textContent = sumScore + ' / ' + sumTotal + ' 題';
+        metricCorrectNote.textContent =
+          sumTotal > 0 ? '國中部已挑戰科目作答成績加總' : '完成任一國中單元測驗即自動累計';
+
+        if (sumTotal > 0) {
+          var overallPct = Math.round((sumScore / sumTotal) * 100);
+          metricAccuracy.textContent = overallPct + '%';
+          metricAccuracyBar.style.width = overallPct + '%';
+          metricAccuracyNote.textContent =
+            overallPct >= 85
+              ? '已達精熟 A 級水準！可切至拔尖銜接挑戰 A++'
+              : overallPct >= 60
+              ? '基礎穩健，建議複習易混淆對照表強化精熟度'
+              : '建議切至基礎打底模式先穩固核心觀念';
+        } else {
+          metricAccuracy.textContent = '—';
+          metricAccuracyBar.style.width = '0%';
+          metricAccuracyNote.textContent = '依已挑戰國中科目總答對率計算';
+        }
+
+        modalRecordCount.textContent = String(challengedCount);
+      }
+
+      /* 全站 localStorage（同步涵蓋 tw_hs_* 與 tw_jh_*）一鍵匯出／匯入 JSON 備份 */
+      function exportAllSiteBackup() {
+        var keys = {};
+        var count = 0;
+        try {
+          for (var i = 0; i < window.localStorage.length; i++) {
+            var k = window.localStorage.key(i);
+            if (k && (k.indexOf('tw_hs_') === 0 || k.indexOf('tw_jh_') === 0)) {
+              keys[k] = window.localStorage.getItem(k);
+              count++;
+            }
+          }
+        } catch (err) {
+          showToast('無法讀取本機儲存空間：' + (err && err.message ? err.message : '存取受限'));
+          return;
+        }
+        var payload = {
+          app: 'tw-hs-interactive-learning',
+          schemaVersion: 2,
+          exportedAt: new Date().toISOString(),
+          keyCount: count,
+          keys: keys
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        var stamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = 'tw-learning-backup-' + stamp + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        var msg = '已匯出全站學習備份（共 ' + count + ' 項高中／國中紀錄）';
+        announce(msg);
+        showToast(msg);
+      }
+
+      function importAllSiteBackup(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || ''));
+            var map = parsed && typeof parsed === 'object' && parsed.keys && typeof parsed.keys === 'object'
+              ? parsed.keys
+              : parsed;
+            if (!map || typeof map !== 'object' || Array.isArray(map)) {
+              throw new Error('備份格式不符');
+            }
+            var imported = 0;
+            Object.keys(map).forEach(function (k) {
+              if ((k.indexOf('tw_hs_') === 0 || k.indexOf('tw_jh_') === 0) && typeof map[k] === 'string') {
+                window.localStorage.setItem(k, map[k]);
+                imported++;
+              }
+            });
+            if (imported === 0) {
+              showToast('未在檔案中找到有效的 tw_hs_* 或 tw_jh_* 學習紀錄');
+              return;
+            }
+            var latestLevel = resolveInitialLevel();
+            syncDifficultyUI(latestLevel, { persist: false, updateUrl: true, notify: false });
+            loadAllProgress();
+            renderProgressUI();
+            var msg = '已成功匯入 ' + imported + ' 項全站學習紀錄並刷新儀表板';
+            announce(msg);
+            showToast(msg);
+          } catch (_) {
+            showToast('匯入失敗：請確認選擇的是正確的 JSON 備份檔');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      var lastFocusedBeforeModal = null;
+
+      function openClearModal() {
+        loadAllProgress();
+        renderProgressUI();
+        lastFocusedBeforeModal = document.activeElement;
+        if (clearQhistCheck) clearQhistCheck.checked = true;
+        resetDifficultyCheck.checked = false;
+        clearModal.classList.add('is-open');
+        cancelClearBtn.focus();
+      }
+
+      function closeClearModal() {
+        clearModal.classList.remove('is-open');
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+          lastFocusedBeforeModal.focus();
+        }
+      }
+
+      function executeClearProgress() {
+        var alsoClearQhist = !clearQhistCheck || clearQhistCheck.checked;
+        JUNIOR_SUBJECTS.forEach(function (subj) {
+          try {
+            window.localStorage.removeItem(subj.progressKey);
+          } catch (_) {}
+          if (alsoClearQhist && subj.qhistKey) {
+            try {
+              window.localStorage.removeItem(subj.qhistKey);
+            } catch (_) {}
+          }
+        });
+
+        var alsoResetDiff = resetDifficultyCheck.checked;
+        if (alsoResetDiff) {
+          try {
+            window.localStorage.removeItem(DIFFICULTY_STORAGE_KEY);
+          } catch (_) {}
+          syncDifficultyUI('standard', { persist: false, updateUrl: true, notify: false });
+        }
+
+        loadAllProgress();
+        renderProgressUI();
+        closeClearModal();
+
+        var msg = alsoResetDiff
+          ? '已清除國中部學習進度' + (alsoClearQhist ? '與刷題履歷' : '') + '，並重設難度為「會考精熟（B+→A）」'
+          : '已清除國中部學習進度' + (alsoClearQhist ? '與刷題履歷' : '') + '（高中部紀錄未受影響）';
+        announce(msg);
+        showToast(msg);
+      }
+
+      diffButtons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          var targetLevel = btn.getAttribute('data-level-btn');
+          syncDifficultyUI(targetLevel, { persist: true, updateUrl: true, notify: true });
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var nextIdx = e.key === 'ArrowRight'
+              ? (idx + 1) % diffButtons.length
+              : (idx - 1 + diffButtons.length) % diffButtons.length;
+            diffButtons[nextIdx].focus();
+            var nextLevel = diffButtons[nextIdx].getAttribute('data-level-btn');
+            syncDifficultyUI(nextLevel, { persist: true, updateUrl: true, notify: true });
+          }
+        });
+      });
+
+      if (quickAdvancedBtn) {
+        quickAdvancedBtn.addEventListener('click', function () {
+          syncDifficultyUI('advanced', { persist: true, updateUrl: true, notify: true });
+        });
+      }
+
+      if (exportBackupBtn) {
+        exportBackupBtn.addEventListener('click', exportAllSiteBackup);
+      }
+
+      if (importBackupBtn && importBackupFile) {
+        importBackupBtn.addEventListener('click', function () {
+          importBackupFile.value = '';
+          importBackupFile.click();
+        });
+        importBackupFile.addEventListener('change', function () {
+          if (importBackupFile.files && importBackupFile.files[0]) {
+            importAllSiteBackup(importBackupFile.files[0]);
+          }
+        });
+      }
+
+      refreshProgressBtn.addEventListener('click', function () {
+        loadAllProgress();
+        renderProgressUI();
+        showToast('已從本機儲存空間重新同步國中部學習進度');
+      });
+
+      openClearModalBtn.addEventListener('click', openClearModal);
+      cancelClearBtn.addEventListener('click', closeClearModal);
+      confirmClearBtn.addEventListener('click', executeClearProgress);
+
+      clearModal.addEventListener('click', function (e) {
+        if (e.target === clearModal) closeClearModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && clearModal.classList.contains('is-open')) closeClearModal();
+      });
+
+      function syncFromExternalChange() {
+        var latestLevel = resolveInitialLevel();
+        if (latestLevel !== state.level) {
+          syncDifficultyUI(latestLevel, { persist: false, updateUrl: false, notify: false });
+        }
+        loadAllProgress();
+        renderProgressUI();
+      }
+
+      window.addEventListener('storage', syncFromExternalChange);
+      window.addEventListener('pageshow', syncFromExternalChange);
+      window.addEventListener('focus', function () {
+        loadAllProgress();
+        renderProgressUI();
+      });
+
+      var initialQueryLevel = getQueryLevel();
+      state.level = resolveInitialLevel();
+      buildSubjectCards();
+      syncDifficultyUI(state.level, { persist: Boolean(initialQueryLevel), updateUrl: false, notify: false });
+      loadAllProgress();
+      renderProgressUI();
+    })();
+  </script>
+</body>
+</html>

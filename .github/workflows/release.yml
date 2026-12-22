@@ -28,7 +28,7 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           STAGE="tw-highschool-lab-${TAG}-offline"
           mkdir -p "${STAGE}"
-          cp -r index.html shared mistakes chinese english math physics chem bio earth history geo civics assets README.md README.zh-CN.md LICENSE LICENSE-CONTENT.md "${STAGE}/"
+          cp -r index.html shared mistakes junior chinese english math physics chem bio earth history geo civics assets README.md README.zh-CN.md LICENSE LICENSE-CONTENT.md "${STAGE}/"
           zip -r "${STAGE}.zip" "${STAGE}"
 
       - name: Create GitHub Release with offline ZIP
@@ -42,9 +42,9 @@ jobs:
             const tag = process.env.GITHUB_REF_NAME;
             const zip = `tw-highschool-lab-${tag}-offline.zip`;
             const notes = [
-              `## 台灣高中全科互動學習網（108 課綱全 10 科 v2）｜${tag} 正式開源發布`,
+              `## 台灣國高中全科互動學習網（7–12 年級・108 課綱完全中學）｜${tag} 離線開源發布`,
               ``,
-              `> **繁體中文 ／ 简体中文**：免費、純前端、100% 離線可用、無廣告的高中全 10 科互動視覺化學習與刷題平台，對齊聯合國 **UN SDG 4（優質教育）** 與 **UN SDG 10（減少不平等）**。`,
+              `> **繁體中文 ／ 简体中文**：免費、純前端、100% 離線可用、無廣告的國高中全科互動視覺化學習與刷題平台（高中部 10 科＋國中部會考與 A++ 高中先修），對齊聯合國 **UN SDG 4（優質教育）** 與 **UN SDG 10（減少不平等）**。`,
               ``,
               `### 立即使用`,
               `- **線上直接開啟（GitHub Pages）**：https://shaojuchiu.github.io/tw-highschool-lab/`,
@@ -64,6 +64,6 @@ jobs:
             fs.writeFileSync("release_notes.md", notes, "utf8");
           '
           gh release create "${TAG}" "${ZIP_FILE}" \
-            --title "台灣高中全科互動學習網 ${TAG}（全 10 科離線打包版）" \
+            --title "台灣國高中全科互動學習網 ${TAG}（7–12 年級離線打包版）" \
             --notes-file release_notes.md \
             --latest

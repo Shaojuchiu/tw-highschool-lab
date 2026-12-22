@@ -1,14 +1,14 @@
 ---
 name: tw-hs-interactive-v2
 description: >-
-  台灣高中 108 課綱全 10 科純前端互動學習網（開源非商業專案）之標準開發、擴充與驗收技能。
-  適用於新增／升級 v2 學科模組、撰寫講義與 SVG 教學圖、擴充 5 倍混合題庫產生器、
-  維護全站狀態互通與開源 GitHub Pages 發布前稽核。
+  台灣國高中全科互動學習網（7–12 年級完全中學・108 課綱・開源非商業專案）之標準開發、擴充與驗收技能。
+  適用於新增／升級高中部與國中部 v2 學科模組、撰寫講義與 SVG 教學圖、擴充 5 倍混合題庫產生器、
+  實作國中 A++ 高中先修銜接、維護雙學部狀態互通與 GitHub Pages 發布前稽核。
 ---
 
-# 台灣高中全科互動學習網（v2 開源標準開發技能）
+# 台灣國高中全科互動學習網（7–12 年級雙學部 v2 開源標準開發技能）
 
-本專案目標為於 **GitHub + GitHub Pages 公開開源**，造福台灣高中生與教師免費使用。所有新增內容與重構皆須同時滿足「教學品質」、「離線零依賴」、「自動化零錯誤驗收」與「非商業版權清潔」四大底線。
+本專案為實踐 **UN SDG 4（優質教育）** 與 **UN SDG 10（減少不平等）** 之免費開放教育資源（OER），於 **GitHub + GitHub Pages 公開開源**，採「**高中部（10–12 年級・學測／分科）**＋**國中部（7–9 年級・會考與 A++ 高中先修）**」同倉雙學部架構。所有新增內容皆須同時滿足「教學品質」、「離線零依賴」、「自動化零錯誤驗收」與「非商業版權清潔」四大底線。
 
 ## 1. 授權與版權紅線（必守）
 - **雙軌非商業授權**：
@@ -20,21 +20,22 @@ description: >-
   - **紅燈（嚴禁，防侵權與 GitHub DMCA）**：(1) 大考試題中引用之第三方受保護現代文選、英文外電／期刊長文、新聞報導、攝影照片與教科書／論文原圖（長文閱讀一律原創撰寫，或外連大考中心官方歷屆試題 PDF）；(2) 任何坊間參考書、出版社或補習班之詳解與插圖（第 9 條不含詳解）。
   - 嚴禁在 repo 檔案中寫入本機絕對路徑（`C:\...`、`G:\...`）、個人資料、API Key 或暫存檔。
 
-## 2. 標準 v2 學科目錄與資料契約
-每個升級至 v2 的學科（`<subj>` 如 `chem`、`math`、`geo`、`physics`、`earth`、`bio`、`english`、`chinese`、`history`、`civics`）採嚴格檔案隔離結構：
+## 2. 雙學部標準 v2 學科目錄與資料契約
+全站以獨立分頁管理雙學部：**高中部**（根目錄 `index.html` 與 `<subj>/` 10 科）與 **國中部**（`junior/index.html` 與 `junior/<subj>/`），共用 `shared/design-system.css` 且嚴格隔離資料檔與儲存鍵：
 
 ```text
-<subj>/
-├── index.html          # 純前端離線介面 + 4 大互動實驗室 / 工具 + 刷題引擎
-├── <subj>.css          # 學科專屬樣式（基於 ../shared/design-system.css）
-└── data/
-    ├── grade1.js       # window.<SUBJ>_DATA_G1（高一 2 學期 × 3 單元 = 6 單元）
-    ├── grade2.js       # window.<SUBJ>_DATA_G2（高二 2 學期 × 3 單元 = 6 單元）
-    ├── grade3.js       # window.<SUBJ>_DATA_G3（高三 2 學期 × 3 單元 = 6 單元）
-    ├── qbank_g1.js     # window.<SUBJ>_EXTRA_G1（高一擴充素養靜態題 + 18 參數產生器）
-    ├── qbank_g2.js     # window.<SUBJ>_EXTRA_G2（高二擴充素養靜態題 + 18 參數產生器）
-    └── qbank_g3.js     # window.<SUBJ>_EXTRA_G3（高三擴充素養靜態題 + 18 參數產生器）
+高中部：<subj>/                   國中部：junior/<subj>/
+├── index.html                   ├── index.html          # 會考四難度＋A++ 高中先修銜接＋4 大互動實驗室
+├── <subj>.css                   ├── <subj>.css          # 擴展自 ../../shared/design-system.css
+└── data/                        └── data/
+    ├── grade1.js ~ grade3.js        ├── grade7.js ~ grade9.js   # window.JH_<SUBJ>_DATA_G7~G9（6 冊 18 單元）
+    └── qbank_g1.js ~ qbank_g3.js    └── qbank_g7.js ~ qbank_g9.js # window.JH_<SUBJ>_EXTRA_G7~G9
 ```
+
+### 國中部專屬設計規範（會考導向 × A++ 高中先修銜接）
+- **會考友善四難度**：沿用 `basic | standard | advanced | random` 鍵值，介面呈現為 `基礎打底（C→B）`、`會考精熟（B+→A，預設）`、`拔尖銜接（A++・高中先修）`、`隨機抽測`。
+- **A++ 模式深度引入高中先修與銜接**：國中部每個單元須具 `seniorBridge: { title, desc, href }`，於 `advanced`（A++）模式強調高中先修觀念與 `[超綱延伸]`，並自動以 `../../<subj>/index.html?level=basic` 引導國中生平順切入高中部對應科目的基礎觀念頁。
+- **儲存鍵隔離與全站備份互通**：難度偏好共用 `tw_hs_difficulty`；國中部成績與刷題履歷統一使用 `tw_jh_progress_<subj>` 與 `tw_jh_<subj>_qhist`，由 `index.html` 與 `junior/index.html` 的 JSON 備份功能同步涵蓋 `tw_hs_*` 與 `tw_jh_*`。
 
 ### 全域資料 Schema
 - `window.<SUBJ>_DATA_G{1..3}`：

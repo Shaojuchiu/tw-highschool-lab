@@ -30,6 +30,10 @@ const SUBJECTS = [
   { id: 'civics', globalPrefix: 'CIVICS', name: '公民與社會' },
 ];
 
+const JUNIOR_SUBJECTS = [
+  { id: 'chinese', dir: 'junior/chinese', globalPrefix: 'JH_CHINESE', name: '國中國文', grades: [7, 8, 9] },
+];
+
 const errors = [];
 const warnings = [];
 
@@ -285,7 +289,7 @@ function verifyStaticAndData() {
           const fn = gen.generate || gen.build || gen.fn;
           for (let v = 0; v < 20; v++) {
             try {
-              const built = fn(v);
+              const built = fn.call(gen, v);
               if (!built || typeof built !== 'object') {
                 fail(`[GEN] ${qbankPath} generator#${gen.id || gi}(v=${v}) 未回傳物件`);
                 break;
@@ -307,7 +311,91 @@ function verifyStaticAndData() {
     console.log(`  [OK] ${subj.id.padEnd(8)} (${subj.name}): units=${subjUnits}, staticQ=${subjStaticQ}, generators=${subjGenCount}, svgs=${subjSvgs}`);
   }
 
-  console.log(`  合計：units=${totalUnits}, staticQ=${totalStaticQ}, generatorVariantsChecked=${totalGenVariants}, svgs=${totalSvgs}`);
+  console.log(`  合計（高中 10 科）：units=${totalUnits}, staticQ=${totalStaticQ}, generatorVariantsChecked=${totalGenVariants}, svgs=${totalSvgs}`);
+
+  console.log('\n=== 1B. 驗證國中部資料檔、題庫與參數產生器 ===');
+  let jhTotalUnits = 0;
+  let jhTotalStaticQ = 0;
+  let jhTotalGenVariants = 0;
+  let jhTotalSvgs = 0;
+
+  for (const subj of JUNIOR_SUBJECTS) {
+    const seenDefsIds = new Map();
+    let subjUnits = 0;
+    let subjStaticQ = 0;
+    let subjGenCount = 0;
+    let subjSvgs = 0;
+
+    for (const g of subj.grades) {
+      const gradePath = `${subj.dir}/data/grade${g}.js`;
+      const gradeData = loadGlobalScript(gradePath, `${subj.globalPrefix}_DATA_G${g}`);
+      if (gradeData) {
+        const units = extractUnits(gradeData);
+        subjUnits += units.length;
+        const qs = collectQuestions(gradeData);
+        subjStaticQ += qs.length;
+        qs.forEach((q, i) => validateQuestion(q, `${gradePath}#${q.id || i}`));
+
+        const svgs = collectSvgStrings(gradeData);
+        subjSvgs += svgs.length;
+        svgs.forEach((svg, idx) => {
+          if (!/viewBox\s*=\s*["'][^"']+["']/i.test(svg)) {
+            fail(`[SVG] ${gradePath} 第 ${idx + 1} 張 SVG 缺少 viewBox`);
+          }
+          const defsMatch = svg.match(/<defs[\s\S]*?<\/defs>/gi) || [];
+          for (const block of defsMatch) {
+            const idMatches = block.matchAll(/\bid\s*=\s*["']([^"']+)["']/g);
+            for (const m of idMatches) {
+              const id = m[1];
+              if (id === 'arrow' || id === 'arrowhead') {
+                fail(`[SVG] ${gradePath} 禁用泛用 defs id="${id}"`);
+              }
+              if (seenDefsIds.has(id)) {
+                fail(`[SVG] ${subj.dir} 重複 defs id="${id}"（${seenDefsIds.get(id)} 與 ${gradePath}）`);
+              } else {
+                seenDefsIds.set(id, gradePath);
+              }
+            }
+          }
+        });
+      }
+
+      const qbankPath = `${subj.dir}/data/qbank_g${g}.js`;
+      const qbankData = loadGlobalScript(qbankPath, `${subj.globalPrefix}_EXTRA_G${g}`);
+      if (qbankData) {
+        const qs = collectQuestions(qbankData);
+        subjStaticQ += qs.length;
+        qs.forEach((q, i) => validateQuestion(q, `${qbankPath}#${q.id || i}`));
+
+        const gens = collectGenerators(qbankData);
+        subjGenCount += gens.length;
+        gens.forEach((gen, gi) => {
+          const fn = gen.generate || gen.build || gen.fn;
+          for (let v = 0; v < 20; v++) {
+            try {
+              const built = fn.call(gen, v);
+              if (!built || typeof built !== 'object') {
+                fail(`[GEN] ${qbankPath} generator#${gen.id || gi}(v=${v}) 未回傳物件`);
+                break;
+              }
+              validateQuestion(built, `${qbankPath}:gen#${gen.id || gi}(v=${v})`);
+              jhTotalGenVariants++;
+            } catch (err) {
+              fail(`[GEN] ${qbankPath} generator#${gen.id || gi}(v=${v}) 拋錯：${err.message}`);
+              break;
+            }
+          }
+        });
+      }
+    }
+
+    jhTotalUnits += subjUnits;
+    jhTotalStaticQ += subjStaticQ;
+    jhTotalSvgs += subjSvgs;
+    console.log(`  [OK] ${subj.dir.padEnd(15)} (${subj.name}): units=${subjUnits}, staticQ=${subjStaticQ}, generators=${subjGenCount}, svgs=${subjSvgs}`);
+  }
+
+  console.log(`  合計（國中部）：units=${jhTotalUnits}, staticQ=${jhTotalStaticQ}, generatorVariantsChecked=${jhTotalGenVariants}, svgs=${jhTotalSvgs}`);
 
   console.log('\n=== 2. 掃描離線安全（零外部 CDN、零本機路徑洩漏、零斷鏈、雙軌非商頁尾） ===');
   const allCodeFiles = walkFiles(ROOT, ['.html', '.js', '.css']);
@@ -327,7 +415,13 @@ function verifyStaticAndData() {
   }
 
   // 檢查頁尾雙軌非商授權聲明
-  const footerPages = ['index.html', 'mistakes/index.html', ...SUBJECTS.map((s) => `${s.id}/index.html`)];
+  const footerPages = [
+    'index.html',
+    'mistakes/index.html',
+    'junior/index.html',
+    ...SUBJECTS.map((s) => `${s.id}/index.html`),
+    ...JUNIOR_SUBJECTS.map((s) => `${s.dir}/index.html`),
+  ];
   for (const page of footerPages) {
     const html = readText(page);
     if (!html) continue;
@@ -336,8 +430,14 @@ function verifyStaticAndData() {
     }
   }
 
-  // 檢查首頁與錯題本的相對連結存在性
-  for (const page of ['index.html', 'mistakes/index.html']) {
+  // 檢查首頁、錯題本與國中部頁面的相對連結存在性
+  const linkCheckPages = [
+    'index.html',
+    'mistakes/index.html',
+    'junior/index.html',
+    ...JUNIOR_SUBJECTS.map((s) => `${s.dir}/index.html`),
+  ];
+  for (const page of linkCheckPages) {
     const html = readText(page);
     if (!html) continue;
     const baseDir = path.dirname(path.join(ROOT, page));
@@ -473,8 +573,19 @@ async function verifyInBrowser(targetList) {
     await send('Network.enable');
 
     const pages = targetList.length
-      ? targetList.map((t) => (t === 'index' ? 'index.html' : `${t}/index.html`))
-      : ['index.html', 'mistakes/index.html', ...SUBJECTS.map((s) => `${s.id}/index.html`)];
+      ? targetList.map((t) => {
+          const clean = t.replace(/\/+$/, '');
+          if (clean === 'index' || clean === 'index.html') return 'index.html';
+          if (clean.endsWith('.html')) return clean;
+          return `${clean}/index.html`;
+        })
+      : [
+          'index.html',
+          'mistakes/index.html',
+          'junior/index.html',
+          ...SUBJECTS.map((s) => `${s.id}/index.html`),
+          ...JUNIOR_SUBJECTS.map((s) => `${s.dir}/index.html`),
+        ];
 
     for (const relPage of pages) {
       consoleErrors.length = 0;

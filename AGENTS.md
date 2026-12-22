@@ -1,4 +1,4 @@
-# 專案規則：台灣高中全科互動學習網（108課綱至最新趨勢）
+# 專案規則：台灣國高中全科互動學習網（7–12 年級完全中學・108 課綱至最新趨勢）
 
 ## 1. 學科與資料檢索規範
 - **範圍與語言**：台灣高中全科（國、英、數、物、化、生、地科、歷史、地理、公民）；全程繁體中文（英文科教材、閱讀文本、文法例句與題目除外）。
@@ -70,3 +70,16 @@
   - 全站連結與資源載入一律採相對路徑，確保零修改直上 GitHub Pages 子路徑（`https://<user>.github.io/<repo>/`）及本機 `file://` 雙環境正常運作。
   - 驗證腳本收官時須整併為可重複執行之自動化檢核腳本（供 GitHub Actions CI 自動攔截語法錯誤、產生器選項重複、SVG `getBBox()` 重疊與 390px 溢位 PR）。
   - 收官前於首頁補齊全站 `localStorage`（`tw_hs_*`）一鍵匯出／匯入 JSON 備份，讓無後端公開版使用者可跨裝置移轉學習紀錄。
+
+## 7. 國中部擴充規範（`junior/` 雙學部架構・國中教育會考／大陸中考對照）
+- **目錄與資源隔離**：
+  - 國中部獨立置於 `junior/`，包含國中部總覽入口 `junior/index.html` 與各科子目錄 `junior/<subj>/`（如 `junior/chinese/`、`junior/math/`、`junior/science/` 等），共用根目錄 `shared/design-system.css`（以 `../../shared/design-system.css` 相對路徑載入），絕不更動高中部既有 10 科資料檔與進度鍵。
+  - 全站首頁 `index.html` 與國中部入口 `junior/index.html` 頂部提供雙向「高中部（10–12 年級）｜國中部（7–9 年級・會考）」快速切換，尚未建置之國中科目卡片以「籌備中」狀態呈現且不得產生 404 斷鏈。
+- **儲存鍵與全域變數契約**：
+  - 難度偏好共用 `tw_hs_difficulty`（支援 `?level=` 覆寫，讓跨學部切換維持一致偏好），國中部各科成績與刷題履歷統一採獨立命名空間 **`tw_jh_progress_<subj>`** 與 **`tw_jh_<subj>_qhist`**（首頁匯出／匯入 JSON 備份須同時納入 `tw_hs_*` 與 `tw_jh_*`）。
+  - 分冊資料檔統一置於 `junior/<subj>/data/`，依年級拆為 `grade7.js`～`grade9.js` 與 `qbank_g7.js`～`qbank_g9.js`，掛載全域變數 **`window.JH_<SUBJ>_DATA_G7~G9`** 與 **`window.JH_<SUBJ>_EXTRA_G7~G9`**。
+- **會考導向四難度與 A++ 高中先修銜接**：
+  - 四種難度鍵維持 `basic` / `standard` / `advanced` / `random`，介面顯示採友善會考語境：`基礎打底（C→B 扶弱補底）`、`會考精熟（B+→A，預設）`、`拔尖銜接（A++ 與高中先修）`、`隨機抽測`。
+  - **國中 A++（`advanced` 模式）深度引入高中先修與銜接**：各單元 `advanced` 講義與題庫須主動銜接高中對應核心觀念（標註 `[超綱延伸]` 或先修要點），並於每單元配置 `seniorBridge` 直通卡，連往高中部對應科目的基礎觀念頁（如 `../../chinese/index.html?level=basic`），讓拔尖與弱勢自學生都能透過單一平台無縫完成 7–12 年級六年一貫學習。
+- **單科推進與發布節奏**：
+  - 維持「單科深耕、本機開發 → 跨模型 `@verifier`＋`node scripts/verify.mjs --browser` 全綠驗證 → 單科乾淨 commit & push 上線」節奏；不推半成品上 `main`，待國中部核心科目全數就緒後再統一發布 `v2.0.0` 完全中學大版號 Release。
