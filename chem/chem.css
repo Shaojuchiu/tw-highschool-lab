@@ -1,0 +1,2531 @@
+/* ==========================================================================
+   台灣高中化學全年級互動學習網（高一～高三・108 課綱）
+   化學科專屬樣式表（擴展自 ../shared/design-system.css）
+   ========================================================================== */
+
+:root {
+  /* 化學科專屬品牌點綴 */
+  --chem-teal: #0d9488;
+  --chem-teal-dark: #0f766e;
+  --chem-teal-soft: #f0fdfa;
+  --chem-teal-border: #99f6e4;
+
+  /* 隨機模式（Random）語意色 */
+  --ds-random: #d97706;
+  --ds-random-dark: #b45309;
+  --ds-random-soft: #fffbeb;
+  --ds-random-border: #fde68a;
+
+  /* 超綱延伸雙色強化（紫 + 琥珀點綴） */
+  --chem-ext-amber: #b45309;
+  --chem-ext-amber-bg: #fef3c7;
+  --chem-ext-amber-border: #fcd34d;
+
+  /* 公式區塊樣式 */
+  --chem-formula-bg: #f1f5f9;
+  --chem-formula-border: #cbd5e1;
+  --chem-formula-ink: #0f172a;
+}
+
+/* 補齊隨機模式的動態強調色 */
+html[data-level="random"] {
+  --ds-active: var(--ds-random);
+  --ds-active-dark: var(--ds-random-dark);
+  --ds-active-soft: var(--ds-random-soft);
+  --ds-active-border: var(--ds-random-border);
+}
+
+/* 防止整頁水平溢位與確保 HTML hidden 屬性高於 display:flex/grid */
+html,
+body {
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   頂部導覽列與四段難度切換器
+   ========================================================================== */
+.chem-topbar-inner {
+  gap: 12px 18px;
+}
+
+.chem-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.chem-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.chem-back-link:hover {
+  border-color: var(--chem-teal);
+  color: var(--chem-teal-dark);
+  background: var(--chem-teal-soft);
+}
+
+.chem-brand-mark {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 60%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+.ds-diff-btn[data-level-btn="basic"] .chem-diff-icon {
+  color: var(--ds-basic);
+}
+
+.ds-diff-btn[data-level-btn="standard"] .chem-diff-icon {
+  color: var(--ds-standard);
+}
+
+.ds-diff-btn[data-level-btn="advanced"] .chem-diff-icon {
+  color: var(--ds-advanced);
+}
+
+.ds-diff-btn[data-level-btn="random"] .chem-diff-icon {
+  color: var(--ds-random);
+}
+
+.ds-diff-btn.is-active .chem-diff-icon {
+  color: #ffffff;
+}
+
+.ds-diff-btn[data-level-btn="random"] .ds-diff-dot {
+  background: var(--ds-random);
+}
+
+.ds-diff-btn[data-level-btn="random"].is-active {
+  background: var(--ds-random);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+}
+
+/* 全站內嵌向量 UI 圖示基礎規範 */
+.chem-ui-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.chem-icon-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chem-sidebar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.chem-sidebar-title .chem-ui-icon {
+  color: var(--chem-teal-dark);
+}
+
+.chem-unit-item-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chem-unit-icon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  color: var(--chem-teal-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--ds-transition);
+}
+
+.chem-unit-icon-wrap .chem-ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.chem-unit-item:hover .chem-unit-icon-wrap {
+  border-color: var(--ds-active-border);
+  color: var(--ds-active-dark);
+}
+
+.chem-unit-item.is-active .chem-unit-icon-wrap {
+  background: var(--ds-active);
+  border-color: var(--ds-active);
+  color: #ffffff;
+}
+
+.chem-tab-btn .chem-ui-icon {
+  color: var(--ds-ink-muted);
+  transition: color var(--ds-transition);
+}
+
+.chem-tab-btn:hover .chem-ui-icon {
+  color: var(--ds-ink);
+}
+
+.chem-tab-btn.is-active .chem-ui-icon {
+  color: var(--ds-active-dark);
+}
+
+.ds-badge-random {
+  background: var(--ds-random-soft);
+  color: var(--ds-random-dark);
+  border-color: var(--ds-random-border);
+}
+
+/* ==========================================================================
+   主容器與 Hero 學術摘要區
+   ========================================================================== */
+.chem-main {
+  padding: 22px 0 60px;
+}
+
+.chem-load-banner {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-warning-soft);
+  border: 1px solid #fde68a;
+  border-left: 4px solid var(--ds-warning);
+  color: #92400e;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chem-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  border: 1px solid var(--ds-border);
+  background:
+    radial-gradient(circle at 92% 16%, rgba(13, 148, 136, 0.12), transparent 44%),
+    radial-gradient(circle at 6% 90%, rgba(37, 99, 235, 0.08), transparent 44%),
+    linear-gradient(135deg, #ffffff 0%, #f8fdfc 55%, #f0f9ff 100%);
+  box-shadow: var(--ds-shadow-md);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  transition: border-color var(--ds-transition);
+}
+
+html[data-level="basic"] .chem-hero {
+  border-color: var(--ds-basic-border);
+  background:
+    radial-gradient(circle at 92% 16%, rgba(5, 150, 105, 0.14), transparent 44%),
+    linear-gradient(135deg, #ffffff 0%, #f0fdf4 60%, #f0fdfa 100%);
+}
+
+html[data-level="advanced"] .chem-hero {
+  border-color: var(--ds-advanced-border);
+  background:
+    radial-gradient(circle at 92% 16%, rgba(124, 58, 237, 0.14), transparent 44%),
+    linear-gradient(135deg, #ffffff 0%, #faf5ff 56%, #f5f3ff 100%);
+}
+
+html[data-level="random"] .chem-hero {
+  border-color: var(--ds-random-border);
+  background:
+    radial-gradient(circle at 92% 16%, rgba(217, 119, 6, 0.14), transparent 44%),
+    linear-gradient(135deg, #ffffff 0%, #fffbeb 58%, #f0fdfa 100%);
+}
+
+.chem-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.chem-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chem-hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.38rem, 2.3vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ds-ink);
+  line-height: 1.25;
+}
+
+.chem-hero-desc {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--ds-ink-secondary);
+  max-width: 64ch;
+}
+
+.chem-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chem-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--ds-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ds-ink-secondary);
+}
+
+.chem-stat-chip strong {
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-hero-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--ds-active-border);
+  border-top: 4px solid var(--ds-active);
+  border-radius: var(--ds-radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--ds-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chem-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chem-hero-panel-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+}
+
+.chem-hero-panel-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ds-ink-secondary);
+  line-height: 1.55;
+}
+
+.chem-progress-mini {
+  padding-top: 10px;
+  border-top: 1px dashed var(--ds-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--ds-ink-muted);
+}
+
+.chem-progress-mini strong {
+  color: var(--ds-ink);
+}
+
+/* ==========================================================================
+   模式切換與多維度篩選控制面板
+   ========================================================================== */
+.chem-scope-card {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.chem-scope-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chem-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+}
+
+.chem-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ds-ink-muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: var(--ds-radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.chem-mode-btn:hover {
+  color: var(--ds-ink);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.chem-mode-btn.is-active {
+  background: var(--chem-teal);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(13, 148, 136, 0.28);
+}
+
+.chem-mode-btn.is-active .chem-mode-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.chem-mode-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--chem-teal-soft);
+  color: var(--chem-teal-dark);
+}
+
+.chem-filter-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chem-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chem-filter-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ds-ink-muted);
+  min-width: 72px;
+}
+
+.chem-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chem-filter-pill {
+  padding: 6px 13px;
+  font-size: 0.83rem;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.chem-filter-pill.is-active {
+  background: var(--ds-active);
+  border-color: var(--ds-active);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+}
+
+/* 自訂範圍總複習面板 */
+.chem-custom-panel {
+  border-top: 1px solid var(--ds-border);
+  padding-top: 16px;
+}
+
+.chem-custom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chem-custom-quick {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.chem-custom-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--chem-teal-soft);
+  border: 1px solid var(--chem-teal-border);
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: var(--chem-teal-dark);
+}
+
+.chem-custom-summary strong {
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-custom-tree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chem-sem-box {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-muted);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.chem-sem-head {
+  padding: 10px 12px;
+  background: var(--ds-surface);
+  border-bottom: 1px solid var(--ds-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chem-sem-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+  min-width: 0;
+}
+
+.chem-sem-check-label input,
+.chem-unit-check-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--chem-teal);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chem-sem-book {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ds-ink-subtle);
+  white-space: nowrap;
+}
+
+.chem-sem-units {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chem-unit-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: var(--ds-radius-xs);
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--ds-ink-secondary);
+  transition: background-color var(--ds-transition);
+}
+
+.chem-unit-check-item:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.chem-unit-check-item.is-checked {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--chem-teal-border);
+  color: var(--ds-ink);
+}
+
+.chem-unit-check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.chem-unit-check-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.chem-unit-check-meta {
+  font-size: 0.73rem;
+  color: var(--ds-ink-subtle);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chem-selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.chem-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-surface);
+  border: 1px solid var(--chem-teal-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--chem-teal-dark);
+}
+
+.chem-selected-chip button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ds-ink-subtle);
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.chem-selected-chip button:hover {
+  color: var(--ds-danger);
+}
+
+/* ==========================================================================
+   工作區雙欄佈局（側邊單元清單 + 主內容區）
+   ========================================================================== */
+.chem-workspace {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.chem-workspace.is-custom-mode {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chem-sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chem-sidebar-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chem-sidebar-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+}
+
+.chem-sidebar-list {
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chem-unit-item {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  border-radius: var(--ds-radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all var(--ds-transition);
+}
+
+.chem-unit-item:hover {
+  border-color: var(--ds-active-border);
+  background: var(--ds-surface-hover);
+}
+
+.chem-unit-item.is-active {
+  border-color: var(--ds-active);
+  background: var(--ds-active-soft);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.chem-unit-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chem-unit-code {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--chem-teal-dark);
+  background: var(--chem-teal-soft);
+  border: 1px solid var(--chem-teal-border);
+  padding: 1px 7px;
+  border-radius: var(--ds-radius-xs);
+}
+
+.chem-unit-item.is-active .chem-unit-code {
+  background: var(--ds-active);
+  border-color: var(--ds-active);
+  color: #ffffff;
+}
+
+.chem-unit-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+  line-height: 1.35;
+}
+
+.chem-unit-meta {
+  font-size: 0.75rem;
+  color: var(--ds-ink-subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   三大內容分區分頁導覽列
+   ========================================================================== */
+.chem-content-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chem-tabs-bar {
+  position: sticky;
+  top: 76px;
+  z-index: 40;
+  background: rgba(248, 250, 252, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 6px;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chem-tabs-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+
+.chem-tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ds-ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 9px 16px;
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.chem-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ds-ink);
+}
+
+.chem-tab-btn.is-active {
+  background: var(--ds-surface);
+  border-color: var(--ds-active-border);
+  color: var(--ds-active-dark);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.chem-tab-count {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-tab-btn.is-active .chem-tab-count {
+  background: var(--ds-active-soft);
+  color: var(--ds-active-dark);
+}
+
+.chem-unit-pager {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   分區一：單元講義區
+   ========================================================================== */
+.chem-unit-block {
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+.chem-unit-block:last-child {
+  margin-bottom: 0;
+}
+
+.chem-unit-header {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.chem-unit-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chem-unit-title {
+  margin: 0 0 6px;
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: var(--ds-ink);
+  line-height: 1.3;
+}
+
+.chem-unit-subtitle {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ds-ink-muted);
+}
+
+.chem-unit-summary {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-muted);
+  border-left: 4px solid var(--chem-teal);
+  font-size: 0.9rem;
+  color: var(--ds-ink-secondary);
+}
+
+.chem-focus-box {
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-active-soft);
+  border: 1px solid var(--ds-active-border);
+  margin-bottom: 16px;
+}
+
+.chem-focus-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ds-active-dark);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chem-focus-text {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.chem-kp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.chem-kp-card {
+  padding: 16px 18px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  transition: border-color var(--ds-transition);
+}
+
+.chem-kp-card.is-extended {
+  background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%);
+  border-color: var(--ds-ext-border);
+  border-left: 4px solid var(--ds-ext);
+}
+
+.chem-kp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.chem-kp-heading {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chem-kp-content {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ds-ink-secondary);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.chem-formula-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--chem-formula-bg);
+  border: 1px solid var(--chem-formula-border);
+  font-family: var(--ds-font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--chem-formula-ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.chem-callout {
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  margin-bottom: 16px;
+  font-size: 0.89rem;
+}
+
+.chem-callout-check {
+  background: var(--ds-basic-soft);
+  border: 1px solid var(--ds-basic-border);
+  border-left: 4px solid var(--ds-basic);
+  color: #065f46;
+}
+
+.chem-callout-trend {
+  background: var(--ds-standard-soft);
+  border: 1px solid var(--ds-standard-border);
+  border-left: 4px solid var(--ds-standard);
+  color: #1e3a8a;
+}
+
+.chem-callout-title {
+  font-weight: 800;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* [超綱延伸] 預告膠囊與完整展開區塊 */
+.chem-ext-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--ds-radius-xs);
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(109, 40, 217, 0.28);
+}
+
+.chem-ext-badge-amber {
+  background: linear-gradient(135deg, #6d28d9 0%, #b45309 100%);
+}
+
+.chem-ext-teaser {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: linear-gradient(135deg, #f5f3ff 0%, #fffbeb 100%);
+  border: 1px dashed var(--ds-ext-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chem-ext-teaser-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.chem-ext-teaser-titles {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #4c1d95;
+}
+
+.chem-ext-section {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: var(--ds-radius-md);
+  background: linear-gradient(135deg, #f5f3ff 0%, #fdf4ff 55%, #fffbeb 100%);
+  border: 1px solid var(--ds-ext-border);
+  border-left: 5px solid var(--ds-ext);
+}
+
+.chem-ext-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.chem-ext-section-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #4c1d95;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chem-ext-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.chem-ext-card {
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--ds-ext-border);
+}
+
+.chem-ext-card-title {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #3b0764;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 隨機講義橫幅 */
+.chem-random-lesson-bar {
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-random-soft);
+  border: 1px solid var(--ds-random-border);
+  border-left: 4px solid var(--ds-random);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chem-random-lesson-info {
+  font-size: 0.86rem;
+  color: #92400e;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.chem-ref-details {
+  margin-top: 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-muted);
+  padding: 10px 14px;
+}
+
+.chem-ref-details summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ds-ink-secondary);
+}
+
+.chem-ref-details[open] summary {
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   分區二：易混淆觀念／易錯分析專區
+   ========================================================================== */
+.chem-confusion-card {
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.chem-confusion-card:last-child {
+  margin-bottom: 0;
+}
+
+.chem-confusion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chem-confusion-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: var(--ds-ink);
+}
+
+.chem-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  margin-bottom: 14px;
+}
+
+.chem-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  background: var(--ds-surface);
+  min-width: 480px;
+}
+
+.chem-compare-table th {
+  text-align: left;
+  padding: 11px 14px;
+  background: #f1f5f9;
+  color: var(--ds-ink);
+  font-weight: 800;
+  border-bottom: 2px solid var(--ds-border-strong);
+  white-space: nowrap;
+}
+
+.chem-compare-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ds-border);
+  color: var(--ds-ink-secondary);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.chem-compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.chem-compare-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.chem-compare-table td:first-child {
+  font-weight: 800;
+  color: var(--ds-ink);
+  background: rgba(241, 245, 249, 0.45);
+}
+
+.chem-trap-alert {
+  padding: 13px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: linear-gradient(135deg, #fffbeb 0%, #fef2f2 100%);
+  border: 1px solid #fecaca;
+  border-left: 5px solid #dc2626;
+  color: #7f1d1d;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.chem-trap-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  color: #b91c1c;
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   分區三：互動刷題與完整逐項解析區
+   ========================================================================== */
+.chem-quiz-toolbar {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chem-quiz-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chem-quiz-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--ds-ink-secondary);
+}
+
+.chem-quiz-meta strong {
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-quiz-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* 回合制與題型篩選雙群組列 */
+.chem-quiz-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ds-border);
+}
+
+.chem-control-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.chem-control-label {
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--ds-ink-muted);
+  white-space: nowrap;
+}
+
+.chem-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.chem-seg-btn {
+  appearance: none;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.chem-seg-btn:hover {
+  border-color: var(--ds-active);
+  color: var(--ds-ink);
+  background: var(--ds-active-soft);
+}
+
+.chem-seg-btn.is-active {
+  background: var(--ds-active);
+  border-color: var(--ds-active);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.chem-seg-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0 6px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(15, 23, 42, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-seg-btn.is-active .chem-seg-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* 參數變體引擎與智慧洗牌／履歷列 */
+.chem-quiz-engine-bar {
+  padding: 11px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 60%, #eff6ff 100%);
+  border: 1px solid var(--chem-teal-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.chem-variant-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chem-variant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--chem-teal-border);
+  color: var(--chem-teal-dark);
+  font-size: 0.78rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chem-variant-badge.is-mutated {
+  background: var(--chem-teal);
+  border-color: var(--chem-teal);
+  color: #ffffff;
+}
+
+.chem-smart-toggles {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.chem-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-strong);
+  background: #ffffff;
+  color: var(--ds-ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.chem-toggle-pill:hover {
+  border-color: var(--chem-teal);
+  color: var(--ds-ink);
+}
+
+.chem-toggle-pill.is-on {
+  border-color: var(--chem-teal);
+  background: var(--chem-teal-soft);
+  color: var(--chem-teal-dark);
+}
+
+.chem-toggle-pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chem-toggle-pill input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--chem-teal);
+  cursor: pointer;
+}
+
+.chem-hist-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--ds-ink-muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-hist-summary strong {
+  color: var(--ds-ink);
+}
+
+.chem-link-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ds-ink-muted);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color var(--ds-transition);
+}
+
+.chem-link-btn:hover {
+  color: var(--ds-danger);
+}
+
+/* 題目來源與履歷小標籤 */
+.chem-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 0.73rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chem-type-badge.is-curated {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+.chem-type-badge.is-parametric {
+  background: var(--chem-teal-soft);
+  border: 1px solid var(--chem-teal-border);
+  color: var(--chem-teal-dark);
+}
+
+.chem-hist-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 0.71rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chem-hist-badge.is-wrong {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.chem-hist-badge.is-correct {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+.chem-shuffle-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: var(--ds-ink-secondary);
+}
+
+/* 分頁導覽列（頂部與底部共用） */
+.chem-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.chem-pagination-bar.is-top {
+  margin-bottom: 14px;
+}
+
+.chem-pagination-bar.is-bottom {
+  margin-top: 16px;
+}
+
+.chem-page-info {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ds-ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-page-info strong {
+  color: var(--ds-ink);
+}
+
+.chem-page-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chem-page-num-btn {
+  appearance: none;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--ds-radius-xs);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: all var(--ds-transition);
+}
+
+.chem-page-num-btn:hover {
+  border-color: var(--ds-active);
+  color: var(--ds-active-dark);
+  background: var(--ds-active-soft);
+}
+
+.chem-page-num-btn.is-active {
+  background: var(--ds-active);
+  border-color: var(--ds-active);
+  color: #ffffff;
+}
+
+.chem-page-ellipsis {
+  padding: 0 4px;
+  color: var(--ds-ink-subtle);
+  font-weight: 800;
+  user-select: none;
+}
+
+.chem-page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ds-ink-muted);
+}
+
+.chem-page-select {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--ds-radius-xs);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chem-random-controls {
+  padding: 11px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-random-soft);
+  border: 1px solid var(--ds-random-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chem-count-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.chem-count-btn {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-random-border);
+  background: #ffffff;
+  color: #92400e;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.chem-count-btn.is-active {
+  background: var(--ds-random);
+  border-color: var(--ds-random);
+  color: #ffffff;
+}
+
+.chem-score-banner {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-radius: var(--ds-radius-md);
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 1px solid var(--ds-basic-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.chem-score-main {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chem-score-number {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chem-q-card {
+  padding: 20px 22px;
+  border-left: 4px solid var(--ds-border-strong);
+}
+
+.chem-q-card.is-correct {
+  border-left-color: var(--ds-success);
+}
+
+.chem-q-card.is-wrong {
+  border-left-color: var(--ds-danger);
+}
+
+.chem-q-card.is-extended-q {
+  border-top: 2px solid var(--ds-ext-border);
+}
+
+.chem-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.chem-q-tags {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.chem-q-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-ink);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.chem-q-stem {
+  margin: 0 0 14px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.chem-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chem-option-btn {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  border-radius: var(--ds-radius-sm);
+  padding: 11px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.91rem;
+  color: var(--ds-ink-secondary);
+  transition: all var(--ds-transition);
+}
+
+.chem-option-btn:hover {
+  border-color: var(--ds-active);
+  background: var(--ds-active-soft);
+  color: var(--ds-ink);
+}
+
+.chem-option-btn.is-selected {
+  border-color: var(--ds-active);
+  background: var(--ds-active-soft);
+  color: var(--ds-ink);
+  box-shadow: inset 0 0 0 1px var(--ds-active);
+}
+
+.chem-option-btn.is-opt-correct {
+  border-color: var(--ds-success);
+  background: var(--ds-success-soft);
+  color: #065f46;
+  box-shadow: inset 0 0 0 1px var(--ds-success);
+}
+
+.chem-option-btn.is-opt-wrong {
+  border-color: var(--ds-danger);
+  background: var(--ds-danger-soft);
+  color: #991b1b;
+  box-shadow: inset 0 0 0 1px var(--ds-danger);
+}
+
+.chem-option-label {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border-strong);
+  color: var(--ds-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.chem-option-btn.is-selected .chem-option-label {
+  background: var(--ds-active);
+  border-color: var(--ds-active);
+  color: #ffffff;
+}
+
+.chem-option-btn.is-opt-correct .chem-option-label {
+  background: var(--ds-success);
+  border-color: var(--ds-success);
+  color: #ffffff;
+}
+
+.chem-option-btn.is-opt-wrong .chem-option-label {
+  background: var(--ds-danger);
+  border-color: var(--ds-danger);
+  color: #ffffff;
+}
+
+.chem-option-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.chem-q-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chem-q-status-text {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.chem-q-status-text.is-correct {
+  color: var(--ds-success);
+}
+
+.chem-q-status-text.is-wrong {
+  color: var(--ds-danger);
+}
+
+/* 完整詳解面板 */
+.chem-explanation {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--ds-radius-sm);
+  background: #f8fafc;
+  border: 1px solid var(--ds-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chem-exp-answer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-success-soft);
+  border: 1px solid var(--ds-basic-border);
+  color: #065f46;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.chem-exp-answer-bar.is-user-wrong {
+  background: var(--ds-danger-soft);
+  border-color: var(--ds-danger-border);
+  color: #991b1b;
+}
+
+.chem-exp-block-title {
+  margin: 0 0 7px;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--ds-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chem-exp-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--ds-ink-secondary);
+}
+
+.chem-exp-basis {
+  padding: 11px 14px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-standard-soft);
+  border: 1px solid var(--ds-standard-border);
+  color: #1e3a8a;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.chem-opt-analysis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chem-opt-analysis-item {
+  padding: 9px 12px;
+  border-radius: var(--ds-radius-xs);
+  border: 1px solid var(--ds-border);
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.chem-opt-analysis-item.is-right {
+  background: var(--ds-success-soft);
+  border-color: var(--ds-basic-border);
+  color: #065f46;
+}
+
+.chem-opt-analysis-item.is-wrong {
+  background: #fff8f8;
+  border-color: #fecaca;
+  color: #7f1d1d;
+}
+
+.chem-opt-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 0.76rem;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.chem-opt-analysis-item.is-right .chem-opt-mark {
+  background: var(--ds-success);
+  color: #ffffff;
+}
+
+.chem-opt-analysis-item.is-wrong .chem-opt-mark {
+  background: var(--ds-danger);
+  color: #ffffff;
+}
+
+/* 空狀態與自訂快捷錨點 */
+.chem-empty-card {
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.chem-empty-title {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+}
+
+.chem-empty-desc {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--ds-ink-muted);
+}
+
+.chem-jump-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+}
+
+.chem-jump-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-secondary);
+  text-decoration: none;
+  border: 1px solid var(--ds-border);
+  transition: all var(--ds-transition);
+}
+
+.chem-jump-link:hover {
+  background: var(--chem-teal-soft);
+  border-color: var(--chem-teal-border);
+  color: var(--chem-teal-dark);
+}
+
+.chem-footer {
+  margin-top: 40px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ds-border);
+  font-size: 0.82rem;
+  color: var(--ds-ink-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   視覺圖解引擎（.chem-svg-figure）與全螢幕 SVG Lightbox 彈窗
+   ========================================================================== */
+.chem-svg-figure {
+  margin: 12px 0 0;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: var(--ds-shadow-xs);
+  transition: border-color var(--ds-transition), box-shadow var(--ds-transition);
+}
+
+.chem-svg-figure:hover {
+  border-color: var(--chem-teal-border);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.chem-kp-card.is-extended .chem-svg-figure,
+.chem-ext-card .chem-svg-figure {
+  border-color: var(--ds-ext-border);
+}
+
+.chem-svg-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.chem-kp-card.is-extended .chem-svg-toolbar,
+.chem-ext-card .chem-svg-toolbar {
+  background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%);
+  border-bottom-color: var(--ds-ext-border);
+}
+
+.chem-svg-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ds-ink-secondary);
+  min-width: 0;
+  flex: 1 1 180px;
+  line-height: 1.35;
+}
+
+.chem-svg-caption .chem-ui-icon {
+  color: var(--chem-teal-dark);
+}
+
+.chem-kp-card.is-extended .chem-svg-caption .chem-ui-icon,
+.chem-ext-card .chem-svg-caption .chem-ui-icon {
+  color: var(--ds-ext);
+}
+
+.chem-svg-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.chem-svg-tool-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-strong);
+  background: #ffffff;
+  color: var(--ds-ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.chem-svg-tool-btn .chem-ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.chem-svg-tool-btn:hover:not(:disabled) {
+  border-color: var(--chem-teal);
+  background: var(--chem-teal-soft);
+  color: var(--chem-teal-dark);
+}
+
+.chem-svg-tool-btn.is-active {
+  border-color: var(--ds-random);
+  background: var(--ds-random-soft);
+  color: var(--ds-random-dark);
+}
+
+.chem-svg-tool-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-subtle);
+}
+
+.chem-svg-stage {
+  padding: 12px 14px;
+  background: #ffffff;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+  transition: background-color var(--ds-transition);
+}
+
+.chem-svg-stage:hover {
+  background: #fcfdff;
+}
+
+.chem-svg-stage:focus-visible {
+  outline: 3px solid var(--ds-active);
+  outline-offset: -3px;
+}
+
+.chem-svg-stage svg {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* 自我抽考：隱藏／顯示圖上標註（.svg-anno） */
+.chem-svg-figure .svg-anno,
+.chem-lightbox-stage .svg-anno {
+  transition: opacity 0.2s ease;
+}
+
+.is-hide-anno .svg-anno {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* 全螢幕無障礙 SVG Lightbox 彈窗 */
+body.is-lightbox-open {
+  overflow: hidden;
+}
+
+.chem-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.chem-lightbox-dialog {
+  width: min(1040px, 100%);
+  max-height: 92vh;
+  background: #ffffff;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chem-lightbox-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ds-border);
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chem-lightbox-titles {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.chem-lightbox-parent {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--chem-teal-dark);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+.chem-lightbox-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--ds-ink);
+  line-height: 1.3;
+}
+
+.chem-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chem-lightbox-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+}
+
+.chem-lightbox-zoom-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ds-ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-pill);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: all var(--ds-transition);
+}
+
+.chem-lightbox-zoom-btn:hover {
+  color: var(--ds-ink);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.chem-lightbox-zoom-btn.is-active {
+  background: var(--ds-ink);
+  color: #ffffff;
+}
+
+.chem-lightbox-anno-btn.is-active {
+  border-color: var(--ds-random);
+  background: var(--ds-random-soft);
+  color: var(--ds-random-dark);
+}
+
+.chem-lightbox-anno-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.chem-lightbox-close {
+  padding: 6px 10px;
+}
+
+.chem-lightbox-viewport {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 18px;
+  background: #ffffff;
+  display: block;
+}
+
+.chem-lightbox-stage {
+  width: min(860px, 100%);
+  max-width: none;
+  margin: 0 auto;
+}
+
+.chem-lightbox-stage svg {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 66vh;
+  display: block;
+  margin: 0 auto;
+}
+
+.chem-lightbox-stage[data-zoom="140"] {
+  width: calc(min(860px, 100%) * 1.4);
+  margin: 0 auto;
+}
+
+.chem-lightbox-stage[data-zoom="180"] {
+  width: calc(min(860px, 100%) * 1.8);
+  margin: 0 auto;
+}
+
+.chem-lightbox-stage[data-zoom="140"] svg,
+.chem-lightbox-stage[data-zoom="180"] svg {
+  max-height: none;
+}
+
+.chem-lightbox-footer {
+  padding: 9px 18px;
+  border-top: 1px solid var(--ds-border);
+  background: #f8fafc;
+  font-size: 0.77rem;
+  color: var(--ds-ink-muted);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   響應式斷點（RWD）
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .chem-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chem-custom-tree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chem-workspace {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .chem-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .chem-sidebar {
+    position: static;
+    max-height: 290px;
+  }
+
+  .chem-tabs-bar {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .ds-diff-wrap {
+    width: 100%;
+  }
+
+  .ds-diff-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--ds-radius-md);
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .ds-diff-btn {
+    width: 100%;
+    padding: 7px 8px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .chem-hero {
+    padding: 18px 16px;
+  }
+
+  .chem-scope-card,
+  .chem-unit-block,
+  .chem-confusion-card,
+  .chem-q-card {
+    padding: 16px 14px;
+  }
+
+  .chem-custom-tree {
+    grid-template-columns: 1fr;
+  }
+
+  .chem-mode-toggle {
+    width: 100%;
+  }
+
+  .chem-mode-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .chem-filter-label {
+    min-width: 100%;
+  }
+
+  .chem-tab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .chem-unit-pager {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .chem-quiz-toolbar {
+    padding: 14px;
+  }
+
+  .chem-quiz-engine-bar {
+    padding: 10px 12px;
+  }
+
+  .chem-pagination-bar {
+    padding: 10px 12px;
+  }
+
+  .chem-page-nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .chem-svg-toolbar {
+    padding: 8px 10px;
+  }
+
+  .chem-svg-stage {
+    padding: 10px;
+  }
+
+  .chem-svg-stage svg {
+    max-height: 240px;
+  }
+
+  .chem-lightbox-backdrop {
+    padding: 10px;
+  }
+
+  .chem-lightbox-header {
+    padding: 12px 14px;
+  }
+
+  .chem-lightbox-viewport {
+    padding: 12px;
+  }
+}

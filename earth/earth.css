@@ -1,0 +1,1498 @@
+/* ==========================================================================
+   台灣高中地球科學全年級互動學習網（高一～高三・108 課綱）
+   地科專屬樣式表（擴展自 ../shared/design-system.css・深海湛藍／星空琥珀主題）
+   ========================================================================== */
+
+:root {
+  /* 深海湛藍／星空琥珀專屬色盤 */
+  --earth-navy: #0b2545;
+  --earth-deep: #0c4a6e;
+  --earth-ocean: #0369a1;
+  --earth-sky: #0ea5e9;
+  --earth-amber: #d97706;
+  --earth-star: #f59e0b;
+  --earth-star-soft: #fffbeb;
+  --earth-star-border: #fde68a;
+  --earth-ocean-soft: #f0f9ff;
+  --earth-ocean-border: #bae6fd;
+
+  /* 隨機模式語意色 */
+  --ds-random: #d97706;
+  --ds-random-dark: #b45309;
+  --ds-random-soft: #fffbeb;
+  --ds-random-border: #fde68a;
+
+  /* 分軌徽章色 */
+  --track-req-bg: #f0f9ff;
+  --track-req-border: #bae6fd;
+  --track-req-ink: #0369a1;
+
+  --track-elec-bg: #fffbeb;
+  --track-elec-border: #fde68a;
+  --track-elec-ink: #b45309;
+
+  --earth-formula-bg: #f8fafc;
+  --earth-formula-border: #bae6fd;
+}
+
+html[data-level="random"] {
+  --ds-active: var(--ds-random);
+  --ds-active-dark: var(--ds-random-dark);
+  --ds-active-soft: var(--ds-random-soft);
+  --ds-active-border: var(--ds-random-border);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   頂部導覽列與難度切換器
+   ========================================================================== */
+.earth-topbar-inner {
+  gap: 12px 18px;
+}
+
+.earth-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.earth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.earth-back-link:hover {
+  border-color: var(--earth-ocean);
+  color: var(--earth-deep);
+  background: var(--earth-ocean-soft);
+}
+
+.earth-brand-mark {
+  background: linear-gradient(135deg, #0b2545 0%, #0369a1 58%, #f59e0b 100%);
+  box-shadow: 0 4px 12px rgba(3, 105, 161, 0.28);
+}
+
+.earth-ui-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ds-diff-btn[data-level-btn="basic"] .earth-diff-icon { color: var(--ds-basic); }
+.ds-diff-btn[data-level-btn="standard"] .earth-diff-icon { color: var(--ds-standard); }
+.ds-diff-btn[data-level-btn="advanced"] .earth-diff-icon { color: var(--ds-advanced); }
+.ds-diff-btn[data-level-btn="random"] .earth-diff-icon { color: var(--ds-random); }
+.ds-diff-btn.is-active .earth-diff-icon { color: #ffffff; }
+
+.ds-diff-btn[data-level-btn="random"].is-active {
+  background: var(--ds-random);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+}
+
+/* ==========================================================================
+   主容器與載入狀態提示條
+   ========================================================================== */
+.earth-main {
+  padding-top: 20px;
+  padding-bottom: 56px;
+}
+
+.earth-load-banner {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--earth-star-border);
+  background: var(--earth-star-soft);
+  color: #92400e;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Hero 總覽區（深海湛藍＋星空琥珀漸層）
+   ========================================================================== */
+.earth-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  background: linear-gradient(135deg, #07192f 0%, #0c3559 52%, #0c4a6e 84%, #1e3a5f 100%);
+  color: #f8fafc;
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.earth-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.24), transparent 36%),
+    radial-gradient(circle at 14% 88%, rgba(14, 165, 233, 0.22), transparent 42%);
+  pointer-events: none;
+}
+
+.earth-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.earth-hero-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.earth-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fef3c7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.earth-hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.38rem, 2.3vw, 1.88rem);
+  line-height: 1.28;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.earth-hero-desc {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #dbeafe;
+}
+
+.earth-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.earth-stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--ds-radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(186, 230, 253, 0.24);
+  font-size: 0.82rem;
+  color: #e0f2fe;
+}
+
+.earth-stat-chip strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fcd34d;
+}
+
+.earth-hero-panel {
+  background: rgba(7, 25, 47, 0.56);
+  border: 1px solid rgba(186, 230, 253, 0.22);
+  border-radius: var(--ds-radius-md);
+  padding: 18px;
+  backdrop-filter: blur(8px);
+  min-width: 0;
+}
+
+.earth-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.earth-hero-panel-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.earth-hero-panel-text {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.earth-progress-mini {
+  padding-top: 10px;
+  border-top: 1px solid rgba(186, 230, 253, 0.2);
+  font-size: 0.84rem;
+  color: #fef3c7;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.earth-progress-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.earth-progress-bar-fill {
+  height: 100%;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(90deg, #38bdf8, #f59e0b);
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   多維度範圍篩選與自訂範圍總複習
+   ========================================================================== */
+.earth-scope-card {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-scope-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.earth-mode-toggle {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  flex-wrap: wrap;
+}
+
+.earth-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: none;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  color: var(--ds-ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.earth-mode-btn.is-active {
+  background: var(--earth-deep);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(12, 74, 110, 0.25);
+}
+
+.earth-mode-badge {
+  padding: 1px 7px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(245, 158, 11, 0.2);
+  color: #b45309;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.earth-mode-btn.is-active .earth-mode-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fef3c7;
+}
+
+.earth-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 240px;
+  max-width: 380px;
+  min-width: 0;
+}
+
+.earth-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ds-ink-subtle);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.earth-search-input {
+  width: 100%;
+  padding: 8px 32px 8px 34px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 0.88rem;
+  transition: border-color var(--ds-transition), box-shadow var(--ds-transition);
+}
+
+.earth-search-input:focus {
+  outline: none;
+  border-color: var(--earth-ocean);
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.14);
+}
+
+.earth-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.earth-filter-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.earth-filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.earth-filter-label {
+  flex: 0 0 76px;
+  padding-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ds-ink-muted);
+}
+
+.earth-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.earth-pill {
+  padding: 5px 12px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.earth-pill:hover {
+  border-color: var(--earth-ocean);
+  color: var(--earth-deep);
+  background: var(--earth-ocean-soft);
+}
+
+.earth-pill.is-active {
+  background: var(--earth-deep);
+  border-color: var(--earth-deep);
+  color: #ffffff;
+}
+
+/* 自訂範圍多選面板 */
+.earth-custom-box {
+  border-top: 1px solid var(--ds-border);
+  padding-top: 14px;
+}
+
+.earth-custom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.earth-custom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.earth-custom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.earth-custom-group {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  padding: 12px;
+  background: var(--ds-surface-muted);
+  min-width: 0;
+}
+
+.earth-custom-group-title {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--earth-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.earth-custom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.earth-custom-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ds-ink-secondary);
+  cursor: pointer;
+}
+
+.earth-custom-item input {
+  margin-top: 3px;
+  accent-color: var(--earth-deep);
+}
+
+/* ==========================================================================
+   主學習工作區（左側單元列表＋右側分頁內容）
+   ========================================================================== */
+.earth-workspace {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.earth-sidebar {
+  position: sticky;
+  top: 78px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.earth-sidebar-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--earth-navy);
+}
+
+.earth-unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.earth-unit-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  cursor: pointer;
+  transition: all var(--ds-transition);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.earth-unit-btn:hover {
+  border-color: var(--earth-ocean);
+  background: var(--earth-ocean-soft);
+}
+
+.earth-unit-btn.is-active {
+  border-color: var(--earth-deep);
+  background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+  box-shadow: 0 2px 10px rgba(12, 74, 110, 0.12);
+}
+
+.earth-unit-btn-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--earth-ocean);
+}
+
+.earth-unit-btn-title {
+  font-size: 0.89rem;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.38;
+}
+
+.earth-unit-btn-sub {
+  font-size: 0.76rem;
+  color: var(--ds-ink-subtle);
+}
+
+/* 右側內容區 */
+.earth-content {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.earth-unit-header {
+  padding: 20px 22px;
+  min-width: 0;
+  max-width: 100%;
+  border-top: 4px solid var(--earth-deep);
+}
+
+.earth-unit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.earth-track-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--track-req-bg);
+  border: 1px solid var(--track-req-border);
+  color: var(--track-req-ink);
+}
+
+.earth-track-badge.is-elective {
+  background: var(--track-elec-bg);
+  border-color: var(--track-elec-border);
+  color: var(--track-elec-ink);
+}
+
+.earth-unit-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.22rem, 1.9vw, 1.54rem);
+  font-weight: 800;
+  color: var(--earth-navy);
+  line-height: 1.32;
+}
+
+.earth-unit-subtitle {
+  margin: 0 0 10px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--earth-ocean);
+}
+
+.earth-unit-summary {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--ds-ink-secondary);
+  line-height: 1.68;
+}
+
+.earth-exam-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 四大分頁列 */
+.earth-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.earth-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-ink-secondary);
+  font-size: 0.89rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.earth-tab-btn:hover {
+  background: var(--earth-ocean-soft);
+  color: var(--earth-deep);
+}
+
+.earth-tab-btn.is-active {
+  background: var(--earth-deep);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(12, 74, 110, 0.24);
+}
+
+.earth-tab-count {
+  padding: 1px 7px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.earth-tab-btn.is-active .earth-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fef3c7;
+}
+
+/* ==========================================================================
+   講義、MathML 公式與 SVG 圖解抽考
+   ========================================================================== */
+.earth-lesson-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.earth-kp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.earth-kp-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-kp-card.is-extended {
+  border-color: var(--ds-ext-border);
+  background: linear-gradient(180deg, #faf8ff 0%, #ffffff 34%);
+}
+
+.earth-kp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.earth-kp-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.earth-kp-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--earth-navy);
+}
+
+.earth-kp-content {
+  margin: 0 0 12px;
+  font-size: 0.93rem;
+  line-height: 1.72;
+  color: var(--ds-ink-secondary);
+}
+
+.earth-formula-box {
+  margin: 10px 0 14px;
+  padding: 12px 16px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--earth-formula-border);
+  background: var(--earth-formula-bg);
+  font-size: 1rem;
+  overflow-x: auto;
+  color: var(--earth-navy);
+}
+
+.earth-formula-box math {
+  font-size: 1.06rem;
+}
+
+.earth-svg-figure {
+  margin: 12px 0 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: #ffffff;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-svg-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  background: var(--ds-surface-muted);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.earth-svg-caption {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--earth-deep);
+}
+
+.earth-svg-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.earth-svg-stage {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.earth-svg-stage svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+}
+
+/* 一鍵隱藏標註自我抽考 */
+.is-hide-anno .svg-anno {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.earth-quick-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+  border: 1px solid var(--earth-ocean-border);
+  color: var(--earth-navy);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   易混淆與命題陷阱
+   ========================================================================== */
+.earth-conf-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.earth-conf-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-conf-title {
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--earth-navy);
+}
+
+.earth-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.earth-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  min-width: 420px;
+}
+
+.earth-compare-table th,
+.earth-compare-table td {
+  padding: 9px 12px;
+  border: 1px solid var(--ds-border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.earth-compare-table th {
+  background: var(--earth-ocean-soft);
+  color: var(--earth-deep);
+  font-weight: 700;
+}
+
+.earth-myth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.earth-myth-box {
+  padding: 12px 14px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-danger-border);
+  background: var(--ds-danger-soft);
+  font-size: 0.89rem;
+}
+
+.earth-truth-box {
+  padding: 12px 14px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-basic-border);
+  background: var(--ds-basic-soft);
+  font-size: 0.89rem;
+}
+
+.earth-trap-box {
+  padding: 11px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--earth-star-soft);
+  border: 1px solid var(--earth-star-border);
+  color: #92400e;
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   地科四大純 Canvas 互動實驗室
+   ========================================================================== */
+.earth-lab-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.earth-lab-tab {
+  padding: 8px 14px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.earth-lab-tab:hover {
+  border-color: var(--earth-ocean);
+  color: var(--earth-deep);
+}
+
+.earth-lab-tab.is-active {
+  background: linear-gradient(135deg, #0b2545, #0369a1);
+  border-color: #0b2545;
+  color: #ffffff;
+}
+
+.earth-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.earth-canvas-wrap {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: #07192f;
+  padding: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-lab-canvas {
+  width: 100%;
+  height: 360px;
+  display: block;
+  border-radius: var(--ds-radius-sm);
+}
+
+.earth-lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.earth-lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.earth-preset-btn {
+  padding: 5px 10px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--earth-ocean-border);
+  background: var(--earth-ocean-soft);
+  color: var(--earth-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.earth-preset-btn:hover,
+.earth-preset-btn.is-active {
+  background: var(--earth-deep);
+  border-color: var(--earth-deep);
+  color: #ffffff;
+}
+
+.earth-slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.earth-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ds-ink-secondary);
+}
+
+.earth-slider-val {
+  font-family: var(--ds-font-mono);
+  color: var(--earth-deep);
+  font-weight: 800;
+}
+
+.earth-slider-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--earth-ocean);
+  cursor: pointer;
+}
+
+.earth-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.earth-metric-card {
+  padding: 9px 11px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-muted);
+  border: 1px solid var(--ds-border);
+  min-width: 0;
+}
+
+.earth-metric-label {
+  font-size: 0.75rem;
+  color: var(--ds-ink-muted);
+  margin-bottom: 2px;
+}
+
+.earth-metric-value {
+  font-family: var(--ds-font-mono);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--earth-navy);
+  word-break: break-word;
+}
+
+.earth-lab-note {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--earth-ocean-soft);
+  border: 1px solid var(--earth-ocean-border);
+  font-size: 0.86rem;
+  color: var(--earth-navy);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   互動刷題與詳解
+   ========================================================================== */
+.earth-quiz-toolbar {
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-quiz-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.earth-quiz-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.earth-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ds-ink-secondary);
+  cursor: pointer;
+}
+
+.earth-check-label input {
+  accent-color: var(--earth-deep);
+}
+
+.earth-quiz-summary {
+  padding: 12px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: linear-gradient(135deg, #0b2545, #0c4a6e);
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.earth-quiz-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.earth-q-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.earth-q-card.is-correct {
+  border-color: var(--ds-basic-border);
+}
+
+.earth-q-card.is-wrong {
+  border-color: var(--ds-danger-border);
+}
+
+.earth-q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.earth-q-num {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--earth-deep);
+}
+
+.earth-q-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.earth-q-stem {
+  margin: 0 0 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.72;
+  color: var(--ds-ink);
+}
+
+.earth-q-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.earth-opt-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 0.91rem;
+  line-height: 1.58;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.earth-opt-btn:hover:not(:disabled) {
+  border-color: var(--earth-ocean);
+  background: var(--earth-ocean-soft);
+}
+
+.earth-opt-btn.is-selected {
+  border-color: var(--earth-deep);
+  background: var(--earth-ocean-soft);
+  box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.16);
+}
+
+.earth-opt-btn.is-correct-ans {
+  border-color: var(--ds-basic);
+  background: var(--ds-basic-soft);
+}
+
+.earth-opt-btn.is-wrong-ans {
+  border-color: var(--ds-danger);
+  background: var(--ds-danger-soft);
+}
+
+.earth-opt-key {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ds-bg-subtle);
+  color: var(--earth-navy);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.earth-opt-btn.is-selected .earth-opt-key {
+  background: var(--earth-deep);
+  color: #ffffff;
+}
+
+.earth-opt-btn.is-correct-ans .earth-opt-key {
+  background: var(--ds-basic);
+  color: #ffffff;
+}
+
+.earth-opt-btn.is-wrong-ans .earth-opt-key {
+  background: var(--ds-danger);
+  color: #ffffff;
+}
+
+.earth-q-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.earth-q-status {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.earth-q-status.ok { color: var(--ds-basic-dark); }
+.earth-q-status.ng { color: var(--ds-danger); }
+
+.earth-exp-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-muted);
+  border: 1px solid var(--ds-border);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+.earth-exp-head {
+  font-weight: 800;
+  color: var(--earth-navy);
+  margin-bottom: 8px;
+}
+
+.earth-exp-steps {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  color: var(--ds-ink-secondary);
+}
+
+.earth-opt-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.earth-opt-analysis-item {
+  padding: 7px 10px;
+  border-radius: var(--ds-radius-xs);
+  background: #ffffff;
+  border: 1px solid var(--ds-border);
+  color: var(--ds-ink-secondary);
+}
+
+.earth-opt-analysis-item.is-ans {
+  border-color: var(--ds-basic-border);
+  background: var(--ds-basic-soft);
+  color: #065f46;
+}
+
+.earth-pagination {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.earth-empty {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--ds-ink-muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   SVG Lightbox 燈箱
+   ========================================================================== */
+.earth-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(7, 25, 47, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.earth-lightbox-dialog {
+  width: min(1040px, 100%);
+  max-height: 92vh;
+  background: #ffffff;
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.earth-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--earth-navy);
+  color: #ffffff;
+}
+
+.earth-lightbox-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.earth-lightbox-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.earth-lightbox-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+}
+
+.earth-lightbox-stage {
+  transform-origin: center center;
+  transition: transform 0.16s ease;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.earth-lightbox-stage svg {
+  width: min(860px, 100%);
+  height: auto;
+}
+
+/* ==========================================================================
+   響應式斷點（桌機與 390px 手機 0 水平溢位）
+   ========================================================================== */
+@media (max-width: 980px) {
+  .earth-hero-grid,
+  .earth-workspace,
+  .earth-lab-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .earth-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .earth-unit-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ds-container {
+    padding: 0 12px;
+  }
+
+  .ds-diff-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ds-diff-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .earth-hero {
+    padding: 18px 16px;
+  }
+
+  .earth-scope-card,
+  .earth-unit-header,
+  .earth-kp-card,
+  .earth-conf-card,
+  .earth-lab-card,
+  .earth-q-card {
+    padding: 14px;
+  }
+
+  .earth-myth-grid,
+  .earth-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .earth-lab-canvas {
+    height: 300px;
+  }
+
+  .earth-unit-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

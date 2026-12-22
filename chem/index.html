@@ -1,0 +1,3217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣高中化學全年級互動學習網（高一～高三・108課綱）</title>
+  <meta name="description" content="台灣高中化學全年級互動學習網（高一至高三、108課綱至最新大考趨勢）：四段難度切換、跨冊自訂範圍總複習、分級講義與 [超綱延伸]、易混淆觀念對比表、互動刷題與完整逐項解析。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/design-system.css" />
+  <link rel="stylesheet" href="chem.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner chem-topbar-inner">
+      <div class="chem-nav-left">
+        <a href="../index.html" class="chem-back-link">
+          <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>返回全科總導覽</span>
+        </a>
+        <div class="ds-brand">
+          <span class="ds-brand-mark chem-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v6.2a2 2 0 0 1-.4 1.2L4.8 17A2.4 2.4 0 0 0 6.7 21h10.6a2.4 2.4 0 0 0 1.9-4l-4.8-6.6a2 2 0 0 1-.4-1.2V3"></path>
+              <path d="M7 16h10"></path>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣高中化學全年級互動學習網</span>
+            <span class="ds-brand-sub">高一～高三・108 課綱至最新學測／分科趨勢</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="學習難度切換">
+        <span class="ds-diff-label">難度模式</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="chem-ui-icon chem-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎觀念</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="chem-ui-icon chem-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>標準段考／學測</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="chem-ui-icon chem-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="2"></circle>
+              <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(45 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-45 12 12)"></ellipse>
+            </svg>
+            <span>進階／超綱</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="chem-ui-icon chem-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container chem-main">
+    <!-- 分冊載入提示條（若有分冊尚未就緒時友善顯示） -->
+    <div id="loadBanner" class="chem-load-banner" hidden role="status"></div>
+
+    <!-- Hero 摘要與難度學習面板 -->
+    <section class="chem-hero" aria-label="化學科學習總覽">
+      <div class="chem-hero-grid">
+        <div>
+          <div class="chem-hero-eyebrow">
+            <span class="ds-badge ds-badge-neutral">108 課綱全 6 冊</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：標準段考／學測</span>
+            <span class="chem-ext-badge">[超綱延伸] 分級標註</span>
+          </div>
+          <h1 class="chem-hero-title">台灣高中化學全年級互動學習網（高一～高三・108課綱）</h1>
+          <p class="chem-hero-desc">
+            涵蓋必修化學至選修化學 I～V 完整單元講義、易混淆觀念對比與陷阱拆解、互動刷題與逐項詳解；支援單一單元深讀與跨冊「自訂範圍總複習」。
+          </p>
+          <div id="heroStatsRow" class="chem-stats-row"></div>
+        </div>
+
+        <aside class="chem-hero-panel" aria-label="目前難度導引與成績紀錄">
+          <div class="chem-hero-panel-head">
+            <h2 id="modeGuideTitle" class="chem-hero-panel-title">標準段考／學測模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="chem-hero-panel-text"></p>
+          <div id="heroProgressMini" class="chem-progress-mini">
+            <span>尚無刷題紀錄，前往互動刷題區立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選 ＋ 自訂範圍總複習切換卡 -->
+    <section class="ds-card chem-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="chem-scope-header">
+        <div class="chem-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="chem-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="chem-mode-btn" role="tab" aria-selected="false">
+            <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="chem-mode-badge">跨冊多選</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="ds-search-box">
+          <span class="ds-search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="ds-search-input" type="search" placeholder="搜尋單元名稱、代碼、公式或大考標籤…" autocomplete="off" aria-label="搜尋化學單元" />
+          <button type="button" id="unitSearchClear" class="ds-search-clear" aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準瀏覽篩選列 -->
+      <div id="standardFilterBox" class="chem-filter-rows">
+        <div class="chem-filter-row">
+          <span class="chem-filter-label">年級篩選</span>
+          <div id="gradeFilterGroup" class="chem-pill-group" role="group" aria-label="依年級篩選"></div>
+        </div>
+        <div class="chem-filter-row">
+          <span class="chem-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="chem-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂範圍總複習面板 -->
+      <div id="customReviewPanel" class="chem-custom-panel" hidden>
+        <div class="chem-custom-toolbar">
+          <div id="customQuickBar" class="chem-custom-quick"></div>
+          <button type="button" id="toggleCustomTreeBtn" class="ds-btn ds-btn-sm">收合勾選清單 ▲</button>
+        </div>
+
+        <div id="customSummaryBar" class="chem-custom-summary"></div>
+        <div id="customTreeGrid" class="chem-custom-tree"></div>
+        <div id="customSelectedChips" class="chem-selected-chips"></div>
+      </div>
+    </section>
+
+    <!-- 主工作區：左側單元目錄（標準模式）+ 右側三大內容分區 -->
+    <div id="chemWorkspace" class="chem-workspace">
+      <aside id="unitSidebar" class="ds-card chem-sidebar" aria-label="單元章節目錄">
+        <div class="chem-sidebar-head">
+          <h2 class="chem-sidebar-title">
+            <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>單元目錄</span>
+          </h2>
+          <span id="sidebarCount" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="sidebarUnitList" class="chem-sidebar-list" role="listbox" aria-label="化學單元清單"></div>
+      </aside>
+
+      <div class="chem-content-col">
+        <!-- 三大分區分頁導覽列 -->
+        <nav class="chem-tabs-bar" aria-label="三大內容分區">
+          <div class="chem-tabs-group" role="tablist">
+            <button type="button" class="chem-tab-btn is-active" data-tab-btn="lessons" role="tab" aria-selected="true">
+              <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+              <span>單元講義</span>
+              <span id="tabCountLessons" class="chem-tab-count">0</span>
+            </button>
+            <button type="button" class="chem-tab-btn" data-tab-btn="confusions" role="tab" aria-selected="false">
+              <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18"></path>
+                <path d="M5 7h14"></path>
+                <path d="M4 14l3-7 3 7a3 3 0 0 1-6 0z"></path>
+                <path d="M14 14l3-7 3 7a3 3 0 0 1-6 0z"></path>
+                <path d="M8 21h8"></path>
+              </svg>
+              <span>易混淆與易錯分析</span>
+              <span id="tabCountConfusions" class="chem-tab-count">0</span>
+            </button>
+            <button type="button" class="chem-tab-btn" data-tab-btn="quiz" role="tab" aria-selected="false">
+              <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                <path d="M9 14l2 2 4-4"></path>
+              </svg>
+              <span>互動刷題與詳解</span>
+              <span id="tabCountQuiz" class="chem-tab-count">0</span>
+            </button>
+          </div>
+
+          <div id="unitPager" class="chem-unit-pager">
+            <button type="button" id="prevUnitBtn" class="ds-btn ds-btn-sm" title="切換至上一單元">← 上一單元</button>
+            <button type="button" id="nextUnitBtn" class="ds-btn ds-btn-sm" title="切換至下一單元">下一單元 →</button>
+          </div>
+        </nav>
+
+        <!-- 分區 1：單元講義區 -->
+        <section id="panelLessons" aria-label="單元講義區"></section>
+
+        <!-- 分區 2：易混淆觀念／易錯分析專區 -->
+        <section id="panelConfusions" aria-label="易混淆觀念與易錯分析專區" hidden></section>
+
+        <!-- 分區 3：互動刷題與完整逐項解析區 -->
+        <section id="panelQuiz" aria-label="互動刷題與完整逐項解析區" hidden></section>
+      </div>
+    </div>
+
+    <footer class="chem-footer" role="contentinfo">
+      <div>
+        <strong>台灣高中化學全年級互動學習網（高一～高三・108 課綱至最新學測／分科趨勢）</strong>｜純前端離線運作・進度自動儲存於本機瀏覽器
+      </div>
+      <div>
+        雙軌非商業授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與校園公益教學；任何形式之商業使用均須事先取得原作者書面同意。
+      </div>
+    </footer>
+  </main>
+
+  <!-- 全螢幕無障礙 SVG 圖解放大檢視彈窗 -->
+  <div id="svgLightboxModal" class="chem-lightbox-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="svgLightboxTitle">
+    <div class="chem-lightbox-dialog">
+      <div class="chem-lightbox-header">
+        <div class="chem-lightbox-titles">
+          <span id="svgLightboxParent" class="chem-lightbox-parent" hidden></span>
+          <h3 id="svgLightboxTitle" class="chem-lightbox-title">結構與概念圖解</h3>
+        </div>
+        <div class="chem-lightbox-controls">
+          <div class="chem-lightbox-zoom-group" role="group" aria-label="縮放倍率切換">
+            <button type="button" class="chem-lightbox-zoom-btn is-active" data-lightbox-zoom="100" aria-pressed="true">100%</button>
+            <button type="button" class="chem-lightbox-zoom-btn" data-lightbox-zoom="140" aria-pressed="false">140%</button>
+            <button type="button" class="chem-lightbox-zoom-btn" data-lightbox-zoom="180" aria-pressed="false">180%</button>
+          </div>
+          <button type="button" id="svgLightboxAnnoBtn" class="ds-btn ds-btn-sm chem-lightbox-anno-btn" data-lightbox-toggle-anno="true" aria-pressed="false">
+            <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <span>隱藏標註</span>
+          </button>
+          <button type="button" id="svgLightboxCloseBtn" class="ds-btn ds-btn-sm chem-lightbox-close" data-lightbox-close="true" aria-label="關閉放大視窗">
+            <svg class="chem-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>關閉</span>
+          </button>
+        </div>
+      </div>
+      <div id="svgLightboxViewport" class="chem-lightbox-viewport">
+        <div id="svgLightboxStage" class="chem-lightbox-stage" data-zoom="100"></div>
+      </div>
+      <div class="chem-lightbox-footer">
+        <span>提示：切換「隱藏標註」可遮蔽圖上標示自我抽考；切換倍率放大後可拖曳捲動細節；按 ESC 或點擊遮罩即可關閉。</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="ds-toast" role="status" aria-live="polite"></div>
+
+  <!-- 經典標籤依序載入三份分冊資料與 5 倍混合擴充題庫（支援 file:// 直接雙擊開啟，無 CORS 阻擋） -->
+  <script src="data/grade1.js"></script>
+  <script src="data/grade2.js"></script>
+  <script src="data/grade3.js"></script>
+  <script src="data/qbank_g1.js"></script>
+  <script src="data/qbank_g2.js"></script>
+  <script src="data/qbank_g3.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. 全域常數與難度設定
+         ====================================================================== */
+      var DIFFICULTY_KEY = 'tw_hs_difficulty';
+      var PROGRESS_KEY = 'tw_hs_progress_chem';
+      var QHIST_KEY = 'tw_hs_chem_qhist';
+      var PAGE_SIZE = 15;
+      var VALID_LEVELS = ['basic', 'standard', 'advanced', 'random'];
+
+      var LEVEL_META = {
+        basic: {
+          label: '基礎觀念',
+          shortLabel: '基礎',
+          badgeClass: 'ds-badge-basic',
+          guideTitle: '基礎觀念模式',
+          guideTag: '打穩底子',
+          guideDesc: '聚焦核心定義、基本化學計量與直觀記憶口訣，適合新進度預習與段考基礎題搶分。'
+        },
+        standard: {
+          label: '標準段考／學測',
+          shortLabel: '標準',
+          badgeClass: 'ds-badge-standard',
+          guideTitle: '標準段考／學測模式',
+          guideTag: '預設推薦',
+          guideDesc: '整合跨觀念推理、圖表素養與 108 課綱學測高頻命題趨勢，精準攻克學校段考與學測。'
+        },
+        advanced: {
+          label: '進階／分科與超綱挑戰',
+          shortLabel: '進階',
+          badgeClass: 'ds-badge-advanced',
+          guideTitle: '進階／分科與超綱模式',
+          guideTag: '自動展開超綱',
+          guideDesc: '全面展開所有 [超綱延伸] 深度推導、熱力學／動力學進階觀念與分科測驗等級挑戰題。'
+        },
+        random: {
+          label: '隨機抽測與混排複習',
+          shortLabel: '隨機',
+          badgeClass: 'ds-badge-random',
+          guideTitle: '隨機抽看與混排模式',
+          guideTag: '臨場檢核',
+          guideDesc: '講義跨難度隨機抽看重點，刷題區混合抽取基礎／標準／進階與超綱題，支援 10 / 20 / 30 題回合、分頁瀏覽全部與無限數值變體。'
+        }
+      };
+
+      /* ======================================================================
+         1.5 集中式內嵌向量 UI 圖示庫與 SVG 視覺圖解引擎
+         ====================================================================== */
+      var UI_ICONS = {
+        seedling: '<path d="M7 20h10"></path><path d="M12 20V10"></path><path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path><path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>',
+        target: '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle>',
+        atom: '<circle cx="12" cy="12" r="2"></circle><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(45 12 12)"></ellipse><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-45 12 12)"></ellipse>',
+        shuffle: '<polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line>',
+        bookOpen: '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>',
+        scale: '<path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M4 14l3-7 3 7a3 3 0 0 1-6 0z"></path><path d="M14 14l3-7 3 7a3 3 0 0 1-6 0z"></path><path d="M8 21h8"></path>',
+        clipboardCheck: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 14l2 2 4-4"></path>',
+        flask: '<path d="M9 3h6"></path><path d="M10 3v6.2a2 2 0 0 1-.4 1.2L4.8 17A2.4 2.4 0 0 0 6.7 21h10.6a2.4 2.4 0 0 0 1.9-4l-4.8-6.6a2 2 0 0 1-.4-1.2V3"></path><path d="M7 16h10"></path>',
+        bond: '<circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><line x1="8.7" y1="10.7" x2="15.3" y2="7.3"></line><line x1="8.7" y1="13.3" x2="15.3" y2="16.7"></line>',
+        thermo: '<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path><line x1="11.5" y1="10" x2="11.5" y2="16"></line>',
+        curve: '<path d="M3 3v18h18"></path><path d="M6 16c3-7 6-9 13-10"></path><circle cx="12" cy="9.5" r="1.5"></circle>',
+        droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>',
+        battery: '<rect x="2" y="7" width="16" height="10" rx="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line><path d="M9 10l-2 2h4l-2 2"></path>',
+        benzene: '<polygon points="12 3 19.8 7.5 19.8 16.5 12 21 4.2 16.5 4.2 7.5"></polygon><circle cx="12" cy="12" r="4"></circle>',
+        alertTriangle: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>',
+        eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+        eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>',
+        checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>',
+        refresh: '<polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"></path>',
+        zoomIn: '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>',
+        diagram: '<rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>',
+        trendUp: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>',
+        close: '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>',
+        tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line>'
+      };
+
+      function iconHtml(name, extraClass) {
+        var inner = UI_ICONS[name] || '';
+        var cls = 'chem-ui-icon' + (extraClass ? (' ' + extraClass) : '');
+        return '<svg class="' + cls + '" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+      }
+
+      function getUnitTopicIcon(unit) {
+        var text = ((unit && unit.title) ? unit.title : '') + ' ' + ((unit && unit.subtitle) ? unit.subtitle : '');
+        if (/電池|電化學|氧化還原|電解|能源|燃料/.test(text)) return 'battery';
+        if (/有機|苯|官能基|烴|醇|醛|酮|酯|聚合物|錯合物|配位|材料|奈米|生活/.test(text)) return 'benzene';
+        if (/速率|平衡|動力學|滴定|曲線|勒沙特列|活化能/.test(text)) return 'curve';
+        if (/反應熱|焓|氣體|相圖|理想氣體|能量|溫度|熱力/.test(text)) return 'thermo';
+        if (/酸鹼|緩衝|水解|電解質|溶液|溶解度|依數|沉澱/.test(text)) return 'droplet';
+        if (/化學鍵|軌域|VSEPR|分子形狀|晶體|混成|分子間/.test(text)) return 'bond';
+        if (/原子|週期|量子|光譜|電子組態/.test(text)) return 'atom';
+        if (/物質|分離|純化|計量|莫耳|反應/.test(text)) return 'flask';
+        if (unit && unit.gradeId === 'g1') return 'atom';
+        if (unit && unit.gradeId === 'g2') return 'curve';
+        if (unit && unit.gradeId === 'g3') return 'benzene';
+        return 'flask';
+      }
+
+      var svgRegistry = {};
+      var svgFigCounter = 0;
+      var lightboxState = {
+        open: false,
+        figId: null,
+        zoom: 100,
+        hideAnno: false,
+        hasAnno: false,
+        lastFocused: null
+      };
+
+      function resetSvgRegistry() {
+        svgRegistry = {};
+        svgFigCounter = 0;
+      }
+
+      function extractSvgDiagram(item) {
+        if (!item || !item.svgDiagram) return null;
+        var raw = item.svgDiagram;
+        var svgMarkup = '';
+        var caption = typeof item.svgCaption === 'string' ? item.svgCaption.trim() : '';
+        if (typeof raw === 'string') {
+          svgMarkup = raw.trim();
+        } else if (typeof raw === 'object') {
+          if (typeof raw.svg === 'string') svgMarkup = raw.svg.trim();
+          if (!caption && typeof raw.caption === 'string') caption = raw.caption.trim();
+        }
+        if (!svgMarkup || svgMarkup.indexOf('<svg') === -1) return null;
+        return {
+          svg: svgMarkup,
+          caption: caption || '結構與概念圖解',
+          hasAnno: /class\s*=\s*["'][^"']*\bsvg-anno\b[^"']*["']/i.test(svgMarkup)
+        };
+      }
+
+      function rewriteSvgIds(svgMarkup, prefix) {
+        var idSet = {};
+        var idRe = /\bid=(["'])([^"']+)\1/g;
+        var match;
+        while ((match = idRe.exec(svgMarkup)) !== null) {
+          idSet[match[2]] = true;
+        }
+        if (Object.keys(idSet).length === 0) return svgMarkup;
+        var out = svgMarkup.replace(/\bid=(["'])([^"']+)\1/g, function (full, q, id) {
+          return 'id=' + q + prefix + id + q;
+        });
+        out = out.replace(/url\(\s*#([^)\s'"]+)\s*\)/g, function (full, id) {
+          return idSet[id] ? ('url(#' + prefix + id + ')') : full;
+        });
+        out = out.replace(/(\b(?:xlink:)?href\s*=\s*)(["'])#([^"']+)\2/g, function (full, attr, q, id) {
+          return idSet[id] ? (attr + q + '#' + prefix + id + q) : full;
+        });
+        return out;
+      }
+
+      function renderSvgFigureHtml(item, parentTitle) {
+        var fig = extractSvgDiagram(item);
+        if (!fig) return '';
+        svgFigCounter++;
+        var figId = 'chem_fig_' + svgFigCounter;
+        svgRegistry[figId] = {
+          id: figId,
+          svg: fig.svg,
+          caption: fig.caption,
+          parentTitle: parentTitle ? String(parentTitle).trim() : '',
+          hasAnno: fig.hasAnno
+        };
+
+        var annoBtnHtml = fig.hasAnno
+          ? (
+            '<button type="button" class="chem-svg-tool-btn" data-svg-toggle-anno="' + figId + '" aria-pressed="false">' +
+              iconHtml('eyeOff') +
+              '<span>隱藏標註</span>' +
+            '</button>'
+          )
+          : (
+            '<button type="button" class="chem-svg-tool-btn" data-svg-toggle-anno="' + figId + '" aria-pressed="false" disabled title="此圖解無獨立標註層可隱藏">' +
+              iconHtml('tag') +
+              '<span>無獨立標註</span>' +
+            '</button>'
+          );
+
+        return (
+          '<figure class="chem-svg-figure" data-svg-fig-id="' + figId + '">' +
+            '<figcaption class="chem-svg-toolbar">' +
+              '<span class="chem-svg-caption">' +
+                iconHtml('diagram') +
+                '<span>' + escapeHtml(fig.caption) + '</span>' +
+              '</span>' +
+              '<span class="chem-svg-tools">' +
+                annoBtnHtml +
+                '<button type="button" class="chem-svg-tool-btn" data-svg-zoom="' + figId + '">' +
+                  iconHtml('zoomIn') +
+                  '<span>放大檢視</span>' +
+                '</button>' +
+              '</span>' +
+            '</figcaption>' +
+            '<div class="chem-svg-stage" role="button" tabindex="0" data-svg-zoom="' + figId + '" aria-label="放大檢視：' + escapeHtml(fig.caption) + '">' +
+              fig.svg +
+            '</div>' +
+          '</figure>'
+        );
+      }
+
+      function toggleFigureAnno(figId, btnEl) {
+        var figEl = document.querySelector('.chem-svg-figure[data-svg-fig-id="' + figId + '"]');
+        if (!figEl) return;
+        var annoNodes = figEl.querySelectorAll('.svg-anno');
+        if (!annoNodes || annoNodes.length === 0) {
+          showToast('此圖解無獨立標註層可隱藏');
+          return;
+        }
+        var isHidden = figEl.classList.toggle('is-hide-anno');
+        if (btnEl) {
+          btnEl.classList.toggle('is-active', isHidden);
+          btnEl.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+          btnEl.innerHTML = (isHidden ? iconHtml('eye') : iconHtml('eyeOff')) + '<span>' + (isHidden ? '顯示標註' : '隱藏標註') + '</span>';
+        }
+      }
+
+      function syncLightboxUi() {
+        var stage = document.getElementById('svgLightboxStage');
+        var annoBtn = document.getElementById('svgLightboxAnnoBtn');
+        var zoomBtns = document.querySelectorAll('[data-lightbox-zoom]');
+        if (stage) {
+          stage.setAttribute('data-zoom', String(lightboxState.zoom));
+          stage.classList.toggle('is-hide-anno', lightboxState.hideAnno);
+        }
+        for (var i = 0; i < zoomBtns.length; i++) {
+          var z = Number(zoomBtns[i].getAttribute('data-lightbox-zoom'));
+          var isMatch = z === lightboxState.zoom;
+          zoomBtns[i].classList.toggle('is-active', isMatch);
+          zoomBtns[i].setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        }
+        if (annoBtn) {
+          annoBtn.disabled = !lightboxState.hasAnno;
+          annoBtn.classList.toggle('is-active', lightboxState.hideAnno);
+          annoBtn.setAttribute('aria-pressed', lightboxState.hideAnno ? 'true' : 'false');
+          if (!lightboxState.hasAnno) {
+            annoBtn.title = '此圖解無獨立標註層可隱藏';
+            annoBtn.innerHTML = iconHtml('tag') + '<span>無獨立標註</span>';
+          } else {
+            annoBtn.title = lightboxState.hideAnno ? '顯示圖解標註' : '隱藏圖解標註以自我抽考';
+            annoBtn.innerHTML = (lightboxState.hideAnno ? iconHtml('eye') : iconHtml('eyeOff')) + '<span>' + (lightboxState.hideAnno ? '顯示標註' : '隱藏標註') + '</span>';
+          }
+        }
+      }
+
+      function openSvgLightbox(figId) {
+        var entry = svgRegistry[figId];
+        var modal = document.getElementById('svgLightboxModal');
+        var stage = document.getElementById('svgLightboxStage');
+        var titleEl = document.getElementById('svgLightboxTitle');
+        var parentEl = document.getElementById('svgLightboxParent');
+        var viewport = document.getElementById('svgLightboxViewport');
+        if (!entry || !modal || !stage) return;
+
+        lightboxState.lastFocused = document.activeElement;
+        lightboxState.open = true;
+        lightboxState.figId = figId;
+        lightboxState.zoom = 100;
+        lightboxState.hideAnno = false;
+
+        if (titleEl) titleEl.textContent = entry.caption || '結構與概念圖解';
+        if (parentEl) {
+          if (entry.parentTitle && entry.parentTitle !== entry.caption) {
+            parentEl.textContent = '所屬重點：' + entry.parentTitle;
+            parentEl.hidden = false;
+          } else {
+            parentEl.textContent = '';
+            parentEl.hidden = true;
+          }
+        }
+
+        stage.innerHTML = rewriteSvgIds(entry.svg, 'lbx_');
+        lightboxState.hasAnno = stage.querySelectorAll('.svg-anno').length > 0;
+
+        syncLightboxUi();
+        modal.hidden = false;
+        document.body.classList.add('is-lightbox-open');
+        if (viewport) {
+          viewport.scrollTop = 0;
+          viewport.scrollLeft = 0;
+        }
+        var closeBtn = document.getElementById('svgLightboxCloseBtn');
+        if (closeBtn && closeBtn.focus) closeBtn.focus();
+      }
+
+      function closeSvgLightbox() {
+        if (!lightboxState.open) return;
+        var modal = document.getElementById('svgLightboxModal');
+        var stage = document.getElementById('svgLightboxStage');
+        if (stage) {
+          stage.innerHTML = '';
+          stage.classList.remove('is-hide-anno');
+          stage.setAttribute('data-zoom', '100');
+        }
+        if (modal) {
+          modal.hidden = true;
+        }
+        document.body.classList.remove('is-lightbox-open');
+        lightboxState.open = false;
+        lightboxState.figId = null;
+        lightboxState.zoom = 100;
+        lightboxState.hideAnno = false;
+        lightboxState.hasAnno = false;
+        if (lightboxState.lastFocused && typeof lightboxState.lastFocused.focus === 'function') {
+          try { lightboxState.lastFocused.focus(); } catch (_) {}
+        }
+        lightboxState.lastFocused = null;
+      }
+
+      function setLightboxZoom(zoomPct) {
+        var allowed = [100, 140, 180];
+        var next = allowed.indexOf(zoomPct) !== -1 ? zoomPct : 100;
+        lightboxState.zoom = next;
+        syncLightboxUi();
+      }
+
+      function toggleLightboxAnno() {
+        if (!lightboxState.hasAnno) {
+          showToast('此圖解無獨立標註層可隱藏');
+          return;
+        }
+        lightboxState.hideAnno = !lightboxState.hideAnno;
+        syncLightboxUi();
+      }
+
+      /* ======================================================================
+         2. 安全合併三份分冊資料與擴充題庫／參數引擎至 window.CHEM_DATA
+         ====================================================================== */
+      function normalizeChemData() {
+        var expectedSources = [
+          { key: 'CHEM_DATA_G1', label: '高一（data/grade1.js）', data: window.CHEM_DATA_G1 },
+          { key: 'CHEM_DATA_G2', label: '高二（data/grade2.js）', data: window.CHEM_DATA_G2 },
+          { key: 'CHEM_DATA_G3', label: '高三（data/grade3.js）', data: window.CHEM_DATA_G3 }
+        ];
+
+        var rawGrades = [window.CHEM_DATA_G1, window.CHEM_DATA_G2, window.CHEM_DATA_G3].filter(Boolean);
+        var loadedLabels = [];
+        var missingLabels = [];
+
+        expectedSources.forEach(function (src) {
+          if (src.data && typeof src.data === 'object') {
+            loadedLabels.push(src.label);
+          } else {
+            missingLabels.push(src.label);
+          }
+        });
+
+        var grades = [];
+        var semesters = [];
+        var units = [];
+        var unitMap = {};
+        var generatorsByUnit = {};
+        var allGenerators = [];
+
+        rawGrades.forEach(function (g, gIdx) {
+          var gradeId = g.gradeId || ('g' + (gIdx + 1));
+          var gradeLabel = g.gradeLabel || ('高' + (gIdx + 1));
+          var gSemesters = Array.isArray(g.semesters) ? g.semesters : [];
+          var normalizedSemesters = [];
+
+          gSemesters.forEach(function (sem, sIdx) {
+            var semesterId = sem.semesterId || (gradeId + '_s' + (sIdx + 1));
+            var semesterLabel = sem.semesterLabel || ('學期 ' + (sIdx + 1));
+            var bookTitle = sem.bookTitle || semesterLabel;
+            var sUnits = Array.isArray(sem.units) ? sem.units : [];
+            var normalizedUnits = [];
+
+            sUnits.forEach(function (u, uIdx) {
+              if (!u || typeof u !== 'object') return;
+              var unitId = u.id || (semesterId + '_u' + (uIdx + 1));
+              var unitCode = u.code || ('Ch' + (uIdx + 1));
+              var unitTitle = u.title || '未命名單元';
+              var unitBookLabel = u.bookLabel || bookTitle;
+              var unitSemLabel = u.semesterLabel || semesterLabel;
+              var lessons = (u.lessons && typeof u.lessons === 'object') ? u.lessons : {};
+
+              /* 原 grade*.js 題目以副本標記為 curated，絕不修改原始陣列 */
+              var baseQuestions = (Array.isArray(u.questions) ? u.questions : []).map(function (q, qIdx) {
+                return normalizeQuestion(q, qIdx, unitId, unitCode, unitTitle, unitBookLabel, unitSemLabel, 'curated', null);
+              });
+
+              var normUnit = {
+                id: unitId,
+                gradeId: u.gradeId || gradeId,
+                gradeLabel: u.gradeLabel || gradeLabel,
+                semesterId: u.semesterId || semesterId,
+                semesterLabel: unitSemLabel,
+                bookLabel: unitBookLabel,
+                code: unitCode,
+                title: unitTitle,
+                subtitle: u.subtitle || '',
+                examTags: Array.isArray(u.examTags) ? u.examTags.slice() : [],
+                summary: u.summary || '',
+                lessons: {
+                  basic: normalizeLessonTier(lessons.basic),
+                  standard: normalizeLessonTier(lessons.standard),
+                  advanced: normalizeLessonTier(lessons.advanced, true)
+                },
+                confusions: Array.isArray(u.confusions) ? u.confusions : [],
+                baseQuestions: baseQuestions,
+                parametricQuestions: [],
+                questions: baseQuestions.slice()
+              };
+
+              normalizedUnits.push(normUnit);
+              units.push(normUnit);
+              unitMap[normUnit.id] = normUnit;
+              generatorsByUnit[normUnit.id] = [];
+            });
+
+            var normSem = {
+              semesterId: semesterId,
+              semesterLabel: semesterLabel,
+              bookTitle: bookTitle,
+              gradeId: gradeId,
+              gradeLabel: gradeLabel,
+              units: normalizedUnits
+            };
+            normalizedSemesters.push(normSem);
+            semesters.push(normSem);
+          });
+
+          grades.push({
+            gradeId: gradeId,
+            gradeLabel: gradeLabel,
+            semesters: normalizedSemesters
+          });
+        });
+
+        /* 安全合併 window.CHEM_EXTRA_G1 / G2 / G3（未載入優雅降級不報錯） */
+        var rawExtras = [window.CHEM_EXTRA_G1, window.CHEM_EXTRA_G2, window.CHEM_EXTRA_G3];
+        var loadedExtraCount = 0;
+
+        rawExtras.forEach(function (extra) {
+          if (!extra || typeof extra !== 'object') return;
+          loadedExtraCount++;
+
+          if (extra.staticByUnit && typeof extra.staticByUnit === 'object') {
+            Object.keys(extra.staticByUnit).forEach(function (uId) {
+              var targetUnit = unitMap[uId];
+              var extraList = extra.staticByUnit[uId];
+              if (!targetUnit || !Array.isArray(extraList)) return;
+              var existingIds = {};
+              targetUnit.baseQuestions.forEach(function (bq) { existingIds[bq.id] = true; });
+              extraList.forEach(function (q, idx) {
+                var norm = normalizeQuestion(
+                  q,
+                  targetUnit.baseQuestions.length + idx,
+                  targetUnit.id,
+                  targetUnit.code,
+                  targetUnit.title,
+                  targetUnit.bookLabel,
+                  targetUnit.semesterLabel,
+                  'curated',
+                  null
+                );
+                if (!existingIds[norm.id]) {
+                  existingIds[norm.id] = true;
+                  targetUnit.baseQuestions.push(norm);
+                }
+              });
+            });
+          }
+
+          if (Array.isArray(extra.generators)) {
+            extra.generators.forEach(function (gen) {
+              if (!gen || typeof gen !== 'object' || typeof gen.build !== 'function' || !gen.unitId) return;
+              if (!unitMap[gen.unitId]) return;
+              generatorsByUnit[gen.unitId].push(gen);
+              allGenerators.push(gen);
+            });
+          }
+        });
+
+        var merged = {
+          grades: grades,
+          semesters: semesters,
+          units: units,
+          unitMap: unitMap,
+          generatorsByUnit: generatorsByUnit,
+          allGenerators: allGenerators,
+          loadedLabels: loadedLabels,
+          missingLabels: missingLabels,
+          loadedExtraCount: loadedExtraCount,
+          stats: {
+            totalQuestions: 0,
+            totalCurated: 0,
+            totalParametric: 0,
+            totalGenerators: allGenerators.length,
+            seedOffset: 0
+          }
+        };
+
+        rebuildParametricQuestions(merged, 0);
+        window.CHEM_DATA = merged;
+        return merged;
+      }
+
+      function rebuildParametricQuestions(chemObj, seedOffset) {
+        var safeOffset = Number(seedOffset) >= 0 ? Math.floor(Number(seedOffset)) : 0;
+        var totalCurated = 0;
+        var totalParametric = 0;
+
+        chemObj.units.forEach(function (u) {
+          var gens = chemObj.generatorsByUnit[u.id] || [];
+          var builtList = [];
+          var seenIds = {};
+          u.baseQuestions.forEach(function (bq) { seenIds[bq.id] = true; });
+
+          gens.forEach(function (gen) {
+            var count = Number(gen.defaultCount) > 0 ? Math.floor(Number(gen.defaultCount)) : 8;
+            for (var v = 0; v < count; v++) {
+              try {
+                var raw = gen.build(v, safeOffset);
+                if (!raw || typeof raw !== 'object' || !raw.stem || !Array.isArray(raw.options) || raw.options.length === 0) {
+                  continue;
+                }
+                var norm = normalizeQuestion(
+                  raw,
+                  builtList.length,
+                  u.id,
+                  u.code,
+                  u.title,
+                  u.bookLabel,
+                  u.semesterLabel,
+                  'parametric',
+                  gen
+                );
+                if (seenIds[norm.id]) {
+                  norm.id = norm.id + '_v' + (v + 1) + (safeOffset ? '_r' + safeOffset : '');
+                }
+                seenIds[norm.id] = true;
+                builtList.push(norm);
+              } catch (_) {
+                /* 單一變體異常時安全跳過，不影響整體題庫載入 */
+              }
+            }
+          });
+
+          u.parametricQuestions = builtList;
+          u.questions = u.baseQuestions.concat(builtList);
+          totalCurated += u.baseQuestions.length;
+          totalParametric += builtList.length;
+        });
+
+        chemObj.stats = {
+          totalQuestions: totalCurated + totalParametric,
+          totalCurated: totalCurated,
+          totalParametric: totalParametric,
+          totalGenerators: chemObj.allGenerators.length,
+          seedOffset: safeOffset
+        };
+        window.CHEM_DATA = chemObj;
+      }
+
+      function normalizeLessonTier(tier, isAdvanced) {
+        var obj = (tier && typeof tier === 'object') ? tier : {};
+        var res = {
+          focus: obj.focus || '',
+          keyPoints: Array.isArray(obj.keyPoints) ? obj.keyPoints : [],
+          quickCheck: obj.quickCheck || '',
+          examTrend: obj.examTrend || ''
+        };
+        if (isAdvanced) {
+          res.extensions = Array.isArray(obj.extensions) ? obj.extensions : [];
+        }
+        return res;
+      }
+
+      function normalizeQuestion(q, qIdx, unitId, unitCode, unitTitle, bookLabel, semesterLabel, defaultType, genMeta) {
+        var raw = (q && typeof q === 'object') ? q : {};
+        var diff = raw.difficulty || (genMeta && genMeta.difficulty);
+        if (diff !== 'basic' && diff !== 'standard' && diff !== 'advanced') {
+          diff = 'standard';
+        }
+        var qType = (raw.questionType === 'parametric' || defaultType === 'parametric') ? 'parametric' : 'curated';
+        var exp = (raw.explanation && typeof raw.explanation === 'object') ? raw.explanation : {};
+        var rawOpts = Array.isArray(raw.options) ? raw.options : [];
+        var clonedOpts = rawOpts.map(function (o, idx) {
+          var fallbackLbl = ['A', 'B', 'C', 'D', 'E', 'F'][idx] || String(idx + 1);
+          return {
+            label: o && o.label != null ? String(o.label).trim() : fallbackLbl,
+            text: o && o.text != null ? String(o.text) : ''
+          };
+        });
+        var rawAnalysis = (exp.optionAnalysis && typeof exp.optionAnalysis === 'object') ? exp.optionAnalysis : {};
+        var clonedAnalysis = {};
+        Object.keys(rawAnalysis).forEach(function (k) {
+          clonedAnalysis[k] = rawAnalysis[k];
+        });
+        return {
+          id: raw.id || (unitId + '_' + qType + '_q' + (qIdx + 1)),
+          difficulty: diff,
+          isExtended: Boolean(raw.isExtended || (genMeta && genMeta.isExtended)),
+          sourceTag: raw.sourceTag || (qType === 'parametric' ? '參數化演練' : ''),
+          questionType: qType,
+          templateId: raw.templateId || (genMeta && genMeta.templateId) || '',
+          stem: raw.stem || '',
+          options: clonedOpts,
+          answer: raw.answer != null ? String(raw.answer).trim() : '',
+          explanation: {
+            steps: Array.isArray(exp.steps) ? exp.steps.slice() : [],
+            conceptBasis: exp.conceptBasis || '',
+            optionAnalysis: clonedAnalysis
+          },
+          _unitId: unitId,
+          _unitCode: unitCode,
+          _unitTitle: unitTitle,
+          _bookLabel: bookLabel,
+          _semesterLabel: semesterLabel
+        };
+      }
+
+      /* ======================================================================
+         3. 工具函式
+         ====================================================================== */
+      function normalizeOptKey(val) {
+        if (val === null || val === undefined) return '';
+        return String(val).replace(/[()（）\s]/g, '').toUpperCase();
+      }
+
+      function isAnswerMatch(userAns, correctAns) {
+        if (!userAns || !correctAns) return false;
+        return normalizeOptKey(userAns) === normalizeOptKey(correctAns);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatUnitCode(semesterLabel, code) {
+        var sem = semesterLabel ? String(semesterLabel).trim() : '';
+        var cd = code ? String(code).trim() : '';
+        if (!sem) return cd;
+        if (!cd) return sem;
+        if (cd.indexOf(sem) === 0) return cd;
+        return sem + ' ' + cd;
+      }
+
+      function isValidLevel(lvl) {
+        return VALID_LEVELS.indexOf(lvl) !== -1;
+      }
+
+      function resolveInitialLevel() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get('level');
+          if (q && isValidLevel(q)) return q;
+        } catch (_) {}
+        try {
+          var saved = window.localStorage.getItem(DIFFICULTY_KEY);
+          if (saved && isValidLevel(saved)) return saved;
+        } catch (_) {}
+        return 'standard';
+      }
+
+      function shuffleArray(list) {
+        var arr = list.slice();
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function countUnitExtensions(unit) {
+        if (!unit || !unit.lessons || !unit.lessons.advanced) return 0;
+        var adv = unit.lessons.advanced;
+        var extCount = Array.isArray(adv.extensions) ? adv.extensions.length : 0;
+        var kpExt = (Array.isArray(adv.keyPoints) ? adv.keyPoints : []).filter(function (k) {
+          return Boolean(k && k.isExtended);
+        }).length;
+        return extCount + kpExt;
+      }
+
+      function formatTime(ts) {
+        if (!ts) return '';
+        var d = new Date(ts);
+        if (isNaN(d.getTime())) return '';
+        var mm = String(d.getMonth() + 1);
+        var dd = String(d.getDate());
+        var hh = String(d.getHours()).padStart(2, '0');
+        var min = String(d.getMinutes()).padStart(2, '0');
+        return mm + '/' + dd + ' ' + hh + ':' + min;
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var toastEl = document.getElementById('toast');
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2500);
+      }
+
+      function announce(msg) {
+        var live = document.getElementById('liveRegion');
+        if (!live) return;
+        live.textContent = '';
+        window.setTimeout(function () {
+          live.textContent = msg;
+        }, 30);
+      }
+
+      function readStoredProgress() {
+        try {
+          var raw = window.localStorage.getItem(PROGRESS_KEY);
+          if (!raw) return null;
+          var obj = JSON.parse(raw);
+          if (!obj || typeof obj !== 'object') return null;
+          var score = Number(obj.score);
+          var total = Number(obj.total);
+          if (!isFinite(score) || !isFinite(total) || total <= 0 || score < 0) return null;
+          return {
+            score: Math.min(Math.round(score), Math.round(total)),
+            total: Math.round(total),
+            level: isValidLevel(obj.level) ? obj.level : 'standard',
+            updatedAt: obj.updatedAt || null
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveProgress(score, total, level) {
+        if (!total || total <= 0) return;
+        var payload = {
+          score: Math.max(0, Math.min(score, total)),
+          total: total,
+          level: isValidLevel(level) ? level : 'standard',
+          updatedAt: Date.now()
+        };
+        try {
+          window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(payload));
+        } catch (_) {}
+        renderHeroProgress();
+      }
+
+      /* 智慧刷題履歷（tw_hs_chem_qhist）：紀錄每題曾對／曾錯狀態 */
+      function readQuestionHistory() {
+        try {
+          var raw = window.localStorage.getItem(QHIST_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+          return parsed;
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveQuestionHistory() {
+        try {
+          window.localStorage.setItem(QHIST_KEY, JSON.stringify(state.qhist));
+        } catch (_) {}
+      }
+
+      function getHistStatus(qid) {
+        if (!qid || !state.qhist) return null;
+        var entry = state.qhist[qid];
+        if (!entry) return null;
+        if (typeof entry === 'string') {
+          return entry === 'correct' || entry === 'wrong' ? entry : null;
+        }
+        if (typeof entry === 'object' && (entry.status === 'correct' || entry.status === 'wrong')) {
+          return entry.status;
+        }
+        return null;
+      }
+
+      function recordQuestionHistory(qid, isCorrect) {
+        if (!qid) return;
+        var prev = state.qhist[qid];
+        var prevCorrect = (prev && typeof prev === 'object' && Number(prev.correctCount)) || 0;
+        var prevWrong = (prev && typeof prev === 'object' && Number(prev.wrongCount)) || 0;
+        state.qhist[qid] = {
+          status: isCorrect ? 'correct' : 'wrong',
+          correctCount: prevCorrect + (isCorrect ? 1 : 0),
+          wrongCount: prevWrong + (isCorrect ? 0 : 1),
+          updatedAt: Date.now()
+        };
+      }
+
+      /* 確定性雜湊與 PRNG：確保同一回合中選項順序穩定且可驗證 */
+      function hashString32(str) {
+        var h = 2166136261 >>> 0;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+
+      function createSeededRng(seed) {
+        var a = (seed >>> 0) || 1;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* 全站選項隨機洗牌與詳解同步重映（含零錯判自我驗證） */
+      function prepareQuizQuestionInstance(rawQ, shuffleEnabled, salt) {
+        var STD_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
+        var rawAnalysis = (rawQ.explanation && rawQ.explanation.optionAnalysis) || {};
+        var origAnsKey = normalizeOptKey(rawQ.answer);
+
+        if (!shuffleEnabled || !Array.isArray(rawQ.options) || rawQ.options.length < 2) {
+          var plainOpts = rawQ.options.map(function (o, idx) {
+            var lbl = o && o.label != null ? String(o.label).trim() : (STD_LABELS[idx] || String(idx + 1));
+            return {
+              label: lbl,
+              text: o && o.text != null ? String(o.text) : '',
+              _origLabel: lbl
+            };
+          });
+          var plainAnalysis = {};
+          Object.keys(rawAnalysis).forEach(function (k) {
+            plainAnalysis[k] = rawAnalysis[k];
+          });
+          return Object.assign({}, rawQ, {
+            options: plainOpts,
+            answer: origAnsKey || rawQ.answer,
+            _origAnswer: origAnsKey || rawQ.answer,
+            _isShuffled: false,
+            _labelMap: null,
+            explanation: {
+              steps: rawQ.explanation && Array.isArray(rawQ.explanation.steps) ? rawQ.explanation.steps.slice() : [],
+              conceptBasis: (rawQ.explanation && rawQ.explanation.conceptBasis) || '',
+              optionAnalysis: plainAnalysis
+            }
+          });
+        }
+
+        var entries = rawQ.options.map(function (opt, idx) {
+          var origLabel = opt && opt.label != null ? String(opt.label).trim() : (STD_LABELS[idx] || String(idx + 1));
+          var origNorm = normalizeOptKey(origLabel);
+          var analysisText = rawAnalysis[origLabel] !== undefined
+            ? rawAnalysis[origLabel]
+            : (rawAnalysis[origNorm] !== undefined ? rawAnalysis[origNorm] : '');
+          return {
+            origLabel: origLabel,
+            origNorm: origNorm,
+            text: opt && opt.text != null ? String(opt.text) : '',
+            isCorrect: origNorm === origAnsKey,
+            analysisText: analysisText
+          };
+        });
+
+        /* 若含「以上皆…」選項則固定置底，其餘選項洗牌 */
+        var movable = [];
+        var pinnedTail = [];
+        entries.forEach(function (item) {
+          if (/^以上皆/.test(item.text.trim())) {
+            pinnedTail.push(item);
+          } else {
+            movable.push(item);
+          }
+        });
+
+        var rng = createSeededRng(hashString32(String(rawQ.id) + '|' + String(salt) + '|' + String(state.seedOffset)));
+        for (var i = movable.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = movable[i];
+          movable[i] = movable[j];
+          movable[j] = tmp;
+        }
+
+        var arranged = movable.concat(pinnedTail);
+        var newOptions = [];
+        var newAnswer = origAnsKey;
+        var newAnalysis = {};
+        var labelMap = {};
+
+        for (var k = 0; k < arranged.length; k++) {
+          var newLabel = STD_LABELS[k] || arranged[k].origLabel;
+          var item = arranged[k];
+          newOptions.push({
+            label: newLabel,
+            text: item.text,
+            _origLabel: item.origLabel
+          });
+          if (item.isCorrect) {
+            newAnswer = newLabel;
+          }
+          newAnalysis[newLabel] = item.analysisText;
+          labelMap[newLabel] = item.origLabel;
+        }
+
+        /* 零錯判自我驗證：新正解對應的選項文字與原正解選項文字必須完全一致 */
+        var origCorrectOpt = null;
+        for (var m = 0; m < entries.length; m++) {
+          if (entries[m].isCorrect) { origCorrectOpt = entries[m]; break; }
+        }
+        var newCorrectOpt = null;
+        for (var n = 0; n < newOptions.length; n++) {
+          if (normalizeOptKey(newOptions[n].label) === normalizeOptKey(newAnswer)) {
+            newCorrectOpt = newOptions[n];
+            break;
+          }
+        }
+        if (origCorrectOpt && (!newCorrectOpt || newCorrectOpt.text !== origCorrectOpt.text)) {
+          return prepareQuizQuestionInstance(rawQ, false, salt);
+        }
+
+        return Object.assign({}, rawQ, {
+          options: newOptions,
+          answer: newAnswer,
+          _origAnswer: origAnsKey,
+          _isShuffled: true,
+          _labelMap: labelMap,
+          explanation: {
+            steps: rawQ.explanation && Array.isArray(rawQ.explanation.steps) ? rawQ.explanation.steps.slice() : [],
+            conceptBasis: (rawQ.explanation && rawQ.explanation.conceptBasis) || '',
+            optionAnalysis: newAnalysis
+          }
+        });
+      }
+
+      /* ======================================================================
+         4. 應用程式狀態管理
+         ====================================================================== */
+      var CHEM = normalizeChemData();
+
+      var state = {
+        level: resolveInitialLevel(),
+        mode: 'standard', // 'standard' | 'custom'
+        activeTab: 'lessons', // 'lessons' | 'confusions' | 'quiz'
+        gradeFilter: 'all',
+        semesterFilter: 'all',
+        searchQuery: '',
+        activeUnitId: CHEM.units.length > 0 ? CHEM.units[0].id : null,
+        customSelectedIds: CHEM.units.length > 0 ? [CHEM.units[0].id] : [],
+        customTreeCollapsed: false,
+        /* 隨機講義模式設定 */
+        randomLessonLimit: 6, // 6 | 12 | 'all'
+        randomLessonSeed: 1,
+        randomLessonCacheKey: '',
+        randomLessonItems: [],
+        /* 5 倍混合題庫引擎與刷題控制狀態 */
+        seedOffset: 0,
+        quizDisplayMode: 'round10', // 'round10' | 'round20' | 'round30' | 'paginate'
+        questionTypeFilter: 'all', // 'all' | 'curated' | 'parametric'
+        shuffleOptions: true,
+        prioritizeUnseenWrong: true,
+        currentPage: 1,
+        quizRoundSalt: 1,
+        qhist: readQuestionHistory(),
+        /* 刷題區當前回合實例與作答狀態 */
+        rawQuizQuestions: [],
+        quizQuestions: [],
+        quizPoolSignature: '',
+        answers: {}, // { [qId]: 'A' }
+        checked: {}, // { [qId]: true }
+        revealed: {}, // { [qId]: true }
+        onlyWrong: false,
+        submittedAll: false
+      };
+
+      /* ======================================================================
+         5. 範圍計算函式
+         ====================================================================== */
+      function getFilteredStandardUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return CHEM.units.filter(function (u) {
+          if (state.gradeFilter !== 'all' && u.gradeId !== state.gradeFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (!q) return true;
+          var haystack = [
+            u.code,
+            u.title,
+            u.subtitle,
+            u.bookLabel,
+            u.semesterLabel,
+            u.gradeLabel,
+            u.summary,
+            u.examTags.join(' ')
+          ].join(' ').toLowerCase();
+          if (haystack.indexOf(q) !== -1) return true;
+          var kpText = []
+            .concat(u.lessons.basic.keyPoints, u.lessons.standard.keyPoints, u.lessons.advanced.keyPoints)
+            .map(function (k) { return (k && k.heading ? k.heading : '') + ' ' + (k && k.formula ? k.formula : ''); })
+            .join(' ')
+            .toLowerCase();
+          return kpText.indexOf(q) !== -1;
+        });
+      }
+
+      function getActiveUnits() {
+        if (state.mode === 'custom') {
+          var set = {};
+          state.customSelectedIds.forEach(function (id) { set[id] = true; });
+          return CHEM.units.filter(function (u) { return Boolean(set[u.id]); });
+        }
+        var filtered = getFilteredStandardUnits();
+        if (filtered.length === 0) return [];
+        var current = null;
+        for (var i = 0; i < filtered.length; i++) {
+          if (filtered[i].id === state.activeUnitId) {
+            current = filtered[i];
+            break;
+          }
+        }
+        if (!current) {
+          current = filtered[0];
+          state.activeUnitId = current.id;
+        }
+        return [current];
+      }
+
+      function getQuestionsForScope(units, level, qTypeFilter) {
+        var typeFilter = qTypeFilter || 'all';
+        var pool = [];
+        units.forEach(function (u) {
+          u.questions.forEach(function (q) {
+            if (typeFilter !== 'all' && q.questionType !== typeFilter) return;
+            if (level === 'random') {
+              pool.push(q);
+            } else if (level === 'advanced') {
+              if (q.difficulty === 'advanced' || q.isExtended) {
+                pool.push(q);
+              }
+            } else {
+              if (q.difficulty === level) {
+                pool.push(q);
+              }
+            }
+          });
+        });
+        return pool;
+      }
+
+      function getRoundLimitFromMode(mode) {
+        if (mode === 'round20') return 20;
+        if (mode === 'round30') return 30;
+        if (mode === 'paginate') return null;
+        return 10;
+      }
+
+      function drawQuizBatch(pool, explicitShuffle) {
+        var limit = getRoundLimitFromMode(state.quizDisplayMode);
+        if (limit === null) {
+          /* 分頁瀏覽全部：隨機模式或使用者明確重洗時洗牌，其餘保持章節順序 */
+          if (state.level === 'random' || explicitShuffle) {
+            return shuffleArray(pool);
+          }
+          return pool.slice();
+        }
+
+        /* 回合制（10 / 20 / 30 題）：依智慧履歷優先抽取曾錯／未做題 */
+        if (state.prioritizeUnseenWrong) {
+          var wrongList = [];
+          var unseenList = [];
+          var correctList = [];
+          pool.forEach(function (q) {
+            var st = getHistStatus(q.id);
+            if (st === 'wrong') {
+              wrongList.push(q);
+            } else if (st === 'correct') {
+              correctList.push(q);
+            } else {
+              unseenList.push(q);
+            }
+          });
+          var prioritized = shuffleArray(wrongList)
+            .concat(shuffleArray(unseenList))
+            .concat(shuffleArray(correctList));
+          return prioritized.slice(0, limit);
+        }
+
+        return shuffleArray(pool).slice(0, limit);
+      }
+
+      function applyPreparedQuestions() {
+        state.quizQuestions = state.rawQuizQuestions.map(function (rawQ) {
+          return prepareQuizQuestionInstance(rawQ, state.shuffleOptions, state.quizRoundSalt);
+        });
+      }
+
+      function syncQuizPool(forceReshuffle, explicitShuffle) {
+        var activeUnits = getActiveUnits();
+        var unitIdsKey = activeUnits.map(function (u) { return u.id; }).join(',');
+        var sig = [
+          state.mode,
+          state.level,
+          unitIdsKey,
+          state.questionTypeFilter,
+          state.quizDisplayMode,
+          state.seedOffset
+        ].join('|');
+
+        if (!forceReshuffle && sig === state.quizPoolSignature) {
+          return;
+        }
+
+        if (forceReshuffle) {
+          state.quizRoundSalt++;
+        }
+
+        var pool = getQuestionsForScope(activeUnits, state.level, state.questionTypeFilter);
+        state.rawQuizQuestions = drawQuizBatch(pool, Boolean(explicitShuffle));
+        applyPreparedQuestions();
+
+        state.quizPoolSignature = sig;
+        state.currentPage = 1;
+        state.answers = {};
+        state.checked = {};
+        state.revealed = {};
+        state.onlyWrong = false;
+        state.submittedAll = false;
+      }
+
+      function regenerateParametricVariants(newSeedOffset) {
+        state.seedOffset = Math.max(0, Math.floor(Number(newSeedOffset) || 0));
+        rebuildParametricQuestions(CHEM, state.seedOffset);
+        renderHeroStats();
+        renderScopeControls();
+        syncQuizPool(true, false);
+        var activeUnits = getActiveUnits();
+        renderTabCounters(activeUnits);
+        renderQuizPanel(activeUnits);
+      }
+
+      function getRandomLessonItems(units, forceRebuild) {
+        var key = units.map(function (u) { return u.id; }).join(',') + '|' + state.randomLessonSeed;
+        if (!forceRebuild && key === state.randomLessonCacheKey) {
+          return state.randomLessonItems;
+        }
+
+        var allCards = [];
+        units.forEach(function (u) {
+          u.lessons.basic.keyPoints.forEach(function (kp) {
+            allCards.push({
+              tier: 'basic',
+              tierLabel: '基礎觀念',
+              isExtended: false,
+              unit: u,
+              heading: kp.heading || '',
+              content: kp.content || '',
+              formula: kp.formula || '',
+              svgDiagram: kp.svgDiagram || null,
+              svgCaption: kp.svgCaption || ''
+            });
+          });
+          u.lessons.standard.keyPoints.forEach(function (kp) {
+            allCards.push({
+              tier: 'standard',
+              tierLabel: '標準段考／學測',
+              isExtended: false,
+              unit: u,
+              heading: kp.heading || '',
+              content: kp.content || '',
+              formula: kp.formula || '',
+              svgDiagram: kp.svgDiagram || null,
+              svgCaption: kp.svgCaption || ''
+            });
+          });
+          u.lessons.advanced.keyPoints.forEach(function (kp) {
+            allCards.push({
+              tier: 'advanced',
+              tierLabel: '進階／分科',
+              isExtended: Boolean(kp.isExtended),
+              unit: u,
+              heading: kp.heading || '',
+              content: kp.content || '',
+              formula: kp.formula || '',
+              svgDiagram: kp.svgDiagram || null,
+              svgCaption: kp.svgCaption || ''
+            });
+          });
+          u.lessons.advanced.extensions.forEach(function (ext) {
+            allCards.push({
+              tier: 'advanced',
+              tierLabel: '進階延伸',
+              isExtended: true,
+              badge: ext.badge || '[超綱延伸]',
+              unit: u,
+              heading: ext.title || '',
+              content: ext.content || '',
+              formula: ext.formula || '',
+              svgDiagram: ext.svgDiagram || null,
+              svgCaption: ext.svgCaption || ''
+            });
+          });
+        });
+
+        state.randomLessonItems = shuffleArray(allCards);
+        state.randomLessonCacheKey = key;
+        return state.randomLessonItems;
+      }
+
+      /* ======================================================================
+         6. 難度同步與頂部狀態渲染
+         ====================================================================== */
+      function setDifficulty(level, opts) {
+        var options = opts || {};
+        var safe = isValidLevel(level) ? level : 'standard';
+        state.level = safe;
+        document.documentElement.dataset.level = safe;
+
+        if (options.persist !== false) {
+          try {
+            window.localStorage.setItem(DIFFICULTY_KEY, safe);
+          } catch (_) {}
+        }
+
+        if (options.updateUrl) {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            params.set('level', safe);
+            window.history.replaceState(null, '', '?' + params.toString());
+          } catch (_) {}
+        }
+
+        var btns = document.querySelectorAll('[data-level-btn]');
+        for (var i = 0; i < btns.length; i++) {
+          var isMatch = btns[i].getAttribute('data-level-btn') === safe;
+          btns[i].classList.toggle('is-active', isMatch);
+          btns[i].setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        }
+
+        var meta = LEVEL_META[safe];
+        var heroBadge = document.getElementById('heroLevelBadge');
+        if (heroBadge) {
+          heroBadge.className = 'ds-badge ' + meta.badgeClass;
+          heroBadge.textContent = '目前模式：' + meta.label;
+        }
+        var guideTitle = document.getElementById('modeGuideTitle');
+        var guideTag = document.getElementById('modeGuideTag');
+        var guideDesc = document.getElementById('modeGuideDesc');
+        if (guideTitle) guideTitle.textContent = meta.guideTitle;
+        if (guideTag) {
+          guideTag.className = 'ds-badge ' + meta.badgeClass;
+          guideTag.textContent = meta.guideTag;
+        }
+        if (guideDesc) guideDesc.textContent = meta.guideDesc;
+
+        if (options.rerender !== false) {
+          renderAll();
+        }
+        if (options.notify) {
+          var msg = '已切換為「' + meta.label + '」模式';
+          showToast(msg);
+          announce(msg);
+        }
+      }
+
+      function renderLoadBanner() {
+        var el = document.getElementById('loadBanner');
+        if (!el) return;
+        if (CHEM.missingLabels.length === 0) {
+          el.hidden = true;
+          return;
+        }
+        el.hidden = false;
+        if (CHEM.loadedLabels.length === 0) {
+          el.innerHTML =
+            '<span><strong>資料尚未載入：</strong>尚未偵測到化學分冊資料檔（' +
+            escapeHtml(CHEM.missingLabels.join('、')) +
+            '）。請確認 <code>chem/data/grade1.js</code>～<code>grade3.js</code> 已建立完成後重新整理頁面。</span>';
+        } else {
+          el.innerHTML =
+            '<span><strong>部分分冊載入狀態：</strong>已載入 ' +
+            CHEM.loadedLabels.length + ' / 3 個年級（尚未偵測到：' +
+            escapeHtml(CHEM.missingLabels.join('、')) + '）。已載入分冊皆可正常閱讀與刷題。</span>';
+        }
+      }
+
+      function renderHeroStats() {
+        var row = document.getElementById('heroStatsRow');
+        if (!row) return;
+        var totalQuestions = 0;
+        var totalCurated = 0;
+        var totalParametric = 0;
+        var totalConfusions = 0;
+        var totalExtensions = 0;
+        CHEM.units.forEach(function (u) {
+          totalQuestions += u.questions.length;
+          totalCurated += u.baseQuestions.length;
+          totalParametric += u.parametricQuestions.length;
+          totalConfusions += u.confusions.length;
+          totalExtensions += countUnitExtensions(u);
+        });
+
+        var qBreakdown = totalParametric > 0
+          ? ('全站 <strong>' + totalQuestions + '</strong> 題（精選素養 <strong>' + totalCurated + '</strong> ＋ 參數演練 <strong>' + totalParametric + '</strong>）')
+          : ('互動題庫 <strong>' + totalQuestions + '</strong> 題');
+
+        row.innerHTML =
+          '<span class="chem-stat-chip">已載入年級 <strong>' + CHEM.grades.length + '</strong> / 3</span>' +
+          '<span class="chem-stat-chip">學期分冊 <strong>' + CHEM.semesters.length + '</strong> 冊</span>' +
+          '<span class="chem-stat-chip">完整單元 <strong>' + CHEM.units.length + '</strong> 章</span>' +
+          '<span class="chem-stat-chip">易混淆對比 <strong>' + totalConfusions + '</strong> 組</span>' +
+          '<span class="chem-stat-chip">' + qBreakdown + '</span>' +
+          '<span class="chem-stat-chip">[超綱延伸] <strong>' + totalExtensions + '</strong> 項</span>' +
+          (CHEM.allGenerators.length > 0
+            ? '<span class="chem-stat-chip">參數變體 <strong>#' + state.seedOffset + '</strong></span>'
+            : '');
+      }
+
+      function renderHeroProgress() {
+        var el = document.getElementById('heroProgressMini');
+        if (!el) return;
+        var rec = readStoredProgress();
+        if (!rec) {
+          el.innerHTML = '<span>尚無化學刷題紀錄，切換至「互動刷題與詳解」開始計分！</span>';
+          return;
+        }
+        var pct = Math.round((rec.score / rec.total) * 100);
+        var lvlLabel = LEVEL_META[rec.level] ? LEVEL_META[rec.level].shortLabel : '標準';
+        var timeStr = rec.updatedAt ? (' · ' + formatTime(rec.updatedAt)) : '';
+        el.innerHTML =
+          '<span>最近化學成績：<strong>' + rec.score + ' / ' + rec.total + ' 題（' + pct + '%）</strong></span>' +
+          '<span>' + escapeHtml(lvlLabel) + '模式' + escapeHtml(timeStr) + '</span>';
+      }
+
+      /* ======================================================================
+         7. 範圍篩選與自訂總複習面板渲染
+         ====================================================================== */
+      function renderScopeControls() {
+        var btnStd = document.getElementById('btnModeStandard');
+        var btnCus = document.getElementById('btnModeCustom');
+        var stdBox = document.getElementById('standardFilterBox');
+        var stdSearch = document.getElementById('standardSearchWrap');
+        var cusPanel = document.getElementById('customReviewPanel');
+        var workspace = document.getElementById('chemWorkspace');
+        var sidebar = document.getElementById('unitSidebar');
+        var pager = document.getElementById('unitPager');
+        var badge = document.getElementById('customCountBadge');
+
+        var isCustom = state.mode === 'custom';
+        btnStd.classList.toggle('is-active', !isCustom);
+        btnStd.setAttribute('aria-selected', !isCustom ? 'true' : 'false');
+        btnCus.classList.toggle('is-active', isCustom);
+        btnCus.setAttribute('aria-selected', isCustom ? 'true' : 'false');
+
+        stdBox.hidden = isCustom;
+        stdSearch.hidden = isCustom;
+        cusPanel.hidden = !isCustom;
+        sidebar.hidden = isCustom;
+        pager.hidden = isCustom;
+        workspace.classList.toggle('is-custom-mode', isCustom);
+
+        badge.textContent = isCustom ? ('已選 ' + state.customSelectedIds.length + ' 單元') : '跨冊多選';
+
+        if (!isCustom) {
+          renderStandardFilters();
+          renderSidebarUnits();
+        } else {
+          renderCustomReviewPanel();
+        }
+      }
+
+      function renderStandardFilters() {
+        var gradeGroup = document.getElementById('gradeFilterGroup');
+        var semGroup = document.getElementById('semesterFilterGroup');
+
+        var gradeHtml =
+          '<button type="button" class="ds-pill chem-filter-pill' + (state.gradeFilter === 'all' ? ' is-active' : '') + '" data-grade-filter="all">' +
+          '全部年級 <span class="ds-pill-count">' + CHEM.units.length + '</span></button>';
+
+        CHEM.grades.forEach(function (g) {
+          var count = CHEM.units.filter(function (u) { return u.gradeId === g.gradeId; }).length;
+          var active = state.gradeFilter === g.gradeId ? ' is-active' : '';
+          gradeHtml +=
+            '<button type="button" class="ds-pill chem-filter-pill' + active + '" data-grade-filter="' + escapeHtml(g.gradeId) + '">' +
+            escapeHtml(g.gradeLabel) + ' <span class="ds-pill-count">' + count + '</span></button>';
+        });
+        gradeGroup.innerHTML = gradeHtml;
+
+        var visibleSems = CHEM.semesters.filter(function (s) {
+          return state.gradeFilter === 'all' || s.gradeId === state.gradeFilter;
+        });
+
+        /* 若目前選定的學期不在篩選年級內，自動重設為 all */
+        if (state.semesterFilter !== 'all') {
+          var exists = visibleSems.some(function (s) { return s.semesterId === state.semesterFilter; });
+          if (!exists) state.semesterFilter = 'all';
+        }
+
+        var totalVisibleSemUnits = visibleSems.reduce(function (acc, s) { return acc + s.units.length; }, 0);
+        var semHtml =
+          '<button type="button" class="ds-pill chem-filter-pill' + (state.semesterFilter === 'all' ? ' is-active' : '') + '" data-sem-filter="all">' +
+          '全部分冊 <span class="ds-pill-count">' + totalVisibleSemUnits + '</span></button>';
+
+        visibleSems.forEach(function (s) {
+          var active = state.semesterFilter === s.semesterId ? ' is-active' : '';
+          semHtml +=
+            '<button type="button" class="ds-pill chem-filter-pill' + active + '" data-sem-filter="' + escapeHtml(s.semesterId) + '">' +
+            escapeHtml(s.semesterLabel) + '・' + escapeHtml(s.bookTitle) +
+            ' <span class="ds-pill-count">' + s.units.length + '</span></button>';
+        });
+        semGroup.innerHTML = semHtml;
+      }
+
+      function renderSidebarUnits() {
+        var listEl = document.getElementById('sidebarUnitList');
+        var countEl = document.getElementById('sidebarCount');
+        var prevBtn = document.getElementById('prevUnitBtn');
+        var nextBtn = document.getElementById('nextUnitBtn');
+
+        var filtered = getFilteredStandardUnits();
+        countEl.textContent = filtered.length + ' 單元';
+
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<div style="padding:18px 12px; text-align:center; font-size:0.86rem; color:var(--ds-ink-muted);">' +
+            (CHEM.units.length === 0 ? '尚無已載入之化學單元資料。' : '找不到符合關鍵字的單元，請調整篩選條件。') +
+            '</div>';
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+
+        var activeIdx = 0;
+        var found = false;
+        for (var i = 0; i < filtered.length; i++) {
+          if (filtered[i].id === state.activeUnitId) {
+            activeIdx = i;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          state.activeUnitId = filtered[0].id;
+          activeIdx = 0;
+        }
+
+        prevBtn.disabled = activeIdx <= 0;
+        nextBtn.disabled = activeIdx >= filtered.length - 1;
+
+        var html = filtered.map(function (u) {
+          var isAct = u.id === state.activeUnitId;
+          var extCount = countUnitExtensions(u);
+          var levelQCount = getQuestionsForScope([u], state.level).length;
+          var topicIcon = getUnitTopicIcon(u);
+          return (
+            '<button type="button" class="chem-unit-item' + (isAct ? ' is-active' : '') + '" role="option" aria-selected="' + (isAct ? 'true' : 'false') + '" data-select-unit="' + escapeHtml(u.id) + '">' +
+              '<div class="chem-unit-item-top">' +
+                '<span class="chem-unit-item-lead">' +
+                  '<span class="chem-unit-icon-wrap">' + iconHtml(topicIcon) + '</span>' +
+                  '<span class="chem-unit-code">' + escapeHtml(formatUnitCode(u.semesterLabel, u.code)) + '</span>' +
+                '</span>' +
+                (extCount > 0 ? '<span class="chem-ext-badge" style="font-size:0.68rem; padding:1px 6px;">超綱 ' + extCount + '</span>' : '') +
+              '</div>' +
+              '<div class="chem-unit-name">' + escapeHtml(u.title) + '</div>' +
+              '<div class="chem-unit-meta">' +
+                '<span>' + escapeHtml(u.bookLabel) + '</span>' +
+                '<span>· ' + levelQCount + ' 題</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        listEl.innerHTML = html;
+      }
+
+      function renderCustomReviewPanel() {
+        var quickBar = document.getElementById('customQuickBar');
+        var summaryBar = document.getElementById('customSummaryBar');
+        var treeGrid = document.getElementById('customTreeGrid');
+        var chipsEl = document.getElementById('customSelectedChips');
+        var toggleBtn = document.getElementById('toggleCustomTreeBtn');
+
+        var selectedSet = {};
+        state.customSelectedIds.forEach(function (id) { selectedSet[id] = true; });
+        var selectedUnits = CHEM.units.filter(function (u) { return Boolean(selectedSet[u.id]); });
+
+        if (quickBar) {
+          var gradeBtnsHtml = CHEM.grades.map(function (g) {
+            var gUnits = CHEM.units.filter(function (u) { return u.gradeId === g.gradeId; });
+            var allGChecked = gUnits.length > 0 && gUnits.every(function (u) { return Boolean(selectedSet[u.id]); });
+            return (
+              '<button type="button" class="ds-btn ds-btn-sm' + (allGChecked ? ' ds-btn-primary' : '') + '" data-custom-action="select-grade" data-grade="' + escapeHtml(g.gradeId) + '">' +
+              (allGChecked ? '✓ ' : '') + escapeHtml(g.gradeLabel) + '快選</button>'
+            );
+          }).join('');
+
+          quickBar.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm ds-btn-primary" data-custom-action="select-all">全選全部單元</button>' +
+            '<button type="button" class="ds-btn ds-btn-sm" data-custom-action="clear-all">清空勾選</button>' +
+            gradeBtnsHtml;
+        }
+
+        var totalConfusions = 0;
+        var totalAllQuestions = 0;
+        var totalAllCurated = 0;
+        var totalAllParametric = 0;
+        selectedUnits.forEach(function (u) {
+          totalConfusions += u.confusions.length;
+          totalAllQuestions += u.questions.length;
+          totalAllCurated += u.baseQuestions.length;
+          totalAllParametric += u.parametricQuestions.length;
+        });
+        var currentLevelPool = getQuestionsForScope(selectedUnits, state.level, state.questionTypeFilter);
+        var curLevelCurated = currentLevelPool.filter(function (q) { return q.questionType === 'curated'; }).length;
+        var curLevelParam = currentLevelPool.filter(function (q) { return q.questionType === 'parametric'; }).length;
+
+        summaryBar.innerHTML =
+          '<span>已選 <strong>' + selectedUnits.length + '</strong> 個單元</span>' +
+          '<span>· 合併講義 <strong>' + selectedUnits.length + '</strong> 份</span>' +
+          '<span>· 易混淆觀念 <strong>' + totalConfusions + '</strong> 組</span>' +
+          '<span>· 目前篩選可刷 <strong>' + currentLevelPool.length + '</strong> 題（精選 <strong>' + curLevelCurated + '</strong> ＋ 參數 <strong>' + curLevelParam + '</strong>）</span>' +
+          '<span>· 所選全難度共 <strong>' + totalAllQuestions + '</strong> 題（精選 ' + totalAllCurated + ' ＋ 參數 ' + totalAllParametric + '）</span>';
+
+        toggleBtn.textContent = state.customTreeCollapsed ? '展開勾選清單 ▼' : '收合勾選清單 ▲';
+        treeGrid.hidden = state.customTreeCollapsed;
+
+        if (!state.customTreeCollapsed) {
+          if (CHEM.semesters.length === 0) {
+            treeGrid.innerHTML = '<div style="grid-column:1/-1; color:var(--ds-ink-muted); font-size:0.88rem;">尚未載入任何分冊資料。</div>';
+          } else {
+            treeGrid.innerHTML = CHEM.semesters.map(function (sem) {
+              var checkedInSem = sem.units.filter(function (u) { return Boolean(selectedSet[u.id]); }).length;
+              var allChecked = sem.units.length > 0 && checkedInSem === sem.units.length;
+              var partial = checkedInSem > 0 && checkedInSem < sem.units.length;
+
+              var unitItemsHtml = sem.units.map(function (u) {
+                var isChecked = Boolean(selectedSet[u.id]);
+                var extN = countUnitExtensions(u);
+                return (
+                  '<label class="chem-unit-check-item' + (isChecked ? ' is-checked' : '') + '">' +
+                    '<input type="checkbox" data-custom-unit="' + escapeHtml(u.id) + '"' + (isChecked ? ' checked' : '') + ' />' +
+                    '<span class="chem-unit-check-text">' +
+                      '<span class="chem-unit-check-title">' + escapeHtml(u.code) + ' ' + escapeHtml(u.title) + '</span>' +
+                      '<span class="chem-unit-check-meta">' +
+                        '<span>' + u.questions.length + ' 題</span>' +
+                        '<span>· ' + u.confusions.length + ' 組易混淆</span>' +
+                        (extN > 0 ? '<span style="color:var(--ds-ext); font-weight:700;">· 超綱 ' + extN + '</span>' : '') +
+                      '</span>' +
+                    '</span>' +
+                  '</label>'
+                );
+              }).join('');
+
+              return (
+                '<div class="chem-sem-box">' +
+                  '<div class="chem-sem-head">' +
+                    '<label class="chem-sem-check-label">' +
+                      '<input type="checkbox" data-custom-sem="' + escapeHtml(sem.semesterId) + '"' +
+                        (allChecked ? ' checked' : '') +
+                        (partial ? ' data-indeterminate="true"' : '') + ' />' +
+                      '<span>' + escapeHtml(sem.semesterLabel) + '（' + checkedInSem + '/' + sem.units.length + '）</span>' +
+                    '</label>' +
+                    '<span class="chem-sem-book">' + escapeHtml(sem.bookTitle) + '</span>' +
+                  '</div>' +
+                  '<div class="chem-sem-units">' + unitItemsHtml + '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+            /* 設定半選 indeterminate 狀態 */
+            var semInputs = treeGrid.querySelectorAll('input[data-indeterminate="true"]');
+            for (var i = 0; i < semInputs.length; i++) {
+              semInputs[i].indeterminate = true;
+            }
+          }
+        }
+
+        if (selectedUnits.length === 0) {
+          chipsEl.innerHTML = '<span style="font-size:0.82rem; color:var(--ds-danger); font-weight:700;">請至少勾選 1 個單元，以產生跨冊合併講義與混合刷題。</span>';
+        } else {
+          chipsEl.innerHTML = selectedUnits.map(function (u) {
+            return (
+              '<span class="chem-selected-chip">' +
+                '<span>' + escapeHtml(formatUnitCode(u.semesterLabel, u.code) + ' ' + u.title) + '</span>' +
+                '<button type="button" data-remove-custom="' + escapeHtml(u.id) + '" aria-label="移除 ' + escapeHtml(u.title) + '">×</button>' +
+              '</span>'
+            );
+          }).join('');
+        }
+      }
+
+      /* ======================================================================
+         8. 三大內容分區渲染
+         ====================================================================== */
+      function renderTabCounters(activeUnits) {
+        var confusionCount = 0;
+        activeUnits.forEach(function (u) {
+          confusionCount += u.confusions.length;
+        });
+        var totalScopeQuizCount = getQuestionsForScope(activeUnits, state.level, state.questionTypeFilter).length;
+
+        document.getElementById('tabCountLessons').textContent = activeUnits.length + ' 單元';
+        document.getElementById('tabCountConfusions').textContent = confusionCount + ' 組';
+        document.getElementById('tabCountQuiz').textContent = totalScopeQuizCount + ' 題';
+
+        var tabBtns = document.querySelectorAll('[data-tab-btn]');
+        for (var i = 0; i < tabBtns.length; i++) {
+          var tab = tabBtns[i].getAttribute('data-tab-btn');
+          var isAct = tab === state.activeTab;
+          tabBtns[i].classList.toggle('is-active', isAct);
+          tabBtns[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
+        }
+
+        document.getElementById('panelLessons').hidden = state.activeTab !== 'lessons';
+        document.getElementById('panelConfusions').hidden = state.activeTab !== 'confusions';
+        document.getElementById('panelQuiz').hidden = state.activeTab !== 'quiz';
+      }
+
+      /* --- 分區一：單元講義區 --- */
+      function renderLessonsPanel(activeUnits) {
+        var panel = document.getElementById('panelLessons');
+        resetSvgRegistry();
+        if (activeUnits.length === 0) {
+          panel.innerHTML = renderEmptyStateHtml(
+            CHEM.units.length === 0 ? '化學分冊資料尚未載入' : '目前尚未選擇任何單元',
+            CHEM.units.length === 0
+              ? '系統已準備就緒，待 data/grade1.js、grade2.js、grade3.js 建立後即可自動載入完整高一～高三講義。'
+              : (state.mode === 'custom' ? '請於上方「自訂範圍總複習」面板勾選欲複習的單元。' : '請調整搜尋關鍵字或篩選條件。')
+          );
+          return;
+        }
+
+        /* 隨機模式：跨難度隨機抽看／全難度混排 */
+        if (state.level === 'random') {
+          var cards = getRandomLessonItems(activeUnits, false);
+          var limit = state.randomLessonLimit;
+          var visibleCards = limit === 'all' ? cards : cards.slice(0, Number(limit) || 6);
+
+          var limitBtnsHtml = [
+            { val: 6, label: '隨機抽看 6 張' },
+            { val: 12, label: '隨機抽看 12 張' },
+            { val: 'all', label: '全難度混排 (' + cards.length + ')' }
+          ].map(function (opt) {
+            var act = String(limit) === String(opt.val) ? ' is-active' : '';
+            return '<button type="button" class="chem-count-btn' + act + '" data-random-lesson-limit="' + opt.val + '">' + opt.label + '</button>';
+          }).join('');
+
+          var cardsHtml = visibleCards.map(function (item) {
+            var tierBadgeClass = item.tier === 'basic' ? 'ds-badge-basic' : (item.tier === 'advanced' ? 'ds-badge-advanced' : 'ds-badge-standard');
+            return (
+              '<article class="chem-kp-card' + (item.isExtended ? ' is-extended' : '') + '">' +
+                '<div class="chem-kp-head">' +
+                  '<h4 class="chem-kp-heading">' +
+                    '<span class="ds-badge ' + tierBadgeClass + '">' + escapeHtml(item.tierLabel) + '</span>' +
+                    (item.isExtended ? '<span class="chem-ext-badge">' + escapeHtml(item.badge || '[超綱延伸]') + '</span>' : '') +
+                    '<span>' + escapeHtml(item.heading) + '</span>' +
+                  '</h4>' +
+                  '<span class="ds-badge ds-badge-neutral">' + escapeHtml(formatUnitCode(item.unit.semesterLabel, item.unit.code) + ' ' + item.unit.title) + '</span>' +
+                '</div>' +
+                '<p class="chem-kp-content">' + escapeHtml(item.content) + '</p>' +
+                (item.formula ? '<div class="chem-formula-box">' + escapeHtml(item.formula) + '</div>' : '') +
+                renderSvgFigureHtml(item, item.heading) +
+              '</article>'
+            );
+          }).join('');
+
+          panel.innerHTML =
+            '<div class="ds-card chem-unit-block">' +
+              '<div class="chem-random-lesson-bar">' +
+                '<div class="chem-random-lesson-info">' +
+                  iconHtml('shuffle') +
+                  '<span>隨機抽看模式：已混合目前範圍（' + activeUnits.length + ' 單元）之基礎、標準、進階與 [超綱延伸] 重點，共 ' + cards.length + ' 張知識卡。</span>' +
+                '</div>' +
+                '<div class="chem-quiz-actions">' +
+                  '<div class="chem-count-group">' + limitBtnsHtml + '</div>' +
+                  '<button type="button" class="ds-btn ds-btn-sm ds-btn-primary" data-reshuffle-lessons="true">' + iconHtml('refresh') + '<span>重新隨機抽看</span></button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="chem-kp-grid">' + (cardsHtml || '<p class="chem-empty-desc">目前範圍尚無講義重點。</p>') + '</div>' +
+              '<details class="chem-ref-details">' +
+                '<summary>檢視本範圍各單元完整導讀摘要（' + activeUnits.length + ' 單元）</summary>' +
+                activeUnits.map(function (u) {
+                  return '<p style="margin:6px 0; font-size:0.86rem; color:var(--ds-ink-secondary);"><strong>' +
+                    escapeHtml(formatUnitCode(u.semesterLabel, u.code) + ' ' + u.title) + '：</strong>' + escapeHtml(u.summary) + '</p>';
+                }).join('') +
+              '</details>' +
+            '</div>';
+          return;
+        }
+
+        /* 標準 / 基礎 / 進階模式：依單元渲染 */
+        var jumpBarHtml = '';
+        if (activeUnits.length > 1) {
+          jumpBarHtml =
+            '<div class="chem-jump-bar" aria-label="已選單元快速跳轉">' +
+              '<span style="font-size:0.8rem; font-weight:800; color:var(--ds-ink-muted);">合併講義快速跳轉：</span>' +
+              activeUnits.map(function (u) {
+                return '<a class="chem-jump-link" href="#lesson-unit-' + escapeHtml(u.id) + '">' + escapeHtml(formatUnitCode(u.semesterLabel, u.code) + ' ' + u.title) + '</a>';
+              }).join('') +
+            '</div>';
+        }
+
+        var unitsHtml = activeUnits.map(function (u) {
+          return renderSingleUnitLessonCard(u, state.level);
+        }).join('');
+
+        panel.innerHTML = jumpBarHtml + unitsHtml;
+      }
+
+      function renderSingleUnitLessonCard(u, level) {
+        var tier = u.lessons[level] || u.lessons.standard;
+        var meta = LEVEL_META[level] || LEVEL_META.standard;
+        var adv = u.lessons.advanced;
+        var extItems = Array.isArray(adv.extensions) ? adv.extensions : [];
+        var advExtKeyPoints = (Array.isArray(adv.keyPoints) ? adv.keyPoints : []).filter(function (k) {
+          return Boolean(k && k.isExtended);
+        });
+        var totalExtCount = extItems.length + advExtKeyPoints.length;
+
+        var tagsHtml = u.examTags.map(function (t) {
+          return '<span class="ds-badge ds-badge-neutral">' + escapeHtml(t) + '</span>';
+        }).join('');
+
+        var keyPointsHtml = (tier.keyPoints || []).map(function (kp, idx) {
+          var isExtKp = level === 'advanced' && Boolean(kp.isExtended);
+          return (
+            '<article class="chem-kp-card' + (isExtKp ? ' is-extended' : '') + '">' +
+              '<div class="chem-kp-head">' +
+                '<h4 class="chem-kp-heading">' +
+                  '<span class="ds-badge ' + meta.badgeClass + '">重點 ' + (idx + 1) + '</span>' +
+                  (isExtKp ? '<span class="chem-ext-badge">[超綱延伸]</span>' : '') +
+                  '<span>' + escapeHtml(kp.heading || '') + '</span>' +
+                '</h4>' +
+              '</div>' +
+              '<p class="chem-kp-content">' + escapeHtml(kp.content || '') + '</p>' +
+              (kp.formula ? '<div class="chem-formula-box">' + escapeHtml(kp.formula) + '</div>' : '') +
+              renderSvgFigureHtml(kp, kp.heading) +
+            '</article>'
+          );
+        }).join('');
+
+        var bottomCalloutHtml = '';
+        if (level === 'basic' && tier.quickCheck) {
+          bottomCalloutHtml =
+            '<div class="chem-callout chem-callout-check">' +
+              '<div class="chem-callout-title">' + iconHtml('checkCircle') + '<span>基礎觀念快檢／口訣</span></div>' +
+              '<div style="white-space:pre-line;">' + escapeHtml(tier.quickCheck) + '</div>' +
+            '</div>';
+        } else if (level === 'standard' && tier.examTrend) {
+          bottomCalloutHtml =
+            '<div class="chem-callout chem-callout-trend">' +
+              '<div class="chem-callout-title">' + iconHtml('trendUp') + '<span>108 課綱段考與學測命題趨勢</span></div>' +
+              '<div style="white-space:pre-line;">' + escapeHtml(tier.examTrend) + '</div>' +
+            '</div>';
+        }
+
+        /* 超綱延伸區塊：basic/standard 顯示可一鍵切換預告膠囊；advanced 直接完整展開 */
+        var extBlockHtml = '';
+        if (level === 'advanced') {
+          if (extItems.length > 0) {
+            extBlockHtml =
+              '<div class="chem-ext-section">' +
+                '<div class="chem-ext-section-head">' +
+                  '<h4 class="chem-ext-section-title">' +
+                    '<span class="chem-ext-badge chem-ext-badge-amber">[超綱延伸]</span>' +
+                    '<span>分科測驗與大學先修深度延伸（已自動展開）</span>' +
+                  '</h4>' +
+                  '<span class="ds-badge ds-badge-advanced">' + extItems.length + ' 項延伸主題</span>' +
+                '</div>' +
+                '<div class="chem-ext-grid">' +
+                  extItems.map(function (ext) {
+                    return (
+                      '<div class="chem-ext-card">' +
+                        '<h5 class="chem-ext-card-title">' +
+                          '<span class="chem-ext-badge">' + escapeHtml(ext.badge || '[超綱延伸]') + '</span>' +
+                          '<span>' + escapeHtml(ext.title || '') + '</span>' +
+                        '</h5>' +
+                        '<p class="chem-kp-content">' + escapeHtml(ext.content || '') + '</p>' +
+                        (ext.formula ? '<div class="chem-formula-box">' + escapeHtml(ext.formula) + '</div>' : '') +
+                        renderSvgFigureHtml(ext, ext.title) +
+                      '</div>'
+                    );
+                  }).join('') +
+                '</div>' +
+              '</div>';
+          }
+        } else if (totalExtCount > 0) {
+          var previewTitles = extItems.map(function (e) { return e.title; })
+            .concat(advExtKeyPoints.map(function (k) { return k.heading; }))
+            .filter(Boolean)
+            .slice(0, 3)
+            .join('、');
+
+          extBlockHtml =
+            '<div class="chem-ext-teaser">' +
+              '<div class="chem-ext-teaser-info">' +
+                '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+                  '<span class="chem-ext-badge chem-ext-badge-amber">[超綱延伸] 預告</span>' +
+                  '<span style="font-size:0.82rem; color:#6d28d9; font-weight:700;">本單元收錄 ' + totalExtCount + ' 項超綱延伸觀念</span>' +
+                '</div>' +
+                (previewTitles ? '<div class="chem-ext-teaser-titles">包含：' + escapeHtml(previewTitles) + '</div>' : '') +
+              '</div>' +
+              '<button type="button" class="ds-btn ds-btn-sm" style="border-color:var(--ds-ext); color:var(--ds-ext); background:#fff;" data-switch-level="advanced">一鍵切換至進階／超綱展開 →</button>' +
+            '</div>';
+        }
+
+        /* 輔助參考折疊區（標準模式可快查基礎、進階模式可對照大考趨勢） */
+        var refHtml = '';
+        if (level === 'standard' && u.lessons.basic.keyPoints.length > 0) {
+          refHtml =
+            '<details class="chem-ref-details">' +
+              '<summary>快速回顧本單元基礎觀念（' + u.lessons.basic.keyPoints.length + ' 項重點）</summary>' +
+              u.lessons.basic.keyPoints.map(function (kp) {
+                return '<div style="margin-bottom:8px; font-size:0.85rem;"><strong>' + escapeHtml(kp.heading) + '：</strong>' + escapeHtml(kp.content) + '</div>';
+              }).join('') +
+            '</details>';
+        } else if (level === 'advanced' && u.lessons.standard.examTrend) {
+          refHtml =
+            '<details class="chem-ref-details">' +
+              '<summary>對照 108 課綱標準大考趨勢</summary>' +
+              '<div style="font-size:0.85rem; color:var(--ds-ink-secondary); white-space:pre-line;">' + escapeHtml(u.lessons.standard.examTrend) + '</div>' +
+            '</details>';
+        }
+
+        return (
+          '<article id="lesson-unit-' + escapeHtml(u.id) + '" class="ds-card chem-unit-block">' +
+            '<div class="chem-unit-header">' +
+              '<div class="chem-unit-badges">' +
+                '<span class="chem-unit-code">' + escapeHtml(u.gradeLabel + '・' + u.semesterLabel) + '</span>' +
+                '<span class="ds-badge ds-badge-neutral">' + escapeHtml(u.bookLabel) + '</span>' +
+                '<span class="ds-badge ' + meta.badgeClass + '">' + escapeHtml(u.code) + '</span>' +
+                tagsHtml +
+              '</div>' +
+              '<h3 class="chem-unit-title">' + escapeHtml(u.title) + '</h3>' +
+              (u.subtitle ? '<p class="chem-unit-subtitle">' + escapeHtml(u.subtitle) + '</p>' : '') +
+              (u.summary ? '<p class="chem-unit-summary">' + escapeHtml(u.summary) + '</p>' : '') +
+            '</div>' +
+            (tier.focus
+              ? '<div class="chem-focus-box">' +
+                  '<div class="chem-focus-label">' + escapeHtml(meta.label) + '・本節核心聚焦</div>' +
+                  '<p class="chem-focus-text">' + escapeHtml(tier.focus) + '</p>' +
+                '</div>'
+              : '') +
+            '<div class="chem-kp-grid">' + (keyPointsHtml || '<p class="chem-empty-desc">本難度尚無重點條目。</p>') + '</div>' +
+            bottomCalloutHtml +
+            extBlockHtml +
+            refHtml +
+          '</article>'
+        );
+      }
+
+      /* --- 分區二：易混淆觀念／易錯分析專區 --- */
+      function renderConfusionsPanel(activeUnits) {
+        var panel = document.getElementById('panelConfusions');
+        if (activeUnits.length === 0) {
+          panel.innerHTML = renderEmptyStateHtml('尚未選擇單元', '請先於上方選擇欲複習的化學單元，以檢視易混淆觀念對比表與陷阱警語。');
+          return;
+        }
+
+        var cardsHtml = [];
+        activeUnits.forEach(function (u) {
+          u.confusions.forEach(function (conf) {
+            var table = (conf && conf.compareTable && typeof conf.compareTable === 'object') ? conf.compareTable : { headers: [], rows: [] };
+            var headers = Array.isArray(table.headers) ? table.headers : [];
+            var rows = Array.isArray(table.rows) ? table.rows : [];
+
+            var tableHtml = '';
+            if (headers.length > 0 || rows.length > 0) {
+              tableHtml =
+                '<div class="chem-table-wrap">' +
+                  '<table class="chem-compare-table">' +
+                    (headers.length > 0
+                      ? '<thead><tr>' + headers.map(function (h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') + '</tr></thead>'
+                      : '') +
+                    '<tbody>' +
+                      rows.map(function (r) {
+                        var cells = Array.isArray(r) ? r : [];
+                        return '<tr>' + cells.map(function (c) { return '<td>' + escapeHtml(c) + '</td>'; }).join('') + '</tr>';
+                      }).join('') +
+                    '</tbody>' +
+                  '</table>' +
+                '</div>';
+            }
+
+            cardsHtml.push(
+              '<article class="ds-card chem-confusion-card">' +
+                '<div class="chem-confusion-head">' +
+                  '<h3 class="chem-confusion-title">' + escapeHtml(conf.title || '易混淆觀念辨析') + '</h3>' +
+                  '<span class="ds-badge ds-badge-neutral">' + escapeHtml(formatUnitCode(u.semesterLabel, u.code) + ' ' + u.title) + '</span>' +
+                '</div>' +
+                tableHtml +
+                (conf.trapAlert
+                  ? '<div class="chem-trap-alert">' +
+                      '<div class="chem-trap-label">' + iconHtml('alertTriangle') + '<span>陷阱拆解與防錯警語</span></div>' +
+                      '<div style="white-space:pre-line;">' + escapeHtml(conf.trapAlert) + '</div>' +
+                    '</div>'
+                  : '') +
+              '</article>'
+            );
+          });
+        });
+
+        if (cardsHtml.length === 0) {
+          panel.innerHTML = renderEmptyStateHtml('目前範圍尚無易混淆觀念資料', '可切換其他單元或於自訂總複習模式勾選更多單元。');
+          return;
+        }
+
+        panel.innerHTML = cardsHtml.join('');
+      }
+
+      /* --- 分區三：互動刷題與完整逐項解析區 --- */
+      function getVisibleQuizPool() {
+        if (!state.onlyWrong) return state.quizQuestions;
+        return state.quizQuestions.filter(function (q) {
+          return Boolean(state.checked[q.id]) && !isAnswerMatch(state.answers[q.id], q.answer);
+        });
+      }
+
+      function getCurrentPageQuestions() {
+        var visiblePool = getVisibleQuizPool();
+        if (state.quizDisplayMode !== 'paginate') {
+          return {
+            visiblePool: visiblePool,
+            pageQuestions: visiblePool,
+            startIdx: 0,
+            totalPages: 1
+          };
+        }
+        var totalPages = Math.max(1, Math.ceil(visiblePool.length / PAGE_SIZE));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        if (state.currentPage < 1) state.currentPage = 1;
+        var startIdx = (state.currentPage - 1) * PAGE_SIZE;
+        return {
+          visiblePool: visiblePool,
+          pageQuestions: visiblePool.slice(startIdx, startIdx + PAGE_SIZE),
+          startIdx: startIdx,
+          totalPages: totalPages
+        };
+      }
+
+      function computeQuizStats() {
+        var total = state.quizQuestions.length;
+        var answered = 0;
+        var graded = 0;
+        var correct = 0;
+        var wrong = 0;
+
+        state.quizQuestions.forEach(function (q) {
+          var userAns = state.answers[q.id];
+          if (userAns !== undefined && userAns !== '') {
+            answered++;
+          }
+          if (state.checked[q.id]) {
+            graded++;
+            if (isAnswerMatch(userAns, q.answer)) {
+              correct++;
+            } else {
+              wrong++;
+            }
+          }
+        });
+
+        return {
+          total: total,
+          answered: answered,
+          graded: graded,
+          correct: correct,
+          wrong: wrong
+        };
+      }
+
+      function renderPaginationBarHtml(position, currentPage, totalPages, totalItems, startIdx, renderedCount) {
+        if (totalItems <= 0) return '';
+        var fromNum = startIdx + 1;
+        var toNum = startIdx + renderedCount;
+
+        var pagesToShow = [];
+        var addPage = function (p) {
+          if (p >= 1 && p <= totalPages && pagesToShow.indexOf(p) === -1) {
+            pagesToShow.push(p);
+          }
+        };
+        addPage(1);
+        for (var p = currentPage - 2; p <= currentPage + 2; p++) {
+          addPage(p);
+        }
+        addPage(totalPages);
+        pagesToShow.sort(function (a, b) { return a - b; });
+
+        var numBtnsHtml = '';
+        for (var i = 0; i < pagesToShow.length; i++) {
+          var pageNum = pagesToShow[i];
+          if (i > 0 && pageNum - pagesToShow[i - 1] > 1) {
+            numBtnsHtml += '<span class="chem-page-ellipsis" aria-hidden="true">…</span>';
+          }
+          numBtnsHtml +=
+            '<button type="button" class="chem-page-num-btn' + (pageNum === currentPage ? ' is-active' : '') + '"' +
+            ' data-quiz-page="' + pageNum + '" data-pager-pos="' + position + '"' +
+            (pageNum === currentPage ? ' aria-current="page"' : '') + '>' +
+            pageNum + '</button>';
+        }
+
+        var jumpOptionsHtml = '';
+        for (var j = 1; j <= totalPages; j++) {
+          jumpOptionsHtml += '<option value="' + j + '"' + (j === currentPage ? ' selected' : '') + '>第 ' + j + ' 頁</option>';
+        }
+
+        return (
+          '<nav class="chem-pagination-bar is-' + position + '" aria-label="題目分頁導覽（' + (position === 'top' ? '頂部' : '底部') + '）">' +
+            '<div class="chem-page-info">' +
+              '第 <strong>' + currentPage + '</strong> / <strong>' + totalPages + '</strong> 頁（顯示第 <strong>' + fromNum + '–' + toNum + '</strong> 題，共 <strong>' + totalItems + '</strong> 題）' +
+            '</div>' +
+            '<div class="chem-page-nav">' +
+              '<button type="button" class="ds-btn ds-btn-sm" data-quiz-page="' + (currentPage - 1) + '" data-pager-pos="' + position + '"' + (currentPage <= 1 ? ' disabled' : '') + '>← 上一頁</button>' +
+              numBtnsHtml +
+              '<button type="button" class="ds-btn ds-btn-sm" data-quiz-page="' + (currentPage + 1) + '" data-pager-pos="' + position + '"' + (currentPage >= totalPages ? ' disabled' : '') + '>下一頁 →</button>' +
+              '<label class="chem-page-jump">' +
+                '<span>跳至</span>' +
+                '<select class="chem-page-select" data-quiz-page-select="true" data-pager-pos="' + position + '" aria-label="跳轉至指定頁碼">' +
+                  jumpOptionsHtml +
+                '</select>' +
+              '</label>' +
+            '</div>' +
+          '</nav>'
+        );
+      }
+
+      function renderQuizPanel(activeUnits) {
+        var panel = document.getElementById('panelQuiz');
+        if (activeUnits.length === 0) {
+          panel.innerHTML = renderEmptyStateHtml('尚未選擇刷題範圍', '請先在標準瀏覽或自訂總複習模式選擇單元後開始刷題。');
+          return;
+        }
+
+        var scopeByLevel = getQuestionsForScope(activeUnits, state.level, 'all');
+        var curatedInScope = 0;
+        var parametricInScope = 0;
+        scopeByLevel.forEach(function (q) {
+          if (q.questionType === 'parametric') parametricInScope++;
+          else curatedInScope++;
+        });
+
+        var filteredScope = getQuestionsForScope(activeUnits, state.level, state.questionTypeFilter);
+        var histUnseen = 0;
+        var histWrong = 0;
+        var histCorrect = 0;
+        filteredScope.forEach(function (q) {
+          var hst = getHistStatus(q.id);
+          if (hst === 'wrong') histWrong++;
+          else if (hst === 'correct') histCorrect++;
+          else histUnseen++;
+        });
+
+        var stats = computeQuizStats();
+        var meta = LEVEL_META[state.level];
+        var isPaginate = state.quizDisplayMode === 'paginate';
+        var pageSlice = getCurrentPageQuestions();
+        var visiblePool = pageSlice.visiblePool;
+        var renderedQuestions = pageSlice.pageQuestions;
+
+        /* 顯示／回合模式選擇 */
+        var displayModes = [
+          { val: 'round10', label: '10 題回合' },
+          { val: 'round20', label: '20 題回合' },
+          { val: 'round30', label: '30 題回合' },
+          { val: 'paginate', label: '分頁瀏覽全部（15/頁）' }
+        ];
+        var displayModeHtml = displayModes.map(function (m) {
+          var isAct = state.quizDisplayMode === m.val;
+          return (
+            '<button type="button" class="chem-seg-btn' + (isAct ? ' is-active' : '') + '" data-display-mode="' + m.val + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' +
+              escapeHtml(m.label) +
+            '</button>'
+          );
+        }).join('');
+
+        /* 題型來源篩選 */
+        var qTypes = [
+          { val: 'all', label: '全部題目', count: scopeByLevel.length },
+          { val: 'curated', label: '精選素養', count: curatedInScope },
+          { val: 'parametric', label: '參數演練', count: parametricInScope }
+        ];
+        var qTypeHtml = qTypes.map(function (t) {
+          var isAct = state.questionTypeFilter === t.val;
+          return (
+            '<button type="button" class="chem-seg-btn' + (isAct ? ' is-active' : '') + '" data-qtype-filter="' + t.val + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' +
+              '<span>' + escapeHtml(t.label) + '</span>' +
+              '<span class="chem-seg-count">' + t.count + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        /* 參數變體與智慧開關列 */
+        var hasGenerators = CHEM.allGenerators.length > 0;
+        var variantLabel = state.seedOffset === 0 ? '變體 #0（預設）' : ('變體 #' + state.seedOffset);
+        var variantControlsHtml = hasGenerators
+          ? (
+            '<div class="chem-variant-group">' +
+              '<span class="chem-variant-badge' + (state.seedOffset > 0 ? ' is-mutated' : '') + '" id="chemVariantBadge">' + escapeHtml(variantLabel) + '</span>' +
+              '<button type="button" class="ds-btn ds-btn-sm ds-btn-primary" data-quiz-action="next-variant">' + iconHtml('refresh') + '<span>生成全新數值變體</span></button>' +
+              '<button type="button" class="ds-btn ds-btn-sm" data-quiz-action="reset-variant"' + (state.seedOffset === 0 ? ' disabled' : '') + '>重設為預設題庫（變體 #0）</button>' +
+            '</div>'
+          )
+          : '<div class="chem-variant-group"><span class="chem-variant-badge">精選題庫模式</span></div>';
+
+        var smartTogglesHtml =
+          '<div class="chem-smart-toggles">' +
+            '<label class="chem-toggle-pill' + (state.shuffleOptions ? ' is-on' : '') + '">' +
+              '<input type="checkbox" data-quiz-toggle="shuffle-options"' + (state.shuffleOptions ? ' checked' : '') + ' />' +
+              '<span>' + iconHtml('shuffle') + '選項隨機洗牌</span>' +
+            '</label>' +
+            '<label class="chem-toggle-pill' + (state.prioritizeUnseenWrong ? ' is-on' : '') + '">' +
+              '<input type="checkbox" data-quiz-toggle="prioritize-unseen"' + (state.prioritizeUnseenWrong ? ' checked' : '') + ' />' +
+              '<span>' + iconHtml('target') + '優先抽未做／曾錯題</span>' +
+            '</label>' +
+            '<span class="chem-hist-summary" title="依本機刷題履歷 tw_hs_chem_qhist 統計目前範圍">' +
+              '履歷：未做 <strong>' + histUnseen + '</strong> · 曾錯 <strong>' + histWrong + '</strong> · 已對 <strong>' + histCorrect + '</strong>' +
+              ((histWrong + histCorrect) > 0 ? '<button type="button" class="chem-link-btn" data-quiz-action="clear-qhist">清除履歷</button>' : '') +
+            '</span>' +
+          '</div>';
+
+        /* 工具列 */
+        var allRevealed = renderedQuestions.length > 0 && renderedQuestions.every(function (q) { return Boolean(state.revealed[q.id]); });
+        var reshuffleLabel = isPaginate ? '重新洗牌題序' : '換一批題目';
+        var submitLabel = isPaginate ? '本頁交卷計分' : '全部交卷計分';
+
+        var toolbarHtml =
+          '<div class="ds-card chem-quiz-toolbar">' +
+            '<div class="chem-quiz-toolbar-row">' +
+              '<div class="chem-quiz-meta">' +
+                '<span class="ds-badge ' + meta.badgeClass + '">' + escapeHtml(meta.label) + '</span>' +
+                '<span>範圍 <strong>' + filteredScope.length + '</strong> 題' +
+                  (state.questionTypeFilter === 'all' && parametricInScope > 0
+                    ? '（精選 <strong>' + curatedInScope + '</strong> ＋ 參數 <strong>' + parametricInScope + '</strong>）'
+                    : '') +
+                '</span>' +
+                '<span>· ' + (isPaginate ? ('第 <strong>' + state.currentPage + '/' + pageSlice.totalPages + '</strong> 頁（本頁 ' + renderedQuestions.length + ' 題）') : ('本回合 <strong>' + stats.total + '</strong> 題')) + '</span>' +
+                '<span>· 已作答 <strong>' + stats.answered + '</strong> · 已批改 <strong>' + stats.graded + '</strong>（對 <strong>' + stats.correct + '</strong> / 錯 <strong>' + stats.wrong + '</strong>）</span>' +
+              '</div>' +
+              '<div class="chem-quiz-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-quiz-action="reshuffle"' + (filteredScope.length === 0 ? ' disabled' : '') + '>' + iconHtml('shuffle') + '<span>' + reshuffleLabel + '</span></button>' +
+                '<button type="button" class="ds-btn ds-btn-sm ds-btn-primary" data-quiz-action="submit-all"' + (renderedQuestions.length === 0 ? ' disabled' : '') + '>' + iconHtml('checkCircle') + '<span>' + submitLabel + '</span></button>' +
+                '<button type="button" class="ds-btn ds-btn-sm' + (state.onlyWrong ? ' ds-btn-danger' : '') + '" data-quiz-action="toggle-wrong"' + (stats.wrong === 0 && !state.onlyWrong ? ' disabled' : '') + '>' +
+                  (state.onlyWrong ? '顯示全部題目' : '只看錯題（' + stats.wrong + '）') +
+                '</button>' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-quiz-action="toggle-reveal-all"' + (renderedQuestions.length === 0 ? ' disabled' : '') + '>' +
+                  (allRevealed ? iconHtml('eyeOff') : iconHtml('eye')) + '<span>' + (allRevealed ? '收合本頁解析' : '展開本頁解析') + '</span>' +
+                '</button>' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-quiz-action="reset-quiz"' + (stats.total === 0 ? ' disabled' : '') + '>' + iconHtml('refresh') + '<span>重新作答</span></button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="chem-quiz-controls-row">' +
+              '<div class="chem-control-group">' +
+                '<span class="chem-control-label">回合／分頁：</span>' +
+                '<div class="chem-seg-group" role="group" aria-label="顯示與回合模式">' + displayModeHtml + '</div>' +
+              '</div>' +
+              '<div class="chem-control-group">' +
+                '<span class="chem-control-label">題型來源：</span>' +
+                '<div class="chem-seg-group" role="group" aria-label="題型來源篩選">' + qTypeHtml + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="chem-quiz-engine-bar">' +
+              variantControlsHtml +
+              smartTogglesHtml +
+            '</div>' +
+          '</div>';
+
+        /* 成績總結條（已批改至少一題或已交卷時顯示） */
+        var scoreBannerHtml = '';
+        if (stats.graded > 0) {
+          var denom = (state.submittedAll && !isPaginate) ? stats.total : stats.graded;
+          var acc = denom > 0 ? Math.round((stats.correct / denom) * 100) : 0;
+          scoreBannerHtml =
+            '<div class="chem-score-banner" role="status">' +
+              '<div class="chem-score-main">' +
+                '<span class="chem-score-number">' + stats.correct + ' / ' + denom + ' 題</span>' +
+                '<span class="ds-badge ' + (acc >= 80 ? 'ds-badge-basic' : (acc >= 60 ? 'ds-badge-standard' : 'ds-badge-random')) + '">正確率 ' + acc + '%</span>' +
+                '<span style="font-size:0.86rem; color:var(--ds-ink-secondary);">' +
+                  (state.submittedAll ? '已交卷並同步至本機成績（tw_hs_progress_chem）與刷題履歷（tw_hs_chem_qhist）。' : '即時對答進度與履歷已同步儲存，可繼續作答或點選「' + submitLabel + '」。') +
+                '</span>' +
+              '</div>' +
+              (stats.wrong > 0 && !state.onlyWrong
+                ? '<button type="button" class="ds-btn ds-btn-sm ds-btn-danger-outline" data-quiz-action="toggle-wrong">立即檢討 ' + stats.wrong + ' 題錯題</button>'
+                : '') +
+            '</div>';
+        }
+
+        if (state.quizQuestions.length === 0) {
+          panel.innerHTML = toolbarHtml + renderEmptyStateHtml(
+            '目前篩選條件沒有符合題目',
+            '目前範圍在「' + meta.label + '」與目前題型來源下尚無符合題目，建議切換題型來源為「全部題目」或切換其他難度（含「隨機」模式）。'
+          );
+          return;
+        }
+
+        if (visiblePool.length === 0) {
+          panel.innerHTML = toolbarHtml + scoreBannerHtml + renderEmptyStateHtml(
+            '目前沒有錯題！',
+            '太棒了，已批改的題目目前沒有答錯紀錄。'
+          );
+          return;
+        }
+
+        var topPagerHtml = isPaginate
+          ? renderPaginationBarHtml('top', state.currentPage, pageSlice.totalPages, visiblePool.length, pageSlice.startIdx, renderedQuestions.length)
+          : '';
+        var bottomPagerHtml = isPaginate
+          ? renderPaginationBarHtml('bottom', state.currentPage, pageSlice.totalPages, visiblePool.length, pageSlice.startIdx, renderedQuestions.length)
+          : '';
+
+        var listHtml = '<div class="chem-question-list">' + renderedQuestions.map(function (q, idxInPage) {
+          var globalIndex = state.onlyWrong
+            ? (state.quizQuestions.indexOf(q) + 1)
+            : (pageSlice.startIdx + idxInPage + 1);
+          return renderQuestionCardHtml(q, globalIndex);
+        }).join('') + '</div>';
+
+        panel.innerHTML = toolbarHtml + scoreBannerHtml + topPagerHtml + listHtml + bottomPagerHtml;
+      }
+
+      function renderQuestionCardHtml(q, displayNum) {
+        var userAns = state.answers[q.id] || '';
+        var isChecked = Boolean(state.checked[q.id]);
+        var isRevealed = Boolean(state.revealed[q.id]);
+        var isCorrect = isChecked && isAnswerMatch(userAns, q.answer);
+        var isWrong = isChecked && !isAnswerMatch(userAns, q.answer);
+        var histStatus = getHistStatus(q.id);
+
+        var diffMeta = LEVEL_META[q.difficulty] || LEVEL_META.standard;
+        var cardClasses = 'ds-card chem-q-card' +
+          (isCorrect ? ' is-correct' : '') +
+          (isWrong ? ' is-wrong' : '') +
+          (q.isExtended ? ' is-extended-q' : '');
+
+        var typeBadgeHtml = q.questionType === 'parametric'
+          ? '<span class="chem-type-badge is-parametric">參數演練 · 變體 #' + state.seedOffset + '</span>'
+          : '<span class="chem-type-badge is-curated">精選素養</span>';
+
+        var histBadgeHtml = '';
+        if (!isChecked && histStatus === 'wrong') {
+          histBadgeHtml = '<span class="chem-hist-badge is-wrong">曾答錯</span>';
+        } else if (!isChecked && histStatus === 'correct') {
+          histBadgeHtml = '<span class="chem-hist-badge is-correct">曾答對</span>';
+        }
+
+        var optionsHtml = q.options.map(function (opt) {
+          var label = opt && opt.label != null ? String(opt.label).trim() : '';
+          var text = opt && opt.text != null ? String(opt.text) : '';
+          var origLabel = (opt && opt._origLabel) ? String(opt._origLabel) : label;
+          var optCls = 'chem-option-btn';
+
+          if (isChecked || isRevealed) {
+            if (isAnswerMatch(label, q.answer)) {
+              optCls += ' is-opt-correct';
+            } else if (isAnswerMatch(label, userAns) && !isAnswerMatch(userAns, q.answer)) {
+              optCls += ' is-opt-wrong';
+            }
+          } else if (isAnswerMatch(label, userAns)) {
+            optCls += ' is-selected';
+          }
+
+          return (
+            '<button type="button" class="' + optCls + '" data-select-opt="' + escapeHtml(label) + '" data-orig-label="' + escapeHtml(origLabel) + '" data-qid="' + escapeHtml(q.id) + '" aria-pressed="' + (label === userAns ? 'true' : 'false') + '">' +
+              '<span class="chem-option-label">' + escapeHtml(label) + '</span>' +
+              '<span class="chem-option-text">' + escapeHtml(text) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var statusHtml = '';
+        if (isChecked) {
+          statusHtml = isCorrect
+            ? '<span class="chem-q-status-text is-correct">✓ 答對了！（正確答案：' + escapeHtml(q.answer) + '）</span>'
+            : '<span class="chem-q-status-text is-wrong">✕ ' + (userAns ? ('你選了 ' + escapeHtml(userAns) + '，') : '尚未作答，') + '正確答案為 ' + escapeHtml(q.answer) + '</span>';
+        } else if (userAns) {
+          statusHtml = '<span class="chem-q-status-text" style="color:var(--ds-active-dark);">已選擇選項 ' + escapeHtml(userAns) + '，可按「即時對答」批改</span>';
+        } else {
+          statusHtml = '<span class="chem-q-status-text" style="color:var(--ds-ink-subtle);">請點選一個選項，或直接查看詳解</span>';
+        }
+
+        var explanationHtml = isRevealed ? renderExplanationHtml(q, userAns, isChecked) : '';
+
+        var showSourceTag = Boolean(q.sourceTag) && !(q.questionType === 'parametric' && (q.sourceTag === '參數化演練' || q.sourceTag === '參數演練'));
+
+        return (
+          '<article class="' + cardClasses + '" data-qcard="' + escapeHtml(q.id) + '" data-qtype="' + escapeHtml(q.questionType) + '">' +
+            '<div class="chem-q-head">' +
+              '<div class="chem-q-tags">' +
+                '<span class="chem-q-num">第 ' + displayNum + ' 題</span>' +
+                '<span class="ds-badge ' + diffMeta.badgeClass + '">' + escapeHtml(diffMeta.shortLabel) + '</span>' +
+                typeBadgeHtml +
+                (q.isExtended ? '<span class="chem-ext-badge chem-ext-badge-amber">[超綱延伸]</span>' : '') +
+                '<span class="ds-badge ds-badge-neutral">' + escapeHtml(formatUnitCode(q._semesterLabel, q._unitCode) + ' ' + q._unitTitle) + '</span>' +
+                (showSourceTag ? '<span class="ds-badge ds-badge-neutral">' + escapeHtml(q.sourceTag) + '</span>' : '') +
+                histBadgeHtml +
+              '</div>' +
+            '</div>' +
+            '<p class="chem-q-stem">' + escapeHtml(q.stem) + '</p>' +
+            '<div class="chem-options-list" role="group" aria-label="第 ' + displayNum + ' 題選項">' + optionsHtml + '</div>' +
+            '<div class="chem-q-footer">' +
+              statusHtml +
+              '<div class="chem-quiz-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm ds-btn-primary" data-check-q="' + escapeHtml(q.id) + '"' + (!userAns && !isChecked ? ' disabled' : '') + '>' +
+                  iconHtml('checkCircle') +
+                  '<span>' + (isChecked ? '已批改' : '即時對答') + '</span>' +
+                '</button>' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-reveal-q="' + escapeHtml(q.id) + '">' +
+                  (isRevealed ? iconHtml('eyeOff') : iconHtml('eye')) +
+                  '<span>' + (isRevealed ? '收合解析' : '直接查看解析') + '</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            explanationHtml +
+          '</article>'
+        );
+      }
+
+      function renderExplanationHtml(q, userAns, isChecked) {
+        var exp = q.explanation || { steps: [], conceptBasis: '', optionAnalysis: {} };
+        var isUserWrong = isChecked && !isAnswerMatch(userAns, q.answer);
+
+        var answerBannerText = '正確答案：' + q.answer;
+        if (isChecked) {
+          answerBannerText = (isAnswerMatch(userAns, q.answer) ? '✓ 作答正確！' : '✕ 作答錯誤（你的答案：' + (userAns || '未作答') + '）· ') + '正確答案：' + q.answer;
+        }
+
+        /* 逐步解題推導 */
+        var stepsHtml = '';
+        if (Array.isArray(exp.steps) && exp.steps.length > 0) {
+          stepsHtml =
+            '<div>' +
+              '<h4 class="chem-exp-block-title">1. 逐步解題推導</h4>' +
+              '<ol class="chem-exp-steps">' +
+                exp.steps.map(function (s) {
+                  return '<li>' + escapeHtml(s) + '</li>';
+                }).join('') +
+              '</ol>' +
+            '</div>';
+        }
+
+        /* 關鍵觀念與公式依據 */
+        var basisHtml = '';
+        if (exp.conceptBasis) {
+          basisHtml =
+            '<div>' +
+              '<h4 class="chem-exp-block-title">2. 關鍵觀念／公式依據</h4>' +
+              '<div class="chem-exp-basis">' + escapeHtml(exp.conceptBasis) + '</div>' +
+            '</div>';
+        }
+
+        /* 各選項逐項對錯剖析（已與隨機洗牌後的新 A/B/C/D 標籤同步重映） */
+        var analysisMap = exp.optionAnalysis || {};
+        var optionKeys = [];
+        q.options.forEach(function (o) {
+          if (o && o.label != null) optionKeys.push(String(o.label).trim());
+        });
+        Object.keys(analysisMap).forEach(function (k) {
+          if (optionKeys.indexOf(k) === -1) optionKeys.push(k);
+        });
+
+        var analysisHtml = '';
+        if (optionKeys.length > 0) {
+          analysisHtml =
+            '<div>' +
+              '<h4 class="chem-exp-block-title">3. 各選項逐項對錯原因剖析</h4>' +
+              '<div class="chem-opt-analysis-list">' +
+                optionKeys.map(function (key) {
+                  var isRightOpt = isAnswerMatch(key, q.answer);
+                  var cleanKey = normalizeOptKey(key);
+                  var reason = analysisMap[key] || analysisMap[cleanKey] || (isRightOpt ? '符合題意與化學原理，為本題正確選項。' : '此選項敘述或計算與化學原理不符。');
+                  return (
+                    '<div class="chem-opt-analysis-item ' + (isRightOpt ? 'is-right' : 'is-wrong') + '" data-analysis-opt="' + escapeHtml(key) + '">' +
+                      '<span class="chem-opt-mark">' + (isRightOpt ? '✓ 正確 (' + escapeHtml(key) + ')' : '✕ 錯誤 (' + escapeHtml(key) + ')') + '</span>' +
+                      '<span>' + escapeHtml(reason) + '</span>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="chem-explanation" role="region" aria-label="題目完整詳解">' +
+            '<div class="chem-exp-answer-bar' + (isUserWrong ? ' is-user-wrong' : '') + '">' +
+              '<span>' + escapeHtml(answerBannerText) + '</span>' +
+              '<span style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+                (q._isShuffled ? '<span class="chem-shuffle-note">' + iconHtml('shuffle') + '<span>選項已洗牌（詳解已同步對齊）</span></span>' : '') +
+                (q.isExtended ? '<span class="chem-ext-badge">[超綱延伸題]</span>' : '') +
+              '</span>' +
+            '</div>' +
+            stepsHtml +
+            basisHtml +
+            analysisHtml +
+          '</div>'
+        );
+      }
+
+      function renderEmptyStateHtml(title, desc) {
+        return (
+          '<div class="ds-card chem-empty-card">' +
+            '<h3 class="chem-empty-title">' + escapeHtml(title) + '</h3>' +
+            '<p class="chem-empty-desc">' + escapeHtml(desc) + '</p>' +
+          '</div>'
+        );
+      }
+
+      /* ======================================================================
+         9. 全頁統一渲染入口
+         ====================================================================== */
+      function renderAll(forceReshuffleQuiz) {
+        renderScopeControls();
+        var activeUnits = getActiveUnits();
+        syncQuizPool(Boolean(forceReshuffleQuiz));
+        renderTabCounters(activeUnits);
+        renderLessonsPanel(activeUnits);
+        renderConfusionsPanel(activeUnits);
+        renderQuizPanel(activeUnits);
+      }
+
+      function renderQuizOnly() {
+        var activeUnits = getActiveUnits();
+        renderTabCounters(activeUnits);
+        renderQuizPanel(activeUnits);
+      }
+
+      /* ======================================================================
+         10. 事件綁定（事件委派，乾淨無洩漏）
+         ====================================================================== */
+      function bindEvents() {
+        /* 難度切換器 */
+        document.addEventListener('click', function (e) {
+          var levelBtn = e.target.closest('[data-level-btn]');
+          if (levelBtn) {
+            setDifficulty(levelBtn.getAttribute('data-level-btn'), { persist: true, updateUrl: true, notify: true });
+            return;
+          }
+
+          /* 講義內一鍵切換至進階超綱 */
+          var switchLvl = e.target.closest('[data-switch-level]');
+          if (switchLvl) {
+            setDifficulty(switchLvl.getAttribute('data-switch-level'), { persist: true, updateUrl: true, notify: true });
+            return;
+          }
+
+          /* 年級篩選 */
+          var gradeBtn = e.target.closest('[data-grade-filter]');
+          if (gradeBtn) {
+            state.gradeFilter = gradeBtn.getAttribute('data-grade-filter');
+            state.semesterFilter = 'all';
+            renderAll();
+            return;
+          }
+
+          /* 學期篩選 */
+          var semBtn = e.target.closest('[data-sem-filter]');
+          if (semBtn) {
+            state.semesterFilter = semBtn.getAttribute('data-sem-filter');
+            renderAll();
+            return;
+          }
+
+          /* 側邊欄點選單元 */
+          var unitBtn = e.target.closest('[data-select-unit]');
+          if (unitBtn) {
+            state.activeUnitId = unitBtn.getAttribute('data-select-unit');
+            renderAll();
+            return;
+          }
+
+          /* 三大分區分頁切換 */
+          var tabBtn = e.target.closest('[data-tab-btn]');
+          if (tabBtn) {
+            state.activeTab = tabBtn.getAttribute('data-tab-btn');
+            renderTabCounters(getActiveUnits());
+            return;
+          }
+
+          /* 自訂範圍快選動作 */
+          var customAct = e.target.closest('[data-custom-action]');
+          if (customAct) {
+            var act = customAct.getAttribute('data-custom-action');
+            if (act === 'select-all') {
+              state.customSelectedIds = CHEM.units.map(function (u) { return u.id; });
+            } else if (act === 'clear-all') {
+              state.customSelectedIds = [];
+            } else if (act === 'select-grade') {
+              var gId = customAct.getAttribute('data-grade');
+              var gradeUnitIds = CHEM.units.filter(function (u) { return u.gradeId === gId; }).map(function (u) { return u.id; });
+              var allIn = gradeUnitIds.length > 0 && gradeUnitIds.every(function (id) { return state.customSelectedIds.indexOf(id) !== -1; });
+              if (allIn) {
+                state.customSelectedIds = state.customSelectedIds.filter(function (id) { return gradeUnitIds.indexOf(id) === -1; });
+              } else {
+                gradeUnitIds.forEach(function (id) {
+                  if (state.customSelectedIds.indexOf(id) === -1) state.customSelectedIds.push(id);
+                });
+              }
+            }
+            renderAll();
+            return;
+          }
+
+          /* 移除單一自訂單元 Chip */
+          var removeChip = e.target.closest('[data-remove-custom]');
+          if (removeChip) {
+            var rid = removeChip.getAttribute('data-remove-custom');
+            state.customSelectedIds = state.customSelectedIds.filter(function (id) { return id !== rid; });
+            renderAll();
+            return;
+          }
+
+          /* 隨機講義抽看張數與重抽 */
+          var rLessonLim = e.target.closest('[data-random-lesson-limit]');
+          if (rLessonLim) {
+            var val = rLessonLim.getAttribute('data-random-lesson-limit');
+            state.randomLessonLimit = val === 'all' ? 'all' : Number(val);
+            renderLessonsPanel(getActiveUnits());
+            return;
+          }
+
+          var reshuffleLessons = e.target.closest('[data-reshuffle-lessons]');
+          if (reshuffleLessons) {
+            state.randomLessonSeed++;
+            getRandomLessonItems(getActiveUnits(), true);
+            renderLessonsPanel(getActiveUnits());
+            showToast('已重新隨機抽看跨難度講義重點');
+            return;
+          }
+
+          /* 回合／分頁顯示模式切換 */
+          var dispModeBtn = e.target.closest('[data-display-mode]');
+          if (dispModeBtn) {
+            var newMode = dispModeBtn.getAttribute('data-display-mode');
+            if (newMode && newMode !== state.quizDisplayMode) {
+              state.quizDisplayMode = newMode;
+              syncQuizPool(true, false);
+              renderQuizOnly();
+              showToast(newMode === 'paginate' ? '已切換為「分頁瀏覽全部（每頁 15 題）」' : ('已切換為「' + getRoundLimitFromMode(newMode) + ' 題回合」'));
+            }
+            return;
+          }
+
+          /* 題型來源篩選（全部／精選素養／參數演練） */
+          var qTypeBtn = e.target.closest('[data-qtype-filter]');
+          if (qTypeBtn) {
+            var newType = qTypeBtn.getAttribute('data-qtype-filter');
+            if (newType && newType !== state.questionTypeFilter) {
+              state.questionTypeFilter = newType;
+              syncQuizPool(true, false);
+              if (state.mode === 'custom') renderCustomReviewPanel();
+              renderQuizOnly();
+            }
+            return;
+          }
+
+          /* 分頁頁碼點擊 */
+          var pageBtn = e.target.closest('[data-quiz-page]');
+          if (pageBtn && !pageBtn.disabled) {
+            var targetPage = Number(pageBtn.getAttribute('data-quiz-page'));
+            if (isFinite(targetPage) && targetPage >= 1) {
+              state.currentPage = targetPage;
+              renderQuizOnly();
+              if (pageBtn.getAttribute('data-pager-pos') === 'bottom') {
+                var qPanel = document.getElementById('panelQuiz');
+                if (qPanel && qPanel.scrollIntoView) {
+                  qPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }
+            }
+            return;
+          }
+
+          /* 刷題區全域按鈕 */
+          var qAction = e.target.closest('[data-quiz-action]');
+          if (qAction && !qAction.disabled) {
+            var qa = qAction.getAttribute('data-quiz-action');
+            if (qa === 'reshuffle') {
+              syncQuizPool(true, true);
+              renderQuizOnly();
+              showToast(state.quizDisplayMode === 'paginate'
+                ? ('已重新洗牌全部 ' + state.quizQuestions.length + ' 題題序')
+                : ('已換一批新題目（共 ' + state.quizQuestions.length + ' 題）'));
+            } else if (qa === 'next-variant') {
+              if (state.questionTypeFilter === 'curated') {
+                state.questionTypeFilter = 'all';
+              }
+              regenerateParametricVariants(state.seedOffset + 1);
+              showToast('已生成全新數值變體（變體 #' + state.seedOffset + '），參數演練題已全數刷新！');
+            } else if (qa === 'reset-variant') {
+              if (state.seedOffset !== 0) {
+                regenerateParametricVariants(0);
+                showToast('已重設為預設題庫（變體 #0）');
+              }
+            } else if (qa === 'clear-qhist') {
+              state.qhist = {};
+              saveQuestionHistory();
+              renderQuizOnly();
+              showToast('已清除本機刷題履歷（tw_hs_chem_qhist）');
+            } else if (qa === 'submit-all') {
+              var slice = getCurrentPageQuestions();
+              var targets = state.quizDisplayMode === 'paginate' ? slice.pageQuestions : state.quizQuestions;
+              targets.forEach(function (q) {
+                state.checked[q.id] = true;
+                state.revealed[q.id] = true;
+                recordQuestionHistory(q.id, isAnswerMatch(state.answers[q.id], q.answer));
+              });
+              saveQuestionHistory();
+              state.submittedAll = true;
+              var st = computeQuizStats();
+              var denomCount = state.quizDisplayMode === 'paginate' ? st.graded : st.total;
+              saveProgress(st.correct, denomCount, state.level);
+              renderQuizOnly();
+              showToast('已完成交卷計分：' + st.correct + ' / ' + denomCount + ' 題');
+            } else if (qa === 'toggle-wrong') {
+              state.onlyWrong = !state.onlyWrong;
+              state.currentPage = 1;
+              renderQuizOnly();
+            } else if (qa === 'toggle-reveal-all') {
+              var curSlice = getCurrentPageQuestions().pageQuestions;
+              var allRev = curSlice.length > 0 && curSlice.every(function (q) { return Boolean(state.revealed[q.id]); });
+              curSlice.forEach(function (q) {
+                state.revealed[q.id] = !allRev;
+              });
+              renderQuizOnly();
+            } else if (qa === 'reset-quiz') {
+              state.answers = {};
+              state.checked = {};
+              state.revealed = {};
+              state.onlyWrong = false;
+              state.submittedAll = false;
+              state.currentPage = 1;
+              renderQuizOnly();
+              showToast('已清除本輪作答紀錄，可重新作答');
+            }
+            return;
+          }
+
+          /* 單題選擇選項 */
+          var optBtn = e.target.closest('[data-select-opt]');
+          if (optBtn) {
+            var qid = optBtn.getAttribute('data-qid');
+            var chosen = optBtn.getAttribute('data-select-opt');
+            if (!state.checked[qid]) {
+              state.answers[qid] = chosen;
+              renderQuizOnly();
+            }
+            return;
+          }
+
+          /* 單題即時對答 */
+          var checkBtn = e.target.closest('[data-check-q]');
+          if (checkBtn) {
+            var cqid = checkBtn.getAttribute('data-check-q');
+            if (!state.answers[cqid]) return;
+            state.checked[cqid] = true;
+            state.revealed[cqid] = true;
+            var matchedQ = null;
+            for (var qi = 0; qi < state.quizQuestions.length; qi++) {
+              if (state.quizQuestions[qi].id === cqid) {
+                matchedQ = state.quizQuestions[qi];
+                break;
+              }
+            }
+            if (matchedQ) {
+              recordQuestionHistory(cqid, isAnswerMatch(state.answers[cqid], matchedQ.answer));
+              saveQuestionHistory();
+            }
+            var curStats = computeQuizStats();
+            saveProgress(curStats.correct, curStats.graded, state.level);
+            renderQuizOnly();
+            return;
+          }
+
+          /* 視覺圖解：隱藏／顯示標註 */
+          var toggleAnnoBtn = e.target.closest('[data-svg-toggle-anno]');
+          if (toggleAnnoBtn) {
+            if (!toggleAnnoBtn.disabled) {
+              toggleFigureAnno(toggleAnnoBtn.getAttribute('data-svg-toggle-anno'), toggleAnnoBtn);
+            }
+            return;
+          }
+
+          /* 視覺圖解：放大檢視（點擊按鈕或圖表本體） */
+          var zoomTrigger = e.target.closest('[data-svg-zoom]');
+          if (zoomTrigger) {
+            openSvgLightbox(zoomTrigger.getAttribute('data-svg-zoom'));
+            return;
+          }
+
+          /* SVG Lightbox 控制：縮放倍率、獨立切換標註、關閉、點擊遮罩 */
+          var lbxZoomBtn = e.target.closest('[data-lightbox-zoom]');
+          if (lbxZoomBtn) {
+            setLightboxZoom(Number(lbxZoomBtn.getAttribute('data-lightbox-zoom')));
+            return;
+          }
+
+          var lbxAnnoBtn = e.target.closest('[data-lightbox-toggle-anno]');
+          if (lbxAnnoBtn) {
+            if (!lbxAnnoBtn.disabled) {
+              toggleLightboxAnno();
+            }
+            return;
+          }
+
+          var lbxCloseBtn = e.target.closest('[data-lightbox-close]');
+          if (lbxCloseBtn) {
+            closeSvgLightbox();
+            return;
+          }
+
+          var lbxModal = document.getElementById('svgLightboxModal');
+          if (lbxModal && e.target === lbxModal) {
+            closeSvgLightbox();
+            return;
+          }
+
+          /* 單題直接查看／收合解析 */
+          var revBtn = e.target.closest('[data-reveal-q]');
+          if (revBtn) {
+            var rqid = revBtn.getAttribute('data-reveal-q');
+            state.revealed[rqid] = !state.revealed[rqid];
+            renderQuizOnly();
+            return;
+          }
+        });
+
+        /* 鍵盤無障礙：ESC 關閉 Lightbox；Enter/Space 於圖表舞台開啟放大檢視 */
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lightboxState.open) {
+            e.preventDefault();
+            closeSvgLightbox();
+            return;
+          }
+          if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('.chem-svg-stage[data-svg-zoom]')) {
+            e.preventDefault();
+            openSvgLightbox(e.target.getAttribute('data-svg-zoom'));
+          }
+        });
+
+        /* 自訂範圍核取方塊、分頁跳轉、洗牌與智慧抽題開關變更 */
+        document.addEventListener('change', function (e) {
+          var pageSel = e.target.closest('select[data-quiz-page-select]');
+          if (pageSel) {
+            var chosenPage = Number(pageSel.value);
+            if (isFinite(chosenPage) && chosenPage >= 1) {
+              state.currentPage = chosenPage;
+              renderQuizOnly();
+              if (pageSel.getAttribute('data-pager-pos') === 'bottom') {
+                var qp = document.getElementById('panelQuiz');
+                if (qp && qp.scrollIntoView) {
+                  qp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }
+            }
+            return;
+          }
+
+          var quizToggle = e.target.closest('input[data-quiz-toggle]');
+          if (quizToggle) {
+            var toggleKey = quizToggle.getAttribute('data-quiz-toggle');
+            if (toggleKey === 'shuffle-options') {
+              state.shuffleOptions = Boolean(quizToggle.checked);
+              state.quizRoundSalt++;
+              applyPreparedQuestions();
+              state.answers = {};
+              state.checked = {};
+              state.revealed = {};
+              state.onlyWrong = false;
+              state.submittedAll = false;
+              renderQuizOnly();
+              showToast(state.shuffleOptions ? '已開啟「選項隨機洗牌」（選項與詳解同步對齊）' : '已關閉「選項隨機洗牌」（恢復題庫原始順序）');
+            } else if (toggleKey === 'prioritize-unseen') {
+              state.prioritizeUnseenWrong = Boolean(quizToggle.checked);
+              if (state.quizDisplayMode !== 'paginate') {
+                syncQuizPool(true, false);
+              }
+              renderQuizOnly();
+              showToast(state.prioritizeUnseenWrong ? '已開啟「優先抽未做／曾錯題」' : '已關閉優先抽題（改為均勻隨機抽取）');
+            }
+            return;
+          }
+
+          var unitChk = e.target.closest('input[data-custom-unit]');
+          if (unitChk) {
+            var uid = unitChk.getAttribute('data-custom-unit');
+            if (unitChk.checked) {
+              if (state.customSelectedIds.indexOf(uid) === -1) state.customSelectedIds.push(uid);
+            } else {
+              state.customSelectedIds = state.customSelectedIds.filter(function (id) { return id !== uid; });
+            }
+            renderAll();
+            return;
+          }
+
+          var semChk = e.target.closest('input[data-custom-sem]');
+          if (semChk) {
+            var sid = semChk.getAttribute('data-custom-sem');
+            var targetSem = null;
+            for (var i = 0; i < CHEM.semesters.length; i++) {
+              if (CHEM.semesters[i].semesterId === sid) {
+                targetSem = CHEM.semesters[i];
+                break;
+              }
+            }
+            if (!targetSem) return;
+            var semUnitIds = targetSem.units.map(function (u) { return u.id; });
+            if (semChk.checked) {
+              semUnitIds.forEach(function (id) {
+                if (state.customSelectedIds.indexOf(id) === -1) state.customSelectedIds.push(id);
+              });
+            } else {
+              state.customSelectedIds = state.customSelectedIds.filter(function (id) { return semUnitIds.indexOf(id) === -1; });
+            }
+            renderAll();
+          }
+        });
+
+        /* 模式切換按鈕 */
+        document.getElementById('btnModeStandard').addEventListener('click', function () {
+          if (state.mode === 'standard') return;
+          state.mode = 'standard';
+          renderAll();
+        });
+
+        document.getElementById('btnModeCustom').addEventListener('click', function () {
+          if (state.mode === 'custom') return;
+          state.mode = 'custom';
+          if (state.customSelectedIds.length === 0 && state.activeUnitId) {
+            state.customSelectedIds = [state.activeUnitId];
+          }
+          renderAll();
+          showToast('已進入跨冊「自訂範圍總複習」模式');
+        });
+
+        document.getElementById('toggleCustomTreeBtn').addEventListener('click', function () {
+          state.customTreeCollapsed = !state.customTreeCollapsed;
+          renderCustomReviewPanel();
+        });
+
+        /* 上一單元／下一單元 */
+        document.getElementById('prevUnitBtn').addEventListener('click', function () {
+          var list = getFilteredStandardUnits();
+          var idx = list.findIndex(function (u) { return u.id === state.activeUnitId; });
+          if (idx > 0) {
+            state.activeUnitId = list[idx - 1].id;
+            renderAll();
+          }
+        });
+
+        document.getElementById('nextUnitBtn').addEventListener('click', function () {
+          var list = getFilteredStandardUnits();
+          var idx = list.findIndex(function (u) { return u.id === state.activeUnitId; });
+          if (idx >= 0 && idx < list.length - 1) {
+            state.activeUnitId = list[idx + 1].id;
+            renderAll();
+          }
+        });
+
+        /* 即時搜尋單元 */
+        var searchInput = document.getElementById('unitSearchInput');
+        var clearBtn = document.getElementById('unitSearchClear');
+        searchInput.addEventListener('input', function () {
+          state.searchQuery = searchInput.value || '';
+          clearBtn.classList.toggle('is-visible', state.searchQuery.length > 0);
+          renderAll();
+        });
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          state.searchQuery = '';
+          clearBtn.classList.remove('is-visible');
+          searchInput.focus();
+          renderAll();
+        });
+      }
+
+      /* ======================================================================
+         11. 初始化啟動
+         ====================================================================== */
+      function init() {
+        renderLoadBanner();
+        renderHeroStats();
+        renderHeroProgress();
+        bindEvents();
+        setDifficulty(state.level, { persist: false, updateUrl: false, rerender: true, notify: false });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

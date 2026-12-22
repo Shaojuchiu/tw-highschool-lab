@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣高中地球科學全年級互動學習網（高一～高三・108課綱）</title>
+  <meta name="description" content="台灣高中地球科學全年級互動學習網（108課綱高一必修地科、高二～高三選修地科與深化整合）：四段難度切換、跨冊自訂範圍總複習、原生 MathML 公式與可抽考 SVG 地科圖解、四大純 Canvas 互動實驗室與 5 倍混合題庫逐項解析。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/design-system.css" />
+  <link rel="stylesheet" href="./earth.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner earth-topbar-inner">
+      <div class="earth-nav-left">
+        <a href="../index.html" class="earth-back-link">
+          <svg class="earth-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>返回全科總導覽</span>
+        </a>
+        <div class="ds-brand">
+          <span class="ds-brand-mark earth-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <ellipse cx="12" cy="12" rx="9" ry="3.8"></ellipse>
+              <path d="M12 3a13 13 0 0 1 0 18"></path>
+              <path d="M12 3a13 13 0 0 0 0 18"></path>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣高中地球科學全年級互動學習網</span>
+            <span class="ds-brand-sub">高一必修・高二～高三選修地科（天文・地質・大氣・海洋）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="學習難度切換">
+        <span class="ds-diff-label">難度模式</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="earth-ui-icon earth-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎觀念</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="earth-ui-icon earth-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>標準段考／學測</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="earth-ui-icon earth-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>進階／超綱</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="earth-ui-icon earth-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container earth-main">
+    <!-- 分冊載入降級提示條 -->
+    <div id="loadBanner" class="earth-load-banner" hidden role="status"></div>
+
+    <!-- Hero 總覽與難度學習導引 -->
+    <section class="earth-hero" aria-label="地球科學學習總覽">
+      <div class="earth-hero-grid">
+        <div>
+          <div class="earth-hero-eyebrow">
+            <span class="earth-hero-pill">108 課綱必修＋選修地球科學</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：標準段考／學測</span>
+          </div>
+          <h1 class="earth-hero-title">台灣高中地球科學全年級互動學習網（高一～高三・108課綱）</h1>
+          <p class="earth-hero-desc">
+            系統整合天文星體、板塊構造與地震地質、大氣熱力與氣候變遷、海洋環流與古氣候定年；內建原生 MathML 公式、可一鍵抽考 SVG 地科圖解、四大純 Canvas 即時演算實驗室，以及 5 倍參數化混合題庫與逐項解析。
+          </p>
+          <div id="heroStatsRow" class="earth-stats-row"></div>
+        </div>
+
+        <aside class="earth-hero-panel" aria-label="目前難度導引與刷題進度">
+          <div class="earth-hero-panel-head">
+            <h2 id="modeGuideTitle" class="earth-hero-panel-title">標準段考／學測模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="earth-hero-panel-text"></p>
+          <div id="heroProgressMini" class="earth-progress-mini">
+            <span>尚無地科刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選＋自訂範圍總複習 -->
+    <section class="ds-card earth-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="earth-scope-header">
+        <div class="earth-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="earth-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="earth-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="earth-mode-btn" role="tab" aria-selected="false">
+            <svg class="earth-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="earth-mode-badge">跨冊多選</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="earth-search-box">
+          <span class="earth-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="earth-search-input" type="search" placeholder="搜尋單元、赫羅圖、地震波、焚風、聖嬰、板塊或大考標籤…" autocomplete="off" aria-label="搜尋地科單元" />
+          <button type="button" id="unitSearchClear" class="earth-search-clear" hidden aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準篩選列 -->
+      <div id="standardFilterBox" class="earth-filter-rows">
+        <div class="earth-filter-row">
+          <span class="earth-filter-label">年級篩選</span>
+          <div id="gradeFilterGroup" class="earth-pill-group" role="group" aria-label="依年級篩選"></div>
+        </div>
+        <div class="earth-filter-row">
+          <span class="earth-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="earth-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂範圍跨冊總複習面板 -->
+      <div id="customFilterBox" class="earth-custom-box" hidden>
+        <div class="earth-custom-toolbar">
+          <span id="customScopeSummary" class="ds-badge ds-badge-standard">已勾選 0 個單元</span>
+          <div class="earth-custom-actions">
+            <button type="button" id="btnCustomAll" class="ds-btn ds-btn-sm">全選所有單元</button>
+            <button type="button" id="btnCustomG1" class="ds-btn ds-btn-sm">僅選高一必修</button>
+            <button type="button" id="btnCustomClear" class="ds-btn ds-btn-sm">清空勾選</button>
+            <button type="button" id="btnCustomGoQuiz" class="ds-btn ds-btn-primary ds-btn-sm">開始自訂範圍刷題</button>
+          </div>
+        </div>
+        <div id="customUnitGrid" class="earth-custom-grid"></div>
+      </div>
+    </section>
+
+    <!-- 主學習工作區 -->
+    <section class="earth-workspace" aria-label="地球科學學習工作區">
+      <!-- 左側單元目錄 -->
+      <aside class="ds-card earth-sidebar" aria-label="單元章節目錄">
+        <div class="earth-sidebar-head">
+          <h2 class="earth-sidebar-title">章節單元列表</h2>
+          <span id="unitCountBadge" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="unitList" class="earth-unit-list"></div>
+      </aside>
+
+      <!-- 右側核心學習區 -->
+      <div class="earth-content">
+        <!-- 單元標頭卡 -->
+        <article id="unitHeaderCard" class="ds-card earth-unit-header">
+          <div id="unitBadges" class="earth-unit-badges"></div>
+          <h2 id="unitTitle" class="earth-unit-title">載入中…</h2>
+          <p id="unitSubtitle" class="earth-unit-subtitle"></p>
+          <p id="unitSummary" class="earth-unit-summary"></p>
+          <div id="unitExamTags" class="earth-exam-tags"></div>
+        </article>
+
+        <!-- 四大分頁切換 -->
+        <nav class="earth-tabs" role="tablist" aria-label="單元學習分頁">
+          <button type="button" class="earth-tab-btn is-active" data-tab="lessons" role="tab" aria-selected="true">
+            <svg class="earth-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>核心講義與圖解</span>
+            <span id="tabCountLessons" class="earth-tab-count">0</span>
+          </button>
+          <button type="button" class="earth-tab-btn" data-tab="confusions" role="tab" aria-selected="false">
+            <svg class="earth-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>易混淆與陷阱</span>
+            <span id="tabCountConfusions" class="earth-tab-count">0</span>
+          </button>
+          <button type="button" class="earth-tab-btn" data-tab="labs" role="tab" aria-selected="false">
+            <svg class="earth-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>四大互動實驗室</span>
+            <span class="earth-tab-count">4</span>
+          </button>
+          <button type="button" class="earth-tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+            <svg class="earth-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>互動刷題與詳解</span>
+            <span id="tabCountQuiz" class="earth-tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- 分頁 1：核心講義與 SVG 圖解 -->
+        <section id="panelLessons" role="tabpanel" aria-label="核心講義與圖解">
+          <div class="earth-lesson-toolbar">
+            <span id="lessonModeHint" class="ds-badge ds-badge-standard">顯示目前難度重點講義</span>
+            <button type="button" id="btnToggleAllAnno" class="ds-btn ds-btn-sm">隱藏全部圖解標註（抽考）</button>
+          </div>
+          <div id="lessonsContainer"></div>
+        </section>
+
+        <!-- 分頁 2：易混淆觀念與陷阱 -->
+        <section id="panelConfusions" role="tabpanel" aria-label="易混淆與陷阱" hidden>
+          <div id="confusionsContainer" class="earth-conf-list"></div>
+        </section>
+
+        <!-- 分頁 3：四大純 Canvas 地科互動實驗室 -->
+        <section id="panelLabs" role="tabpanel" aria-label="地科四大互動實驗室" hidden>
+          <div class="ds-card earth-lab-card">
+            <div class="earth-lab-tabs" role="tablist" aria-label="選擇互動實驗室">
+              <button type="button" class="earth-lab-tab is-active" data-lab="hr">1. 赫羅圖（H-R 圖）與恆星演化</button>
+              <button type="button" class="earth-lab-tab" data-lab="seismic">2. 地震 P/S 波走時與三站定位</button>
+              <button type="button" class="earth-lab-tab" data-lab="foehn">3. 大氣探空與焚風穩定度</button>
+              <button type="button" class="earth-lab-tab" data-lab="dating">4. 同位素定年與海嘯波速</button>
+            </div>
+
+            <div class="earth-lab-layout">
+              <div class="earth-canvas-wrap">
+                <canvas id="earthLabCanvas" class="earth-lab-canvas" aria-label="地球科學即時模擬畫布"></canvas>
+              </div>
+
+              <div class="earth-lab-controls">
+                <!-- 實驗 1：赫羅圖 -->
+                <div id="labCtrlHr" class="earth-lab-pane">
+                  <div class="earth-lab-presets" aria-label="代表恆星預設">
+                    <button type="button" class="earth-preset-btn" data-hr-preset="sun">太陽 (G2)</button>
+                    <button type="button" class="earth-preset-btn" data-hr-preset="siriusb">天狼星 B (白矮星)</button>
+                    <button type="button" class="earth-preset-btn" data-hr-preset="betelgeuse">參宿四 (紅超巨星)</button>
+                    <button type="button" class="earth-preset-btn" data-hr-preset="vega">織女星 (A0)</button>
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="hrTemp">表面溫度 T（K）</label>
+                      <span id="hrTempVal" class="earth-slider-val">5778 K</span>
+                    </div>
+                    <input id="hrTemp" type="range" min="3000" max="30000" step="100" value="5778" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="hrRadiusLog">恆星半徑 R / R☉（對數刻度）</label>
+                      <span id="hrRadiusVal" class="earth-slider-val">1.00 R☉</span>
+                    </div>
+                    <input id="hrRadiusLog" type="range" min="-2" max="2.301" step="0.01" value="0" />
+                  </div>
+                  <div id="hrMetrics" class="earth-metrics-grid"></div>
+                </div>
+
+                <!-- 實驗 2：地震 P/S 波與三站定位 -->
+                <div id="labCtrlSeismic" class="earth-lab-pane" hidden>
+                  <div class="earth-lab-presets" aria-label="地震案例預設">
+                    <button type="button" class="earth-preset-btn" data-eq-preset="hualien">花東近海地震</button>
+                    <button type="button" class="earth-preset-btn" data-eq-preset="nantou">南投集集型</button>
+                    <button type="button" class="earth-preset-btn" data-eq-preset="yilan">宜蘭外海地震</button>
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="eqDtTaipei">台北站 S-P 到時差 Δt（秒）</label>
+                      <span id="eqDtTaipeiVal" class="earth-slider-val">14.0 s</span>
+                    </div>
+                    <input id="eqDtTaipei" type="range" min="2" max="35" step="0.5" value="14" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="eqDtTaichung">台中站 S-P 到時差 Δt（秒）</label>
+                      <span id="eqDtTaichungVal" class="earth-slider-val">11.0 s</span>
+                    </div>
+                    <input id="eqDtTaichung" type="range" min="2" max="35" step="0.5" value="11" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="eqDtHualien">花蓮站 S-P 到時差 Δt（秒）</label>
+                      <span id="eqDtHualienVal" class="earth-slider-val">9.0 s</span>
+                    </div>
+                    <input id="eqDtHualien" type="range" min="2" max="35" step="0.5" value="9" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="eqVp">P 波波速 vₚ（km/s）</label>
+                      <span id="eqVpVal" class="earth-slider-val">6.0 km/s</span>
+                    </div>
+                    <input id="eqVp" type="range" min="5.0" max="8.0" step="0.1" value="6.0" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="eqVs">S 波波速 vₛ（km/s）</label>
+                      <span id="eqVsVal" class="earth-slider-val">3.5 km/s</span>
+                    </div>
+                    <input id="eqVs" type="range" min="2.8" max="4.6" step="0.1" value="3.5" />
+                  </div>
+                  <div id="seismicMetrics" class="earth-metrics-grid"></div>
+                </div>
+
+                <!-- 實驗 3：大氣探空與焚風穩定度 -->
+                <div id="labCtrlFoehn" class="earth-lab-pane" hidden>
+                  <div class="earth-lab-presets" aria-label="焚風案例預設">
+                    <button type="button" class="earth-preset-btn" data-foehn-preset="taitung">台東標準焚風</button>
+                    <button type="button" class="earth-preset-btn" data-foehn-preset="humid">高濕豪雨翻山</button>
+                    <button type="button" class="earth-preset-btn" data-foehn-preset="dry">乾燥無雲翻山</button>
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="foehnT0">迎風面海平面氣溫 T₀（°C）</label>
+                      <span id="foehnT0Val" class="earth-slider-val">28.0 °C</span>
+                    </div>
+                    <input id="foehnT0" type="range" min="15" max="35" step="0.5" value="28" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="foehnTd">迎風面海平面露點 Td（°C）</label>
+                      <span id="foehnTdVal" class="earth-slider-val">20.0 °C</span>
+                    </div>
+                    <input id="foehnTd" type="range" min="5" max="32" step="0.5" value="20" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="foehnH">山脈高度 H（km）</label>
+                      <span id="foehnHVal" class="earth-slider-val">3.0 km</span>
+                    </div>
+                    <input id="foehnH" type="range" min="1.0" max="4.0" step="0.1" value="3.0" />
+                  </div>
+                  <div id="foehnMetrics" class="earth-metrics-grid"></div>
+                </div>
+
+                <!-- 實驗 4：同位素定年與海嘯波速 -->
+                <div id="labCtrlDating" class="earth-lab-pane" hidden>
+                  <div class="earth-lab-presets" aria-label="放射性同位素選擇">
+                    <button type="button" class="earth-preset-btn is-active" data-iso="c14">¹⁴C (5,730 年)</button>
+                    <button type="button" class="earth-preset-btn" data-iso="k40">⁴⁰K (12.5 億年)</button>
+                    <button type="button" class="earth-preset-btn" data-iso="u238">²³⁸U (44.7 億年)</button>
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="isoRemain">母核殘留百分比 N / N₀（%）</label>
+                      <span id="isoRemainVal" class="earth-slider-val">25.0 %</span>
+                    </div>
+                    <input id="isoRemain" type="range" min="1" max="99" step="0.5" value="25" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="tsunamiDepth">海嘯水深 h（m）</label>
+                      <span id="tsunamiDepthVal" class="earth-slider-val">4000 m</span>
+                    </div>
+                    <input id="tsunamiDepth" type="range" min="10" max="6000" step="10" value="4000" />
+                  </div>
+                  <div class="earth-slider-item">
+                    <div class="earth-slider-head">
+                      <label for="tsunamiDist">震源離岸距離 D（km）</label>
+                      <span id="tsunamiDistVal" class="earth-slider-val">600 km</span>
+                    </div>
+                    <input id="tsunamiDist" type="range" min="50" max="3000" step="50" value="600" />
+                  </div>
+                  <div id="datingMetrics" class="earth-metrics-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="labNote" class="earth-lab-note"></div>
+          </div>
+        </section>
+
+        <!-- 分頁 4：互動刷題與詳解 -->
+        <section id="panelQuiz" role="tabpanel" aria-label="互動刷題與詳解" hidden>
+          <div class="ds-card earth-quiz-toolbar">
+            <div class="earth-quiz-row">
+              <span id="quizPoolInfo" class="ds-badge ds-badge-standard">題庫載入中…</span>
+              <div class="earth-quiz-controls">
+                <button type="button" class="earth-pill is-active" data-round-size="10">回合 10 題</button>
+                <button type="button" class="earth-pill" data-round-size="20">回合 20 題</button>
+                <button type="button" class="earth-pill" data-round-size="30">回合 30 題</button>
+                <button type="button" class="earth-pill" data-round-size="all">分頁瀏覽全部</button>
+              </div>
+            </div>
+            <div class="earth-quiz-row">
+              <div class="earth-quiz-controls">
+                <label class="earth-check-label">
+                  <input type="checkbox" id="chkShuffleOpts" checked />
+                  <span>選項隨機洗牌（同步重映詳解）</span>
+                </label>
+                <label class="earth-check-label">
+                  <input type="checkbox" id="chkPriorityUnsolved" checked />
+                  <span>優先抽未做／曾錯題</span>
+                </label>
+              </div>
+              <div class="earth-quiz-controls">
+                <button type="button" id="btnNextVariant" class="ds-btn ds-btn-sm">切換數值變體</button>
+                <button type="button" id="btnNewRound" class="ds-btn ds-btn-sm">重新抽題</button>
+                <button type="button" id="btnSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">全部交卷批改</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="quizSummaryBar" class="earth-quiz-summary" hidden></div>
+          <div id="quizList" class="earth-quiz-list"></div>
+          <div id="quizPagination" class="earth-pagination" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-container" role="contentinfo" style="margin-top:32px;padding:18px 0 32px;border-top:1px solid var(--ds-border);font-size:0.82rem;color:var(--ds-ink-subtle);display:flex;flex-direction:column;gap:6px;line-height:1.6;">
+    <div><strong>台灣高中全科互動學習網・地球科學科（108 課綱至最新趨勢）</strong>｜純前端離線可用・零外部 CDN・免費公益教學資源</div>
+    <div>雙軌非商業授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與校園公益教學；任何形式之商業使用均須事先取得原作者書面同意。</div>
+  </footer>
+
+  <!-- SVG Lightbox 放大檢視燈箱 -->
+  <div id="svgLightbox" class="earth-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="earth-lightbox-dialog">
+      <div class="earth-lightbox-head">
+        <h3 id="lightboxTitle" class="earth-lightbox-title">地科圖解放大檢視</h3>
+        <div class="earth-lightbox-tools">
+          <button type="button" id="lbZoomOut" class="ds-btn ds-btn-sm">縮小</button>
+          <button type="button" id="lbZoomReset" class="ds-btn ds-btn-sm">100%</button>
+          <button type="button" id="lbZoomIn" class="ds-btn ds-btn-sm">放大</button>
+          <button type="button" id="lbToggleAnno" class="ds-btn ds-btn-sm">隱藏標註（抽考）</button>
+          <button type="button" id="lbClose" class="ds-btn ds-btn-sm">關閉 (Esc)</button>
+        </div>
+      </div>
+      <div class="earth-lightbox-body">
+        <div id="lightboxStage" class="earth-lightbox-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分冊講義與 5 倍混合題庫腳本（缺檔安全降級不報錯） -->
+  <script src="data/grade1.js"></script>
+  <script src="data/grade2.js"></script>
+  <script src="data/grade3.js"></script>
+  <script src="data/qbank_g1.js"></script>
+  <script src="data/qbank_g2.js"></script>
+  <script src="data/qbank_g3.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_LEVEL = 'tw_hs_difficulty';
+      var STORAGE_PROGRESS = 'tw_hs_progress_earth';
+      var STORAGE_QHIST = 'tw_hs_earth_qhist';
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var PAGE_SIZE = 15;
+
+      var LEVEL_META = {
+        basic: {
+          label: '基礎觀念',
+          badgeClass: 'ds-badge-basic',
+          tag: '核心入門',
+          title: '基礎觀念模式',
+          desc: '聚焦 108 課綱地科核心定義、天文／地質／大氣／海洋基本現象與直觀圖解，適合初次預習與穩固基礎。'
+        },
+        standard: {
+          label: '標準段考／學測',
+          badgeClass: 'ds-badge-standard',
+          tag: '預設模式',
+          title: '標準段考／學測模式',
+          desc: '對應段考與學測自然科素養命題，強化跨章節推論、圖表判讀、計算應用與常見命題陷阱辨析。'
+        },
+        advanced: {
+          label: '進階／超綱',
+          badgeClass: 'ds-badge-advanced',
+          tag: '深化挑戰',
+          title: '進階／選修與超綱模式',
+          desc: '納入選修地科深度推導、數值定量分析與 [超綱延伸] 觀念，適合自然組深造與地科競賽準備。'
+        },
+        random: {
+          label: '隨機混合',
+          badgeClass: 'ds-badge-neutral',
+          tag: '自我檢核',
+          title: '隨機綜合抽測模式',
+          desc: '混合基礎、標準與進階所有重點與題目，檢驗跨難度整合與臨場反應能力。'
+        }
+      };
+
+      var state = {
+        level: document.documentElement.dataset.level || 'standard',
+        browseMode: 'standard',
+        gradeFilter: 'all',
+        semesterFilter: 'all',
+        searchQuery: '',
+        customUnitIds: {},
+        activeUnitId: null,
+        activeTab: 'lessons',
+        hideAllAnno: false,
+        quizMode: 'round',
+        roundSize: 10,
+        page: 1,
+        shuffleOptions: true,
+        priorityUnsolved: true,
+        variantSeed: 0,
+        currentQuestions: [],
+        answers: {},
+        checked: {},
+        lightboxZoom: 1,
+        lightboxHideAnno: false,
+        activeLab: 'hr',
+        isoKey: 'c14'
+      };
+
+      /* ======================================================================
+         基礎與安全渲染工具
+         ====================================================================== */
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* 允許純文字與白名單內嵌 <math> / <sup> / <sub>，防止 rawHtml 外露與 XSS */
+      function renderSafeInline(str) {
+        if (str === null || str === undefined) return '';
+        var s = String(str);
+        if (s.indexOf('<') === -1) return esc(s);
+        var tokens = [];
+        var protectedStr = s
+          .replace(/<math\b[^>]*>[\s\S]*?<\/math>/gi, function (m) {
+            if (/on\w+\s*=|javascript:/i.test(m)) return esc(m);
+            tokens.push(m);
+            return '__SAFE_TOK_' + (tokens.length - 1) + '__';
+          })
+          .replace(/<(sup|sub)>([^<>]{1,24})<\/\1>/gi, function (m, tag, inner) {
+            tokens.push('<' + tag.toLowerCase() + '>' + esc(inner) + '</' + tag.toLowerCase() + '>');
+            return '__SAFE_TOK_' + (tokens.length - 1) + '__';
+          });
+        return esc(protectedStr).replace(/__SAFE_TOK_(\d+)__/g, function (_, idx) {
+          return tokens[Number(idx)] || '';
+        });
+      }
+
+      function stripExtPrefix(text) {
+        return String(text || '').replace(/^\s*\[超綱延伸\]\s*/, '');
+      }
+
+      function normCompareLabel(s) {
+        return String(s || '').replace(/地球科學|地科|\s+/g, '').trim();
+      }
+
+      function dedupeUnitCode(semesterLabel, code) {
+        var sem = String(semesterLabel || '').trim();
+        var c = String(code || '').trim();
+        if (!c) return sem;
+        if (!sem) return c;
+        if (c.indexOf(sem) === 0) return c;
+        return sem + '・' + c;
+      }
+
+      function safeReadJson(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function loadQHist() {
+        var data = safeReadJson(STORAGE_QHIST, {});
+        return data && typeof data === 'object' ? data : {};
+      }
+
+      function recordQuestionHistory(qId, isCorrect) {
+        var hist = loadQHist();
+        var rec = hist[qId] || { status: 'unanswered', correctCount: 0, wrongCount: 0, updatedAt: '' };
+        if (isCorrect) {
+          rec.correctCount += 1;
+          rec.status = 'correct';
+        } else {
+          rec.wrongCount += 1;
+          rec.status = 'wrong';
+        }
+        rec.updatedAt = new Date().toISOString();
+        hist[qId] = rec;
+        safeWriteJson(STORAGE_QHIST, hist);
+      }
+
+      /* 進度寫入契約：score 為答對題數、total 為已作答題數（非百分比） */
+      function saveProgressSnapshot() {
+        var hist = loadQHist();
+        var ids = Object.keys(hist);
+        var answered = ids.length;
+        var correct = 0;
+        for (var i = 0; i < ids.length; i++) {
+          if (hist[ids[i]] && hist[ids[i]].status === 'correct') correct += 1;
+        }
+        safeWriteJson(STORAGE_PROGRESS, {
+          score: correct,
+          total: answered,
+          correct: correct,
+          answered: answered,
+          updatedAt: new Date().toISOString(),
+          level: state.level
+        });
+        renderHeroProgress();
+      }
+
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function hashStr(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      /* ======================================================================
+         資料載入與安全降級整合
+         ====================================================================== */
+      var rawGrades = [
+        { label: '高一必修地科', data: window.EARTH_DATA_G1, extra: window.EARTH_EXTRA_G1 },
+        { label: '高二選修地科', data: window.EARTH_DATA_G2, extra: window.EARTH_EXTRA_G2 },
+        { label: '高三選修地科', data: window.EARTH_DATA_G3, extra: window.EARTH_EXTRA_G3 }
+      ];
+
+      var grades = [];
+      var allUnits = [];
+      var unitMap = {};
+      var extraStaticByUnit = {};
+      var extraGeneratorsByUnit = {};
+      var missingLabels = [];
+
+      rawGrades.forEach(function (entry) {
+        if (!entry.data || !Array.isArray(entry.data.semesters)) {
+          missingLabels.push(entry.label);
+        } else {
+          grades.push(entry.data);
+          entry.data.semesters.forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var unitObj = Object.assign({}, u, {
+                gradeId: u.gradeId || entry.data.gradeId,
+                gradeLabel: u.gradeLabel || entry.data.gradeLabel,
+                semesterId: u.semesterId || sem.semesterId,
+                semesterLabel: u.semesterLabel || sem.semesterLabel,
+                bookLabel: u.bookLabel || sem.bookTitle || '',
+                bookTitle: sem.bookTitle || u.bookLabel || ''
+              });
+              allUnits.push(unitObj);
+              unitMap[unitObj.id] = unitObj;
+            });
+          });
+        }
+
+        if (entry.extra) {
+          var st = entry.extra.staticByUnit || {};
+          Object.keys(st).forEach(function (uid) {
+            if (!extraStaticByUnit[uid]) extraStaticByUnit[uid] = [];
+            if (Array.isArray(st[uid])) {
+              extraStaticByUnit[uid] = extraStaticByUnit[uid].concat(st[uid]);
+            }
+          });
+          var gens = Array.isArray(entry.extra.generators) ? entry.extra.generators : [];
+          gens.forEach(function (g) {
+            if (!g || !g.unitId || typeof g.build !== 'function') return;
+            if (!extraGeneratorsByUnit[g.unitId]) extraGeneratorsByUnit[g.unitId] = [];
+            extraGeneratorsByUnit[g.unitId].push(g);
+          });
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        var banner = document.getElementById('loadBanner');
+        banner.hidden = false;
+        banner.textContent = '部分分冊資料尚未載入（' + missingLabels.join('、') + '），系統已自動安全降級，您仍可操作已就緒分冊與四大互動實驗室。';
+      }
+
+      if (allUnits.length > 0) {
+        state.activeUnitId = allUnits[0].id;
+        allUnits.slice(0, 3).forEach(function (u) { state.customUnitIds[u.id] = true; });
+      }
+
+      /* ======================================================================
+         題庫正規化、5 倍混合合成與選項洗牌 + 詳解字母重映
+         ====================================================================== */
+      function normalizeQuestion(raw, unitId) {
+        if (!raw || !raw.stem) return null;
+        var opts = (raw.options || []).map(function (o, idx) {
+          if (typeof o === 'string') return { label: LETTERS[idx] || String(idx + 1), text: o };
+          return { label: o.label || LETTERS[idx] || String(idx + 1), text: o.text || '' };
+        });
+        if (opts.length < 2) return null;
+
+        var expObj = {};
+        if (typeof raw.explanation === 'string') {
+          expObj = {
+            steps: [raw.explanation],
+            conceptBasis: raw.conceptBasis || raw.keyConcept || '',
+            formula: raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.optionAnalysis || {})
+          };
+        } else if (raw.explanation && typeof raw.explanation === 'object') {
+          expObj = {
+            steps: Array.isArray(raw.explanation.steps) ? raw.explanation.steps.slice() : (raw.explanation.text ? [raw.explanation.text] : []),
+            conceptBasis: raw.explanation.conceptBasis || raw.conceptBasis || '',
+            formula: raw.explanation.formula || raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.explanation.optionAnalysis || raw.optionAnalysis || {})
+          };
+        } else {
+          expObj = { steps: [], conceptBasis: '', formula: '', optionAnalysis: Object.assign({}, raw.optionAnalysis || {}) };
+        }
+
+        return {
+          id: raw.id || (unitId + '-q-' + hashStr(raw.stem)),
+          unitId: raw.unitId || unitId,
+          difficulty: raw.difficulty || 'standard',
+          isExtended: Boolean(raw.isExtended),
+          sourceTag: raw.sourceTag || raw.examTag || '',
+          stem: raw.stem,
+          svgDiagram: raw.svgDiagram || '',
+          options: opts,
+          answer: String(raw.answer || 'A').trim().toUpperCase(),
+          explanation: expObj,
+          isGenerated: Boolean(raw.isGenerated)
+        };
+      }
+
+      function buildUnitQuestions(unitId, variantSeed) {
+        var unit = unitMap[unitId];
+        if (!unit) return [];
+        var list = [];
+        var seen = {};
+
+        function pushNorm(raw, isGen) {
+          var q = normalizeQuestion(raw, unitId);
+          if (!q || seen[q.id]) return;
+          if (isGen) q.isGenerated = true;
+          seen[q.id] = true;
+          list.push(q);
+        }
+
+        (unit.questions || []).forEach(function (q) { pushNorm(q, false); });
+        (extraStaticByUnit[unitId] || []).forEach(function (q) { pushNorm(q, false); });
+
+        (extraGeneratorsByUnit[unitId] || []).forEach(function (gen) {
+          var count = Math.max(1, Number(gen.defaultCount) || 3);
+          for (var i = 0; i < count; i++) {
+            try {
+              var idx = variantSeed * count + i;
+              var built = gen.build(idx);
+              if (built) {
+                built.id = built.id || (gen.templateId + '-v' + idx);
+                built.difficulty = built.difficulty || gen.difficulty || 'standard';
+                built.isExtended = built.isExtended !== undefined ? built.isExtended : Boolean(gen.isExtended);
+                built.unitId = unitId;
+                pushNorm(built, true);
+              }
+            } catch (_) {}
+          }
+        });
+
+        return list;
+      }
+
+      function getUnitPoolCount(unitId) {
+        var u = unitMap[unitId];
+        if (!u) return 0;
+        var base = (u.questions || []).length + (extraStaticByUnit[unitId] || []).length;
+        var genCount = (extraGeneratorsByUnit[unitId] || []).reduce(function (acc, g) {
+          return acc + Math.max(1, Number(g.defaultCount) || 3);
+        }, 0);
+        return base + genCount;
+      }
+
+      function remapOptionRefs(text, oldToNew) {
+        if (!text || typeof text !== 'string') return text;
+        var out = text;
+        out = out.replace(/([\(（])([A-D])([\)）])/g, function (_, l, ch, r) {
+          return oldToNew[ch] ? (l + '__OPT_' + oldToNew[ch] + '__' + r) : (l + ch + r);
+        });
+        out = out.replace(/(選項|故選|應選|答案為|答案是|答案[:：]|正解為|正解[:：])\s*([A-D])(?![A-Za-z0-9])/g, function (_, pre, ch) {
+          return oldToNew[ch] ? (pre + ' __OPT_' + oldToNew[ch] + '__') : (pre + ch);
+        });
+        return out.replace(/__OPT_([A-D])__/g, '$1');
+      }
+
+      function prepareQuestionDisplay(q, shuffle, seedOffset) {
+        if (!shuffle || q.options.length !== 4) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.map(function (o, i) { return { label: LETTERS[i], text: o.text }; }),
+            displayAnswer: q.answer,
+            displayExplanation: q.explanation
+          });
+        }
+        var rng = mulberry32(hashStr(q.id + ':' + seedOffset));
+        var indices = [0, 1, 2, 3];
+        for (var i = indices.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        var oldToNew = {};
+        var displayOptions = indices.map(function (oldIdx, newIdx) {
+          var oldLabel = q.options[oldIdx].label || LETTERS[oldIdx];
+          var newLabel = LETTERS[newIdx];
+          oldToNew[oldLabel] = newLabel;
+          return { label: newLabel, text: q.options[oldIdx].text };
+        });
+
+        var newAns = oldToNew[q.answer] || q.answer;
+        var oldOA = (q.explanation && q.explanation.optionAnalysis) || {};
+        var newOA = {};
+        Object.keys(oldOA).forEach(function (k) {
+          var nk = oldToNew[k] || k;
+          newOA[nk] = remapOptionRefs(oldOA[k], oldToNew);
+        });
+
+        var newSteps = ((q.explanation && q.explanation.steps) || []).map(function (s) {
+          return remapOptionRefs(s, oldToNew);
+        });
+
+        return Object.assign({}, q, {
+          displayOptions: displayOptions,
+          displayAnswer: newAns,
+          displayExplanation: {
+            steps: newSteps,
+            conceptBasis: remapOptionRefs((q.explanation && q.explanation.conceptBasis) || '', oldToNew),
+            formula: (q.explanation && q.explanation.formula) || '',
+            optionAnalysis: newOA
+          }
+        });
+      }
+
+      /* ======================================================================
+         Hero 統計、難度切換與導引
+         ====================================================================== */
+      function renderHeroStats() {
+        var totalQ = allUnits.reduce(function (acc, u) { return acc + getUnitPoolCount(u.id); }, 0);
+        var totalSvg = 0;
+        allUnits.forEach(function (u) {
+          ['basic', 'standard', 'advanced'].forEach(function (lv) {
+            var block = u.lessons && u.lessons[lv];
+            var kps = Array.isArray(block) ? block : ((block && block.keyPoints) || []);
+            kps.forEach(function (kp) { if (kp && kp.svgDiagram) totalSvg += 1; });
+          });
+        });
+        document.getElementById('heroStatsRow').innerHTML =
+          '<span class="earth-stat-chip"><strong>' + allUnits.length + '</strong>個核心單元</span>' +
+          '<span class="earth-stat-chip"><strong>' + totalSvg + '</strong>幅可抽考 SVG 圖解</span>' +
+          '<span class="earth-stat-chip"><strong>4</strong>大 Canvas 地科實驗室</span>' +
+          '<span class="earth-stat-chip"><strong>' + totalQ + '+</strong>題 5 倍混合題庫</span>';
+      }
+
+      function renderHeroProgress() {
+        var prog = safeReadJson(STORAGE_PROGRESS, null);
+        var el = document.getElementById('heroProgressMini');
+        if (!prog || !prog.total) {
+          el.innerHTML = '<span>尚無地科刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>';
+          return;
+        }
+        var pct = Math.round((prog.score / prog.total) * 100);
+        el.innerHTML =
+          '<span>已累計作答 ' + prog.total + ' 題｜答對 ' + prog.score + ' 題（正確率 ' + pct + '%）</span>' +
+          '<div class="earth-progress-bar-track"><div class="earth-progress-bar-fill" style="width:' + pct + '%"></div></div>';
+      }
+
+      function applyLevel(lv) {
+        if (!LEVEL_META[lv]) lv = 'standard';
+        state.level = lv;
+        document.documentElement.dataset.level = lv;
+        try { window.localStorage.setItem(STORAGE_LEVEL, lv); } catch (_) {}
+
+        var meta = LEVEL_META[lv];
+        document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-level-btn') === lv;
+          btn.classList.toggle('is-active', isAct);
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+
+        var heroBadge = document.getElementById('heroLevelBadge');
+        heroBadge.className = 'ds-badge ' + meta.badgeClass;
+        heroBadge.textContent = '目前模式：' + meta.label;
+        document.getElementById('modeGuideTitle').textContent = meta.title;
+        var guideTag = document.getElementById('modeGuideTag');
+        guideTag.className = 'ds-badge ' + meta.badgeClass;
+        guideTag.textContent = meta.tag;
+        document.getElementById('modeGuideDesc').textContent = meta.desc;
+
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      }
+
+      /* ======================================================================
+         篩選器與側邊單元列表
+         ====================================================================== */
+      function getFilteredUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return allUnits.filter(function (u) {
+          if (state.gradeFilter !== 'all' && u.gradeId !== state.gradeFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (q) {
+            var hay = [u.code, u.title, u.subtitle, u.summary, u.bookLabel, u.track, (u.examTags || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        var gWrap = document.getElementById('gradeFilterGroup');
+        var gradeBtns = [{ id: 'all', label: '全部年級' }].concat(grades.map(function (g) {
+          return { id: g.gradeId, label: g.gradeLabel };
+        }));
+        gWrap.innerHTML = gradeBtns.map(function (item) {
+          return '<button type="button" class="earth-pill' + (state.gradeFilter === item.id ? ' is-active' : '') + '" data-grade="' + esc(item.id) + '">' + esc(item.label) + '</button>';
+        }).join('');
+
+        var sWrap = document.getElementById('semesterFilterGroup');
+        var semList = [{ id: 'all', label: '全部分冊' }];
+        var seenSem = {};
+        grades.forEach(function (g) {
+          if (state.gradeFilter !== 'all' && g.gradeId !== state.gradeFilter) return;
+          (g.semesters || []).forEach(function (s) {
+            if (seenSem[s.semesterId]) return;
+            seenSem[s.semesterId] = true;
+            var label = s.bookTitle && s.bookTitle.indexOf(s.semesterLabel) === -1
+              ? (s.semesterLabel + '・' + s.bookTitle)
+              : (s.bookTitle || s.semesterLabel);
+            semList.push({ id: s.semesterId, label: label });
+          });
+        });
+        if (state.semesterFilter !== 'all' && !seenSem[state.semesterFilter]) {
+          state.semesterFilter = 'all';
+        }
+        sWrap.innerHTML = semList.map(function (item) {
+          return '<button type="button" class="earth-pill' + (state.semesterFilter === item.id ? ' is-active' : '') + '" data-sem="' + esc(item.id) + '">' + esc(item.label) + '</button>';
+        }).join('');
+      }
+
+      function renderCustomScope() {
+        var grid = document.getElementById('customUnitGrid');
+        var selectedCount = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; }).length;
+        document.getElementById('customScopeSummary').textContent = '已勾選 ' + selectedCount + ' 個單元（共 ' + allUnits.length + ' 單元）';
+        document.getElementById('customCountBadge').textContent = selectedCount > 0 ? ('已選 ' + selectedCount) : '跨冊多選';
+
+        grid.innerHTML = grades.map(function (g) {
+          var unitsHtml = [];
+          (g.semesters || []).forEach(function (s) {
+            (s.units || []).forEach(function (u) {
+              var checked = state.customUnitIds[u.id] ? ' checked' : '';
+              unitsHtml.push(
+                '<label class="earth-custom-item">' +
+                  '<input type="checkbox" data-custom-uid="' + esc(u.id) + '"' + checked + ' />' +
+                  '<span>' + esc(dedupeUnitCode(u.semesterLabel || s.semesterLabel, u.code)) + ' ' + esc(u.title) + '</span>' +
+                '</label>'
+              );
+            });
+          });
+          return (
+            '<div class="earth-custom-group">' +
+              '<h3 class="earth-custom-group-title"><span>' + esc(g.gradeLabel) + '</span><span>' + unitsHtml.length + ' 單元</span></h3>' +
+              '<div class="earth-custom-list">' + unitsHtml.join('') + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderUnitList() {
+        var list = getFilteredUnits();
+        document.getElementById('unitCountBadge').textContent = list.length + ' 單元';
+        var wrap = document.getElementById('unitList');
+
+        if (list.length === 0) {
+          wrap.innerHTML = '<div class="earth-empty">找不到符合條件的單元，請清除搜尋或放寬篩選。</div>';
+          return;
+        }
+        if (!state.activeUnitId || !list.some(function (u) { return u.id === state.activeUnitId; })) {
+          state.activeUnitId = list[0].id;
+        }
+
+        wrap.innerHTML = list.map(function (u) {
+          var isAct = u.id === state.activeUnitId;
+          var qCount = getUnitPoolCount(u.id);
+          return (
+            '<button type="button" class="earth-unit-btn' + (isAct ? ' is-active' : '') + '" data-uid="' + esc(u.id) + '">' +
+              '<span class="earth-unit-btn-meta">' +
+                '<span>' + esc(dedupeUnitCode(u.semesterLabel, u.code)) + '</span>' +
+                '<span>' + qCount + ' 題</span>' +
+              '</span>' +
+              '<span class="earth-unit-btn-title">' + esc(u.title) + '</span>' +
+              (u.subtitle ? '<span class="earth-unit-btn-sub">' + esc(u.subtitle) + '</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         單元標頭、講義（含 MathML 與 SVG 抽考）與易混淆渲染
+         ====================================================================== */
+      function renderActiveUnit() {
+        var u = unitMap[state.activeUnitId];
+        var lessonsEl = document.getElementById('lessonsContainer');
+        var confEl = document.getElementById('confusionsContainer');
+
+        if (!u) {
+          document.getElementById('unitBadges').innerHTML = '';
+          document.getElementById('unitTitle').textContent = '尚無已載入之地球科學單元';
+          document.getElementById('unitSubtitle').textContent = '請確認 earth/data/grade1~3.js 已就緒，或先體驗「四大互動實驗室」。';
+          document.getElementById('unitSummary').textContent = '';
+          document.getElementById('unitExamTags').innerHTML = '';
+          lessonsEl.innerHTML = '<div class="ds-card earth-empty">尚無講義資料。</div>';
+          confEl.innerHTML = '<div class="ds-card earth-empty">尚無易混淆分析資料。</div>';
+          return;
+        }
+
+        /* 單元標頭徽章去重防呆（避免 grade/semester/bookLabel/track 並排撞詞） */
+        var badges = [];
+        var codeBadge = dedupeUnitCode(u.semesterLabel, u.code);
+        if (codeBadge) badges.push('<span class="ds-badge ds-badge-standard">' + esc(codeBadge) + '</span>');
+
+        var bookRaw = String(u.bookLabel || '').trim();
+        var trackRaw = String(u.track || '').trim();
+        var bookNorm = normCompareLabel(bookRaw);
+        var trackNorm = normCompareLabel(trackRaw);
+        var isElec = /選修/.test(bookRaw + trackRaw);
+
+        if (bookRaw && trackRaw) {
+          if (bookNorm === trackNorm || bookNorm.indexOf(trackNorm) !== -1) {
+            badges.push('<span class="earth-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw) + '</span>');
+          } else if (trackNorm.indexOf(bookNorm) !== -1) {
+            badges.push('<span class="earth-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(trackRaw) + '</span>');
+          } else {
+            badges.push('<span class="earth-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw) + '</span>');
+            badges.push('<span class="earth-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(trackRaw) + '</span>');
+          }
+        } else if (bookRaw || trackRaw) {
+          badges.push('<span class="earth-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw || trackRaw) + '</span>');
+        }
+
+        document.getElementById('unitBadges').innerHTML = badges.join('');
+        document.getElementById('unitTitle').textContent = u.title || '';
+        document.getElementById('unitSubtitle').textContent = u.subtitle || '';
+        document.getElementById('unitSummary').textContent = u.summary || '';
+        document.getElementById('unitExamTags').innerHTML = (u.examTags || []).map(function (t) {
+          return '<span class="ds-badge ds-badge-neutral">' + esc(t) + '</span>';
+        }).join('');
+
+        /* 講義渲染 */
+        var levelsToShow = state.level === 'random' ? ['basic', 'standard', 'advanced'] : [state.level];
+        var kpBlocks = [];
+        var quickChecks = [];
+        levelsToShow.forEach(function (lv) {
+          var block = u.lessons && u.lessons[lv];
+          if (!block) return;
+          var kps = Array.isArray(block) ? block : (block.keyPoints || []);
+          kps.forEach(function (kp) { kpBlocks.push({ lv: lv, kp: kp }); });
+          if (block.quickCheck) quickChecks.push(block.quickCheck);
+        });
+
+        document.getElementById('tabCountLessons').textContent = kpBlocks.length;
+        var hintEl = document.getElementById('lessonModeHint');
+        var curMeta = LEVEL_META[state.level] || LEVEL_META.standard;
+        hintEl.className = 'ds-badge ' + curMeta.badgeClass;
+        hintEl.textContent = '目前講義難度：' + curMeta.label + '（共 ' + kpBlocks.length + ' 項重點）';
+
+        var lessonHtml = '';
+        if (kpBlocks.length === 0) {
+          lessonHtml = '<div class="ds-card earth-empty">此難度尚無專屬講義，請切換其他難度檢視。</div>';
+        } else {
+          lessonHtml += '<div class="earth-kp-grid">';
+          kpBlocks.forEach(function (item, cardIdx) {
+            var kp = item.kp;
+            var isExt = Boolean(kp.isExtended) || String(kp.heading || kp.title || '').indexOf('[超綱延伸]') !== -1;
+            var heading = stripExtPrefix(kp.heading || kp.title || ('核心重點 ' + (cardIdx + 1)));
+            var body = stripExtPrefix(kp.content || kp.body || '');
+            var lvMeta = LEVEL_META[item.lv] || LEVEL_META.standard;
+
+            lessonHtml +=
+              '<article class="ds-card earth-kp-card' + (isExt ? ' is-extended' : '') + '">' +
+                '<div class="earth-kp-head">' +
+                  '<div class="earth-kp-title-wrap">' +
+                    (state.level === 'random' ? '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' : '') +
+                    (isExt ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                    '<h3 class="earth-kp-title">' + esc(heading) + '</h3>' +
+                  '</div>' +
+                '</div>' +
+                (body ? '<p class="earth-kp-content">' + renderSafeInline(body) + '</p>' : '') +
+                (kp.formula ? '<div class="earth-formula-box" aria-label="地球科學公式">' + kp.formula + '</div>' : '') +
+                (kp.svgDiagram ? (
+                  '<figure class="earth-svg-figure' + (state.hideAllAnno ? ' is-hide-anno' : '') + '" data-fig-idx="' + cardIdx + '">' +
+                    '<div class="earth-svg-toolbar">' +
+                      '<span class="earth-svg-caption">' + esc(stripExtPrefix(kp.svgCaption || heading)) + '</span>' +
+                      '<div class="earth-svg-actions">' +
+                        '<button type="button" class="ds-btn ds-btn-sm btn-fig-anno">' + (state.hideAllAnno ? '顯示標註' : '隱藏標註') + '</button>' +
+                        '<button type="button" class="ds-btn ds-btn-sm btn-fig-zoom">放大檢視</button>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="earth-svg-stage" title="點擊放大檢視">' + kp.svgDiagram + '</div>' +
+                  '</figure>'
+                ) : '') +
+              '</article>';
+          });
+          lessonHtml += '</div>';
+        }
+
+        if (quickChecks.length > 0) {
+          lessonHtml += '<div class="earth-quick-check"><strong>觀念速檢口訣：</strong>' + renderSafeInline(quickChecks[0]) + '</div>';
+        }
+        lessonsEl.innerHTML = lessonHtml;
+
+        /* 易混淆與陷阱分頁 */
+        var confs = u.confusions || [];
+        document.getElementById('tabCountConfusions').textContent = confs.length;
+        if (confs.length === 0) {
+          confEl.innerHTML = '<div class="ds-card earth-empty">本單元尚無易混淆分析資料。</div>';
+        } else {
+          confEl.innerHTML = confs.map(function (c) {
+            var tableHtml = '';
+            if (c.compareTable && Array.isArray(c.compareTable.headers) && Array.isArray(c.compareTable.rows)) {
+              tableHtml =
+                '<div class="earth-table-wrap"><table class="earth-compare-table"><thead><tr>' +
+                c.compareTable.headers.map(function (h) { return '<th>' + renderSafeInline(h) + '</th>'; }).join('') +
+                '</tr></thead><tbody>' +
+                c.compareTable.rows.map(function (r) {
+                  return '<tr>' + r.map(function (cell) { return '<td>' + renderSafeInline(cell) + '</td>'; }).join('') + '</tr>';
+                }).join('') +
+                '</tbody></table></div>';
+            }
+            var mythTruthHtml = '';
+            if (c.myth || c.truth) {
+              mythTruthHtml =
+                '<div class="earth-myth-grid">' +
+                  (c.myth ? '<div class="earth-myth-box"><strong>常見迷思：</strong>' + renderSafeInline(c.myth) + '</div>' : '') +
+                  (c.truth ? '<div class="earth-truth-box"><strong>正確觀念：</strong>' + renderSafeInline(c.truth) + '</div>' : '') +
+                '</div>';
+            }
+            var trap = c.trapAlert || c.tip || '';
+            return (
+              '<article class="ds-card earth-conf-card">' +
+                '<h3 class="earth-conf-title">' + esc(c.title || '易混淆觀念辨析') + '</h3>' +
+                tableHtml +
+                mythTruthHtml +
+                (trap ? '<div class="earth-trap-box"><strong>命題陷阱提醒：</strong>' + renderSafeInline(trap) + '</div>' : '') +
+              '</article>'
+            );
+          }).join('');
+        }
+      }
+
+      /* ======================================================================
+         SVG Lightbox 燈箱（defs ID 去重 + 縮放 + 標註抽考 + 關閉清空 DOM）
+         ====================================================================== */
+      var lightboxSeq = 0;
+
+      function rewriteSvgIds(svgEl, prefix) {
+        var idMap = {};
+        svgEl.querySelectorAll('[id]').forEach(function (el) {
+          var oldId = el.getAttribute('id');
+          if (!oldId) return;
+          var newId = prefix + '-' + oldId;
+          idMap[oldId] = newId;
+          el.setAttribute('id', newId);
+        });
+        if (Object.keys(idMap).length === 0) return;
+
+        var allNodes = [svgEl].concat(Array.prototype.slice.call(svgEl.querySelectorAll('*')));
+        allNodes.forEach(function (node) {
+          if (!node.attributes) return;
+          for (var i = 0; i < node.attributes.length; i++) {
+            var attr = node.attributes[i];
+            var val = attr.value;
+            if (!val) continue;
+            if (val.indexOf('url(#') !== -1) {
+              var replaced = val.replace(/url\(#([^)]+)\)/g, function (m, id) {
+                return idMap[id] ? ('url(#' + idMap[id] + ')') : m;
+              });
+              if (replaced !== val) node.setAttribute(attr.name, replaced);
+            } else if ((attr.name === 'href' || attr.name === 'xlink:href') && val.charAt(0) === '#') {
+              var refId = val.slice(1);
+              if (idMap[refId]) node.setAttribute(attr.name, '#' + idMap[refId]);
+            }
+          }
+        });
+      }
+
+      function openLightbox(figEl) {
+        var svg = figEl.querySelector('svg');
+        if (!svg) return;
+        lightboxSeq += 1;
+        var clone = svg.cloneNode(true);
+        rewriteSvgIds(clone, 'elb' + lightboxSeq);
+
+        var caption = (figEl.querySelector('.earth-svg-caption') || {}).textContent || '地科圖解放大檢視';
+        document.getElementById('lightboxTitle').textContent = caption;
+
+        state.lightboxZoom = 1;
+        state.lightboxHideAnno = figEl.classList.contains('is-hide-anno');
+        var stage = document.getElementById('lightboxStage');
+        stage.innerHTML = '';
+        stage.appendChild(clone);
+        stage.style.transform = 'scale(1)';
+        stage.classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        document.getElementById('lbToggleAnno').textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+        document.getElementById('svgLightbox').hidden = false;
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('svgLightbox');
+        if (lb.hidden) return;
+        lb.hidden = true;
+        document.getElementById('lightboxStage').innerHTML = '';
+      }
+
+      /* ======================================================================
+         互動刷題引擎（5 倍混合題庫・回合制・分頁・防重複累加 qhist）
+         ====================================================================== */
+      function getQuizTargetUnitIds() {
+        if (state.browseMode === 'custom') {
+          var selected = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; });
+          if (selected.length > 0) return selected;
+        }
+        return state.activeUnitId ? [state.activeUnitId] : [];
+      }
+
+      function rebuildQuizPool(forceNewShuffle) {
+        var targetIds = getQuizTargetUnitIds();
+        var rawPool = [];
+        targetIds.forEach(function (uid) {
+          rawPool = rawPool.concat(buildUnitQuestions(uid, state.variantSeed));
+        });
+
+        var filtered = state.level === 'random'
+          ? rawPool.slice()
+          : rawPool.filter(function (q) { return q.difficulty === state.level; });
+        if (filtered.length === 0) filtered = rawPool.slice();
+
+        document.getElementById('tabCountQuiz').textContent = filtered.length;
+        var scopeLabel = state.browseMode === 'custom'
+          ? ('自訂範圍 ' + targetIds.length + ' 單元')
+          : (unitMap[state.activeUnitId] ? dedupeUnitCode(unitMap[state.activeUnitId].semesterLabel, unitMap[state.activeUnitId].code) : '單一單元');
+        document.getElementById('quizPoolInfo').textContent = scopeLabel + '・共 ' + filtered.length + ' 題可用（變體 #' + (state.variantSeed + 1) + '）';
+
+        var hist = loadQHist();
+        var rng = mulberry32(hashStr('earth-pool:' + state.level + ':' + state.variantSeed + ':' + (forceNewShuffle ? Date.now() : 0)));
+
+        var ordered = filtered.slice();
+        for (var i = ordered.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = ordered[i];
+          ordered[i] = ordered[j];
+          ordered[j] = tmp;
+        }
+        if (state.priorityUnsolved) {
+          ordered.sort(function (a, b) {
+            var ra = hist[a.id];
+            var rb = hist[b.id];
+            var pa = !ra ? 0 : (ra.status === 'wrong' ? 1 : 2);
+            var pb = !rb ? 0 : (rb.status === 'wrong' ? 1 : 2);
+            return pa - pb;
+          });
+        }
+
+        var chosen = state.quizMode === 'round' ? ordered.slice(0, state.roundSize) : ordered;
+        var seedOff = state.variantSeed + (forceNewShuffle ? 97 : 0);
+        state.currentQuestions = chosen.map(function (q) {
+          return prepareQuestionDisplay(q, state.shuffleOptions, seedOff);
+        });
+        state.answers = {};
+        state.checked = {};
+        state.page = 1;
+        renderQuizList();
+      }
+
+      function renderQuizList() {
+        var listEl = document.getElementById('quizList');
+        var pagEl = document.getElementById('quizPagination');
+        var sumEl = document.getElementById('quizSummaryBar');
+        var qs = state.currentQuestions;
+
+        if (qs.length === 0) {
+          listEl.innerHTML = '<div class="ds-card earth-empty">目前範圍尚無題目，請切換單元或先在自訂範圍勾選單元。</div>';
+          pagEl.hidden = true;
+          sumEl.hidden = true;
+          return;
+        }
+
+        var checkedCount = 0;
+        var correctCount = 0;
+        qs.forEach(function (q) {
+          if (state.checked[q.id]) {
+            checkedCount += 1;
+            if (state.answers[q.id] === q.displayAnswer) correctCount += 1;
+          }
+        });
+        if (checkedCount > 0) {
+          sumEl.hidden = false;
+          var pct = Math.round((correctCount / checkedCount) * 100);
+          sumEl.innerHTML =
+            '<span>本回已批改 ' + checkedCount + ' / ' + qs.length + ' 題｜答對 ' + correctCount + ' 題（正確率 ' + pct + '%）</span>' +
+            '<span>紀錄已自動同步至首頁儀表板</span>';
+        } else {
+          sumEl.hidden = true;
+        }
+
+        var start = 0;
+        var end = qs.length;
+        if (state.quizMode === 'all' && qs.length > PAGE_SIZE) {
+          var totalPages = Math.ceil(qs.length / PAGE_SIZE);
+          if (state.page > totalPages) state.page = totalPages;
+          start = (state.page - 1) * PAGE_SIZE;
+          end = Math.min(qs.length, start + PAGE_SIZE);
+          pagEl.hidden = false;
+          pagEl.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnPrevPage"' + (state.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span class="ds-badge ds-badge-neutral">第 ' + state.page + ' / ' + totalPages + ' 頁（共 ' + qs.length + ' 題）</span>' +
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnNextPage"' + (state.page >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        } else {
+          pagEl.hidden = true;
+        }
+
+        var slice = qs.slice(start, end);
+        listEl.innerHTML = slice.map(function (q, idx) {
+          var num = start + idx + 1;
+          var chosen = state.answers[q.id] || '';
+          var isChecked = Boolean(state.checked[q.id]);
+          var isCorrect = isChecked && chosen === q.displayAnswer;
+          var cardCls = 'ds-card earth-q-card' + (isChecked ? (isCorrect ? ' is-correct' : ' is-wrong') : '');
+          var lvMeta = LEVEL_META[q.difficulty] || LEVEL_META.standard;
+
+          var optsHtml = q.displayOptions.map(function (o) {
+            var cls = 'earth-opt-btn';
+            if (isChecked) {
+              if (o.label === q.displayAnswer) cls += ' is-correct-ans';
+              else if (o.label === chosen) cls += ' is-wrong-ans';
+            } else if (o.label === chosen) {
+              cls += ' is-selected';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qid="' + esc(q.id) + '" data-opt="' + esc(o.label) + '"' + (isChecked ? ' disabled' : '') + '>' +
+                '<span class="earth-opt-key">' + esc(o.label) + '</span>' +
+                '<span>' + renderSafeInline(o.text) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          var expHtml = '';
+          if (isChecked) {
+            var exp = q.displayExplanation || {};
+            var stepsHtml = (exp.steps || []).map(function (s) { return '<li>' + renderSafeInline(s) + '</li>'; }).join('');
+            var oa = exp.optionAnalysis || {};
+            var oaHtml = LETTERS.filter(function (k) { return oa[k]; }).map(function (k) {
+              var ansCls = k === q.displayAnswer ? ' is-ans' : '';
+              return '<div class="earth-opt-analysis-item' + ansCls + '"><strong>(' + k + ')</strong> ' + renderSafeInline(oa[k]) + '</div>';
+            }).join('');
+
+            expHtml =
+              '<div class="earth-exp-box">' +
+                '<div class="earth-exp-head">正確答案：(' + esc(q.displayAnswer) + ')' + (exp.conceptBasis ? '｜觀念依據：' + renderSafeInline(exp.conceptBasis) : '') + '</div>' +
+                (exp.formula ? '<div class="earth-formula-box">' + exp.formula + '</div>' : '') +
+                (stepsHtml ? '<ol class="earth-exp-steps">' + stepsHtml + '</ol>' : '') +
+                (oaHtml ? '<div class="earth-opt-analysis">' + oaHtml + '</div>' : '') +
+              '</div>';
+          }
+
+          return (
+            '<article class="' + cardCls + '" data-qcard="' + esc(q.id) + '">' +
+              '<div class="earth-q-meta">' +
+                '<span class="earth-q-num">第 ' + num + ' 題</span>' +
+                '<div class="earth-q-tags">' +
+                  '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' +
+                  (q.isExtended ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                  (q.isGenerated ? '<span class="ds-badge ds-badge-neutral">參數變體</span>' : '') +
+                  (q.sourceTag ? '<span class="ds-badge ds-badge-neutral">' + esc(q.sourceTag) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<p class="earth-q-stem">' + renderSafeInline(q.stem) + '</p>' +
+              (q.svgDiagram ? '<div class="earth-svg-stage">' + q.svgDiagram + '</div>' : '') +
+              '<div class="earth-q-options">' + optsHtml + '</div>' +
+              '<div class="earth-q-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm btn-check-one" data-qid="' + esc(q.id) + '"' + (isChecked ? ' disabled' : '') + '>' + (isChecked ? '已檢視解析' : '核對本題答案') + '</button>' +
+                (isChecked ? '<span class="earth-q-status ' + (isCorrect ? 'ok' : 'ng') + '">' + (isCorrect ? '✓ 答對了！' : '✕ 答錯，正解為 (' + esc(q.displayAnswer) + ')') + '</span>' : '') +
+              '</div>' +
+              expHtml +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         四大純 Canvas 地球科學互動實驗室
+         ====================================================================== */
+      var canvasEl = document.getElementById('earthLabCanvas');
+
+      function setupCanvas() {
+        var rect = canvasEl.getBoundingClientRect();
+        var w = Math.max(300, Math.round(rect.width || 620));
+        var h = Math.max(280, Math.round(rect.height || 360));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasEl.width = w * dpr;
+        canvasEl.height = h * dpr;
+        var ctx = canvasEl.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      function metricHtml(items) {
+        return items.map(function (it) {
+          return '<div class="earth-metric-card"><div class="earth-metric-label">' + esc(it.label) + '</div><div class="earth-metric-value">' + esc(it.val) + '</div></div>';
+        }).join('');
+      }
+
+      /* --- 實驗 1：赫羅圖（H-R 圖）與恆星演化 --- */
+      function tempToRgb(T) {
+        if (T >= 20000) return '#93c5fd';
+        if (T >= 11000) return '#bae6fd';
+        if (T >= 7500) return '#f8fafc';
+        if (T >= 6000) return '#fef9c3';
+        if (T >= 5000) return '#fde047';
+        if (T >= 3900) return '#fb923c';
+        return '#f87171';
+      }
+
+      function getSpectralType(T) {
+        if (T >= 30000) return 'O 型（藍白色）';
+        if (T >= 10000) return 'B 型（藍白色）';
+        if (T >= 7500) return 'A 型（白色）';
+        if (T >= 6000) return 'F 型（黃白色）';
+        if (T >= 5200) return 'G 型（黃色）';
+        if (T >= 3700) return 'K 型（橘色）';
+        return 'M 型（紅色）';
+      }
+
+      function formatSci(val) {
+        if (val >= 0.01 && val < 10000) return val.toFixed(val < 1 ? 3 : (val < 100 ? 2 : 1));
+        return val.toExponential(2);
+      }
+
+      function drawHrLab() {
+        var T = Number(document.getElementById('hrTemp').value);
+        var logR = Number(document.getElementById('hrRadiusLog').value);
+        var R = Math.pow(10, logR);
+        var L = R * R * Math.pow(T / 5778, 4);
+        var logL = Math.log10(L);
+        var lambdaUm = 2898 / T;
+        var band = lambdaUm < 0.38 ? '紫外線' : (lambdaUm <= 0.75 ? '可見光' : '紅外線');
+        var absMag = 4.83 - 2.5 * logL;
+        var spec = getSpectralType(T);
+
+        document.getElementById('hrTempVal').textContent = T + ' K';
+        document.getElementById('hrRadiusVal').textContent = (R < 0.1 ? R.toFixed(3) : (R < 10 ? R.toFixed(2) : R.toFixed(1))) + ' R☉';
+
+        document.getElementById('hrMetrics').innerHTML = metricHtml([
+          { label: '相對光度 L / L☉', val: formatSci(L) + ' L☉' },
+          { label: '峰值波長 λmax', val: lambdaUm.toFixed(2) + ' μm (' + band + ')' },
+          { label: '絕對星等 Mᵥ', val: absMag.toFixed(2) + ' 等' },
+          { label: '哈佛光譜型', val: spec }
+        ]);
+
+        var zoneName = '主序帶附近';
+        if (R < 0.15) zoneName = '白矮星區（高溫低光度、體積極小）';
+        else if (L > 10000 && T < 7000) zoneName = '紅超巨星區（低溫極高光度、半徑龐大）';
+        else if (L > 50 && T < 6000) zoneName = '紅巨星區（演化後期外層膨脹）';
+        else if (L > 1000 && T >= 10000) zoneName = '藍巨星／超巨星區（大質量短壽命）';
+        document.getElementById('labNote').innerHTML =
+          '<strong>赫羅圖即時判讀：</strong>目前恆星位於「' + esc(zoneName) + '」。依史特凡–波茲曼定律 L ∝ R²T⁴，溫度加倍使光度增為 16 倍；依維恩位移定律 λmax = 2898/T μm，表面溫度越高峰值波長越偏短波藍端。';
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        var pad = { l: 58, r: 22, t: 36, b: 44 };
+        var pw = w - pad.l - pad.r;
+        var ph = h - pad.t - pad.b;
+
+        ctx.fillStyle = '#07192f';
+        ctx.fillRect(0, 0, w, h);
+
+        function mapX(temp) {
+          var minLog = Math.log10(3000), maxLog = Math.log10(30000);
+          var t = (maxLog - Math.log10(temp)) / (maxLog - minLog);
+          return pad.l + Math.max(0, Math.min(1, t)) * pw;
+        }
+        function mapY(lLog) {
+          var minL = -4.5, maxL = 6.5;
+          var t = (lLog - minL) / (maxL - minL);
+          return pad.t + (1 - Math.max(0, Math.min(1, t))) * ph;
+        }
+
+        /* 座標格線 */
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        ctx.lineWidth = 1;
+        [-4, -2, 0, 2, 4, 6].forEach(function (lv) {
+          var y = mapY(lv);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '11px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText('10^' + lv, pad.l - 6, y + 4);
+        });
+
+        var tTicks = [30000, 15000, 10000, 6000, 4000, 3000];
+        tTicks.forEach(function (tk) {
+          var x = mapX(tk);
+          ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '11px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(tk >= 10000 ? (tk / 1000) + 'k' : String(tk), x, h - pad.b + 16);
+        });
+
+        /* 頂部光譜型刻度 */
+        [['O', 29000], ['B', 17000], ['A', 8700], ['F', 6700], ['G', 5600], ['K', 4400], ['M', 3300]].forEach(function (sp) {
+          ctx.fillStyle = '#fcd34d';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sp[0], mapX(sp[1]), pad.t - 12);
+        });
+
+        /* 等半徑參考虛線 (0.01, 1, 100 R_sun) */
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+        [0.01, 1, 100].forEach(function (rad) {
+          ctx.beginPath();
+          var first = true;
+          for (var tk = 30000; tk >= 3000; tk -= 1500) {
+            var ll = Math.log10(rad * rad * Math.pow(tk / 5778, 4));
+            if (ll < -4.5 || ll > 6.5) continue;
+            var px = mapX(tk), py = mapY(ll);
+            if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        /* 主序帶色帶 */
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+        ctx.lineWidth = 22;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(mapX(26000), mapY(4.6));
+        ctx.quadraticCurveTo(mapX(7500), mapY(0.8), mapX(3300), mapY(-2.4));
+        ctx.stroke();
+        ctx.restore();
+
+        /* 巨星／超巨星／白矮星分區標註 */
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.16)';
+        ctx.beginPath(); ctx.ellipse(mapX(4200), mapY(2.2), pw * 0.17, ph * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+        ctx.beginPath(); ctx.ellipse(mapX(4800), mapY(4.9), pw * 0.25, ph * 0.11, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(147, 197, 253, 0.16)';
+        ctx.beginPath(); ctx.ellipse(mapX(14000), mapY(-2.7), pw * 0.18, ph * 0.12, -0.25, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fca5a5'; ctx.fillText('紅巨星', mapX(4200), mapY(2.2));
+        ctx.fillStyle = '#fde68a'; ctx.fillText('超巨星', mapX(4800), mapY(4.9));
+        ctx.fillStyle = '#bfdbfe'; ctx.fillText('白矮星', mapX(14000), mapY(-2.7));
+        ctx.fillStyle = '#7dd3fc'; ctx.fillText('主序帶', mapX(9500), mapY(1.6));
+
+        /* 太陽參考點 */
+        var sx = mapX(5778), sy = mapY(0);
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '11px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('太陽', sx + 8, sy + 4);
+
+        /* 當前恆星位置 */
+        var starX = mapX(T);
+        var starY = mapY(logL);
+        var starColor = tempToRgb(T);
+        var drawR = Math.max(5, Math.min(20, 8 + logR * 4.5));
+
+        var grad = ctx.createRadialGradient(starX, starY, 1, starX, starY, drawR * 2.2);
+        grad.addColorStop(0, starColor);
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(starX, starY, drawR * 2.2, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = starColor;
+        ctx.beginPath(); ctx.arc(starX, starY, drawR * 0.65, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        /* 軸標題 */
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('表面溫度 T（K，左高右低・對數刻度）', pad.l + pw / 2, h - 10);
+        ctx.save();
+        ctx.translate(15, pad.t + ph / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('相對光度 L / L☉', 0, 0);
+        ctx.restore();
+      }
+
+      /* --- 實驗 2：地震 P/S 波走時與三站震央定位 --- */
+      function drawSeismicLab() {
+        var dtTp = Number(document.getElementById('eqDtTaipei').value);
+        var dtTc = Number(document.getElementById('eqDtTaichung').value);
+        var dtHl = Number(document.getElementById('eqDtHualien').value);
+        var vp = Number(document.getElementById('eqVp').value);
+        var vsInput = document.getElementById('eqVs');
+        var vs = Math.min(Number(vsInput.value), vp - 0.5);
+        vsInput.value = vs.toFixed(1);
+
+        var k = (vp * vs) / (vp - vs);
+        var dTp = dtTp * k;
+        var dTc = dtTc * k;
+        var dHl = dtHl * k;
+
+        document.getElementById('eqDtTaipeiVal').textContent = dtTp.toFixed(1) + ' s';
+        document.getElementById('eqDtTaichungVal').textContent = dtTc.toFixed(1) + ' s';
+        document.getElementById('eqDtHualienVal').textContent = dtHl.toFixed(1) + ' s';
+        document.getElementById('eqVpVal').textContent = vp.toFixed(1) + ' km/s';
+        document.getElementById('eqVsVal').textContent = vs.toFixed(1) + ' km/s';
+
+        /* 三站近似座標 (km)：台北(0, 120)、台中(-70, 10)、花蓮(35, -15) */
+        var stations = [
+          { name: '台北', x: 0, y: 120, dt: dtTp, d: dTp, color: '#38bdf8' },
+          { name: '台中', x: -70, y: 10, dt: dtTc, d: dTc, color: '#f59e0b' },
+          { name: '花蓮', x: 35, y: -15, dt: dtHl, d: dHl, color: '#34d399' }
+        ];
+
+        /* 網格搜尋最佳交會震央點 */
+        var bestX = 0, bestY = 0, bestErr = Infinity;
+        for (var gx = -180; gx <= 180; gx += 6) {
+          for (var gy = -140; gy <= 200; gy += 6) {
+            var err = 0;
+            for (var s = 0; s < 3; s++) {
+              var dist = Math.hypot(gx - stations[s].x, gy - stations[s].y);
+              err += Math.pow(dist - stations[s].d, 2);
+            }
+            if (err < bestErr) { bestErr = err; bestX = gx; bestY = gy; }
+          }
+        }
+        var minD = Math.min(dTp, dTc, dHl);
+        var intensityRef = minD < 35 ? '5弱～5強（近震央）' : (minD < 80 ? '4 級（中震）' : (minD < 150 ? '3 級（弱震）' : '1～2 級（遠震）'));
+
+        document.getElementById('seismicMetrics').innerHTML = metricHtml([
+          { label: '台北／台中震央距', val: dTp.toFixed(0) + ' / ' + dTc.toFixed(0) + ' km' },
+          { label: '花蓮震央距', val: dHl.toFixed(0) + ' km' },
+          { label: '大森係數 k', val: k.toFixed(2) + ' km/s' },
+          { label: '最近站參考震度', val: intensityRef }
+        ]);
+
+        document.getElementById('labNote').innerHTML =
+          '<strong>三站定位判讀：</strong>由 d = Δt · (vₚvₛ) / (vₚ − vₛ) 計算各站震央距並畫圓，三圓交會處即為震央（紅星）。S−P 到時差越小代表距離震央越近、該站受震感受通常越明顯。';
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        ctx.fillStyle = '#07192f';
+        ctx.fillRect(0, 0, w, h);
+
+        /* 左半：三站波形圖 */
+        var splitX = Math.round(w * 0.48);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14); ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('三測站 P/S 波模擬紀錄（s）', 16, 24);
+
+        var waveLeft = 48, waveRight = splitX - 16, waveW = waveRight - waveLeft;
+        var maxT = 48;
+        stations.forEach(function (st, idx) {
+          var cy = 72 + idx * 96;
+          var tP = Math.min(maxT - 4, st.d / vp);
+          var tS = Math.min(maxT, tP + st.dt);
+
+          ctx.fillStyle = st.color;
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(st.name, waveLeft - 6, cy + 4);
+
+          ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+          ctx.beginPath(); ctx.moveTo(waveLeft, cy); ctx.lineTo(waveRight, cy); ctx.stroke();
+
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (var px = 0; px <= waveW; px += 2) {
+            var t = (px / waveW) * maxT;
+            var amp = 0;
+            if (t >= tP && t < tS) amp = 7 * Math.sin((t - tP) * 9) * Math.exp(-(t - tP) * 0.08);
+            else if (t >= tS) amp = 20 * Math.sin((t - tS) * 6.5) * Math.exp(-(t - tS) * 0.14);
+            var y = cy + amp;
+            if (px === 0) ctx.moveTo(waveLeft + px, y); else ctx.lineTo(waveLeft + px, y);
+          }
+          ctx.stroke();
+
+          var xP = waveLeft + (tP / maxT) * waveW;
+          var xS = waveLeft + (tS / maxT) * waveW;
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '10px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('P', xP, cy - 22);
+          ctx.fillText('S', xS, cy - 22);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillText('Δt=' + st.dt.toFixed(1) + 's', (xP + xS) / 2, cy + 32);
+        });
+
+        /* 右半：台灣相對位置與三站震央距圓 */
+        var mapCx = splitX + (w - splitX) * 0.5;
+        var mapCy = h * 0.54;
+        var scale = Math.min((w - splitX) / 360, h / 340);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('三站交會震央定位圖', splitX + 14, 24);
+
+        function mx(kmX) { return mapCx + kmX * scale; }
+        function my(kmY) { return mapCy - kmY * scale; }
+
+        /* 台灣簡化輪廓 */
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        var island = [[0, 145], [32, 110], [45, 35], [40, -50], [10, -140], [-15, -135], [-55, -70], [-82, 10], [-50, 95]];
+        island.forEach(function (pt, i) {
+          if (i === 0) ctx.moveTo(mx(pt[0]), my(pt[1]));
+          else ctx.lineTo(mx(pt[0]), my(pt[1]));
+        });
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        /* 繪製三站震央距圓與測站 */
+        stations.forEach(function (st) {
+          var sx = mx(st.x), sy = my(st.y), rad = st.d * scale;
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.stroke();
+
+          ctx.fillStyle = st.color;
+          ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(st.name, sx + 6, sy + 4);
+        });
+
+        /* 交會震央紅星 */
+        var ex = mx(bestX), ey = my(bestY);
+        ctx.fillStyle = '#ef4444';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (var p = 0; p < 10; p++) {
+          var r = p % 2 === 0 ? 8 : 3.6;
+          var ang = (Math.PI / 5) * p - Math.PI / 2;
+          var px = ex + Math.cos(ang) * r;
+          var py = ey + Math.sin(ang) * r;
+          if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fecaca';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('震央', ex, ey - 12);
+      }
+
+      /* --- 實驗 3：大氣探空與焚風穩定度 --- */
+      function drawFoehnLab() {
+        var t0 = Number(document.getElementById('foehnT0').value);
+        var tdInput = document.getElementById('foehnTd');
+        var td = Math.min(Number(tdInput.value), t0);
+        tdInput.value = td.toFixed(1);
+        var H = Number(document.getElementById('foehnH').value);
+
+        var lclKm = 0.125 * (t0 - td);
+        var lclM = Math.round(lclKm * 1000);
+        var condenses = lclKm < H;
+        var tTop, tLee, deltaT;
+        if (condenses) {
+          var tLcl = t0 - 10 * lclKm;
+          tTop = tLcl - 6 * (H - lclKm);
+          tLee = tTop + 10 * H;
+          deltaT = tLee - t0;
+        } else {
+          tTop = t0 - 10 * H;
+          tLee = t0;
+          deltaT = 0;
+        }
+
+        document.getElementById('foehnT0Val').textContent = t0.toFixed(1) + ' °C';
+        document.getElementById('foehnTdVal').textContent = td.toFixed(1) + ' °C';
+        document.getElementById('foehnHVal').textContent = H.toFixed(1) + ' km';
+
+        document.getElementById('foehnMetrics').innerHTML = metricHtml([
+          { label: '舉升凝結高度 LCL', val: lclM + ' m (' + lclKm.toFixed(2) + ' km)' },
+          { label: '山頂氣塊溫度', val: tTop.toFixed(1) + ' °C' },
+          { label: '背風面海平面溫度', val: tLee.toFixed(1) + ' °C' },
+          { label: '焚風淨增溫量 ΔT', val: (deltaT > 0 ? '+' : '') + deltaT.toFixed(1) + ' °C' }
+        ]);
+
+        document.getElementById('labNote').innerHTML = condenses
+          ? '<strong>焚風機制解析：</strong>迎風面上升至 LCL（' + lclM + ' m）達飽和成雲降水，上方改依濕絕熱 6°C/km 降溫並釋放潛熱；越山後於背風面全程依乾絕熱 10°C/km 下沉增溫，故背風面較迎風面高出 ' + deltaT.toFixed(1) + '°C（乾熱焚風）。'
+          : '<strong>未達凝結高度：</strong>因 LCL（' + lclM + ' m）高於山脈高度（' + (H * 1000) + ' m），氣塊翻山過程全程未飽和（乾絕熱 10°C/km 上升與下沉），無成雲降水亦無焚風淨增溫。';
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        ctx.fillStyle = '#07192f';
+        ctx.fillRect(0, 0, w, h);
+
+        var pad = { l: 48, r: 24, t: 30, b: 36 };
+        var pw = w - pad.l - pad.r;
+        var ph = h - pad.t - pad.b;
+        var maxH = 4.4;
+
+        function mapY(km) { return pad.t + (1 - km / maxH) * ph; }
+
+        /* 高度格線 */
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.lineWidth = 1;
+        for (var km = 0; km <= 4; km++) {
+          var y = mapY(km);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '11px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(km + 'km', pad.l - 6, y + 4);
+        }
+
+        /* 山脈剖面 */
+        var baseLine = mapY(0);
+        var peakX = pad.l + pw * 0.5;
+        var peakY = mapY(H);
+        var mLeft = pad.l + pw * 0.14;
+        var mRight = pad.l + pw * 0.86;
+
+        var mGrad = ctx.createLinearGradient(0, peakY, 0, baseLine);
+        mGrad.addColorStop(0, '#334155');
+        mGrad.addColorStop(1, '#1e293b');
+        ctx.fillStyle = mGrad;
+        ctx.beginPath();
+        ctx.moveTo(mLeft, baseLine);
+        ctx.lineTo(peakX, peakY);
+        ctx.lineTo(mRight, baseLine);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        /* LCL 線與迎風面雲雨 */
+        if (condenses) {
+          var yLcl = mapY(lclKm);
+          var xLcl = mLeft + (peakX - mLeft) * (lclKm / H);
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.beginPath(); ctx.moveTo(pad.l, yLcl); ctx.lineTo(peakX, yLcl); ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#7dd3fc';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('LCL ' + lclKm.toFixed(2) + ' km', pad.l + 4, yLcl - 5);
+
+          /* 雲朵與雨絲 */
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.85)';
+          var cloudCx = (xLcl + peakX) / 2 - 14;
+          var cloudCy = (yLcl + peakY) / 2 - 12;
+          ctx.beginPath();
+          ctx.arc(cloudCx - 16, cloudCy + 4, 12, 0, Math.PI * 2);
+          ctx.arc(cloudCx, cloudCy - 3, 16, 0, Math.PI * 2);
+          ctx.arc(cloudCx + 18, cloudCy + 3, 13, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.4;
+          for (var r = -12; r <= 14; r += 8) {
+            ctx.beginPath();
+            ctx.moveTo(cloudCx + r, cloudCy + 16);
+            ctx.lineTo(cloudCx + r - 4, cloudCy + 28);
+            ctx.stroke();
+          }
+
+          /* 迎風乾絕熱段 + 濕絕熱段 */
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(mLeft - 10, baseLine - 6); ctx.lineTo(xLcl - 4, yLcl); ctx.stroke();
+          ctx.strokeStyle = '#22d3ee';
+          ctx.beginPath(); ctx.moveTo(xLcl - 4, yLcl); ctx.lineTo(peakX, peakY - 8); ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(mLeft - 10, baseLine - 6); ctx.lineTo(peakX, peakY - 8); ctx.stroke();
+        }
+
+        /* 背風面焚風下沉橘紅流線 */
+        ctx.strokeStyle = condenses ? '#f97316' : '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(peakX + 4, peakY - 6);
+        ctx.lineTo(mRight + 10, baseLine - 6);
+        ctx.stroke();
+
+        /* 溫度標註點 */
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillStyle = '#bae6fd';
+        ctx.textAlign = 'left';
+        ctx.fillText('迎風面 ' + t0.toFixed(1) + '°C', pad.l + 4, baseLine + 20);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.textAlign = 'center';
+        ctx.fillText('山頂 ' + tTop.toFixed(1) + '°C', peakX, peakY - 16);
+        ctx.fillStyle = condenses ? '#fdba74' : '#bae6fd';
+        ctx.textAlign = 'right';
+        ctx.fillText('背風面 ' + tLee.toFixed(1) + '°C（' + (deltaT > 0 ? '+' : '') + deltaT.toFixed(1) + '°C）', w - pad.r, baseLine + 20);
+      }
+
+      /* --- 實驗 4：同位素放射性定年與海嘯波速 --- */
+      var ISOTOPES = {
+        c14: { name: '¹⁴C → ¹⁴N', halfLife: 5730, unit: '年', scale: 1 },
+        k40: { name: '⁴⁰K → ⁴⁰Ar', halfLife: 12.5, unit: '億年', scale: 1 },
+        u238: { name: '²³⁸U → ²⁰⁶Pb', halfLife: 44.7, unit: '億年', scale: 1 }
+      };
+
+      function drawDatingLab() {
+        var iso = ISOTOPES[state.isoKey] || ISOTOPES.c14;
+        var remainPct = Number(document.getElementById('isoRemain').value);
+        var frac = remainPct / 100;
+        var halfLives = -Math.log2(frac);
+        var age = halfLives * iso.halfLife;
+        var daughterPct = 100 - remainPct;
+
+        var depth = Number(document.getElementById('tsunamiDepth').value);
+        var distKm = Number(document.getElementById('tsunamiDist').value);
+        var vMs = Math.sqrt(9.8 * depth);
+        var vKmh = vMs * 3.6;
+        var arrHours = distKm / vKmh;
+        var arrMins = Math.round(arrHours * 60);
+
+        document.getElementById('isoRemainVal').textContent = remainPct.toFixed(1) + ' %';
+        document.getElementById('tsunamiDepthVal').textContent = depth + ' m';
+        document.getElementById('tsunamiDistVal').textContent = distKm + ' km';
+
+        var ageStr = iso.unit === '年'
+          ? (Math.round(age).toLocaleString('en-US') + ' 年')
+          : (age.toFixed(2) + ' ' + iso.unit);
+        var arrStr = arrMins >= 60
+          ? (Math.floor(arrMins / 60) + ' 時 ' + (arrMins % 60) + ' 分')
+          : (arrMins + ' 分鐘');
+
+        document.getElementById('datingMetrics').innerHTML = metricHtml([
+          { label: '經過半衰期數 n', val: halfLives.toFixed(2) + ' T₁/₂' },
+          { label: '推算地層／化石年齡', val: ageStr },
+          { label: '海嘯淺水波速 v', val: vMs.toFixed(1) + ' m/s (' + vKmh.toFixed(0) + ' km/h)' },
+          { label: '預估抵岸時間', val: arrStr }
+        ]);
+
+        document.getElementById('labNote').innerHTML =
+          '<strong>定年與海嘯雙實驗判讀：</strong>母核殘留 ' + remainPct.toFixed(1) + '%、子核累積 ' + daughterPct.toFixed(1) + '%，對應 ' + halfLives.toFixed(2) + ' 個半衰期（' + esc(iso.name) + '）。海嘯波長遠大於水深屬淺水波，波速 v = √(gh) 僅取決於水深；外海深水可達噴射機速度，近岸變淺時減速但波高劇增！';
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        ctx.fillStyle = '#07192f';
+        ctx.fillRect(0, 0, w, h);
+
+        var splitX = Math.round(w * 0.52);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14); ctx.stroke();
+
+        /* 左半：放射性衰變雙曲線 */
+        var lp = { l: 42, r: splitX - 16, t: 38, b: h - 38 };
+        var lw = lp.r - lp.l, lh = lp.b - lp.t;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('放射性衰變曲線（' + iso.name + '）', 14, 22);
+
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+        [0, 25, 50, 75, 100].forEach(function (pct) {
+          var y = lp.b - (pct / 100) * lh;
+          ctx.beginPath(); ctx.moveTo(lp.l, y); ctx.lineTo(lp.r, y); ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '10px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(pct + '%', lp.l - 5, y + 3);
+        });
+        for (var n = 0; n <= 5; n++) {
+          var x = lp.l + (n / 5) * lw;
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '10px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(n + 'T', x, lp.b + 15);
+        }
+
+        /* 母核（藍）與子核（琥珀）曲線 */
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (var i = 0; i <= 100; i++) {
+          var nn = (i / 100) * 5;
+          var x = lp.l + (nn / 5) * lw;
+          var y = lp.b - Math.pow(0.5, nn) * lh;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (var j = 0; j <= 100; j++) {
+          var nn2 = (j / 100) * 5;
+          var x2 = lp.l + (nn2 / 5) * lw;
+          var y2 = lp.b - (1 - Math.pow(0.5, nn2)) * lh;
+          if (j === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+        }
+        ctx.stroke();
+
+        /* 當前標記垂線 */
+        var curN = Math.min(5, halfLives);
+        var cx = lp.l + (curN / 5) * lw;
+        var cyParent = lp.b - frac * lh;
+        var cyDaughter = lp.b - (1 - frac) * lh;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#ffffff';
+        ctx.beginPath(); ctx.moveTo(cx, lp.t); ctx.lineTo(cx, lp.b); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx, cyParent, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(cx, cyDaughter, 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('● 母核 ' + remainPct.toFixed(1) + '%', lp.l + 4, lp.b + 30);
+        ctx.fillStyle = '#f59e0b'; ctx.fillText('● 子核 ' + daughterPct.toFixed(1) + '%', lp.l + 96, lp.b + 30);
+
+        /* 右半：海嘯淺水波速 v = sqrt(gh) 曲線 */
+        var rp = { l: splitX + 44, r: w - 18, t: 38, b: h - 38 };
+        var rw = rp.r - rp.l, rh = rp.b - rp.t;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('海嘯淺水波速 v = √(gh)', splitX + 14, 22);
+
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+        [0, 300, 600, 900].forEach(function (vk) {
+          var y = rp.b - (vk / 950) * rh;
+          ctx.beginPath(); ctx.moveTo(rp.l, y); ctx.lineTo(rp.r, y); ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '10px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(vk, rp.l - 5, y + 3);
+        });
+        [0, 2000, 4000, 6000].forEach(function (dm) {
+          var x = rp.l + (dm / 6000) * rw;
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '10px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText((dm / 1000) + 'km', x, rp.b + 15);
+        });
+
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (var d = 0; d <= 6000; d += 100) {
+          var x = rp.l + (d / 6000) * rw;
+          var v = Math.sqrt(9.8 * d) * 3.6;
+          var y = rp.b - (v / 950) * rh;
+          if (d === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        var tx = rp.l + (depth / 6000) * rw;
+        var ty = rp.b - (vKmh / 950) * rh;
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(tx, ty, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = 'bold 11px monospace';
+        ctx.textAlign = tx > rp.l + rw * 0.62 ? 'right' : 'left';
+        ctx.fillText(vKmh.toFixed(0) + ' km/h', tx + (tx > rp.l + rw * 0.62 ? -9 : 9), ty - 8);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('水深 h（km）｜縱軸：波速 km/h', rp.l + rw / 2, rp.b + 30);
+      }
+
+      function renderActiveLab() {
+        if (state.activeLab === 'hr') drawHrLab();
+        else if (state.activeLab === 'seismic') drawSeismicLab();
+        else if (state.activeLab === 'foehn') drawFoehnLab();
+        else drawDatingLab();
+      }
+
+      function switchLab(labId) {
+        state.activeLab = labId;
+        document.querySelectorAll('.earth-lab-tab').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-lab') === labId);
+        });
+        document.getElementById('labCtrlHr').hidden = labId !== 'hr';
+        document.getElementById('labCtrlSeismic').hidden = labId !== 'seismic';
+        document.getElementById('labCtrlFoehn').hidden = labId !== 'foehn';
+        document.getElementById('labCtrlDating').hidden = labId !== 'dating';
+        renderActiveLab();
+      }
+
+      /* ======================================================================
+         事件繫結
+         ====================================================================== */
+      document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLevel(btn.getAttribute('data-level-btn'));
+        });
+      });
+
+      function setBrowseMode(mode) {
+        state.browseMode = mode;
+        var isCustom = mode === 'custom';
+        document.getElementById('btnModeStandard').classList.toggle('is-active', !isCustom);
+        document.getElementById('btnModeStandard').setAttribute('aria-selected', isCustom ? 'false' : 'true');
+        document.getElementById('btnModeCustom').classList.toggle('is-active', isCustom);
+        document.getElementById('btnModeCustom').setAttribute('aria-selected', isCustom ? 'true' : 'false');
+        document.getElementById('standardFilterBox').hidden = isCustom;
+        document.getElementById('standardSearchWrap').hidden = isCustom;
+        document.getElementById('customFilterBox').hidden = !isCustom;
+        if (isCustom) renderCustomScope();
+        rebuildQuizPool(false);
+      }
+
+      document.getElementById('btnModeStandard').addEventListener('click', function () { setBrowseMode('standard'); });
+      document.getElementById('btnModeCustom').addEventListener('click', function () { setBrowseMode('custom'); });
+
+      document.getElementById('gradeFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-grade]');
+        if (!btn) return;
+        state.gradeFilter = btn.getAttribute('data-grade');
+        state.semesterFilter = 'all';
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('semesterFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sem]');
+        if (!btn) return;
+        state.semesterFilter = btn.getAttribute('data-sem');
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      var searchInput = document.getElementById('unitSearchInput');
+      var searchClear = document.getElementById('unitSearchClear');
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = searchInput.value;
+        searchClear.hidden = !state.searchQuery;
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+      searchClear.addEventListener('click', function () {
+        state.searchQuery = '';
+        searchInput.value = '';
+        searchClear.hidden = true;
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('customUnitGrid').addEventListener('change', function (e) {
+        var cb = e.target.closest('[data-custom-uid]');
+        if (!cb) return;
+        var uid = cb.getAttribute('data-custom-uid');
+        if (cb.checked) state.customUnitIds[uid] = true;
+        else delete state.customUnitIds[uid];
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('btnCustomAll').addEventListener('click', function () {
+        allUnits.forEach(function (u) { state.customUnitIds[u.id] = true; });
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomG1').addEventListener('click', function () {
+        state.customUnitIds = {};
+        allUnits.forEach(function (u) { if (u.gradeId === 'e1') state.customUnitIds[u.id] = true; });
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomClear').addEventListener('click', function () {
+        state.customUnitIds = {};
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        switchTab('quiz');
+      });
+
+      document.getElementById('unitList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-uid]');
+        if (!btn) return;
+        state.activeUnitId = btn.getAttribute('data-uid');
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.earth-tab-btn').forEach(function (btn) {
+          var act = btn.getAttribute('data-tab') === tabId;
+          btn.classList.toggle('is-active', act);
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        document.getElementById('panelLessons').hidden = tabId !== 'lessons';
+        document.getElementById('panelConfusions').hidden = tabId !== 'confusions';
+        document.getElementById('panelLabs').hidden = tabId !== 'labs';
+        document.getElementById('panelQuiz').hidden = tabId !== 'quiz';
+        if (tabId === 'labs') {
+          window.requestAnimationFrame(renderActiveLab);
+        }
+      }
+
+      document.querySelectorAll('.earth-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* 講義 SVG 標註切換與 Lightbox */
+      document.getElementById('btnToggleAllAnno').addEventListener('click', function () {
+        state.hideAllAnno = !state.hideAllAnno;
+        this.textContent = state.hideAllAnno ? '顯示全部圖解標註' : '隱藏全部圖解標註（抽考）';
+        document.querySelectorAll('#lessonsContainer .earth-svg-figure').forEach(function (fig) {
+          fig.classList.toggle('is-hide-anno', state.hideAllAnno);
+          var b = fig.querySelector('.btn-fig-anno');
+          if (b) b.textContent = state.hideAllAnno ? '顯示標註' : '隱藏標註';
+        });
+      });
+
+      document.getElementById('lessonsContainer').addEventListener('click', function (e) {
+        var fig = e.target.closest('.earth-svg-figure');
+        if (!fig) return;
+        if (e.target.closest('.btn-fig-anno')) {
+          var nextHide = !fig.classList.contains('is-hide-anno');
+          fig.classList.toggle('is-hide-anno', nextHide);
+          e.target.closest('.btn-fig-anno').textContent = nextHide ? '顯示標註' : '隱藏標註';
+          return;
+        }
+        if (e.target.closest('.btn-fig-zoom') || e.target.closest('.earth-svg-stage')) {
+          openLightbox(fig);
+        }
+      });
+
+      document.getElementById('lbZoomIn').addEventListener('click', function () {
+        state.lightboxZoom = Math.min(2.6, +(state.lightboxZoom + 0.25).toFixed(2));
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomOut').addEventListener('click', function () {
+        state.lightboxZoom = Math.max(0.6, +(state.lightboxZoom - 0.25).toFixed(2));
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomReset').addEventListener('click', function () {
+        state.lightboxZoom = 1;
+        document.getElementById('lightboxStage').style.transform = 'scale(1)';
+      });
+      document.getElementById('lbToggleAnno').addEventListener('click', function () {
+        state.lightboxHideAnno = !state.lightboxHideAnno;
+        document.getElementById('lightboxStage').classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        this.textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('svgLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* 實驗室事件 */
+      document.querySelectorAll('.earth-lab-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchLab(btn.getAttribute('data-lab'));
+        });
+      });
+
+      ['hrTemp', 'hrRadiusLog'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawHrLab);
+      });
+      document.querySelectorAll('[data-hr-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-hr-preset');
+          var map = { sun: [5778, 0], siriusb: [25200, -2], betelgeuse: [3500, 2.255], vega: [9600, 0.373] };
+          if (map[p]) {
+            document.getElementById('hrTemp').value = map[p][0];
+            document.getElementById('hrRadiusLog').value = map[p][1];
+            drawHrLab();
+          }
+        });
+      });
+
+      ['eqDtTaipei', 'eqDtTaichung', 'eqDtHualien', 'eqVp', 'eqVs'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawSeismicLab);
+      });
+      document.querySelectorAll('[data-eq-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-eq-preset');
+          var map = { hualien: [14, 11, 5.5], nantou: [16.5, 6.5, 10.5], yilan: [8.5, 17, 10] };
+          if (map[p]) {
+            document.getElementById('eqDtTaipei').value = map[p][0];
+            document.getElementById('eqDtTaichung').value = map[p][1];
+            document.getElementById('eqDtHualien').value = map[p][2];
+            drawSeismicLab();
+          }
+        });
+      });
+
+      ['foehnT0', 'foehnTd', 'foehnH'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawFoehnLab);
+      });
+      document.querySelectorAll('[data-foehn-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-foehn-preset');
+          var map = { taitung: [28, 20, 3.0], humid: [26, 24, 3.5], dry: [25, 10, 1.5] };
+          if (map[p]) {
+            document.getElementById('foehnT0').value = map[p][0];
+            document.getElementById('foehnTd').value = map[p][1];
+            document.getElementById('foehnH').value = map[p][2];
+            drawFoehnLab();
+          }
+        });
+      });
+
+      ['isoRemain', 'tsunamiDepth', 'tsunamiDist'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawDatingLab);
+      });
+      document.querySelectorAll('[data-iso]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.isoKey = btn.getAttribute('data-iso');
+          document.querySelectorAll('[data-iso]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          drawDatingLab();
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeTab === 'labs') renderActiveLab();
+      });
+
+      /* 刷題控制事件 */
+      document.querySelectorAll('[data-round-size]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = btn.getAttribute('data-round-size');
+          document.querySelectorAll('[data-round-size]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          if (v === 'all') {
+            state.quizMode = 'all';
+          } else {
+            state.quizMode = 'round';
+            state.roundSize = Number(v) || 10;
+          }
+          rebuildQuizPool(false);
+        });
+      });
+
+      document.getElementById('chkShuffleOpts').addEventListener('change', function () {
+        state.shuffleOptions = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('chkPriorityUnsolved').addEventListener('change', function () {
+        state.priorityUnsolved = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnNextVariant').addEventListener('click', function () {
+        state.variantSeed += 1;
+        rebuildQuizPool(true);
+      });
+      document.getElementById('btnNewRound').addEventListener('click', function () {
+        rebuildQuizPool(true);
+      });
+
+      /* 全部交卷批改：嚴格跳過未作答題與已批改題，不重複累加 qhist */
+      document.getElementById('btnSubmitAll').addEventListener('click', function () {
+        var changed = false;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) return;
+          if (!state.answers[q.id]) return;
+          state.checked[q.id] = true;
+          recordQuestionHistory(q.id, state.answers[q.id] === q.displayAnswer);
+          changed = true;
+        });
+        if (changed) {
+          saveProgressSnapshot();
+          renderQuizList();
+        }
+      });
+
+      document.getElementById('quizList').addEventListener('click', function (e) {
+        var optBtn = e.target.closest('.earth-opt-btn');
+        if (optBtn) {
+          var qid = optBtn.getAttribute('data-qid');
+          if (state.checked[qid]) return;
+          state.answers[qid] = optBtn.getAttribute('data-opt');
+          renderQuizList();
+          return;
+        }
+        var chkBtn = e.target.closest('.btn-check-one');
+        if (chkBtn) {
+          var qid2 = chkBtn.getAttribute('data-qid');
+          if (state.checked[qid2]) return;
+          var qObj = state.currentQuestions.find(function (x) { return x.id === qid2; });
+          if (!qObj) return;
+          state.checked[qid2] = true;
+          if (state.answers[qid2]) {
+            recordQuestionHistory(qid2, state.answers[qid2] === qObj.displayAnswer);
+            saveProgressSnapshot();
+          }
+          renderQuizList();
+        }
+      });
+
+      document.getElementById('quizPagination').addEventListener('click', function (e) {
+        if (e.target.id === 'btnPrevPage' && state.page > 1) {
+          state.page -= 1;
+          renderQuizList();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (e.target.id === 'btnNextPage') {
+          state.page += 1;
+          renderQuizList();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      /* ======================================================================
+         初始化啟動
+         ====================================================================== */
+      renderHeroStats();
+      renderHeroProgress();
+      renderFilters();
+      renderUnitList();
+      applyLevel(state.level);
+    })();
+  </script>
+</body>
+</html>

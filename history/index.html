@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣高中歷史全年級互動學習網（高一～高三・108課綱）</title>
+  <meta name="description" content="台灣高中歷史全年級互動學習網（108課綱高一～高二必修臺灣史、東亞史、世界史與高三選修族群、性別、科技與現代國家）：四段難度切換、跨冊自訂範圍總複習、可抽考 SVG 歷史圖解、四大純 Canvas 歷史互動實驗室與 5 倍混合題庫逐項解析。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/design-system.css" />
+  <link rel="stylesheet" href="./history.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner hist-topbar-inner">
+      <div class="hist-nav-left">
+        <a href="../index.html" class="hist-back-link">
+          <svg class="hist-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>返回全科總導覽</span>
+        </a>
+        <div class="ds-brand">
+          <span class="ds-brand-mark hist-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4h11a3 3 0 0 1 3 3v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V6a2 2 0 0 1 1-2z"></path>
+              <line x1="8" y1="8" x2="15" y2="8"></line>
+              <line x1="8" y1="12" x2="15" y2="12"></line>
+              <line x1="8" y1="16" x2="12" y2="16"></line>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣高中歷史全年級互動學習網</span>
+            <span class="ds-brand-sub">高一～高二必修（臺灣・東亞・世界）＋高三選修專題</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="學習難度切換">
+        <span class="ds-diff-label">難度模式</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="hist-ui-icon hist-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎觀念</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="hist-ui-icon hist-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>標準段考／學測</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="hist-ui-icon hist-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>進階／超綱</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="hist-ui-icon hist-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container hist-main">
+    <!-- 分冊載入降級提示條 -->
+    <div id="loadBanner" class="hist-load-banner" hidden role="status"></div>
+
+    <!-- Hero 總覽與難度學習導引 -->
+    <section class="hist-hero" aria-label="歷史科學習總覽">
+      <div class="hist-hero-grid">
+        <div>
+          <div class="hist-hero-eyebrow">
+            <span class="hist-hero-pill">108 課綱三軸分域（臺灣・東亞・世界）＋選修專題</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：標準段考／學測</span>
+          </div>
+          <h1 class="hist-hero-title">台灣高中歷史全年級互動學習網（高一～高三・108課綱）</h1>
+          <p class="hist-hero-desc">
+            系統整合臺灣史多元族群與政權更迭、東亞人群移動與國家統治、世界文明交流與現代性形塑，以及高三族群性別與科技專題；內建可一鍵抽考 SVG 歷史結構圖解、四大純 Canvas 歷史互動實驗室，以及 5 倍參數化混合題庫與逐項詳解。
+          </p>
+          <div id="heroStatsRow" class="hist-stats-row"></div>
+        </div>
+
+        <aside class="hist-hero-panel" aria-label="目前難度導引與刷題進度">
+          <div class="hist-hero-panel-head">
+            <h2 id="modeGuideTitle" class="hist-hero-panel-title">標準段考／學測模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="hist-hero-panel-text"></p>
+          <div id="heroProgressMini" class="hist-progress-mini">
+            <span>尚無歷史刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選＋自訂範圍總複習 -->
+    <section class="ds-card hist-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="hist-scope-header">
+        <div class="hist-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="hist-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="hist-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="hist-mode-btn" role="tab" aria-selected="false">
+            <svg class="hist-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="hist-mode-badge">跨冊多選</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="hist-search-box">
+          <span class="hist-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="hist-search-input" type="search" placeholder="搜尋單元、大航海、清代開港、日治、科舉、朝貢、啟蒙、冷戰…" autocomplete="off" aria-label="搜尋歷史單元" />
+          <button type="button" id="unitSearchClear" class="hist-search-clear" hidden aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準篩選列 -->
+      <div id="standardFilterBox" class="hist-filter-rows">
+        <div class="hist-filter-row">
+          <span class="hist-filter-label">年級篩選</span>
+          <div id="gradeFilterGroup" class="hist-pill-group" role="group" aria-label="依年級篩選"></div>
+        </div>
+        <div class="hist-filter-row">
+          <span class="hist-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="hist-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂範圍跨冊總複習面板 -->
+      <div id="customFilterBox" class="hist-custom-box" hidden>
+        <div class="hist-custom-toolbar">
+          <span id="customScopeSummary" class="ds-badge ds-badge-standard">已勾選 0 個單元</span>
+          <div class="hist-custom-actions">
+            <button type="button" id="btnCustomAll" class="ds-btn ds-btn-sm">全選所有單元</button>
+            <button type="button" id="btnCustomG1" class="ds-btn ds-btn-sm">僅選高一必修</button>
+            <button type="button" id="btnCustomClear" class="ds-btn ds-btn-sm">清空勾選</button>
+            <button type="button" id="btnCustomGoQuiz" class="ds-btn ds-btn-primary ds-btn-sm">開始自訂範圍刷題</button>
+          </div>
+        </div>
+        <div id="customUnitGrid" class="hist-custom-grid"></div>
+      </div>
+    </section>
+
+    <!-- 主學習工作區 -->
+    <section class="hist-workspace" aria-label="歷史科學習工作區">
+      <!-- 左側單元目錄 -->
+      <aside class="ds-card hist-sidebar" aria-label="單元章節目錄">
+        <div class="hist-sidebar-head">
+          <h2 class="hist-sidebar-title">章節單元列表</h2>
+          <span id="unitCountBadge" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="unitList" class="hist-unit-list"></div>
+      </aside>
+
+      <!-- 右側核心學習區 -->
+      <div class="hist-content">
+        <!-- 單元標頭卡 -->
+        <article id="unitHeaderCard" class="ds-card hist-unit-header">
+          <div id="unitBadges" class="hist-unit-badges"></div>
+          <h2 id="unitTitle" class="hist-unit-title">載入中…</h2>
+          <p id="unitSubtitle" class="hist-unit-subtitle"></p>
+          <p id="unitSummary" class="hist-unit-summary"></p>
+          <div id="unitExamTags" class="hist-exam-tags"></div>
+        </article>
+
+        <!-- 四大分頁切換 -->
+        <nav class="hist-tabs" role="tablist" aria-label="單元學習分頁">
+          <button type="button" class="hist-tab-btn is-active" data-tab="lessons" role="tab" aria-selected="true">
+            <svg class="hist-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>核心講義與圖解</span>
+            <span id="tabCountLessons" class="hist-tab-count">0</span>
+          </button>
+          <button type="button" class="hist-tab-btn" data-tab="confusions" role="tab" aria-selected="false">
+            <svg class="hist-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>易混淆與陷阱</span>
+            <span id="tabCountConfusions" class="hist-tab-count">0</span>
+          </button>
+          <button type="button" class="hist-tab-btn" data-tab="labs" role="tab" aria-selected="false">
+            <svg class="hist-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 16 14"></polyline>
+            </svg>
+            <span>四大互動實驗室</span>
+            <span class="hist-tab-count">4</span>
+          </button>
+          <button type="button" class="hist-tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+            <svg class="hist-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>互動刷題與詳解</span>
+            <span id="tabCountQuiz" class="hist-tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- 分頁 1：核心講義與可抽考 SVG 圖解 -->
+        <section id="panelLessons" role="tabpanel" aria-label="核心講義與圖解">
+          <div class="hist-panel-toolbar">
+            <span id="lessonModeHint" class="ds-badge ds-badge-standard">目前講義難度：標準段考／學測</span>
+            <button type="button" id="btnToggleAllAnno" class="ds-btn ds-btn-sm">全局隱藏標註（抽考模式）</button>
+          </div>
+          <div id="lessonsContainer"></div>
+        </section>
+
+        <!-- 分頁 2：易混淆觀念與陷阱 -->
+        <section id="panelConfusions" hidden role="tabpanel" aria-label="易混淆與陷阱分析">
+          <div id="confusionsContainer" class="hist-conf-list"></div>
+        </section>
+
+        <!-- 分頁 3：四大歷史純 Canvas 互動實驗室 -->
+        <section id="panelLabs" hidden role="tabpanel" aria-label="四大歷史互動實驗室">
+          <article class="ds-card hist-lab-card">
+            <div class="hist-lab-tabs" role="tablist" aria-label="選擇歷史互動實驗">
+              <button type="button" class="hist-lab-tab is-active" data-lab="timeline">1. 跨文明同步年表</button>
+              <button type="button" class="hist-lab-tab" data-lab="trade">2. 東亞白銀與臺灣外貿</button>
+              <button type="button" class="hist-lab-tab" data-lab="radar">3. 古今制度與社會流動</button>
+              <button type="button" class="hist-lab-tab" data-lab="calendar">4. 跨紀年與時代錯置偵測</button>
+            </div>
+
+            <div class="hist-lab-layout">
+              <!-- 控制面板 -->
+              <div class="hist-lab-controls">
+                <!-- 實驗 1 控制 -->
+                <div id="ctrlTimeline">
+                  <h3 class="hist-lab-ctrl-title">跨文明同步歷史年表</h3>
+                  <p class="hist-lab-ctrl-desc">對照臺灣、東亞與世界三軌大事，掌握 108 課綱跨區同步視野與世紀歸屬。</p>
+                  <div class="hist-slider-row">
+                    <div class="hist-slider-head"><span>聚焦西元年份</span><span id="tlYearVal" class="hist-slider-val">1624 年</span></div>
+                    <input id="tlYear" type="range" min="1500" max="2025" step="1" value="1624" />
+                  </div>
+                  <div class="hist-slider-row">
+                    <div class="hist-slider-head"><span>時間視窗跨度</span><span id="tlSpanVal" class="hist-slider-val">±45 年</span></div>
+                    <input id="tlSpan" type="range" min="20" max="100" step="5" value="45" />
+                  </div>
+                  <div class="hist-slider-head"><span>關鍵轉折快速預設</span></div>
+                  <div class="hist-preset-row">
+                    <button type="button" class="hist-preset-btn is-active" data-tl-preset="1624">大航海 1624</button>
+                    <button type="button" class="hist-preset-btn" data-tl-preset="1860">開港 1860</button>
+                    <button type="button" class="hist-preset-btn" data-tl-preset="1895">日治 1895</button>
+                    <button type="button" class="hist-preset-btn" data-tl-preset="1987">冷戰解嚴 1987</button>
+                  </div>
+                </div>
+
+                <!-- 實驗 2 控制 -->
+                <div id="ctrlTrade" hidden>
+                  <h3 class="hist-lab-ctrl-title">東亞白銀與臺灣外貿航線</h3>
+                  <p class="hist-lab-ctrl-desc">比較三大貿易時代之轉口角色、商品結構與關稅運費對貿易收支的影響。</p>
+                  <div class="hist-slider-head"><span>選擇貿易時代</span></div>
+                  <div class="hist-preset-row">
+                    <button type="button" class="hist-preset-btn is-active" data-trade-era="voc">荷蘭 VOC 1635</button>
+                    <button type="button" class="hist-preset-btn" data-trade-era="qing">清代開港 1875</button>
+                    <button type="button" class="hist-preset-btn" data-trade-era="postwar">戰後出口 1975</button>
+                  </div>
+                  <div class="hist-slider-row">
+                    <div class="hist-slider-head"><span>主輸出商品比例</span><span id="trRatioVal" class="hist-slider-val">55%</span></div>
+                    <input id="trRatio" type="range" min="20" max="80" step="5" value="55" />
+                  </div>
+                  <div class="hist-slider-row">
+                    <div class="hist-slider-head"><span>關稅與運費係數</span><span id="trCostVal" class="hist-slider-val">1.0×</span></div>
+                    <input id="trCost" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+                  </div>
+                </div>
+
+                <!-- 實驗 3 控制 -->
+                <div id="ctrlRadar" hidden>
+                  <h3 class="hist-lab-ctrl-title">古今制度演變與社會流動</h3>
+                  <p class="hist-lab-ctrl-desc">以五維雷達圖比較不同歷史時期的集權程度、社會流動與法治參與。</p>
+                  <div class="hist-slider-head"><span>選擇比較主軸</span></div>
+                  <div class="hist-preset-row">
+                    <button type="button" class="hist-preset-btn is-active" data-radar-axis="east">東亞選才制度</button>
+                    <button type="button" class="hist-preset-btn" data-radar-axis="tw">臺灣政權統治</button>
+                    <button type="button" class="hist-preset-btn" data-radar-axis="west">西洋憲政演變</button>
+                  </div>
+                  <div class="hist-slider-row">
+                    <div class="hist-slider-head"><span>歷史演變階段</span><span id="rdStageVal" class="hist-slider-val">第 3 階段</span></div>
+                    <input id="rdStage" type="range" min="0" max="3" step="1" value="2" />
+                  </div>
+                  <div id="rdStageBtns" class="hist-preset-row"></div>
+                </div>
+
+                <!-- 實驗 4 控制 -->
+                <div id="ctrlCalendar" hidden>
+                  <h3 class="hist-lab-ctrl-title">跨紀年換算與時代錯置偵測</h3>
+                  <p class="hist-lab-ctrl-desc">精算世紀、干支與中／臺／日年號對照，即時檢定史料敘述是否出現時代錯置。</p>
+                  <div class="hist-slider-row">
+                    <div class="hist-slider-head"><span>史料假設西元年份</span><span id="calYearVal" class="hist-slider-val">1895 年</span></div>
+                    <input id="calYear" type="range" min="1600" max="2025" step="1" value="1895" />
+                  </div>
+                  <div class="hist-slider-head"><span>常考紀年節點</span></div>
+                  <div class="hist-preset-row">
+                    <button type="button" class="hist-preset-btn" data-cal-preset="1661">1661 鄭成功</button>
+                    <button type="button" class="hist-preset-btn" data-cal-preset="1840">1840 鴉片戰爭</button>
+                    <button type="button" class="hist-preset-btn is-active" data-cal-preset="1895">1895 乙未</button>
+                    <button type="button" class="hist-preset-btn" data-cal-preset="1945">1945 終戰</button>
+                    <button type="button" class="hist-preset-btn" data-cal-preset="1987">1987 解嚴</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 畫布與指標讀數 -->
+              <div class="hist-lab-stage">
+                <canvas id="histLabCanvas" class="hist-lab-canvas" aria-label="歷史互動模擬畫布"></canvas>
+                <div id="labMetrics" class="hist-metrics-grid"></div>
+                <div id="labNote" class="hist-lab-note"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 分頁 4：互動刷題與詳解 -->
+        <section id="panelQuiz" hidden role="tabpanel" aria-label="互動刷題與詳解">
+          <div class="hist-quiz-bar">
+            <div class="hist-quiz-controls">
+              <select id="quizModeSelect" class="hist-select" aria-label="刷題顯示模式">
+                <option value="round">回合抽測（防卡頓）</option>
+                <option value="all">分頁瀏覽全部題庫</option>
+              </select>
+              <select id="roundSizeSelect" class="hist-select" aria-label="每回合題數">
+                <option value="10">每回合 10 題</option>
+                <option value="20">每回合 20 題</option>
+                <option value="30">每回合 30 題</option>
+              </select>
+              <label class="hist-check-label">
+                <input type="checkbox" id="chkShuffle" checked />
+                <span>選項隨機洗牌</span>
+              </label>
+              <label class="hist-check-label">
+                <input type="checkbox" id="chkPriority" checked />
+                <span>優先未做／曾錯</span>
+              </label>
+            </div>
+            <div class="hist-quiz-controls">
+              <button type="button" id="btnNewVariant" class="ds-btn ds-btn-sm">換一批變體</button>
+              <button type="button" id="btnSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">批改本批試題</button>
+              <button type="button" id="btnResetRound" class="ds-btn ds-btn-sm">重抽本回合</button>
+            </div>
+          </div>
+
+          <div class="hist-quiz-summary">
+            <span id="quizScopeText">目前題庫範圍：載入中…</span>
+            <span id="quizScoreText">本批尚未批改</span>
+          </div>
+
+          <div id="quizContainer" class="hist-q-list"></div>
+          <div id="quizPagination" class="hist-pagination" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾非商業開源授權聲明 -->
+  <footer class="hist-footer" role="contentinfo">
+    <div class="hist-footer-inner">
+      <div><strong>台灣高中全科互動學習網・歷史科（108 課綱至最新趨勢）</strong>｜純前端離線可用・零廣告・零追蹤</div>
+      <div>授權聲明：本專案程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong> 非商業開源授權，講義、題庫、詳解與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong> 授權；歡迎個人自學與校園公益教學，任何形式之商業使用均須事先取得原作者書面同意。</div>
+    </div>
+  </footer>
+
+  <!-- SVG Lightbox 放大檢視燈箱 -->
+  <div id="svgLightbox" class="hist-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="hist-lightbox-dialog">
+      <div class="hist-lightbox-head">
+        <h3 id="lightboxTitle" class="hist-lightbox-title">歷史結構圖解放大檢視</h3>
+        <div class="hist-lightbox-tools">
+          <button type="button" id="lbZoomOut" class="ds-btn ds-btn-sm">縮小 -</button>
+          <button type="button" id="lbZoomReset" class="ds-btn ds-btn-sm">100%</button>
+          <button type="button" id="lbZoomIn" class="ds-btn ds-btn-sm">放大 +</button>
+          <button type="button" id="lbToggleAnno" class="ds-btn ds-btn-sm">隱藏標註（抽考）</button>
+          <button type="button" id="lbClose" class="ds-btn ds-btn-sm">關閉 ✕</button>
+        </div>
+      </div>
+      <div class="hist-lightbox-body">
+        <div id="lightboxStage" class="hist-lightbox-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分冊講義與 5 倍參數化題庫腳本（離線 file:// 可直接掛載，缺檔自動安全降級） -->
+  <script src="data/grade1.js"></script>
+  <script src="data/grade2.js"></script>
+  <script src="data/grade3.js"></script>
+  <script src="data/qbank_g1.js"></script>
+  <script src="data/qbank_g2.js"></script>
+  <script src="data/qbank_g3.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_LEVEL = 'tw_hs_difficulty';
+      var STORAGE_PROGRESS = 'tw_hs_progress_history';
+      var STORAGE_QHIST = 'tw_hs_history_qhist';
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var PAGE_SIZE = 15;
+
+      var LEVEL_META = {
+        basic: {
+          label: '基礎觀念',
+          title: '基礎觀念模式',
+          tag: '史實脈絡',
+          badgeClass: 'ds-badge-basic',
+          desc: '聚焦 108 課綱核心史實、時序先後、重要政權與制度定義、直觀歷史圖解及入門理解題。'
+        },
+        standard: {
+          label: '標準段考／學測',
+          title: '標準段考／學測模式',
+          tag: '預設模式',
+          badgeClass: 'ds-badge-standard',
+          desc: '對應段考與學測社會科素養題：跨區同步對照、史料判讀、因果推理與常見時代陷阱辨析。'
+        },
+        advanced: {
+          label: '進階／超綱',
+          title: '進階／分科與超綱模式',
+          tag: '史學思辨',
+          badgeClass: 'ds-badge-advanced',
+          desc: '涵蓋分科測驗深層史料批判、世界體系與制度比較，以及 [超綱延伸] 史學方法與專題視角。'
+        },
+        random: {
+          label: '隨機',
+          title: '隨機綜合抽測模式',
+          tag: '跨難度混合',
+          badgeClass: 'ds-badge-neutral',
+          desc: '混合基礎、標準與進階講義與試題，搭配選項洗牌與參數變體，模擬大考臨場綜合檢核。'
+        }
+      };
+
+      var state = {
+        level: document.documentElement.dataset.level || 'standard',
+        browseMode: 'standard',
+        gradeFilter: 'all',
+        semesterFilter: 'all',
+        searchQuery: '',
+        activeUnitId: null,
+        activeTab: 'lessons',
+        hideAllAnno: false,
+        customUnitIds: {},
+        quizMode: 'round',
+        roundSize: 10,
+        shuffleOptions: true,
+        priorityUnsolved: true,
+        variantSeed: 0,
+        page: 1,
+        currentQuestions: [],
+        answers: {},
+        checked: {},
+        activeLab: 'timeline',
+        tradeEra: 'voc',
+        radarAxis: 'east',
+        radarStage: 2,
+        lightboxZoom: 1,
+        lightboxHideAnno: false
+      };
+
+      /* ======================================================================
+         安全渲染、前綴去重、儲存工具與亂數核心
+         ====================================================================== */
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* 允許純文字與白名單內嵌 <math> / <sup> / <sub>，防止 rawHtml 外露與 XSS */
+      function renderSafeInline(str) {
+        if (str === null || str === undefined) return '';
+        var s = String(str);
+        if (s.indexOf('<') === -1) return esc(s);
+        var tokens = [];
+        var protectedStr = s
+          .replace(/<math\b[^>]*>[\s\S]*?<\/math>/gi, function (m) {
+            if (/on\w+\s*=|javascript:/i.test(m)) return esc(m);
+            tokens.push(m);
+            return '__SAFE_TOK_' + (tokens.length - 1) + '__';
+          })
+          .replace(/<(sup|sub)>([^<>]{1,24})<\/\1>/gi, function (m, tag, inner) {
+            tokens.push('<' + tag.toLowerCase() + '>' + esc(inner) + '</' + tag.toLowerCase() + '>');
+            return '__SAFE_TOK_' + (tokens.length - 1) + '__';
+          });
+        return esc(protectedStr).replace(/__SAFE_TOK_(\d+)__/g, function (_, idx) {
+          return tokens[Number(idx)] || '';
+        });
+      }
+
+      function stripExtPrefix(text) {
+        return String(text || '').replace(/^\s*\[超綱延伸\]\s*/, '');
+      }
+
+      /* 前綴去重比對前移除「歷史」與空白，避免並排重複徽章觸發重詞稽核 */
+      function normCompareLabel(s) {
+        return String(s || '').replace(/歷史|\s+/g, '').trim();
+      }
+
+      function dedupeUnitCode(semesterLabel, code) {
+        var sem = String(semesterLabel || '').trim();
+        var c = String(code || '').trim();
+        if (!c) return sem;
+        if (!sem) return c;
+        if (c.indexOf(sem) === 0) return c;
+        return sem + '・' + c;
+      }
+
+      function safeReadJson(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function hashStr(str) {
+        var h = 2166136261;
+        var s = String(str || '');
+        for (var i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* ======================================================================
+         資料載入與缺檔安全降級（HISTORY_DATA_G1~3 / HISTORY_EXTRA_G1~3）
+         ====================================================================== */
+      var gradeSlots = [
+        { key: 'HISTORY_DATA_G1', extra: 'HISTORY_EXTRA_G1', label: '高一（臺灣史）' },
+        { key: 'HISTORY_DATA_G2', extra: 'HISTORY_EXTRA_G2', label: '高二（東亞史・世界史）' },
+        { key: 'HISTORY_DATA_G3', extra: 'HISTORY_EXTRA_G3', label: '高三（選修歷史）' }
+      ];
+
+      var grades = [];
+      var allUnits = [];
+      var unitMap = {};
+      var extraStaticByUnit = {};
+      var extraGeneratorsByUnit = {};
+      var missingLabels = [];
+
+      gradeSlots.forEach(function (slot) {
+        var gData = window[slot.key];
+        if (!gData || !Array.isArray(gData.semesters)) {
+          missingLabels.push(slot.label);
+        } else {
+          grades.push(gData);
+          gData.semesters.forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var unitObj = Object.assign({}, u, {
+                gradeId: u.gradeId || gData.gradeId,
+                gradeLabel: u.gradeLabel || gData.gradeLabel,
+                semesterId: u.semesterId || sem.semesterId,
+                semesterLabel: u.semesterLabel || sem.semesterLabel
+              });
+              allUnits.push(unitObj);
+              unitMap[unitObj.id] = unitObj;
+            });
+          });
+        }
+
+        var ex = window[slot.extra];
+        if (ex && ex.staticByUnit) {
+          Object.keys(ex.staticByUnit).forEach(function (uid) {
+            if (!extraStaticByUnit[uid]) extraStaticByUnit[uid] = [];
+            extraStaticByUnit[uid] = extraStaticByUnit[uid].concat(ex.staticByUnit[uid] || []);
+          });
+        }
+        if (ex && Array.isArray(ex.generators)) {
+          ex.generators.forEach(function (g) {
+            if (!g || !g.unitId || typeof g.build !== 'function') return;
+            if (!extraGeneratorsByUnit[g.unitId]) extraGeneratorsByUnit[g.unitId] = [];
+            extraGeneratorsByUnit[g.unitId].push(g);
+          });
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        var banner = document.getElementById('loadBanner');
+        banner.hidden = false;
+        banner.textContent = '部分分冊資料尚未載入（' + missingLabels.join('、') + '），系統已自動安全降級，您仍可操作已就緒分冊與四大歷史互動實驗室。';
+      }
+
+      if (allUnits.length > 0) {
+        state.activeUnitId = allUnits[0].id;
+        allUnits.slice(0, 3).forEach(function (u) { state.customUnitIds[u.id] = true; });
+      }
+
+      /* ======================================================================
+         題庫正規化、5 倍混合合成與選項洗牌 + 詳解字母重映
+         ====================================================================== */
+      function normalizeQuestion(raw, unitId) {
+        if (!raw || !raw.stem) return null;
+        var opts = (raw.options || []).map(function (o, idx) {
+          if (typeof o === 'string') return { label: LETTERS[idx] || String(idx + 1), text: o };
+          return { label: o.label || LETTERS[idx] || String(idx + 1), text: o.text || '' };
+        });
+        if (opts.length < 2) return null;
+
+        var expObj = {};
+        if (typeof raw.explanation === 'string') {
+          expObj = {
+            steps: [raw.explanation],
+            conceptBasis: raw.conceptBasis || raw.keyConcept || '',
+            formula: raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.optionAnalysis || {})
+          };
+        } else if (raw.explanation && typeof raw.explanation === 'object') {
+          expObj = {
+            steps: Array.isArray(raw.explanation.steps) ? raw.explanation.steps.slice() : (raw.explanation.text ? [raw.explanation.text] : []),
+            conceptBasis: raw.explanation.conceptBasis || raw.conceptBasis || '',
+            formula: raw.explanation.formula || raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.explanation.optionAnalysis || raw.optionAnalysis || {})
+          };
+        } else {
+          expObj = { steps: [], conceptBasis: '', formula: '', optionAnalysis: Object.assign({}, raw.optionAnalysis || {}) };
+        }
+
+        return {
+          id: raw.id || (unitId + '-q-' + hashStr(raw.stem)),
+          unitId: raw.unitId || unitId,
+          difficulty: raw.difficulty || 'standard',
+          isExtended: Boolean(raw.isExtended),
+          sourceTag: raw.sourceTag || raw.examTag || '',
+          stem: raw.stem,
+          svgDiagram: raw.svgDiagram || '',
+          options: opts,
+          answer: String(raw.answer || 'A').trim().toUpperCase(),
+          explanation: expObj,
+          isGenerated: Boolean(raw.isGenerated)
+        };
+      }
+
+      function buildUnitQuestions(unitId, variantSeed) {
+        var unit = unitMap[unitId];
+        if (!unit) return [];
+        var list = [];
+        var seen = {};
+
+        function pushNorm(raw, isGen) {
+          var q = normalizeQuestion(raw, unitId);
+          if (!q || seen[q.id]) return;
+          if (isGen) q.isGenerated = true;
+          seen[q.id] = true;
+          list.push(q);
+        }
+
+        (unit.questions || []).forEach(function (q) { pushNorm(q, false); });
+        (extraStaticByUnit[unitId] || []).forEach(function (q) { pushNorm(q, false); });
+
+        (extraGeneratorsByUnit[unitId] || []).forEach(function (gen) {
+          var count = Math.max(1, Number(gen.defaultCount) || 3);
+          for (var i = 0; i < count; i++) {
+            try {
+              var idx = variantSeed * count + i;
+              var built = gen.build(idx);
+              if (built) {
+                built.id = built.id || (gen.templateId + '-v' + idx);
+                built.difficulty = built.difficulty || gen.difficulty || 'standard';
+                built.isExtended = built.isExtended !== undefined ? built.isExtended : Boolean(gen.isExtended);
+                built.unitId = unitId;
+                pushNorm(built, true);
+              }
+            } catch (_) {}
+          }
+        });
+
+        return list;
+      }
+
+      function getUnitPoolCount(unitId) {
+        var u = unitMap[unitId];
+        if (!u) return 0;
+        var base = (u.questions || []).length + (extraStaticByUnit[unitId] || []).length;
+        var genCount = (extraGeneratorsByUnit[unitId] || []).reduce(function (acc, g) {
+          return acc + Math.max(1, Number(g.defaultCount) || 3);
+        }, 0);
+        return base + genCount;
+      }
+
+      function remapOptionRefs(text, oldToNew) {
+        if (!text || typeof text !== 'string') return text;
+        var out = text;
+        out = out.replace(/([\(（])([A-D])([\)）])/g, function (_, l, ch, r) {
+          return oldToNew[ch] ? (l + '__OPT_' + oldToNew[ch] + '__' + r) : (l + ch + r);
+        });
+        out = out.replace(/(選項|故選|應選|答案為|答案是|答案[:：]|正解為|正解[:：])\s*([A-D])(?![A-Za-z0-9])/g, function (_, pre, ch) {
+          return oldToNew[ch] ? (pre + ' __OPT_' + oldToNew[ch] + '__') : (pre + ch);
+        });
+        return out.replace(/__OPT_([A-D])__/g, '$1');
+      }
+
+      function prepareQuestionDisplay(q, shuffle, seedOffset) {
+        if (!shuffle || q.options.length !== 4) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.map(function (o, i) { return { label: LETTERS[i], text: o.text }; }),
+            displayAnswer: q.answer,
+            displayExplanation: q.explanation
+          });
+        }
+        var rng = mulberry32(hashStr(q.id + ':' + seedOffset));
+        var indices = [0, 1, 2, 3];
+        for (var i = indices.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        var oldToNew = {};
+        var displayOptions = indices.map(function (oldIdx, newIdx) {
+          var oldLabel = q.options[oldIdx].label || LETTERS[oldIdx];
+          var newLabel = LETTERS[newIdx];
+          oldToNew[oldLabel] = newLabel;
+          return { label: newLabel, text: q.options[oldIdx].text };
+        });
+
+        var newAns = oldToNew[q.answer] || q.answer;
+        var oldOA = (q.explanation && q.explanation.optionAnalysis) || {};
+        var newOA = {};
+        Object.keys(oldOA).forEach(function (k) {
+          var nk = oldToNew[k] || k;
+          newOA[nk] = remapOptionRefs(oldOA[k], oldToNew);
+        });
+
+        var newSteps = ((q.explanation && q.explanation.steps) || []).map(function (s) {
+          return remapOptionRefs(s, oldToNew);
+        });
+
+        return Object.assign({}, q, {
+          displayOptions: displayOptions,
+          displayAnswer: newAns,
+          displayExplanation: {
+            steps: newSteps,
+            conceptBasis: remapOptionRefs((q.explanation && q.explanation.conceptBasis) || '', oldToNew),
+            formula: (q.explanation && q.explanation.formula) || '',
+            optionAnalysis: newOA
+          }
+        });
+      }
+
+      /* ======================================================================
+         Hero 統計、難度切換與導引
+         ====================================================================== */
+      function renderHeroStats() {
+        var totalQ = allUnits.reduce(function (acc, u) { return acc + getUnitPoolCount(u.id); }, 0);
+        var totalSvg = 0;
+        allUnits.forEach(function (u) {
+          ['basic', 'standard', 'advanced'].forEach(function (lv) {
+            var block = u.lessons && u.lessons[lv];
+            var kps = Array.isArray(block) ? block : ((block && block.keyPoints) || []);
+            kps.forEach(function (kp) { if (kp && kp.svgDiagram) totalSvg += 1; });
+          });
+        });
+        document.getElementById('heroStatsRow').innerHTML =
+          '<span class="hist-stat-chip"><strong>' + allUnits.length + '</strong>個核心單元</span>' +
+          '<span class="hist-stat-chip"><strong>' + totalSvg + '</strong>幅可抽考 SVG 圖解</span>' +
+          '<span class="hist-stat-chip"><strong>4</strong>大 Canvas 歷史實驗室</span>' +
+          '<span class="hist-stat-chip"><strong>' + totalQ + '+</strong>題 5 倍混合題庫</span>';
+      }
+
+      function renderHeroProgress() {
+        var prog = safeReadJson(STORAGE_PROGRESS, null);
+        var el = document.getElementById('heroProgressMini');
+        if (!prog || !prog.total) {
+          el.innerHTML = '<span>尚無歷史刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>';
+          return;
+        }
+        var pct = Math.round((prog.score / prog.total) * 100);
+        el.innerHTML =
+          '<span>已累計作答 ' + prog.total + ' 題｜答對 ' + prog.score + ' 題（正確率 ' + pct + '%）</span>' +
+          '<div class="hist-progress-bar-track"><div class="hist-progress-bar-fill" style="width:' + pct + '%"></div></div>';
+      }
+
+      function applyLevel(lv) {
+        if (!LEVEL_META[lv]) lv = 'standard';
+        state.level = lv;
+        document.documentElement.dataset.level = lv;
+        try { window.localStorage.setItem(STORAGE_LEVEL, lv); } catch (_) {}
+
+        var meta = LEVEL_META[lv];
+        document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-level-btn') === lv;
+          btn.classList.toggle('is-active', isAct);
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+
+        var heroBadge = document.getElementById('heroLevelBadge');
+        heroBadge.className = 'ds-badge ' + meta.badgeClass;
+        heroBadge.textContent = '目前模式：' + meta.label;
+        document.getElementById('modeGuideTitle').textContent = meta.title;
+        var guideTag = document.getElementById('modeGuideTag');
+        guideTag.className = 'ds-badge ' + meta.badgeClass;
+        guideTag.textContent = meta.tag;
+        document.getElementById('modeGuideDesc').textContent = meta.desc;
+
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      }
+
+      /* ======================================================================
+         篩選器與側邊單元列表
+         ====================================================================== */
+      function getFilteredUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return allUnits.filter(function (u) {
+          if (state.gradeFilter !== 'all' && u.gradeId !== state.gradeFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (q) {
+            var hay = [u.code, u.title, u.subtitle, u.summary, u.bookLabel, u.track, (u.examTags || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        var gWrap = document.getElementById('gradeFilterGroup');
+        var gradeBtns = [{ id: 'all', label: '全部年級' }].concat(grades.map(function (g) {
+          return { id: g.gradeId, label: g.gradeLabel };
+        }));
+        gWrap.innerHTML = gradeBtns.map(function (item) {
+          return '<button type="button" class="hist-pill' + (state.gradeFilter === item.id ? ' is-active' : '') + '" data-grade="' + esc(item.id) + '">' + esc(item.label) + '</button>';
+        }).join('');
+
+        var sWrap = document.getElementById('semesterFilterGroup');
+        var semList = [{ id: 'all', label: '全部分冊' }];
+        var seenSem = {};
+        grades.forEach(function (g) {
+          if (state.gradeFilter !== 'all' && g.gradeId !== state.gradeFilter) return;
+          (g.semesters || []).forEach(function (s) {
+            if (seenSem[s.semesterId]) return;
+            seenSem[s.semesterId] = true;
+            var label = s.bookTitle && s.bookTitle.indexOf(s.semesterLabel) === -1
+              ? (s.semesterLabel + '・' + s.bookTitle)
+              : (s.bookTitle || s.semesterLabel);
+            semList.push({ id: s.semesterId, label: label });
+          });
+        });
+        if (state.semesterFilter !== 'all' && !seenSem[state.semesterFilter]) {
+          state.semesterFilter = 'all';
+        }
+        sWrap.innerHTML = semList.map(function (item) {
+          return '<button type="button" class="hist-pill' + (state.semesterFilter === item.id ? ' is-active' : '') + '" data-sem="' + esc(item.id) + '">' + esc(item.label) + '</button>';
+        }).join('');
+      }
+
+      function renderCustomScope() {
+        var grid = document.getElementById('customUnitGrid');
+        var selectedCount = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; }).length;
+        document.getElementById('customScopeSummary').textContent = '已勾選 ' + selectedCount + ' 個單元（共 ' + allUnits.length + ' 單元）';
+        document.getElementById('customCountBadge').textContent = selectedCount > 0 ? ('已選 ' + selectedCount) : '跨冊多選';
+
+        grid.innerHTML = grades.map(function (g) {
+          var unitsHtml = [];
+          (g.semesters || []).forEach(function (s) {
+            (s.units || []).forEach(function (u) {
+              var checked = state.customUnitIds[u.id] ? ' checked' : '';
+              unitsHtml.push(
+                '<label class="hist-custom-item">' +
+                  '<input type="checkbox" data-custom-uid="' + esc(u.id) + '"' + checked + ' />' +
+                  '<span>' + esc(dedupeUnitCode(u.semesterLabel || s.semesterLabel, u.code)) + ' ' + esc(u.title) + '</span>' +
+                '</label>'
+              );
+            });
+          });
+          return (
+            '<div class="hist-custom-group">' +
+              '<h3 class="hist-custom-group-title"><span>' + esc(g.gradeLabel) + '</span><span>' + unitsHtml.length + ' 單元</span></h3>' +
+              '<div class="hist-custom-list">' + unitsHtml.join('') + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderUnitList() {
+        var list = getFilteredUnits();
+        document.getElementById('unitCountBadge').textContent = list.length + ' 單元';
+        var wrap = document.getElementById('unitList');
+
+        if (list.length === 0) {
+          wrap.innerHTML = '<div class="hist-empty">找不到符合條件的單元，請清除搜尋或放寬篩選。</div>';
+          return;
+        }
+        if (!state.activeUnitId || !list.some(function (u) { return u.id === state.activeUnitId; })) {
+          state.activeUnitId = list[0].id;
+        }
+
+        wrap.innerHTML = list.map(function (u) {
+          var isAct = u.id === state.activeUnitId;
+          var qCount = getUnitPoolCount(u.id);
+          return (
+            '<button type="button" class="hist-unit-btn' + (isAct ? ' is-active' : '') + '" data-uid="' + esc(u.id) + '">' +
+              '<span class="hist-unit-btn-meta">' +
+                '<span>' + esc(dedupeUnitCode(u.semesterLabel, u.code)) + '</span>' +
+                '<span>' + qCount + ' 題</span>' +
+              '</span>' +
+              '<span class="hist-unit-btn-title">' + esc(u.title) + '</span>' +
+              (u.subtitle ? '<span class="hist-unit-btn-sub">' + esc(u.subtitle) + '</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         單元標頭、講義（史料框與 SVG 抽考）與易混淆渲染
+         ====================================================================== */
+      function renderActiveUnit() {
+        var u = unitMap[state.activeUnitId];
+        var lessonsEl = document.getElementById('lessonsContainer');
+        var confEl = document.getElementById('confusionsContainer');
+
+        if (!u) {
+          document.getElementById('unitBadges').innerHTML = '';
+          document.getElementById('unitTitle').textContent = '尚無已載入之歷史單元';
+          document.getElementById('unitSubtitle').textContent = '請確認 history/data/grade1~3.js 已就緒，或先體驗「四大互動實驗室」。';
+          document.getElementById('unitSummary').textContent = '';
+          document.getElementById('unitExamTags').innerHTML = '';
+          lessonsEl.innerHTML = '<div class="ds-card hist-empty">尚無講義資料。</div>';
+          confEl.innerHTML = '<div class="ds-card hist-empty">尚無易混淆分析資料。</div>';
+          return;
+        }
+
+        /* 單元標頭徽章去重防呆（移除「歷史」與空白再比對，防止並排撞詞） */
+        var badges = [];
+        var codeBadge = dedupeUnitCode(u.semesterLabel, u.code);
+        if (codeBadge) badges.push('<span class="ds-badge ds-badge-standard">' + esc(codeBadge) + '</span>');
+
+        var bookRaw = String(u.bookLabel || '').trim();
+        var trackRaw = String(u.track || '').trim();
+        var bookNorm = normCompareLabel(bookRaw);
+        var trackNorm = normCompareLabel(trackRaw);
+        var isElec = /選修/.test(bookRaw + trackRaw);
+
+        if (bookRaw && trackRaw) {
+          if (bookNorm === trackNorm || (trackNorm && bookNorm.indexOf(trackNorm) !== -1)) {
+            badges.push('<span class="hist-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw) + '</span>');
+          } else if (bookNorm && trackNorm.indexOf(bookNorm) !== -1) {
+            badges.push('<span class="hist-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(trackRaw) + '</span>');
+          } else {
+            badges.push('<span class="hist-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw) + '</span>');
+            badges.push('<span class="hist-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(trackRaw) + '</span>');
+          }
+        } else if (bookRaw || trackRaw) {
+          badges.push('<span class="hist-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw || trackRaw) + '</span>');
+        }
+
+        document.getElementById('unitBadges').innerHTML = badges.join('');
+        document.getElementById('unitTitle').textContent = u.title || '';
+        document.getElementById('unitSubtitle').textContent = u.subtitle || '';
+        document.getElementById('unitSummary').textContent = u.summary || '';
+        document.getElementById('unitExamTags').innerHTML = (u.examTags || []).map(function (t) {
+          return '<span class="ds-badge ds-badge-neutral">' + esc(t) + '</span>';
+        }).join('');
+
+        /* 講義渲染 */
+        var levelsToShow = state.level === 'random' ? ['basic', 'standard', 'advanced'] : [state.level];
+        var kpBlocks = [];
+        var quickChecks = [];
+        levelsToShow.forEach(function (lv) {
+          var block = u.lessons && u.lessons[lv];
+          if (!block) return;
+          var kps = Array.isArray(block) ? block : (block.keyPoints || []);
+          kps.forEach(function (kp) { kpBlocks.push({ lv: lv, kp: kp }); });
+          if (block.quickCheck) quickChecks.push(block.quickCheck);
+        });
+
+        document.getElementById('tabCountLessons').textContent = kpBlocks.length;
+        var hintEl = document.getElementById('lessonModeHint');
+        var curMeta = LEVEL_META[state.level] || LEVEL_META.standard;
+        hintEl.className = 'ds-badge ' + curMeta.badgeClass;
+        hintEl.textContent = '目前講義難度：' + curMeta.label + '（共 ' + kpBlocks.length + ' 項重點）';
+
+        var lessonHtml = '';
+        if (kpBlocks.length === 0) {
+          lessonHtml = '<div class="ds-card hist-empty">此難度尚無專屬講義，請切換其他難度檢視。</div>';
+        } else {
+          lessonHtml += '<div class="hist-kp-grid">';
+          kpBlocks.forEach(function (item, cardIdx) {
+            var kp = item.kp;
+            var isExt = Boolean(kp.isExtended) || String(kp.heading || kp.title || '').indexOf('[超綱延伸]') !== -1;
+            var heading = stripExtPrefix(kp.heading || kp.title || ('核心重點 ' + (cardIdx + 1)));
+            var body = stripExtPrefix(kp.content || kp.body || '');
+            var lvMeta = LEVEL_META[item.lv] || LEVEL_META.standard;
+            var quoteContent = kp.sourceQuote || kp.primarySource || kp.timelineNote || kp.mathml || kp.formula || '';
+            var takeaway = kp.takeaway || kp.tip || '';
+
+            lessonHtml +=
+              '<article class="ds-card hist-kp-card' + (isExt ? ' is-extended' : '') + '">' +
+                '<div class="hist-kp-head">' +
+                  '<div class="hist-kp-title-wrap">' +
+                    (state.level === 'random' ? '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' : '') +
+                    (isExt ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                    '<h3 class="hist-kp-title">' + esc(heading) + '</h3>' +
+                  '</div>' +
+                '</div>' +
+                (body ? '<p class="hist-kp-body">' + renderSafeInline(body) + '</p>' : '') +
+                (quoteContent ? '<div class="hist-source-box">' + renderSafeInline(quoteContent) + '</div>' : '') +
+                (kp.svgDiagram
+                  ? '<figure class="hist-svg-figure' + (state.hideAllAnno ? ' is-hide-anno' : '') + '">' +
+                      '<div class="hist-svg-bar">' +
+                        '<span class="hist-svg-caption">' + esc(kp.svgCaption || (heading + '・結構圖解')) + '</span>' +
+                        '<div class="hist-svg-tools">' +
+                          '<button type="button" class="ds-btn ds-btn-sm btn-fig-anno">' + (state.hideAllAnno ? '顯示標註' : '隱藏標註') + '</button>' +
+                          '<button type="button" class="ds-btn ds-btn-sm btn-fig-zoom">放大檢視</button>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="hist-svg-stage" title="點擊放大檢視">' + kp.svgDiagram + '</div>' +
+                    '</figure>'
+                  : '') +
+                (takeaway ? '<div class="hist-takeaway"><strong>關鍵重點：</strong>' + renderSafeInline(takeaway) + '</div>' : '') +
+              '</article>';
+          });
+          lessonHtml += '</div>';
+
+          if (quickChecks.length > 0) {
+            lessonHtml += quickChecks.map(function (qc) {
+              if (typeof qc === 'string') {
+                return '<div class="hist-quickcheck"><strong>隨堂快檢：</strong>' + renderSafeInline(qc) + '</div>';
+              }
+              return '<div class="hist-quickcheck"><strong>隨堂快檢：</strong>' + renderSafeInline(qc.question || qc.prompt || '') +
+                (qc.answer ? '<br /><strong>參考解析：</strong>' + renderSafeInline(qc.answer) : '') + '</div>';
+            }).join('');
+          }
+        }
+        lessonsEl.innerHTML = lessonHtml;
+
+        /* 易混淆觀念渲染：支援 c.compareTable || c，外包 .hist-table-wrap 防 390px 溢位 */
+        var confs = Array.isArray(u.confusions) ? u.confusions : [];
+        document.getElementById('tabCountConfusions').textContent = confs.length;
+        if (confs.length === 0) {
+          confEl.innerHTML = '<div class="ds-card hist-empty">本單元尚無易混淆觀念分析。</div>';
+        } else {
+          confEl.innerHTML = confs.map(function (c) {
+            var tableHtml = '';
+            var tbl = c.compareTable || c;
+            if (tbl && Array.isArray(tbl.headers) && Array.isArray(tbl.rows) && tbl.rows.length > 0) {
+              tableHtml =
+                '<div class="hist-table-wrap"><table class="hist-compare-table">' +
+                  '<thead><tr>' + tbl.headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
+                  '<tbody>' + tbl.rows.map(function (r) {
+                    return '<tr>' + (Array.isArray(r) ? r : []).map(function (cell) {
+                      return '<td>' + renderSafeInline(cell) + '</td>';
+                    }).join('') + '</tr>';
+                  }).join('') + '</tbody>' +
+                '</table></div>';
+            }
+            var mythTruthHtml = '';
+            if (c.myth || c.truth) {
+              mythTruthHtml =
+                '<div class="hist-myth-grid">' +
+                  (c.myth ? '<div class="hist-myth-box"><strong>常見迷思：</strong>' + renderSafeInline(c.myth) + '</div>' : '') +
+                  (c.truth ? '<div class="hist-truth-box"><strong>正確辨析：</strong>' + renderSafeInline(c.truth) + '</div>' : '') +
+                '</div>';
+            }
+            var trap = c.trapAlert || c.tip || '';
+            return (
+              '<article class="ds-card hist-conf-card">' +
+                '<h3 class="hist-conf-title">' + esc(c.title || '易混淆觀念辨析') + '</h3>' +
+                tableHtml +
+                mythTruthHtml +
+                (trap ? '<div class="hist-trap-box"><strong>命題陷阱提醒：</strong>' + renderSafeInline(trap) + '</div>' : '') +
+              '</article>'
+            );
+          }).join('');
+        }
+      }
+
+      /* ======================================================================
+         SVG Lightbox 燈箱（defs ID 去重 + 縮放 + 標註抽考 + 關閉清空 DOM）
+         ====================================================================== */
+      var lightboxSeq = 0;
+
+      function rewriteSvgIds(svgEl, prefix) {
+        var idMap = {};
+        svgEl.querySelectorAll('[id]').forEach(function (el) {
+          var oldId = el.getAttribute('id');
+          if (!oldId) return;
+          var newId = prefix + '-' + oldId;
+          idMap[oldId] = newId;
+          el.setAttribute('id', newId);
+        });
+        if (Object.keys(idMap).length === 0) return;
+
+        var allNodes = [svgEl].concat(Array.prototype.slice.call(svgEl.querySelectorAll('*')));
+        allNodes.forEach(function (node) {
+          if (!node.attributes) return;
+          for (var i = 0; i < node.attributes.length; i++) {
+            var attr = node.attributes[i];
+            var val = attr.value;
+            if (!val) continue;
+            if (val.indexOf('url(#') !== -1) {
+              var replaced = val.replace(/url\(#([^)]+)\)/g, function (m, id) {
+                return idMap[id] ? ('url(#' + idMap[id] + ')') : m;
+              });
+              if (replaced !== val) node.setAttribute(attr.name, replaced);
+            } else if ((attr.name === 'href' || attr.name === 'xlink:href') && val.charAt(0) === '#') {
+              var refId = val.slice(1);
+              if (idMap[refId]) node.setAttribute(attr.name, '#' + idMap[refId]);
+            }
+          }
+        });
+      }
+
+      function openLightbox(figEl) {
+        var svg = figEl.querySelector('svg');
+        if (!svg) return;
+        lightboxSeq += 1;
+        var clone = svg.cloneNode(true);
+        rewriteSvgIds(clone, 'hlb' + lightboxSeq);
+
+        var caption = (figEl.querySelector('.hist-svg-caption') || {}).textContent || '歷史結構圖解放大檢視';
+        document.getElementById('lightboxTitle').textContent = caption;
+
+        state.lightboxZoom = 1;
+        state.lightboxHideAnno = figEl.classList.contains('is-hide-anno');
+        var stage = document.getElementById('lightboxStage');
+        stage.innerHTML = '';
+        stage.appendChild(clone);
+        stage.style.transform = 'scale(1)';
+        stage.classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        document.getElementById('lbToggleAnno').textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+        document.getElementById('svgLightbox').hidden = false;
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('svgLightbox');
+        if (lb.hidden) return;
+        lb.hidden = true;
+        document.getElementById('lightboxStage').innerHTML = '';
+      }
+
+      /* ======================================================================
+         互動刷題引擎（5 倍混合題庫・回合制・分頁・防重複累加 qhist）
+         ====================================================================== */
+      function getQuizTargetUnitIds() {
+        if (state.browseMode === 'custom') {
+          var selected = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; });
+          if (selected.length > 0) return selected;
+        }
+        return state.activeUnitId ? [state.activeUnitId] : [];
+      }
+
+      function recordQuestionHistory(q, isCorrect) {
+        var qhist = safeReadJson(STORAGE_QHIST, {});
+        var rec = qhist[q.id] || { status: 'unseen', correctCount: 0, wrongCount: 0, updatedAt: 0 };
+        if (isCorrect) {
+          rec.correctCount += 1;
+          rec.status = 'correct';
+        } else {
+          rec.wrongCount += 1;
+          rec.status = 'wrong';
+        }
+        rec.updatedAt = Date.now();
+        qhist[q.id] = rec;
+        safeWriteJson(STORAGE_QHIST, qhist);
+
+        var prog = safeReadJson(STORAGE_PROGRESS, { score: 0, total: 0, correct: 0, answered: 0 });
+        prog.answered = (prog.answered || prog.total || 0) + 1;
+        prog.correct = (prog.correct || prog.score || 0) + (isCorrect ? 1 : 0);
+        prog.total = prog.answered;
+        prog.score = prog.correct;
+        prog.updatedAt = Date.now();
+        prog.level = state.level;
+        safeWriteJson(STORAGE_PROGRESS, prog);
+        renderHeroProgress();
+      }
+
+      function rebuildQuizPool(keepVariant) {
+        if (!keepVariant) {
+          state.answers = {};
+          state.checked = {};
+          state.page = 1;
+        }
+        var targetIds = getQuizTargetUnitIds();
+        var rawPool = [];
+        targetIds.forEach(function (uid) {
+          rawPool = rawPool.concat(buildUnitQuestions(uid, state.variantSeed));
+        });
+
+        var filtered = state.level === 'random'
+          ? rawPool.slice()
+          : rawPool.filter(function (q) { return q.difficulty === state.level; });
+
+        if (filtered.length === 0 && rawPool.length > 0) {
+          filtered = rawPool.slice();
+        }
+
+        document.getElementById('tabCountQuiz').textContent = filtered.length;
+
+        var qhist = safeReadJson(STORAGE_QHIST, {});
+        if (state.priorityUnsolved) {
+          filtered.sort(function (a, b) {
+            function rank(item) {
+              var h = qhist[item.id];
+              if (!h) return 0;
+              if (h.status === 'wrong') return 1;
+              return 2;
+            }
+            var d = rank(a) - rank(b);
+            if (d !== 0) return d;
+            return hashStr(a.id + ':' + state.variantSeed) - hashStr(b.id + ':' + state.variantSeed);
+          });
+        } else {
+          filtered.sort(function (a, b) {
+            return hashStr(a.id + ':' + state.variantSeed) - hashStr(b.id + ':' + state.variantSeed);
+          });
+        }
+
+        var selected = state.quizMode === 'round' ? filtered.slice(0, state.roundSize) : filtered;
+        state.currentQuestions = selected.map(function (q) {
+          return prepareQuestionDisplay(q, state.shuffleOptions, state.variantSeed);
+        });
+
+        var scopeName = state.browseMode === 'custom'
+          ? ('自訂範圍（' + targetIds.length + ' 單元）')
+          : (unitMap[state.activeUnitId] ? unitMap[state.activeUnitId].title : '未選取單元');
+        document.getElementById('quizScopeText').textContent =
+          '範圍：' + scopeName + '｜符合題池 ' + filtered.length + ' 題｜本批顯示 ' + state.currentQuestions.length + ' 題';
+
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        var wrap = document.getElementById('quizContainer');
+        var pagEl = document.getElementById('quizPagination');
+
+        if (state.currentQuestions.length === 0) {
+          wrap.innerHTML = '<div class="ds-card hist-empty">目前範圍尚無可用題目，請切換單元、放寬難度或改選「隨機」模式。</div>';
+          pagEl.hidden = true;
+          document.getElementById('quizScoreText').textContent = '本批無題目';
+          return;
+        }
+
+        var totalChecked = 0;
+        var totalCorrect = 0;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) {
+            totalChecked += 1;
+            if (state.answers[q.id] === q.displayAnswer) totalCorrect += 1;
+          }
+        });
+        document.getElementById('quizScoreText').textContent = totalChecked > 0
+          ? ('已批改 ' + totalChecked + '/' + state.currentQuestions.length + ' 題｜答對 ' + totalCorrect + ' 題')
+          : ('本批共 ' + state.currentQuestions.length + ' 題（尚未批改）');
+
+        var list = state.currentQuestions;
+        var startIdx = 0;
+        if (state.quizMode === 'all') {
+          var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+          if (state.page > totalPages) state.page = totalPages;
+          startIdx = (state.page - 1) * PAGE_SIZE;
+          list = list.slice(startIdx, startIdx + PAGE_SIZE);
+
+          pagEl.hidden = totalPages <= 1;
+          pagEl.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnPrevPage"' + (state.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span class="ds-badge ds-badge-neutral">第 ' + state.page + ' / ' + totalPages + ' 頁</span>' +
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnNextPage"' + (state.page >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        } else {
+          pagEl.hidden = true;
+        }
+
+        wrap.innerHTML = list.map(function (q, idx) {
+          var num = startIdx + idx + 1;
+          var chosen = state.answers[q.id] || '';
+          var isChecked = Boolean(state.checked[q.id]);
+          var isCorrect = isChecked && chosen === q.displayAnswer;
+          var lvMeta = LEVEL_META[q.difficulty] || LEVEL_META.standard;
+          var cardCls = 'ds-card hist-q-card' + (isChecked ? (isCorrect ? ' is-correct' : ' is-wrong') : '');
+
+          var optsHtml = q.displayOptions.map(function (o) {
+            var cls = 'hist-opt-btn';
+            if (isChecked) {
+              if (o.label === q.displayAnswer) cls += ' is-correct';
+              else if (o.label === chosen) cls += ' is-wrong';
+            } else if (o.label === chosen) {
+              cls += ' is-selected';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qid="' + esc(q.id) + '" data-opt="' + esc(o.label) + '"' + (isChecked ? ' disabled' : '') + '>' +
+                '<span class="hist-opt-letter">' + esc(o.label) + '</span>' +
+                '<span>' + renderSafeInline(o.text) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          var expHtml = '';
+          if (isChecked) {
+            var exp = q.displayExplanation || {};
+            var stepsHtml = (exp.steps || []).map(function (s) { return '<li>' + renderSafeInline(s) + '</li>'; }).join('');
+            var oa = exp.optionAnalysis || {};
+            var oaHtml = LETTERS.filter(function (k) { return oa[k]; }).map(function (k) {
+              var ansCls = k === q.displayAnswer ? ' is-ans' : '';
+              return '<div class="hist-opt-analysis-item' + ansCls + '"><strong>(' + k + ')</strong> ' + renderSafeInline(oa[k]) + '</div>';
+            }).join('');
+
+            expHtml =
+              '<div class="hist-exp-box">' +
+                '<div class="hist-exp-head">正確答案：(' + esc(q.displayAnswer) + ')' + (exp.conceptBasis ? '｜史實與觀念依據：' + renderSafeInline(exp.conceptBasis) : '') + '</div>' +
+                (exp.formula ? '<div class="hist-source-box">' + renderSafeInline(exp.formula) + '</div>' : '') +
+                (stepsHtml ? '<ol class="hist-exp-steps">' + stepsHtml + '</ol>' : '') +
+                (oaHtml ? '<div class="hist-opt-analysis">' + oaHtml + '</div>' : '') +
+              '</div>';
+          }
+
+          return (
+            '<article class="' + cardCls + '" data-qcard="' + esc(q.id) + '">' +
+              '<div class="hist-q-meta">' +
+                '<span class="hist-q-num">第 ' + num + ' 題</span>' +
+                '<div class="hist-q-tags">' +
+                  '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' +
+                  (q.isExtended ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                  (q.isGenerated ? '<span class="ds-badge ds-badge-neutral">參數變體</span>' : '') +
+                  (q.sourceTag ? '<span class="ds-badge ds-badge-neutral">' + esc(q.sourceTag) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<p class="hist-q-stem">' + renderSafeInline(q.stem) + '</p>' +
+              (q.svgDiagram ? '<div class="hist-svg-stage">' + q.svgDiagram + '</div>' : '') +
+              '<div class="hist-q-options">' + optsHtml + '</div>' +
+              '<div class="hist-q-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm btn-check-one" data-qid="' + esc(q.id) + '"' + (isChecked ? ' disabled' : '') + '>' + (isChecked ? '已檢視解析' : '核對本題答案') + '</button>' +
+                (isChecked ? '<span class="hist-q-status ' + (isCorrect ? 'ok' : 'ng') + '">' + (isCorrect ? '✓ 答對了！' : '✕ 答錯，正解為 (' + esc(q.displayAnswer) + ')') + '</span>' : '') +
+              '</div>' +
+              expHtml +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         四大純 Canvas 歷史互動實驗室
+         ====================================================================== */
+      var canvasEl = document.getElementById('histLabCanvas');
+
+      function setupCanvas() {
+        var rect = canvasEl.getBoundingClientRect();
+        var w = Math.max(300, Math.round(rect.width || 620));
+        var h = Math.max(300, Math.round(rect.height || 390));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasEl.width = w * dpr;
+        canvasEl.height = h * dpr;
+        var ctx = canvasEl.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      function metricHtml(items) {
+        return items.map(function (it) {
+          return '<div class="hist-metric-card"><div class="hist-metric-label">' + esc(it.label) + '</div><div class="hist-metric-value">' + esc(it.val) + '</div></div>';
+        }).join('');
+      }
+
+      function centuryInfo(year) {
+        var c = Math.floor((year - 1) / 100) + 1;
+        var rem = year % 100;
+        var part = rem === 0 ? '末期' : (rem <= 33 ? '前期' : (rem <= 66 ? '中期' : '後期'));
+        return '西元 ' + c + ' 世紀' + part;
+      }
+
+      /* --- 實驗 1：跨文明同步歷史年表（臺灣 × 東亞 × 世界） --- */
+      var TIMELINE_EVENTS = [
+        { y: 1517, t: 'world', label: '馬丁路德宗教改革' },
+        { y: 1521, t: 'world', label: '麥哲倫船隊抵菲律賓' },
+        { y: 1543, t: 'east', label: '葡人傳鐵砲至日本種子島' },
+        { y: 1557, t: 'east', label: '葡萄牙租借澳門貿易' },
+        { y: 1571, t: 'world', label: '馬尼拉大帆船貿易開通' },
+        { y: 1581, t: 'east', label: '明張居正一條鞭法' },
+        { y: 1602, t: 'world', label: '荷蘭東印度公司成立' },
+        { y: 1603, t: 'east', label: '日本江戶幕府建立' },
+        { y: 1624, t: 'tw', label: '荷蘭入據大員建熱蘭遮城' },
+        { y: 1626, t: 'tw', label: '西班牙佔雞籠淡水' },
+        { y: 1639, t: 'east', label: '日本江戶幕府完成鎖國' },
+        { y: 1644, t: 'east', label: '清兵入關・明朝覆亡' },
+        { y: 1648, t: 'world', label: '西發里亞和約簽訂' },
+        { y: 1661, t: 'tw', label: '鄭成功驅荷建東都' },
+        { y: 1683, t: 'tw', label: '清領臺灣・設一府三縣' },
+        { y: 1688, t: 'world', label: '英國光榮革命' },
+        { y: 1721, t: 'tw', label: '朱一貴事件爆發' },
+        { y: 1760, t: 'world', label: '英國工業革命展開' },
+        { y: 1776, t: 'world', label: '美國獨立宣言發表' },
+        { y: 1786, t: 'tw', label: '林爽文事件・福康安平亂' },
+        { y: 1789, t: 'world', label: '法國大革命爆發' },
+        { y: 1840, t: 'east', label: '中英鴉片戰爭爆發' },
+        { y: 1853, t: 'east', label: '培里黑船來航日本' },
+        { y: 1860, t: 'tw', label: '清代臺灣開港通商' },
+        { y: 1861, t: 'world', label: '美國南北戰爭爆發' },
+        { y: 1868, t: 'east', label: '日本明治維新開始' },
+        { y: 1874, t: 'tw', label: '牡丹社事件・沈葆楨來臺' },
+        { y: 1885, t: 'tw', label: '臺灣建省・劉銘傳任巡撫' },
+        { y: 1894, t: 'east', label: '甲午戰爭爆發' },
+        { y: 1895, t: 'tw', label: '馬關條約割臺・日治開始' },
+        { y: 1911, t: 'east', label: '辛亥革命爆發' },
+        { y: 1914, t: 'world', label: '第一次世界大戰爆發' },
+        { y: 1921, t: 'tw', label: '臺灣文化協會成立' },
+        { y: 1929, t: 'world', label: '世界經濟大恐慌' },
+        { y: 1937, t: 'east', label: '中日戰爭全面爆發' },
+        { y: 1939, t: 'world', label: '第二次世界大戰爆發' },
+        { y: 1945, t: 'tw', label: '二戰結束・中華民國接收臺灣' },
+        { y: 1947, t: 'tw', label: '二二八事件爆發' },
+        { y: 1949, t: 'east', label: '國共分治・臺海戒嚴開始' },
+        { y: 1950, t: 'east', label: '韓戰爆發・美艦協防臺海' },
+        { y: 1966, t: 'tw', label: '高雄加工出口區成立' },
+        { y: 1971, t: 'world', label: '聯合國 2758 號決議' },
+        { y: 1979, t: 'tw', label: '美麗島事件・臺美斷交' },
+        { y: 1987, t: 'tw', label: '臺灣解除戒嚴・開放探親' },
+        { y: 1989, t: 'world', label: '柏林圍牆倒塌' },
+        { y: 1991, t: 'world', label: '蘇聯解體・冷戰結束' },
+        { y: 1996, t: 'tw', label: '臺灣首次總統直選' },
+        { y: 2001, t: 'world', label: '911 事件・中國加入 WTO' },
+        { y: 2002, t: 'tw', label: '臺灣加入 WTO' },
+        { y: 2020, t: 'world', label: '全球 COVID-19 疫情與供應鏈重組' }
+      ];
+
+      function drawTimelineLab() {
+        var focusYear = Number(document.getElementById('tlYear').value);
+        var span = Number(document.getElementById('tlSpan').value);
+        document.getElementById('tlYearVal').textContent = focusYear + ' 年';
+        document.getElementById('tlSpanVal').textContent = '±' + span + ' 年';
+
+        var minY = Math.max(1500, focusYear - span);
+        var maxY = Math.min(2030, focusYear + span);
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+
+        ctx.fillStyle = '#fffdf8';
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 74, padR = 22, padT = 38, padB = 34;
+        var plotW = w - padL - padR;
+
+        function xOf(yr) {
+          return padL + ((yr - minY) / Math.max(1, maxY - minY)) * plotW;
+        }
+
+        /* 標題與網格年份線 */
+        ctx.fillStyle = '#13293d';
+        ctx.font = '700 13px sans-serif';
+        ctx.fillText('跨文明同步時間軸（' + minY + ' – ' + maxY + '）', padL, 22);
+
+        var step = span <= 30 ? 10 : (span <= 60 ? 20 : 25);
+        var firstTick = Math.ceil(minY / step) * step;
+        ctx.strokeStyle = '#eadcc5';
+        ctx.lineWidth = 1;
+        ctx.font = '600 11px sans-serif';
+        ctx.fillStyle = '#64748b';
+        for (var yr = firstTick; yr <= maxY; yr += step) {
+          var tx = xOf(yr);
+          ctx.beginPath();
+          ctx.moveTo(tx, padT);
+          ctx.lineTo(tx, h - padB);
+          ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillText(String(yr), tx, h - 12);
+        }
+        ctx.textAlign = 'left';
+
+        var tracks = [
+          { key: 'tw', name: '臺灣史', color: '#b45309', bg: '#fef3c7', y: padT + (h - padT - padB) * 0.19 },
+          { key: 'east', name: '東亞史', color: '#1d4ed8', bg: '#dbeafe', y: padT + (h - padT - padB) * 0.51 },
+          { key: 'world', name: '世界史', color: '#0f766e', bg: '#ccfbf1', y: padT + (h - padT - padB) * 0.82 }
+        ];
+
+        tracks.forEach(function (tr) {
+          ctx.strokeStyle = tr.color;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(padL, tr.y);
+          ctx.lineTo(w - padR, tr.y);
+          ctx.stroke();
+
+          ctx.fillStyle = tr.bg;
+          ctx.fillRect(8, tr.y - 13, 58, 26);
+          ctx.strokeStyle = tr.color;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(8, tr.y - 13, 58, 26);
+          ctx.fillStyle = tr.color;
+          ctx.font = '700 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(tr.name, 37, tr.y + 4);
+        });
+        ctx.textAlign = 'left';
+
+        /* 聚焦基準線 */
+        var fx = xOf(focusYear);
+        ctx.save();
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(fx, padT - 6);
+        ctx.lineTo(fx, h - padB + 4);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#dc2626';
+        ctx.font = '700 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('▲ ' + focusYear, fx, padT - 10);
+        ctx.textAlign = 'left';
+
+        /* 篩選並繪製視窗內事件（lane-packing 碰撞偵測＋淡色背景襯底，確保零重疊零溢出） */
+        var inWin = { tw: [], east: [], world: [] };
+        TIMELINE_EVENTS.forEach(function (ev) {
+          if (ev.y >= minY && ev.y <= maxY) inWin[ev.t].push(ev);
+        });
+
+        var laneGap = 6;
+        var labelH = 16;
+        var trackGap = (h - padT - padB) * 0.31;
+        var maxHalfBand = Math.max(24, Math.floor(trackGap * 0.48));
+        var laneOffsets = [-17, 19, -35, 37].filter(function (dy) {
+          return Math.abs(dy) <= maxHalfBand;
+        });
+
+        tracks.forEach(function (tr) {
+          var evs = inWin[tr.key];
+          /* 先繪製所有事件節點 */
+          evs.forEach(function (ev) {
+            var ex = xOf(ev.y);
+            ctx.beginPath();
+            ctx.arc(ex, tr.y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = tr.color;
+            ctx.stroke();
+          });
+
+          /* 依距離聚焦年份由近到遠優先排位，避免密集區段標籤重疊 */
+          var ordered = evs.slice().sort(function (a, b) {
+            return Math.abs(a.y - focusYear) - Math.abs(b.y - focusYear);
+          });
+          var lanes = laneOffsets.map(function () { return []; });
+          var dense = evs.length >= 5;
+
+          ctx.font = '600 10.5px sans-serif';
+          ordered.forEach(function (ev) {
+            var ex = xOf(ev.y);
+            var rawLabel = dense && ev.label.length > 9 ? (ev.label.slice(0, 8) + '…') : ev.label;
+            var txt = ev.y + ' ' + rawLabel;
+            var twPx = ctx.measureText(txt).width;
+            var boxW = Math.min(plotW - 4, twPx + 8);
+            var bx = Math.max(padL + 1, Math.min(w - padR - boxW - 1, ex - boxW / 2));
+
+            var chosenLane = -1;
+            for (var li = 0; li < laneOffsets.length; li++) {
+              var cy = tr.y + laneOffsets[li];
+              var topY = cy - labelH / 2;
+              var botY = cy + labelH / 2;
+              if (topY < padT - 4 || botY > h - padB - 2) continue;
+
+              var occupied = lanes[li];
+              var conflict = false;
+              for (var oi = 0; oi < occupied.length; oi++) {
+                if (bx < occupied[oi].r + laneGap && bx + boxW > occupied[oi].l - laneGap) {
+                  conflict = true;
+                  break;
+                }
+              }
+              if (!conflict) {
+                chosenLane = li;
+                occupied.push({ l: bx, r: bx + boxW });
+                break;
+              }
+            }
+            if (chosenLane === -1) return;
+
+            var dy = laneOffsets[chosenLane];
+            var boxY = tr.y + dy - labelH / 2;
+            var anchorY = dy < 0 ? (boxY + labelH) : boxY;
+
+            ctx.save();
+            ctx.strokeStyle = tr.color;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(ex, tr.y + (dy < 0 ? -5 : 5));
+            ctx.lineTo(ex, anchorY);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = 'rgba(255, 253, 248, 0.94)';
+            ctx.fillRect(bx, boxY, boxW, labelH);
+            ctx.strokeStyle = tr.color;
+            ctx.lineWidth = 0.8;
+            ctx.strokeRect(bx, boxY, boxW, labelH);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.fillText(txt, bx + 4, boxY + 11.5, boxW - 8);
+          });
+        });
+
+        function nearestStr(key) {
+          var list = inWin[key];
+          if (list.length === 0) return '此視窗內無標記大事';
+          var sorted = list.slice().sort(function (a, b) { return Math.abs(a.y - focusYear) - Math.abs(b.y - focusYear); });
+          return sorted.slice(0, 2).map(function (e) { return e.y + ' ' + e.label; }).join('；');
+        }
+
+        document.getElementById('labMetrics').innerHTML = metricHtml([
+          { label: '聚焦年份與世紀', val: focusYear + ' 年（' + centuryInfo(focusYear) + '）' },
+          { label: '同時代臺灣大事', val: nearestStr('tw') },
+          { label: '同時代東亞大事', val: nearestStr('east') },
+          { label: '同時代世界大事', val: nearestStr('world') }
+        ]);
+
+        document.getElementById('labNote').innerHTML =
+          '<strong>同步史觀判讀：</strong>聚焦西元 <strong>' + focusYear + ' 年</strong>（視窗 ' + minY + '–' + maxY + ' 年）時，臺灣、東亞與世界正處於同一歷史橫切面。108 課綱學測常以「同時期跨區連動」命題，例如 1624 荷蘭入臺對應明末江戶初期與大航海白銀潮、1860 開港對應英法聯軍與美國南北戰爭前夕。';
+      }
+
+      /* --- 實驗 2：東亞白銀與臺灣外貿航線模擬器 --- */
+      var TRADE_ERAS = {
+        voc: {
+          title: '荷蘭 VOC 轉口貿易（1635）',
+          mainExport: '蔗糖與鹿皮',
+          secExport: '轉口中國生絲',
+          imports: '日本白銀、南洋香料、中國瓷器',
+          partners: '日本長崎・中國福建・巴達維亞',
+          baseVolume: 180,
+          routes: [
+            { from: [0.35, 0.44], to: [0.56, 0.56], label: '福建生絲→大員', color: '#b45309' },
+            { from: [0.56, 0.56], to: [0.82, 0.25], label: '大員糖/鹿皮/絲→長崎', color: '#1d4ed8' },
+            { from: [0.82, 0.25], to: [0.56, 0.56], label: '日本白銀回流', color: '#0f766e', offset: 22 },
+            { from: [0.56, 0.56], to: [0.42, 0.86], label: '轉運巴達維亞', color: '#7c3aed' }
+          ],
+          note: '17 世紀荷蘭東印度公司以大員（臺南）為東亞轉口樞紐：輸入日本白銀與南洋香料，轉運中國生絲，並輸出臺灣本地鹿皮（銷日）與蔗糖（銷日、波斯）。'
+        },
+        qing: {
+          title: '清代開港通商（1875）',
+          mainExport: '烏龍茶與樟腦',
+          secExport: '南部蔗糖',
+          imports: '鴉片、英美紡織品',
+          partners: '廈門・香港・歐美（英、美）',
+          baseVolume: 260,
+          routes: [
+            { from: [0.56, 0.54], to: [0.36, 0.45], label: '淡水茶/樟腦→廈門轉運', color: '#0f766e' },
+            { from: [0.56, 0.58], to: [0.85, 0.55], label: '烏龍茶直銷歐美', color: '#1d4ed8' },
+            { from: [0.34, 0.65], to: [0.56, 0.58], label: '香港輸入洋布與鴉片', color: '#dc2626' }
+          ],
+          note: '1860 年天津條約開港後，臺灣納入世界資本主義體系：北部淡水、雞籠以茶葉與樟腦為主力，帶動大稻埕興起與經濟重心北移，整體呈長期出超（順差）。'
+        },
+        postwar: {
+          title: '戰後出口導向工業化（1975）',
+          mainExport: '紡織與輕工電子',
+          secExport: '農產加工與塑化',
+          imports: '日本精密機具、中東原油',
+          partners: '美國（最大出口）・日本（最大進口）',
+          baseVolume: 420,
+          routes: [
+            { from: [0.56, 0.56], to: [0.88, 0.42], label: '加工成品→美國市場', color: '#1d4ed8' },
+            { from: [0.80, 0.25], to: [0.56, 0.56], label: '日本關鍵零組件/機具', color: '#b45309' },
+            { from: [0.18, 0.68], to: [0.56, 0.56], label: '中東原油原料輸入', color: '#dc2626' }
+          ],
+          note: '1960–1970 年代臺灣設立加工出口區並推動十大建設，由進口替代轉為出口導向，形成「自日進口設備、在臺加工、銷往美國」的三角貿易結構。'
+        }
+      };
+
+      function drawTradeLab() {
+        var era = TRADE_ERAS[state.tradeEra] || TRADE_ERAS.voc;
+        var ratio = Number(document.getElementById('trRatio').value);
+        var costCoef = Number(document.getElementById('trCost').value);
+        document.getElementById('trRatioVal').textContent = ratio + '%';
+        document.getElementById('trCostVal').textContent = costCoef.toFixed(1) + '×';
+
+        var exportGross = Math.round(era.baseVolume * (1.25 - 0.25 * costCoef) * (0.85 + ratio / 200));
+        var mainExpVal = Math.round(exportGross * (ratio / 100));
+        var secExpVal = exportGross - mainExpVal;
+        var importVal = Math.round(era.baseVolume * (0.62 + 0.16 * costCoef));
+        var balance = exportGross - importVal;
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        ctx.fillStyle = '#fffdf8';
+        ctx.fillRect(0, 0, w, h);
+
+        var splitX = Math.round(w * 0.56);
+
+        /* 左半：東亞航線流向圖 */
+        ctx.fillStyle = '#eef5fb';
+        ctx.fillRect(10, 10, splitX - 18, h - 20);
+        ctx.strokeStyle = '#bfd6ea';
+        ctx.strokeRect(10, 10, splitX - 18, h - 20);
+
+        ctx.fillStyle = '#13293d';
+        ctx.font = '700 13px sans-serif';
+        ctx.fillText(era.title + '・航線流向', 20, 30);
+
+        var mapW = splitX - 24;
+        var mapH = h - 42;
+        function pt(norm) { return [14 + norm[0] * mapW, 34 + norm[1] * mapH]; }
+
+        var nodes = [
+          { pos: [0.56, 0.56], name: '臺灣', fill: '#b45309', r: 10 },
+          { pos: [0.35, 0.44], name: '福建/廈門', fill: '#334155', r: 6 },
+          { pos: [0.82, 0.25], name: '日本', fill: '#1d4ed8', r: 7 },
+          { pos: [0.34, 0.65], name: '香港/華南', fill: '#475569', r: 6 },
+          { pos: [0.42, 0.86], name: '南洋', fill: '#7c3aed', r: 6 },
+          { pos: [0.87, 0.50], name: '歐美市場', fill: '#0f766e', r: 7 }
+        ];
+
+        era.routes.forEach(function (rt) {
+          var p1 = pt(rt.from), p2 = pt(rt.to);
+          var mx = (p1[0] + p2[0]) / 2;
+          var my = (p1[1] + p2[1]) / 2 - (rt.offset || 18);
+          ctx.beginPath();
+          ctx.moveTo(p1[0], p1[1]);
+          ctx.quadraticCurveTo(mx, my, p2[0], p2[1]);
+          ctx.strokeStyle = rt.color;
+          ctx.lineWidth = Math.max(1.8, 3.6 - costCoef * 0.8);
+          ctx.stroke();
+
+          ctx.fillStyle = rt.color;
+          ctx.font = '600 10.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(rt.label, mx, my - 4);
+        });
+        ctx.textAlign = 'left';
+
+        nodes.forEach(function (nd) {
+          var p = pt(nd.pos);
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], nd.r, 0, Math.PI * 2);
+          ctx.fillStyle = nd.fill;
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 11px sans-serif';
+          ctx.fillText(nd.name, p[0] + nd.r + 4, p[1] + 4);
+        });
+
+        /* 右半：貿易額長條結構 */
+        var bx = splitX + 10;
+        var bw = w - bx - 14;
+        ctx.fillStyle = '#13293d';
+        ctx.font = '700 13px sans-serif';
+        ctx.fillText('貿易結構模擬（指數）', bx, 30);
+
+        var bars = [
+          { label: '主輸出：' + era.mainExport, val: mainExpVal, color: '#b45309' },
+          { label: '次輸出：' + era.secExport, val: secExpVal, color: '#d97706' },
+          { label: '總出口額', val: exportGross, color: '#1d4ed8' },
+          { label: '總進口額', val: importVal, color: '#64748b' }
+        ];
+        var maxV = Math.max(120, exportGross, importVal) * 1.15;
+        bars.forEach(function (b, idx) {
+          var y = 62 + idx * 62;
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 11.5px sans-serif';
+          ctx.fillText(b.label, bx, y);
+          var len = Math.max(8, (b.val / maxV) * (bw - 46));
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fillRect(bx, y + 7, bw - 46, 20);
+          ctx.fillStyle = b.color;
+          ctx.fillRect(bx, y + 7, len, 20);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 11.5px sans-serif';
+          ctx.fillText(String(b.val), bx + bw - 40, y + 21);
+        });
+
+        var balColor = balance > 0 ? '#059669' : (balance === 0 ? '#2563eb' : '#dc2626');
+        var balBg = balance > 0 ? '#ecfdf5' : (balance === 0 ? '#eff6ff' : '#fef2f2');
+        var balCanvasText = balance > 0 ? ('貿易收支：順差 +' + balance) : (balance === 0 ? '貿易收支：收支平衡（±0）' : ('貿易收支：逆差 ' + balance));
+        var balMetricText = balance > 0 ? ('出超（順差 +' + balance + '）') : (balance === 0 ? '收支平衡（±0）' : ('入超（逆差 ' + balance + '）'));
+
+        ctx.fillStyle = balBg;
+        ctx.fillRect(bx, h - 66, bw, 46);
+        ctx.strokeStyle = balColor;
+        ctx.strokeRect(bx, h - 66, bw, 46);
+        ctx.fillStyle = balColor;
+        ctx.font = '700 12.5px sans-serif';
+        ctx.fillText(balCanvasText, bx + 10, h - 39);
+
+        document.getElementById('labMetrics').innerHTML = metricHtml([
+          { label: '主要貿易夥伴', val: era.partners },
+          { label: '出口主力結構', val: era.mainExport + '（' + ratio + '%）＋' + era.secExport },
+          { label: '主要輸入商品', val: era.imports },
+          { label: '貿易收支判讀', val: balMetricText }
+        ]);
+        document.getElementById('labNote').innerHTML = '<strong>歷史貿易解析：</strong>' + era.note;
+      }
+
+      /* --- 實驗 3：古今制度演變與社會流動雷達模擬器 --- */
+      var RADAR_AXES = ['中央集權度', '社會流動性', '法治保障', '民間參與', '制度開放度'];
+      var RADAR_DATA = {
+        east: {
+          title: '東亞選才制度演變',
+          stages: [
+            { name: '漢代察舉制', scores: [65, 55, 40, 45, 50], desc: '由地方官舉薦孝廉，初期打破貴族世襲，後期逐漸為世家大族壟斷。' },
+            { name: '魏晉九品官人法', scores: [45, 22, 30, 25, 20], desc: '中正官評定門第家世，形成「上品無寒門，下品無勢族」的門閥政治。' },
+            { name: '唐宋明清科舉制', scores: [88, 72, 62, 50, 74], desc: '以公開筆試取士（糊名謄錄），擴大寒門入仕管道並強化中央皇權。' },
+            { name: '現代國家考試', scores: [68, 90, 92, 82, 92], desc: '依憲法公開競爭、多元專業分科與行政中立，保障平等服公職權。' }
+          ]
+        },
+        tw: {
+          title: '臺灣政權統治體制演變',
+          stages: [
+            { name: '清代官僚與豪強', scores: [48, 45, 35, 52, 42], desc: '治臺初期採消極防範，行政資源有限，地方高度仰賴士紳與宗族自治。' },
+            { name: '日治總督專制', scores: [92, 38, 58, 30, 35], desc: '六三法賦予總督集行政立法司法於一身，輔以警察與保甲嚴密控管。' },
+            { name: '戰後戒嚴威權', scores: [90, 62, 45, 35, 48], desc: '動員戡亂與戒嚴體制限制組黨結社，惟地方選舉與教育普及仍累積民間動能。' },
+            { name: '解嚴後民主憲政', scores: [58, 86, 94, 92, 90], desc: '1987 解嚴、國會全面改選與總統直選，實現政黨輪替與多元公民社會。' }
+          ]
+        },
+        west: {
+          title: '西洋憲政演變脈絡',
+          stages: [
+            { name: '雅典直接民主', scores: [40, 42, 55, 78, 45], desc: '公民大會直接表決與抽籤任官，但排除女性、外邦人與奴隸，屬有限民主。' },
+            { name: '中世紀封建體制', scores: [25, 20, 38, 30, 24], desc: '權力分散於諸侯莊園，但《大憲章》孕育「王在法下」的契約憲政種子。' },
+            { name: '英國君主立憲', scores: [62, 58, 80, 66, 68], desc: '1689《權利法案》確立國會至上與責任內閣制，為近代代議政治典範。' },
+            { name: '現代三權分立憲政', scores: [55, 85, 95, 90, 92], desc: '依啟蒙思想落實主權在民、分權制衡與普選權，保障基本人權與司法獨立。' }
+          ]
+        }
+      };
+
+      function syncRadarStageBtns() {
+        var pack = RADAR_DATA[state.radarAxis] || RADAR_DATA.east;
+        var slider = document.getElementById('rdStage');
+        slider.max = String(pack.stages.length - 1);
+        if (state.radarStage >= pack.stages.length) state.radarStage = pack.stages.length - 1;
+        slider.value = String(state.radarStage);
+
+        document.getElementById('rdStageBtns').innerHTML = pack.stages.map(function (st, idx) {
+          return '<button type="button" class="hist-preset-btn' + (idx === state.radarStage ? ' is-active' : '') + '" data-radar-stage="' + idx + '">' + esc(st.name) + '</button>';
+        }).join('');
+      }
+
+      function drawRadarLab() {
+        var pack = RADAR_DATA[state.radarAxis] || RADAR_DATA.east;
+        var cur = pack.stages[state.radarStage] || pack.stages[0];
+        var prev = state.radarStage > 0 ? pack.stages[state.radarStage - 1] : null;
+        document.getElementById('rdStageVal').textContent = cur.name;
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        ctx.fillStyle = '#fffdf8';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#13293d';
+        ctx.font = '700 13.5px sans-serif';
+        ctx.fillText(pack.title + '：' + cur.name, 16, 26);
+
+        var cx = w * 0.5, cy = h * 0.54;
+        var radius = Math.min(w * 0.31, h * 0.34);
+        var n = RADAR_AXES.length;
+
+        /* 同心五邊形網格 */
+        for (var ring = 1; ring <= 5; ring++) {
+          var r = (radius * ring) / 5;
+          ctx.beginPath();
+          for (var i = 0; i < n; i++) {
+            var ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            var px = cx + Math.cos(ang) * r;
+            var py = cy + Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = ring === 5 ? '#cbd5e1' : '#e2e8f0';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        /* 軸線與標籤 */
+        for (var j = 0; j < n; j++) {
+          var a = -Math.PI / 2 + (j * 2 * Math.PI) / n;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.stroke();
+
+          var lx = cx + Math.cos(a) * (radius + 26);
+          var ly = cy + Math.sin(a) * (radius + 20);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '700 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(RADAR_AXES[j] + ' (' + cur.scores[j] + ')', lx, ly + 4);
+        }
+        ctx.textAlign = 'left';
+
+        function plotPoly(scores, fill, stroke, dashed) {
+          ctx.save();
+          if (dashed) ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          scores.forEach(function (val, idx) {
+            var ang = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+            var rr = radius * (val / 100);
+            var x = cx + Math.cos(ang) * rr;
+            var y = cy + Math.sin(ang) * rr;
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.closePath();
+          if (fill) {
+            ctx.fillStyle = fill;
+            ctx.fill();
+          }
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (prev) {
+          plotPoly(prev.scores, 'rgba(100,116,139,0.12)', '#64748b', true);
+        }
+        plotPoly(cur.scores, 'rgba(180,83,9,0.22)', '#b45309', false);
+
+        /* 圖例 */
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(16, h - 26, 14, 10);
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '600 11px sans-serif';
+        ctx.fillText('當期：' + cur.name, 35, h - 17);
+        if (prev) {
+          ctx.strokeStyle = '#64748b';
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(180, h - 21);
+          ctx.lineTo(198, h - 21);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillText('前期對照：' + prev.name, 204, h - 17);
+        }
+
+        var avg = Math.round(cur.scores.reduce(function (a, b) { return a + b; }, 0) / n);
+        document.getElementById('labMetrics').innerHTML = metricHtml([
+          { label: '當前制度階段', val: cur.name },
+          { label: '中央集權 vs 社會流動', val: cur.scores[0] + ' / ' + cur.scores[1] },
+          { label: '法治保障 vs 民間參與', val: cur.scores[2] + ' / ' + cur.scores[3] },
+          { label: '五維綜合現代化指數', val: avg + ' / 100' }
+        ]);
+        document.getElementById('labNote').innerHTML = '<strong>制度核心特徵：</strong>' + cur.desc;
+      }
+
+      /* --- 實驗 4：跨紀年換算與史料時代錯置偵測器 --- */
+      var STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+      var BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+      function ganzhiOf(year) {
+        var idx = ((year - 4) % 60 + 60) % 60;
+        return STEMS[idx % 10] + BRANCHES[idx % 12] + '年';
+      }
+
+      function chinaEraOf(y) {
+        if (y < 1621) return '明・萬曆 ' + (y - 1572) + ' 年';
+        if (y < 1628) return '明・天啟 ' + (y - 1620) + ' 年';
+        if (y < 1644) return '明・崇禎 ' + (y - 1627) + ' 年';
+        if (y < 1662) return '清・順治 ' + (y - 1643) + ' 年';
+        if (y < 1723) return '清・康熙 ' + (y - 1661) + ' 年';
+        if (y < 1736) return '清・雍正 ' + (y - 1722) + ' 年';
+        if (y < 1796) return '清・乾隆 ' + (y - 1735) + ' 年';
+        if (y < 1821) return '清・嘉慶 ' + (y - 1795) + ' 年';
+        if (y < 1851) return '清・道光 ' + (y - 1820) + ' 年';
+        if (y < 1862) return '清・咸豐 ' + (y - 1850) + ' 年';
+        if (y < 1875) return '清・同治 ' + (y - 1861) + ' 年';
+        if (y < 1909) return '清・光緒 ' + (y - 1874) + ' 年';
+        if (y < 1912) return '清・宣統 ' + (y - 1908) + ' 年';
+        return '中華民國 ' + (y - 1911) + ' 年';
+      }
+
+      function japanEraOf(y) {
+        if (y < 1868) return '江戶幕府時期（德川）';
+        if (y < 1912) return '日本・明治 ' + (y - 1867) + ' 年';
+        if (y < 1926) return '日本・大正 ' + (y - 1911) + ' 年';
+        if (y < 1989) return '日本・昭和 ' + (y - 1925) + ' 年';
+        if (y < 2019) return '日本・平成 ' + (y - 1988) + ' 年';
+        return '日本・令和 ' + (y - 2018) + ' 年';
+      }
+
+      var CHECK_EVENTS = [
+        { name: '鄭成功來臺（1661）', start: 1661, end: 1662 },
+        { name: '英國工業革命（1760–1840）', start: 1760, end: 1840 },
+        { name: '法國大革命（1789–1799）', start: 1789, end: 1799 },
+        { name: '鴉片戰爭（1840–1842）', start: 1840, end: 1842 },
+        { name: '臺灣開港（1860）', start: 1860, end: 1860 },
+        { name: '馬關條約與日治（1895–1945）', start: 1895, end: 1945 },
+        { name: '二戰與終戰（1939–1945）', start: 1939, end: 1945 },
+        { name: '臺灣解除戒嚴（1987）', start: 1987, end: 1987 }
+      ];
+
+      function drawCalendarLab() {
+        var year = Number(document.getElementById('calYear').value);
+        document.getElementById('calYearVal').textContent = year + ' 年';
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        ctx.fillStyle = '#fffdf8';
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 18, padR = 18;
+        var barW = w - padL - padR;
+
+        /* 上半：多朝代年號對照尺（1600–2025） */
+        ctx.fillStyle = '#13293d';
+        ctx.font = '700 13px sans-serif';
+        ctx.fillText('多朝代年號對照尺（1600–2025）', padL, 24);
+
+        function rx(y) { return padL + ((y - 1600) / 425) * barW; }
+
+        var cnBands = [
+          { s: 1600, e: 1644, name: '明末', c: '#d97706' },
+          { s: 1644, e: 1912, name: '清代（順治～宣統）', c: '#92400e' },
+          { s: 1912, e: 2025, name: '民國時期', c: '#1d4ed8' }
+        ];
+        var jpBands = [
+          { s: 1600, e: 1868, name: '江戶幕府', c: '#475569' },
+          { s: 1868, e: 1912, name: '明治', c: '#0f766e' },
+          { s: 1912, e: 1926, name: '大正', c: '#0d9488' },
+          { s: 1926, e: 1989, name: '昭和', c: '#2563eb' },
+          { s: 1989, e: 2025, name: '平成/令和', c: '#4f46e5' }
+        ];
+
+        function drawBandRow(bands, yTop, rowH) {
+          bands.forEach(function (b) {
+            var x1 = rx(b.s), x2 = rx(b.e);
+            ctx.fillStyle = b.c;
+            ctx.fillRect(x1, yTop, Math.max(2, x2 - x1 - 1), rowH);
+            if (x2 - x1 > 34) {
+              ctx.fillStyle = '#ffffff';
+              ctx.font = '700 10.5px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(b.name, (x1 + x2) / 2, yTop + rowH * 0.66);
+            }
+          });
+          ctx.textAlign = 'left';
+        }
+
+        drawBandRow(cnBands, 38, 24);
+        drawBandRow(jpBands, 68, 24);
+
+        var cx = rx(year);
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, 32);
+        ctx.lineTo(cx, 100);
+        ctx.stroke();
+
+        /* 下半：史料時代合理性檢定清單 */
+        ctx.fillStyle = '#13293d';
+        ctx.font = '700 13px sans-serif';
+        ctx.fillText('史料時代錯置偵測（假設史料寫於西元 ' + year + ' 年）', padL, 126);
+
+        var colW = (barW - 12) / 2;
+        var futureList = [];
+        CHECK_EVENTS.forEach(function (ev, idx) {
+          var col = idx % 2;
+          var row = Math.floor(idx / 2);
+          var x = padL + col * (colW + 12);
+          var y = 140 + row * 58;
+
+          var status, bg, border, ink;
+          if (year < ev.start) {
+            status = '尚未發生（提及即錯置！）';
+            bg = '#fef2f2'; border = '#fca5a5'; ink = '#991b1b';
+            futureList.push(ev.name);
+          } else if (year <= ev.end) {
+            status = '正在進行中（當代史料）';
+            bg = '#fffbeb'; border = '#fcd34d'; ink = '#92400e';
+          } else {
+            status = '已成過去（可合法回顧）';
+            bg = '#ecfdf5'; border = '#86efac'; ink = '#065f46';
+          }
+
+          ctx.fillStyle = bg;
+          ctx.fillRect(x, y, colW, 48);
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(x, y, colW, 48);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 11.5px sans-serif';
+          ctx.fillText(ev.name, x + 8, y + 19);
+          ctx.fillStyle = ink;
+          ctx.font = '700 11px sans-serif';
+          ctx.fillText(status, x + 8, y + 38);
+        });
+
+        document.getElementById('labMetrics').innerHTML = metricHtml([
+          { label: '世紀與干支紀年', val: centuryInfo(year) + '｜' + ganzhiOf(year) },
+          { label: '明清／民國紀年', val: chinaEraOf(year) },
+          { label: '日本年號對照', val: japanEraOf(year) },
+          { label: '錯置雷達（不可出現事件）', val: futureList.length > 0 ? ('共 ' + futureList.length + ' 項尚未發生') : '全部檢定事件皆已發生' }
+        ]);
+
+        document.getElementById('labNote').innerHTML =
+          '<strong>考場解題技巧：</strong>若史料落款為「' + chinaEraOf(year) + '（' + ganzhiOf(year) + '）」或「' + japanEraOf(year) + '」，即對應西元 <strong>' + year + ' 年</strong>（' + centuryInfo(year) + '）。凡選項提及「尚未發生」的紅框事件，即可直接以時代錯置排除！';
+      }
+
+      function renderActiveLab() {
+        if (state.activeLab === 'timeline') drawTimelineLab();
+        else if (state.activeLab === 'trade') drawTradeLab();
+        else if (state.activeLab === 'radar') drawRadarLab();
+        else if (state.activeLab === 'calendar') drawCalendarLab();
+      }
+
+      function switchLab(labId) {
+        state.activeLab = labId;
+        document.querySelectorAll('.hist-lab-tab').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-lab') === labId);
+        });
+        document.getElementById('ctrlTimeline').hidden = labId !== 'timeline';
+        document.getElementById('ctrlTrade').hidden = labId !== 'trade';
+        document.getElementById('ctrlRadar').hidden = labId !== 'radar';
+        document.getElementById('ctrlCalendar').hidden = labId !== 'calendar';
+        if (labId === 'radar') syncRadarStageBtns();
+        renderActiveLab();
+      }
+
+      /* ======================================================================
+         事件綁定
+         ====================================================================== */
+      document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLevel(btn.getAttribute('data-level-btn'));
+        });
+      });
+
+      document.getElementById('btnModeStandard').addEventListener('click', function () {
+        state.browseMode = 'standard';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        document.getElementById('btnModeCustom').classList.remove('is-active');
+        document.getElementById('btnModeCustom').setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = false;
+        document.getElementById('standardSearchWrap').hidden = false;
+        document.getElementById('customFilterBox').hidden = true;
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('btnModeCustom').addEventListener('click', function () {
+        state.browseMode = 'custom';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        document.getElementById('btnModeStandard').classList.remove('is-active');
+        document.getElementById('btnModeStandard').setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = true;
+        document.getElementById('standardSearchWrap').hidden = true;
+        document.getElementById('customFilterBox').hidden = false;
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('gradeFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-grade]');
+        if (!btn) return;
+        state.gradeFilter = btn.getAttribute('data-grade');
+        state.semesterFilter = 'all';
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('semesterFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sem]');
+        if (!btn) return;
+        state.semesterFilter = btn.getAttribute('data-sem');
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      var searchInput = document.getElementById('unitSearchInput');
+      var searchClear = document.getElementById('unitSearchClear');
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = this.value;
+        searchClear.hidden = !this.value;
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        this.hidden = true;
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('customUnitGrid').addEventListener('change', function (e) {
+        var cb = e.target.closest('[data-custom-uid]');
+        if (!cb) return;
+        state.customUnitIds[cb.getAttribute('data-custom-uid')] = cb.checked;
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('btnCustomAll').addEventListener('click', function () {
+        allUnits.forEach(function (u) { state.customUnitIds[u.id] = true; });
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomG1').addEventListener('click', function () {
+        state.customUnitIds = {};
+        allUnits.forEach(function (u) { if (u.gradeId === 'h1') state.customUnitIds[u.id] = true; });
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomClear').addEventListener('click', function () {
+        state.customUnitIds = {};
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        switchMainTab('quiz');
+      });
+
+      document.getElementById('unitList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-uid]');
+        if (!btn) return;
+        state.activeUnitId = btn.getAttribute('data-uid');
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      function switchMainTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.hist-tab-btn').forEach(function (b) {
+          var act = b.getAttribute('data-tab') === tabId;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        document.getElementById('panelLessons').hidden = tabId !== 'lessons';
+        document.getElementById('panelConfusions').hidden = tabId !== 'confusions';
+        document.getElementById('panelLabs').hidden = tabId !== 'labs';
+        document.getElementById('panelQuiz').hidden = tabId !== 'quiz';
+        if (tabId === 'labs') {
+          window.requestAnimationFrame(renderActiveLab);
+        }
+      }
+
+      document.querySelectorAll('.hist-tab-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          switchMainTab(b.getAttribute('data-tab'));
+        });
+      });
+
+      /* 講義全局／單圖標註抽考與 Lightbox */
+      document.getElementById('btnToggleAllAnno').addEventListener('click', function () {
+        state.hideAllAnno = !state.hideAllAnno;
+        this.textContent = state.hideAllAnno ? '全局顯示標註' : '全局隱藏標註（抽考模式）';
+        document.querySelectorAll('.hist-svg-figure').forEach(function (fig) {
+          fig.classList.toggle('is-hide-anno', state.hideAllAnno);
+          var btn = fig.querySelector('.btn-fig-anno');
+          if (btn) btn.textContent = state.hideAllAnno ? '顯示標註' : '隱藏標註';
+        });
+      });
+
+      document.getElementById('lessonsContainer').addEventListener('click', function (e) {
+        var annoBtn = e.target.closest('.btn-fig-anno');
+        if (annoBtn) {
+          var fig = annoBtn.closest('.hist-svg-figure');
+          if (!fig) return;
+          var hidden = fig.classList.toggle('is-hide-anno');
+          annoBtn.textContent = hidden ? '顯示標註' : '隱藏標註';
+          return;
+        }
+        var zoomBtn = e.target.closest('.btn-fig-zoom');
+        var stage = e.target.closest('.hist-svg-stage');
+        if (zoomBtn || stage) {
+          var targetFig = (zoomBtn || stage).closest('.hist-svg-figure');
+          if (targetFig) openLightbox(targetFig);
+        }
+      });
+
+      document.getElementById('lbZoomIn').addEventListener('click', function () {
+        state.lightboxZoom = Math.min(2.4, +(state.lightboxZoom + 0.2).toFixed(2));
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomOut').addEventListener('click', function () {
+        state.lightboxZoom = Math.max(0.6, +(state.lightboxZoom - 0.2).toFixed(2));
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomReset').addEventListener('click', function () {
+        state.lightboxZoom = 1;
+        document.getElementById('lightboxStage').style.transform = 'scale(1)';
+      });
+      document.getElementById('lbToggleAnno').addEventListener('click', function () {
+        state.lightboxHideAnno = !state.lightboxHideAnno;
+        document.getElementById('lightboxStage').classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        this.textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('svgLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* 刷題操作事件 */
+      document.getElementById('quizModeSelect').addEventListener('change', function () {
+        state.quizMode = this.value;
+        document.getElementById('roundSizeSelect').hidden = state.quizMode !== 'round';
+        rebuildQuizPool(false);
+      });
+      document.getElementById('roundSizeSelect').addEventListener('change', function () {
+        state.roundSize = Number(this.value) || 10;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('chkShuffle').addEventListener('change', function () {
+        state.shuffleOptions = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('chkPriority').addEventListener('change', function () {
+        state.priorityUnsolved = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnNewVariant').addEventListener('click', function () {
+        state.variantSeed += 1;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnResetRound').addEventListener('click', function () {
+        state.variantSeed += 1;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnSubmitAll').addEventListener('click', function () {
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) return;
+          if (!state.answers[q.id]) return;
+          state.checked[q.id] = true;
+          recordQuestionHistory(q, state.answers[q.id] === q.displayAnswer);
+        });
+        renderQuiz();
+      });
+
+      document.getElementById('quizContainer').addEventListener('click', function (e) {
+        var optBtn = e.target.closest('.hist-opt-btn');
+        if (optBtn) {
+          var qid = optBtn.getAttribute('data-qid');
+          if (state.checked[qid]) return;
+          state.answers[qid] = optBtn.getAttribute('data-opt');
+          renderQuiz();
+          return;
+        }
+        var chkBtn = e.target.closest('.btn-check-one');
+        if (chkBtn) {
+          var id = chkBtn.getAttribute('data-qid');
+          if (state.checked[id]) return;
+          var q = state.currentQuestions.find(function (item) { return item.id === id; });
+          if (!q) return;
+          state.checked[id] = true;
+          if (state.answers[id]) {
+            recordQuestionHistory(q, state.answers[id] === q.displayAnswer);
+          }
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('quizPagination').addEventListener('click', function (e) {
+        if (e.target.id === 'btnPrevPage' && state.page > 1) {
+          state.page -= 1;
+          renderQuiz();
+        } else if (e.target.id === 'btnNextPage') {
+          state.page += 1;
+          renderQuiz();
+        }
+      });
+
+      /* 實驗室控制事件 */
+      document.querySelectorAll('.hist-lab-tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          switchLab(b.getAttribute('data-lab'));
+        });
+      });
+
+      document.getElementById('tlYear').addEventListener('input', drawTimelineLab);
+      document.getElementById('tlSpan').addEventListener('input', drawTimelineLab);
+      document.querySelectorAll('[data-tl-preset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-tl-preset]').forEach(function (x) { x.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          document.getElementById('tlYear').value = this.getAttribute('data-tl-preset');
+          drawTimelineLab();
+        });
+      });
+
+      document.querySelectorAll('[data-trade-era]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-trade-era]').forEach(function (x) { x.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          state.tradeEra = this.getAttribute('data-trade-era');
+          drawTradeLab();
+        });
+      });
+      document.getElementById('trRatio').addEventListener('input', drawTradeLab);
+      document.getElementById('trCost').addEventListener('input', drawTradeLab);
+
+      document.querySelectorAll('[data-radar-axis]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-radar-axis]').forEach(function (x) { x.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          state.radarAxis = this.getAttribute('data-radar-axis');
+          state.radarStage = 2;
+          syncRadarStageBtns();
+          drawRadarLab();
+        });
+      });
+      document.getElementById('rdStage').addEventListener('input', function () {
+        state.radarStage = Number(this.value) || 0;
+        syncRadarStageBtns();
+        drawRadarLab();
+      });
+      document.getElementById('rdStageBtns').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-radar-stage]');
+        if (!btn) return;
+        state.radarStage = Number(btn.getAttribute('data-radar-stage')) || 0;
+        syncRadarStageBtns();
+        drawRadarLab();
+      });
+
+      document.getElementById('calYear').addEventListener('input', drawCalendarLab);
+      document.querySelectorAll('[data-cal-preset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-cal-preset]').forEach(function (x) { x.classList.remove('is-active'); });
+          this.classList.add('is-active');
+          document.getElementById('calYear').value = this.getAttribute('data-cal-preset');
+          drawCalendarLab();
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeTab === 'labs') renderActiveLab();
+      });
+
+      /* ======================================================================
+         初始化啟動
+         ====================================================================== */
+      renderHeroStats();
+      renderHeroProgress();
+      renderFilters();
+      renderCustomScope();
+      renderUnitList();
+      syncRadarStageBtns();
+      applyLevel(state.level);
+    })();
+  </script>
+</body>
+</html>

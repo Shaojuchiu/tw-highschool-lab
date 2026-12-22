@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣高中物理全年級互動學習網（高一～高三・108課綱）</title>
+  <meta name="description" content="台灣高中物理全年級互動學習網（高一必修物理、高二～高三選修物理 I～V）：四段難度切換、跨冊自訂範圍總複習、原生 MathML 公式與可抽考 SVG 物理圖解、四大純 Canvas 物理互動實驗室與 5 倍混合題庫逐項解析。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/design-system.css" />
+  <link rel="stylesheet" href="./physics.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner phys-topbar-inner">
+      <div class="phys-nav-left">
+        <a href="../index.html" class="phys-back-link">
+          <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>返回全科總導覽</span>
+        </a>
+        <div class="ds-brand">
+          <span class="ds-brand-mark phys-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+              <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(90 12 12)"></ellipse>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣高中物理全年級互動學習網</span>
+            <span class="ds-brand-sub">高一必修物理・高二～高三選修物理 I～V</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="學習難度切換">
+        <span class="ds-diff-label">難度模式</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="phys-ui-icon phys-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎觀念</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="phys-ui-icon phys-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>標準段考／學測</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="phys-ui-icon phys-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>進階／超綱</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="phys-ui-icon phys-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container phys-main">
+    <!-- 分冊載入降級提示條 -->
+    <div id="loadBanner" class="phys-load-banner" hidden role="status"></div>
+
+    <!-- Hero 總覽與難度學習導引 -->
+    <section class="phys-hero" aria-label="物理科學習總覽">
+      <div class="phys-hero-grid">
+        <div>
+          <div class="phys-hero-eyebrow">
+            <span class="phys-hero-pill">108 課綱必修＋選修物理 I～V</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：標準段考／學測</span>
+          </div>
+          <h1 class="phys-hero-title">台灣高中物理全年級互動學習網（高一～高三・108課綱）</h1>
+          <p class="phys-hero-desc">
+            完整涵蓋高一必修物理與高二～高三選修物理 I～V（力學、熱學、波動光學、電磁學與近代物理）；內建原生 MathML 推導公式、可抽考 SVG 物理受力／光路／場線圖解、四大純 Canvas 即時模擬實驗室，以及 5 倍參數化混合題庫與逐項解析。
+          </p>
+          <div id="heroStatsRow" class="phys-stats-row"></div>
+        </div>
+
+        <aside class="phys-hero-panel" aria-label="目前難度導引與刷題進度">
+          <div class="phys-hero-panel-head">
+            <h2 id="modeGuideTitle" class="phys-hero-panel-title">標準段考／學測模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="phys-hero-panel-text"></p>
+          <div id="heroProgressMini" class="phys-progress-mini">
+            <span>尚無物理刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選＋自訂範圍總複習 -->
+    <section class="ds-card phys-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="phys-scope-header">
+        <div class="phys-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="phys-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="phys-mode-btn" role="tab" aria-selected="false">
+            <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="phys-mode-badge">跨冊多選</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="phys-search-box">
+          <span class="phys-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="phys-search-input" type="search" placeholder="搜尋單元、牛頓力學、簡諧、干涉、電磁感應或大考標籤…" autocomplete="off" aria-label="搜尋物理單元" />
+          <button type="button" id="unitSearchClear" class="phys-search-clear" hidden aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準篩選列 -->
+      <div id="standardFilterBox" class="phys-filter-rows">
+        <div class="phys-filter-row">
+          <span class="phys-filter-label">年級篩選</span>
+          <div id="gradeFilterGroup" class="phys-pill-group" role="group" aria-label="依年級篩選"></div>
+        </div>
+        <div class="phys-filter-row">
+          <span class="phys-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="phys-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+        <div class="phys-filter-row">
+          <span class="phys-filter-label">課程分軌</span>
+          <div id="trackFilterGroup" class="phys-pill-group" role="group" aria-label="依必修或選修篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂跨冊複習勾選區 -->
+      <div id="customReviewPanel" class="phys-custom-panel" hidden>
+        <div class="phys-custom-toolbar">
+          <div class="phys-custom-actions">
+            <button type="button" id="btnCustomAll" class="ds-btn ds-btn-sm">全選所有單元</button>
+            <button type="button" id="btnCustomClear" class="ds-btn ds-btn-sm">清空勾選</button>
+            <button type="button" id="btnCustomG1" class="ds-btn ds-btn-sm">僅選高一必修</button>
+            <button type="button" id="btnCustomG2" class="ds-btn ds-btn-sm">僅選高二選修</button>
+            <button type="button" id="btnCustomG3" class="ds-btn ds-btn-sm">僅選高三選修</button>
+          </div>
+          <button type="button" id="btnCustomGoQuiz" class="ds-btn ds-btn-primary ds-btn-sm">以已選範圍開始刷題</button>
+        </div>
+        <div id="customCheckGrid" class="phys-custom-grid"></div>
+      </div>
+    </section>
+
+    <!-- 雙欄學習工作區 -->
+    <div class="phys-workspace">
+      <!-- 左側單元目錄 -->
+      <aside class="ds-card phys-sidebar" aria-label="物理單元目錄">
+        <div class="phys-sidebar-head">
+          <h2 class="phys-sidebar-title">
+            <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>單元導覽</span>
+          </h2>
+          <span id="unitListCount" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="unitList" class="phys-unit-list" role="listbox" aria-label="物理單元清單"></div>
+      </aside>
+
+      <!-- 右側主內容區 -->
+      <div class="phys-content-area">
+        <!-- 單元標頭卡片 -->
+        <section id="unitHeader" class="ds-card phys-unit-header" aria-label="目前單元簡介"></section>
+
+        <!-- 四大分頁導覽 -->
+        <nav class="phys-tabs" role="tablist" aria-label="學習功能分頁">
+          <button type="button" class="phys-tab-btn is-active" data-tab="lessons" role="tab" aria-selected="true">
+            <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>核心講義與圖解</span>
+            <span id="tabCountLessons" class="phys-tab-count">0</span>
+          </button>
+          <button type="button" class="phys-tab-btn" data-tab="confusions" role="tab" aria-selected="false">
+            <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>易混淆與陷阱</span>
+            <span id="tabCountConfusions" class="phys-tab-count">0</span>
+          </button>
+          <button type="button" class="phys-tab-btn" data-tab="labs" role="tab" aria-selected="false">
+            <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.25h12.4A1.5 1.5 0 0 0 19.5 19L14 9.5V3"></path>
+            </svg>
+            <span>四大物理實驗室</span>
+            <span class="phys-tab-count">4</span>
+          </button>
+          <button type="button" class="phys-tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+            <svg class="phys-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>互動刷題與詳解</span>
+            <span id="tabCountQuiz" class="phys-tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- 分頁 1：核心講義與 SVG 抽考圖解 -->
+        <section id="panel-lessons" class="phys-panel" role="tabpanel" aria-label="核心講義與圖解"></section>
+
+        <!-- 分頁 2：易混淆與陷阱分析 -->
+        <section id="panel-confusions" class="phys-panel" role="tabpanel" aria-label="易混淆與陷阱分析" hidden></section>
+
+        <!-- 分頁 3：四大純 Canvas 物理互動實驗室 -->
+        <section id="panel-labs" class="phys-panel" role="tabpanel" aria-label="四大物理互動實驗室" hidden>
+          <div class="phys-lab-switcher" role="tablist" aria-label="選擇物理互動實驗室">
+            <button type="button" class="phys-lab-pick is-active" data-lab="projectile" role="tab" aria-selected="true">
+              <span class="phys-lab-pick-kicker">LAB 01 · 運動學</span>
+              <span class="phys-lab-pick-name">斜拋運動軌跡實驗室</span>
+            </button>
+            <button type="button" class="phys-lab-pick" data-lab="shm" role="tab" aria-selected="false">
+              <span class="phys-lab-pick-kicker">LAB 02 · 振動與能量</span>
+              <span class="phys-lab-pick-name">簡諧運動與能量守恆</span>
+            </button>
+            <button type="button" class="phys-lab-pick" data-lab="lens" role="tab" aria-selected="false">
+              <span class="phys-lab-pick-kicker">LAB 03 · 幾何光學</span>
+              <span class="phys-lab-pick-name">薄透鏡成像光路實驗室</span>
+            </button>
+            <button type="button" class="phys-lab-pick" data-lab="slit" role="tab" aria-selected="false">
+              <span class="phys-lab-pick-kicker">LAB 04 · 波動光學</span>
+              <span class="phys-lab-pick-name">雙狹縫干涉條紋實驗室</span>
+            </button>
+          </div>
+
+          <!-- 實驗 1：斜拋運動軌跡 -->
+          <div id="lab-projectile" class="ds-card phys-lab-card">
+            <div class="phys-lab-head">
+              <div>
+                <h3 class="phys-lab-title">斜拋運動軌跡實驗室（Projectile Motion）</h3>
+                <p class="phys-lab-desc">即時調整初速、仰角、重力加速度與初始高度，觀察拋物線軌跡、最高點與初／末速度向量分解。</p>
+              </div>
+              <div class="phys-lab-btn-row">
+                <button type="button" id="projPlayBtn" class="ds-btn ds-btn-primary ds-btn-sm">暫停模擬</button>
+                <button type="button" id="projResetBtn" class="ds-btn ds-btn-sm">重設參數</button>
+              </div>
+            </div>
+            <div class="phys-lab-body">
+              <div class="phys-canvas-wrap">
+                <canvas id="canvasProjectile" class="phys-canvas" width="640" height="380" aria-label="斜拋運動軌跡模擬畫布"></canvas>
+              </div>
+              <div class="phys-lab-controls">
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="projV0"><span>初速 v₀</span><span id="projV0Val" class="phys-slider-val">25.0 m/s</span></label>
+                  <input id="projV0" type="range" min="5" max="50" step="0.5" value="25" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="projAngle"><span>仰角 θ</span><span id="projAngleVal" class="phys-slider-val">45°</span></label>
+                  <input id="projAngle" type="range" min="0" max="85" step="1" value="45" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="projG"><span>重力加速度 g</span><span id="projGVal" class="phys-slider-val">9.8 m/s²</span></label>
+                  <input id="projG" type="range" min="1.6" max="20" step="0.1" value="9.8" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="projH0"><span>初始高度 h₀</span><span id="projH0Val" class="phys-slider-val">0.0 m</span></label>
+                  <input id="projH0" type="range" min="0" max="40" step="1" value="0" />
+                </div>
+                <div class="phys-lab-btn-row">
+                  <button type="button" class="ds-btn ds-btn-sm proj-g-preset" data-g="9.8">地球 9.8</button>
+                  <button type="button" class="ds-btn ds-btn-sm proj-g-preset" data-g="10">簡算 10</button>
+                  <button type="button" class="ds-btn ds-btn-sm proj-g-preset" data-g="1.6">月球 1.6</button>
+                  <button type="button" class="ds-btn ds-btn-sm proj-g-preset" data-g="3.7">火星 3.7</button>
+                </div>
+                <div class="phys-lab-metrics">
+                  <div class="phys-metric-box"><span class="phys-metric-label">飛行總時間 T</span><span id="projTimeOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">最大高度 Hmax</span><span id="projHmaxOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">水平射程 R</span><span id="projRangeOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">落地速率 vf</span><span id="projVfOut" class="phys-metric-value">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 實驗 2：簡諧運動與能量守恆 -->
+          <div id="lab-shm" class="ds-card phys-lab-card" hidden>
+            <div class="phys-lab-head">
+              <div>
+                <h3 class="phys-lab-title">簡諧運動與能量守恆實驗室（Simple Harmonic Motion）</h3>
+                <p class="phys-lab-desc">觀察水平彈簧振子的即時位移與回復力、同步 x(t)／v(t) 波形與動能 K／彈性位能 U 轉換守恆。</p>
+              </div>
+              <div class="phys-lab-btn-row">
+                <button type="button" id="shmPlayBtn" class="ds-btn ds-btn-primary ds-btn-sm">暫停模擬</button>
+                <button type="button" id="shmResetBtn" class="ds-btn ds-btn-sm">重設參數</button>
+              </div>
+            </div>
+            <div class="phys-lab-body">
+              <div class="phys-canvas-wrap">
+                <canvas id="canvasShm" class="phys-canvas" width="640" height="380" aria-label="簡諧運動與能量守恆模擬畫布"></canvas>
+              </div>
+              <div class="phys-lab-controls">
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="shmM"><span>物體質量 m</span><span id="shmMVal" class="phys-slider-val">2.0 kg</span></label>
+                  <input id="shmM" type="range" min="0.5" max="10" step="0.5" value="2" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="shmK"><span>彈力常數 k</span><span id="shmKVal" class="phys-slider-val">32 N/m</span></label>
+                  <input id="shmK" type="range" min="4" max="100" step="2" value="32" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="shmA"><span>振幅 A</span><span id="shmAVal" class="phys-slider-val">1.00 m</span></label>
+                  <input id="shmA" type="range" min="0.2" max="2.0" step="0.1" value="1.0" />
+                </div>
+                <div class="phys-lab-metrics">
+                  <div class="phys-metric-box"><span class="phys-metric-label">角頻率 ω</span><span id="shmOmegaOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">週期 T</span><span id="shmPeriodOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">最大速率 vmax</span><span id="shmVmaxOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">總力學能 E</span><span id="shmEnergyOut" class="phys-metric-value">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 實驗 3：薄透鏡成像光路 -->
+          <div id="lab-lens" class="ds-card phys-lab-card" hidden>
+            <div class="phys-lab-head">
+              <div>
+                <h3 class="phys-lab-title">薄透鏡成像光路實驗室（Thin Lens Ray Optics）</h3>
+                <p class="phys-lab-desc">切換凸透鏡／凹透鏡並調整焦距與物距，即時繪製三條主光線、實像／虛像位置與橫向放大率。</p>
+              </div>
+              <div class="phys-lab-btn-row">
+                <button type="button" id="lensConvexBtn" class="ds-btn ds-btn-primary ds-btn-sm">凸透鏡（會聚）</button>
+                <button type="button" id="lensConcaveBtn" class="ds-btn ds-btn-sm">凹透鏡（發散）</button>
+                <button type="button" id="lensResetBtn" class="ds-btn ds-btn-sm">重設</button>
+              </div>
+            </div>
+            <div class="phys-lab-body">
+              <div class="phys-canvas-wrap">
+                <canvas id="canvasLens" class="phys-canvas" width="640" height="380" aria-label="薄透鏡成像光路模擬畫布"></canvas>
+              </div>
+              <div class="phys-lab-controls">
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="lensF"><span>焦距大小 |f|</span><span id="lensFVal" class="phys-slider-val">15 cm</span></label>
+                  <input id="lensF" type="range" min="6" max="30" step="1" value="15" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="lensP"><span>物距 p</span><span id="lensPVal" class="phys-slider-val">25 cm</span></label>
+                  <input id="lensP" type="range" min="4" max="60" step="1" value="25" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="lensHo"><span>物高 h₀</span><span id="lensHoVal" class="phys-slider-val">6.0 cm</span></label>
+                  <input id="lensHo" type="range" min="2" max="10" step="0.5" value="6" />
+                </div>
+                <div class="phys-lab-metrics">
+                  <div class="phys-metric-box"><span class="phys-metric-label">像距 q</span><span id="lensQOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">放大率 M = -q/p</span><span id="lensMOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">像高 hᵢ</span><span id="lensHiOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">成像性質</span><span id="lensNatureOut" class="phys-metric-value">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 實驗 4：雙狹縫干涉條紋 -->
+          <div id="lab-slit" class="ds-card phys-lab-card" hidden>
+            <div class="phys-lab-head">
+              <div>
+                <h3 class="phys-lab-title">雙狹縫干涉條紋實驗室（Young's Double-Slit Interference）</h3>
+                <p class="phys-lab-desc">調整單色光波長 λ、狹縫間距 d 與屏幕距離 L，即時繪製擬真彩光干涉條紋與相對光強分佈曲線 I(y)。</p>
+              </div>
+              <div class="phys-lab-btn-row">
+                <button type="button" class="ds-btn ds-btn-sm slit-wl-preset" data-wl="450">藍光 450nm</button>
+                <button type="button" class="ds-btn ds-btn-sm slit-wl-preset" data-wl="532">綠光 532nm</button>
+                <button type="button" class="ds-btn ds-btn-sm slit-wl-preset" data-wl="650">紅光 650nm</button>
+              </div>
+            </div>
+            <div class="phys-lab-body">
+              <div class="phys-canvas-wrap">
+                <canvas id="canvasSlit" class="phys-canvas" width="640" height="380" aria-label="雙狹縫干涉條紋模擬畫布"></canvas>
+              </div>
+              <div class="phys-lab-controls">
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="slitWl"><span>光波長 λ</span><span id="slitWlVal" class="phys-slider-val">532 nm</span></label>
+                  <input id="slitWl" type="range" min="380" max="750" step="2" value="532" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="slitD"><span>狹縫間距 d</span><span id="slitDVal" class="phys-slider-val">0.30 mm</span></label>
+                  <input id="slitD" type="range" min="0.10" max="1.00" step="0.02" value="0.30" />
+                </div>
+                <div class="phys-slider-group">
+                  <label class="phys-slider-label" for="slitL"><span>屏幕距離 L</span><span id="slitLVal" class="phys-slider-val">1.50 m</span></label>
+                  <input id="slitL" type="range" min="0.50" max="3.00" step="0.10" value="1.50" />
+                </div>
+                <div class="phys-lab-metrics">
+                  <div class="phys-metric-box"><span class="phys-metric-label">亮紋間距 Δy</span><span id="slitDyOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">第一暗紋位置 y₁</span><span id="slitDarkOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">光波頻率 f</span><span id="slitFreqOut" class="phys-metric-value">—</span></div>
+                  <div class="phys-metric-box"><span class="phys-metric-label">第 1 亮紋角 θ₁</span><span id="slitThetaOut" class="phys-metric-value">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 分頁 4：互動刷題與 5 倍混合題庫 -->
+        <section id="panel-quiz" class="phys-panel" role="tabpanel" aria-label="互動刷題與詳解" hidden>
+          <div class="ds-card phys-quiz-toolbar">
+            <div class="phys-quiz-row">
+              <div class="phys-quiz-group">
+                <button type="button" id="btnQuizModeRound" class="phys-pill is-active">回合測驗</button>
+                <button type="button" id="btnQuizModeAll" class="phys-pill">分頁瀏覽全部</button>
+                <span id="roundSizeGroup" class="phys-quiz-group">
+                  <button type="button" class="phys-pill quiz-size-btn is-active" data-size="10">10 題</button>
+                  <button type="button" class="phys-pill quiz-size-btn" data-size="20">20 題</button>
+                  <button type="button" class="phys-pill quiz-size-btn" data-size="30">30 題</button>
+                </span>
+              </div>
+              <div class="phys-quiz-group">
+                <button type="button" id="btnVariantShift" class="ds-btn ds-btn-sm">切換數值變體</button>
+                <button type="button" id="btnQuizResample" class="ds-btn ds-btn-sm">重新抽題</button>
+                <button type="button" id="btnQuizSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">全部批改</button>
+                <button type="button" id="btnQuizReset" class="ds-btn ds-btn-sm">重置作答</button>
+              </div>
+            </div>
+            <div class="phys-quiz-row">
+              <div class="phys-quiz-group">
+                <label class="phys-quiz-check">
+                  <input type="checkbox" id="chkShuffleOptions" checked />
+                  <span>選項隨機洗牌（同步重映正解與詳解）</span>
+                </label>
+                <label class="phys-quiz-check">
+                  <input type="checkbox" id="chkPriorityUnsolved" checked />
+                  <span>優先抽未做／曾錯題</span>
+                </label>
+              </div>
+              <span id="quizPoolInfo" class="ds-badge ds-badge-neutral">題庫載入中</span>
+            </div>
+          </div>
+
+          <div id="quizSummaryBar" class="phys-quiz-summary" hidden></div>
+          <div id="quizList" class="phys-q-list"></div>
+          <div id="quizPagination" class="phys-pagination" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ds-container" role="contentinfo" style="margin-top:32px;padding:18px 0 32px;border-top:1px solid var(--ds-border);font-size:0.82rem;color:var(--ds-ink-subtle);display:flex;flex-direction:column;gap:6px;line-height:1.6;">
+    <div><strong>台灣高中全科互動學習網・物理科（108 課綱至最新趨勢）</strong>｜純前端離線可用・零外部 CDN・免費公益教學資源</div>
+    <div>雙軌非商業授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與校園公益教學；任何形式之商業使用均須事先取得原作者書面同意。</div>
+  </footer>
+
+  <!-- SVG Lightbox 放大檢視燈箱 -->
+  <div id="svgLightbox" class="phys-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="phys-lightbox-dialog">
+      <div class="phys-lightbox-head">
+        <h3 id="lightboxTitle" class="phys-lightbox-title">物理圖解放大檢視</h3>
+        <div class="phys-lightbox-tools">
+          <button type="button" id="lbZoomOut" class="ds-btn ds-btn-sm">縮小 −</button>
+          <button type="button" id="lbZoomReset" class="ds-btn ds-btn-sm">100%</button>
+          <button type="button" id="lbZoomIn" class="ds-btn ds-btn-sm">放大 ＋</button>
+          <button type="button" id="lbToggleAnno" class="ds-btn ds-btn-sm">隱藏標註（抽考）</button>
+          <button type="button" id="lbClose" class="ds-btn ds-btn-danger-outline ds-btn-sm">關閉 ✕</button>
+        </div>
+      </div>
+      <div class="phys-lightbox-body">
+        <div id="lightboxStage" class="phys-lightbox-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分冊核心講義與 5 倍參數化題庫資料檔（缺檔安全降級） -->
+  <script src="data/grade1.js"></script>
+  <script src="data/grade2.js"></script>
+  <script src="data/grade3.js"></script>
+  <script src="data/qbank_g1.js"></script>
+  <script src="data/qbank_g2.js"></script>
+  <script src="data/qbank_g3.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         常數與全站狀態互通契約
+         ====================================================================== */
+      var STORAGE_DIFF = 'tw_hs_difficulty';
+      var STORAGE_PROGRESS = 'tw_hs_progress_physics';
+      var STORAGE_QHIST = 'tw_hs_physics_qhist';
+      var VALID_LEVELS = { basic: true, standard: true, advanced: true, random: true };
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var PAGE_SIZE = 15;
+
+      var LEVEL_META = {
+        basic: {
+          label: '基礎觀念',
+          badgeClass: 'ds-badge-basic',
+          tag: '核心定義',
+          title: '基礎觀念模式',
+          desc: '聚焦物理量定義、基本定律、直觀受力／光路／場線圖解與入門演練，適合首次預習與打底。'
+        },
+        standard: {
+          label: '標準段考／學測',
+          badgeClass: 'ds-badge-standard',
+          tag: '預設模式',
+          title: '標準段考／學測模式',
+          desc: '整合跨觀念公式計算、段考與學測素養圖表分析與常見陷阱辨析，對齊高一至高三大考主流命題。'
+        },
+        advanced: {
+          label: '進階／超綱',
+          badgeClass: 'ds-badge-advanced',
+          tag: '分科與延伸',
+          title: '進階／分科與超綱模式',
+          desc: '深入微積分觀點、複雜系統推導、實驗誤差分析與 [超綱延伸] 內容，直攻分科測驗高分群。'
+        },
+        random: {
+          label: '隨機',
+          badgeClass: 'ds-badge-neutral',
+          tag: '混合抽測',
+          title: '隨機混合檢核模式',
+          desc: '講義同步匯整基礎至進階重點，刷題隨機混抽各難度與數值變體題目，模擬大考跨難度實戰。'
+        }
+      };
+
+      /* ======================================================================
+         狀態管理
+         ====================================================================== */
+      var state = {
+        level: document.documentElement.dataset.level || 'standard',
+        browseMode: 'standard', // 'standard' | 'custom'
+        gradeFilter: 'all',
+        semesterFilter: 'all',
+        trackFilter: 'all',
+        searchQuery: '',
+        customUnitIds: {},
+        activeUnitId: null,
+        activeTab: 'lessons',
+        hideAllAnno: false,
+        quizMode: 'round', // 'round' | 'all'
+        roundSize: 10,
+        page: 1,
+        shuffleOptions: true,
+        priorityUnsolved: true,
+        variantSeed: 0,
+        currentQuestions: [],
+        answers: {},
+        checked: {},
+        lightboxZoom: 1,
+        lightboxHideAnno: false,
+        activeLab: 'projectile'
+      };
+
+      /* ======================================================================
+         工具函式
+         ====================================================================== */
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripExtPrefix(text) {
+        return String(text || '').replace(/^\s*\[超綱延伸\]\s*/, '');
+      }
+
+      function safeReadJson(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function loadQHist() {
+        var data = safeReadJson(STORAGE_QHIST, {});
+        return data && typeof data === 'object' ? data : {};
+      }
+
+      function recordQuestionHistory(qId, isCorrect) {
+        var hist = loadQHist();
+        var rec = hist[qId] || { status: 'unanswered', correctCount: 0, wrongCount: 0, updatedAt: '' };
+        if (isCorrect) {
+          rec.correctCount += 1;
+          rec.status = 'correct';
+        } else {
+          rec.wrongCount += 1;
+          rec.status = 'wrong';
+        }
+        rec.updatedAt = new Date().toISOString();
+        hist[qId] = rec;
+        safeWriteJson(STORAGE_QHIST, hist);
+      }
+
+      function saveProgressSnapshot() {
+        var hist = loadQHist();
+        var ids = Object.keys(hist);
+        var answered = ids.length;
+        var correct = 0;
+        for (var i = 0; i < ids.length; i++) {
+          if (hist[ids[i]] && hist[ids[i]].status === 'correct') correct += 1;
+        }
+        safeWriteJson(STORAGE_PROGRESS, {
+          score: correct,
+          answered: answered,
+          correct: correct,
+          total: answered,
+          updatedAt: new Date().toISOString(),
+          level: state.level
+        });
+        renderHeroProgress();
+      }
+
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function hashStr(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      /* ======================================================================
+         資料載入與安全降級整合
+         ====================================================================== */
+      var rawGrades = [
+        { key: 'PHYSICS_DATA_G1', extraKey: 'PHYSICS_EXTRA_G1', label: '高一必修物理', data: window.PHYSICS_DATA_G1, extra: window.PHYSICS_EXTRA_G1 },
+        { key: 'PHYSICS_DATA_G2', extraKey: 'PHYSICS_EXTRA_G2', label: '高二選修物理', data: window.PHYSICS_DATA_G2, extra: window.PHYSICS_EXTRA_G2 },
+        { key: 'PHYSICS_DATA_G3', extraKey: 'PHYSICS_EXTRA_G3', label: '高三選修物理', data: window.PHYSICS_DATA_G3, extra: window.PHYSICS_EXTRA_G3 }
+      ];
+
+      var grades = [];
+      var allUnits = [];
+      var unitMap = {};
+      var extraStaticByUnit = {};
+      var extraGeneratorsByUnit = {};
+      var missingLabels = [];
+
+      rawGrades.forEach(function (entry) {
+        if (!entry.data || !Array.isArray(entry.data.semesters)) {
+          missingLabels.push(entry.label);
+        } else {
+          grades.push(entry.data);
+          entry.data.semesters.forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var unitObj = Object.assign({}, u, {
+                gradeId: u.gradeId || entry.data.gradeId,
+                gradeLabel: u.gradeLabel || entry.data.gradeLabel,
+                semesterId: u.semesterId || sem.semesterId,
+                semesterLabel: u.semesterLabel || sem.semesterLabel,
+                bookTitle: sem.bookTitle || u.bookLabel || ''
+              });
+              allUnits.push(unitObj);
+              unitMap[unitObj.id] = unitObj;
+            });
+          });
+        }
+
+        if (entry.extra) {
+          var st = entry.extra.staticByUnit || {};
+          Object.keys(st).forEach(function (uid) {
+            if (!extraStaticByUnit[uid]) extraStaticByUnit[uid] = [];
+            if (Array.isArray(st[uid])) {
+              extraStaticByUnit[uid] = extraStaticByUnit[uid].concat(st[uid]);
+            }
+          });
+          var gens = Array.isArray(entry.extra.generators) ? entry.extra.generators : [];
+          gens.forEach(function (g) {
+            if (!g || !g.unitId || typeof g.build !== 'function') return;
+            if (!extraGeneratorsByUnit[g.unitId]) extraGeneratorsByUnit[g.unitId] = [];
+            extraGeneratorsByUnit[g.unitId].push(g);
+          });
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        var banner = document.getElementById('loadBanner');
+        banner.hidden = false;
+        banner.textContent = '部分分冊資料尚未載入（' + missingLabels.join('、') + '），系統已自動安全降級顯示已就緒分冊內容。';
+      }
+
+      if (allUnits.length > 0) {
+        state.activeUnitId = allUnits[0].id;
+        allUnits.slice(0, 3).forEach(function (u) { state.customUnitIds[u.id] = true; });
+      }
+
+      /* ======================================================================
+         題庫正規化、5 倍混合合成與選項洗牌 + 詳解字母重映
+         ====================================================================== */
+      function normalizeQuestion(raw, unitId) {
+        if (!raw || !raw.stem) return null;
+        var opts = (raw.options || []).map(function (o, idx) {
+          if (typeof o === 'string') return { label: LETTERS[idx] || String(idx + 1), text: o };
+          return { label: o.label || LETTERS[idx] || String(idx + 1), text: o.text || '' };
+        });
+        if (opts.length < 2) return null;
+
+        var expObj = {};
+        if (typeof raw.explanation === 'string') {
+          expObj = {
+            steps: [raw.explanation],
+            conceptBasis: raw.conceptBasis || raw.keyConcept || '',
+            formula: raw.formula || '',
+            optionAnalysis: raw.optionAnalysis || {}
+          };
+        } else if (raw.explanation && typeof raw.explanation === 'object') {
+          expObj = {
+            steps: Array.isArray(raw.explanation.steps) ? raw.explanation.steps.slice() : (raw.explanation.text ? [raw.explanation.text] : []),
+            conceptBasis: raw.explanation.conceptBasis || raw.conceptBasis || '',
+            formula: raw.explanation.formula || raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.explanation.optionAnalysis || raw.optionAnalysis || {})
+          };
+        } else {
+          expObj = { steps: [], conceptBasis: '', formula: '', optionAnalysis: Object.assign({}, raw.optionAnalysis || {}) };
+        }
+
+        return {
+          id: raw.id || (unitId + '-q-' + hashStr(raw.stem)),
+          unitId: raw.unitId || unitId,
+          difficulty: raw.difficulty || 'standard',
+          isExtended: Boolean(raw.isExtended),
+          sourceTag: raw.sourceTag || raw.examTag || '',
+          stem: raw.stem,
+          svgDiagram: raw.svgDiagram || '',
+          options: opts,
+          answer: String(raw.answer || 'A').trim().toUpperCase(),
+          explanation: expObj,
+          isGenerated: Boolean(raw.isGenerated)
+        };
+      }
+
+      function buildUnitQuestions(unitId, variantSeed) {
+        var unit = unitMap[unitId];
+        if (!unit) return [];
+        var list = [];
+        var seen = {};
+
+        function pushNorm(raw, isGen) {
+          var q = normalizeQuestion(raw, unitId);
+          if (!q || seen[q.id]) return;
+          if (isGen) q.isGenerated = true;
+          seen[q.id] = true;
+          list.push(q);
+        }
+
+        (unit.questions || []).forEach(function (q) { pushNorm(q, false); });
+        (extraStaticByUnit[unitId] || []).forEach(function (q) { pushNorm(q, false); });
+
+        (extraGeneratorsByUnit[unitId] || []).forEach(function (gen) {
+          var count = Math.max(1, Number(gen.defaultCount) || 3);
+          for (var i = 0; i < count; i++) {
+            try {
+              var idx = variantSeed * count + i;
+              var built = gen.build(idx);
+              if (built) {
+                built.id = built.id || (gen.templateId + '-v' + idx);
+                built.difficulty = built.difficulty || gen.difficulty || 'standard';
+                built.isExtended = built.isExtended !== undefined ? built.isExtended : Boolean(gen.isExtended);
+                built.unitId = unitId;
+                pushNorm(built, true);
+              }
+            } catch (_) {}
+          }
+        });
+
+        return list;
+      }
+
+      function getUnitPoolCount(unitId) {
+        var u = unitMap[unitId];
+        if (!u) return 0;
+        var base = (u.questions || []).length + (extraStaticByUnit[unitId] || []).length;
+        var genCount = (extraGeneratorsByUnit[unitId] || []).reduce(function (acc, g) {
+          return acc + Math.max(1, Number(g.defaultCount) || 3);
+        }, 0);
+        return base + genCount;
+      }
+
+      /* 安全重寫詳解內文的選項字母引用（使用佔位符避免 A↔B 連環覆寫） */
+      function remapOptionRefs(text, oldToNew) {
+        if (!text || typeof text !== 'string') return text;
+        var out = text;
+        // 1. (A) / （A）
+        out = out.replace(/([\(（])([A-D])([\)）])/g, function (_, l, ch, r) {
+          return oldToNew[ch] ? (l + '__OPT_' + oldToNew[ch] + '__' + r) : (l + ch + r);
+        });
+        // 2. 選項 A / 故選 A / 答案為 A / 答案：A / 正解為 A / 選 A
+        out = out.replace(/(選項|故選|應選|答案為|答案是|答案[:：]|正解為|正解[:：])\s*([A-D])(?![A-Za-z0-9])/g, function (_, pre, ch) {
+          return oldToNew[ch] ? (pre + ' __OPT_' + oldToNew[ch] + '__') : (pre + ch);
+        });
+        // 3. 還原佔位符並清理多餘空白
+        out = out.replace(/__OPT_([A-D])__/g, '$1');
+        return out;
+      }
+
+      function prepareQuestionDisplay(q, shuffle, seedOffset) {
+        if (!shuffle || q.options.length !== 4) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.map(function (o, i) { return { label: LETTERS[i], text: o.text }; }),
+            displayAnswer: q.answer,
+            displayExplanation: q.explanation
+          });
+        }
+        var rng = mulberry32(hashStr(q.id + ':' + seedOffset));
+        var indices = [0, 1, 2, 3];
+        for (var i = indices.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        var oldToNew = {};
+        var displayOptions = indices.map(function (oldIdx, newIdx) {
+          var oldLabel = q.options[oldIdx].label || LETTERS[oldIdx];
+          var newLabel = LETTERS[newIdx];
+          oldToNew[oldLabel] = newLabel;
+          return { label: newLabel, text: q.options[oldIdx].text };
+        });
+
+        var newAns = oldToNew[q.answer] || q.answer;
+        var oldOA = (q.explanation && q.explanation.optionAnalysis) || {};
+        var newOA = {};
+        Object.keys(oldOA).forEach(function (k) {
+          var nk = oldToNew[k] || k;
+          newOA[nk] = remapOptionRefs(oldOA[k], oldToNew);
+        });
+
+        var newSteps = ((q.explanation && q.explanation.steps) || []).map(function (s) {
+          return remapOptionRefs(s, oldToNew);
+        });
+
+        return Object.assign({}, q, {
+          displayOptions: displayOptions,
+          displayAnswer: newAns,
+          displayExplanation: {
+            steps: newSteps,
+            conceptBasis: remapOptionRefs((q.explanation && q.explanation.conceptBasis) || '', oldToNew),
+            formula: (q.explanation && q.explanation.formula) || '',
+            optionAnalysis: newOA
+          }
+        });
+      }
+
+      /* ======================================================================
+         難度同步與 Hero 狀態列
+         ====================================================================== */
+      function setDifficulty(level, persist) {
+        if (!VALID_LEVELS[level]) level = 'standard';
+        state.level = level;
+        document.documentElement.dataset.level = level;
+        if (persist) {
+          try { window.localStorage.setItem(STORAGE_DIFF, level); } catch (_) {}
+        }
+        document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+          var active = btn.getAttribute('data-level-btn') === level;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        var meta = LEVEL_META[level] || LEVEL_META.standard;
+        var badge = document.getElementById('heroLevelBadge');
+        badge.className = 'ds-badge ' + meta.badgeClass;
+        badge.textContent = '目前模式：' + meta.label;
+        document.getElementById('modeGuideTitle').textContent = meta.title;
+        var guideTag = document.getElementById('modeGuideTag');
+        guideTag.className = 'ds-badge ' + meta.badgeClass;
+        guideTag.textContent = meta.tag;
+        document.getElementById('modeGuideDesc').textContent = meta.desc;
+
+        renderActiveUnitContent();
+        rebuildQuizPool(false);
+      }
+
+      function renderHeroStats() {
+        var totalUnits = allUnits.length;
+        var totalQs = allUnits.reduce(function (acc, u) { return acc + getUnitPoolCount(u.id); }, 0);
+        var totalSems = grades.reduce(function (acc, g) { return acc + (g.semesters || []).length; }, 0);
+        document.getElementById('heroStatsRow').innerHTML =
+          '<span class="phys-stat-chip"><strong>' + totalSems + '</strong> 個分冊</span>' +
+          '<span class="phys-stat-chip"><strong>' + totalUnits + '</strong> 個核心單元</span>' +
+          '<span class="phys-stat-chip"><strong>' + totalQs + '+</strong> 混合題庫變體</span>' +
+          '<span class="phys-stat-chip"><strong>4</strong> 座 Canvas 互動實驗室</span>';
+      }
+
+      function renderHeroProgress() {
+        var el = document.getElementById('heroProgressMini');
+        var prog = safeReadJson(STORAGE_PROGRESS, null);
+        if (!prog || !prog.answered) {
+          el.innerHTML = '<span>尚無物理刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>';
+          return;
+        }
+        var pct = prog.answered > 0 ? Math.round((Number(prog.correct || 0) / Number(prog.answered)) * 100) : 0;
+        pct = Math.min(100, Math.max(0, pct));
+        el.innerHTML =
+          '<div class="phys-progress-mini-row"><span>累計作答 ' + prog.answered + ' 題（答對 ' + prog.correct + ' 題）</span><span>正確率 ' + pct + '%</span></div>' +
+          '<div class="ds-progress-track"><div class="ds-progress-fill" style="width:' + pct + '%"></div></div>';
+      }
+
+      /* ======================================================================
+         篩選器、側欄單元目錄與自訂總複習
+         ====================================================================== */
+      function getFilteredUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return allUnits.filter(function (u) {
+          if (state.gradeFilter !== 'all' && u.gradeId !== state.gradeFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (state.trackFilter !== 'all') {
+            var tr = String(u.track || u.bookLabel || '');
+            if (state.trackFilter === '必修' && tr.indexOf('必修') === -1) return false;
+            if (state.trackFilter === '選修' && tr.indexOf('選修') === -1) return false;
+          }
+          if (q) {
+            var hay = [u.code, u.title, u.subtitle, u.summary, u.bookLabel, (u.examTags || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        var gWrap = document.getElementById('gradeFilterGroup');
+        var gHtml = '<button type="button" class="phys-pill' + (state.gradeFilter === 'all' ? ' is-active' : '') + '" data-grade="all">全部年級</button>';
+        grades.forEach(function (g) {
+          gHtml += '<button type="button" class="phys-pill' + (state.gradeFilter === g.gradeId ? ' is-active' : '') + '" data-grade="' + esc(g.gradeId) + '">' + esc(g.gradeLabel) + '</button>';
+        });
+        gWrap.innerHTML = gHtml;
+
+        var sWrap = document.getElementById('semesterFilterGroup');
+        var sHtml = '<button type="button" class="phys-pill' + (state.semesterFilter === 'all' ? ' is-active' : '') + '" data-sem="all">全部學期</button>';
+        grades.forEach(function (g) {
+          if (state.gradeFilter !== 'all' && g.gradeId !== state.gradeFilter) return;
+          (g.semesters || []).forEach(function (s) {
+            sHtml += '<button type="button" class="phys-pill' + (state.semesterFilter === s.semesterId ? ' is-active' : '') + '" data-sem="' + esc(s.semesterId) + '">' + esc(s.semesterLabel) + '・' + esc(s.bookTitle || '') + '</button>';
+          });
+        });
+        sWrap.innerHTML = sHtml;
+
+        var tWrap = document.getElementById('trackFilterGroup');
+        var tracks = [
+          { id: 'all', label: '全部分軌' },
+          { id: '必修', label: '必修物理' },
+          { id: '選修', label: '選修物理 I～V' }
+        ];
+        tWrap.innerHTML = tracks.map(function (t) {
+          return '<button type="button" class="phys-pill' + (state.trackFilter === t.id ? ' is-active' : '') + '" data-track="' + esc(t.id) + '">' + esc(t.label) + '</button>';
+        }).join('');
+      }
+
+      function renderSidebar() {
+        var list = getFilteredUnits();
+        document.getElementById('unitListCount').textContent = list.length + ' 單元';
+        var container = document.getElementById('unitList');
+        if (list.length === 0) {
+          container.innerHTML = '<div class="phys-empty">查無符合篩選條件的物理單元。</div>';
+          return;
+        }
+        if (!state.activeUnitId || !list.some(function (u) { return u.id === state.activeUnitId; })) {
+          state.activeUnitId = list[0].id;
+        }
+
+        var html = '';
+        var lastSem = '';
+        list.forEach(function (u) {
+          var semKey = u.semesterId || u.semesterLabel;
+          if (semKey !== lastSem) {
+            lastSem = semKey;
+            var groupText = u.semesterLabel + (u.bookLabel ? '・' + u.bookLabel : '');
+            html += '<div class="phys-unit-group-label">' + esc(groupText) + '</div>';
+          }
+          var active = u.id === state.activeUnitId;
+          html +=
+            '<button type="button" class="phys-unit-item' + (active ? ' is-active' : '') + '" data-unit-id="' + esc(u.id) + '" role="option" aria-selected="' + (active ? 'true' : 'false') + '">' +
+              '<span class="phys-unit-item-top"><span>' + esc(u.code) + '</span><span>' + getUnitPoolCount(u.id) + ' 題</span></span>' +
+              '<span class="phys-unit-item-title">' + esc(u.title) + '</span>' +
+            '</button>';
+        });
+        container.innerHTML = html;
+      }
+
+      function renderCustomGrid() {
+        var grid = document.getElementById('customCheckGrid');
+        if (grades.length === 0) {
+          grid.innerHTML = '<div class="phys-empty">尚無可供勾選的課程分冊資料。</div>';
+          return;
+        }
+        grid.innerHTML = grades.map(function (g) {
+          var items = [];
+          (g.semesters || []).forEach(function (s) {
+            (s.units || []).forEach(function (u) {
+              var checked = Boolean(state.customUnitIds[u.id]);
+              items.push(
+                '<label class="phys-custom-check">' +
+                  '<input type="checkbox" data-custom-uid="' + esc(u.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                  '<span>' + esc(s.semesterLabel) + ' ' + esc(u.code) + ' ' + esc(u.title) + '</span>' +
+                '</label>'
+              );
+            });
+          });
+          return '<div class="phys-custom-grade-box"><h4 class="phys-custom-grade-title">' + esc(g.gradeLabel) + '</h4>' + items.join('') + '</div>';
+        }).join('');
+        updateCustomCountBadge();
+      }
+
+      function updateCustomCountBadge() {
+        var count = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; }).length;
+        document.getElementById('customCountBadge').textContent = count > 0 ? ('已選 ' + count + ' 單元') : '跨冊多選';
+      }
+
+      /* ======================================================================
+         單元標頭、講義、SVG 抽考與易混淆區渲染
+         ====================================================================== */
+      function renderActiveUnitContent() {
+        var u = unitMap[state.activeUnitId];
+        var headerEl = document.getElementById('unitHeader');
+        var lessonsEl = document.getElementById('panel-lessons');
+        var confEl = document.getElementById('panel-confusions');
+
+        if (!u) {
+          headerEl.innerHTML = '<div class="phys-empty">尚無可顯示的物理單元，請確認資料檔是否已載入。</div>';
+          lessonsEl.innerHTML = '';
+          confEl.innerHTML = '';
+          return;
+        }
+
+        /* 前綴去重防呆：若 bookLabel 已含 track 前綴則不並排重複徽章 */
+        var badges = [];
+        if (u.semesterLabel) badges.push('<span class="ds-badge ds-badge-neutral">' + esc(u.semesterLabel) + '</span>');
+        if (u.code) badges.push('<span class="ds-badge ds-badge-standard">' + esc(u.code) + '</span>');
+        var bookLabel = String(u.bookLabel || '').trim();
+        var trackLabel = String(u.track || '').trim();
+        if (bookLabel) {
+          var trCls = bookLabel.indexOf('選修') !== -1 ? 'phys-track-elec' : 'phys-track-req';
+          badges.push('<span class="ds-badge ' + trCls + '">' + esc(bookLabel) + '</span>');
+        }
+        if (trackLabel && (!bookLabel || bookLabel.replace(/物理|\s+/g, '').indexOf(trackLabel.replace(/物理|\s+/g, '')) === -1)) {
+          var trCls2 = trackLabel.indexOf('選修') !== -1 ? 'phys-track-elec' : 'phys-track-req';
+          badges.push('<span class="ds-badge ' + trCls2 + '">' + esc(trackLabel) + '</span>');
+        }
+
+        var tagsHtml = (u.examTags || []).map(function (t) {
+          return '<span class="phys-exam-tag">#' + esc(t) + '</span>';
+        }).join('');
+
+        headerEl.innerHTML =
+          '<div class="phys-unit-badges">' + badges.join('') + '</div>' +
+          '<h2 class="phys-unit-title">' + esc(u.title) + '</h2>' +
+          (u.subtitle ? '<p class="phys-unit-subtitle">' + esc(u.subtitle) + '</p>' : '') +
+          (u.summary ? '<p class="phys-unit-summary">' + esc(u.summary) + '</p>' : '') +
+          (tagsHtml ? '<div class="phys-exam-tags">' + tagsHtml + '</div>' : '');
+
+        /* 講義分頁 */
+        var lessons = u.lessons || {};
+        var kpBlocks = [];
+        var focusTexts = [];
+        var quickChecks = [];
+
+        var levelsToShow = state.level === 'random' ? ['basic', 'standard', 'advanced'] : [state.level];
+        levelsToShow.forEach(function (lv) {
+          var block = lessons[lv];
+          if (!block) return;
+          if (block.focus) focusTexts.push(block.focus);
+          if (block.quickCheck) quickChecks.push(block.quickCheck);
+          (block.keyPoints || []).forEach(function (kp, idx) {
+            kpBlocks.push({ kp: kp, lv: lv, idx: idx });
+          });
+        });
+
+        document.getElementById('tabCountLessons').textContent = kpBlocks.length;
+
+        var lessonHtml =
+          '<div class="phys-lesson-bar">' +
+            '<p class="phys-lesson-focus">學習焦點：' + esc(focusTexts[0] || u.subtitle || u.title) + '</p>' +
+            '<button type="button" id="btnToggleAllAnno" class="ds-btn ds-btn-sm">' + (state.hideAllAnno ? '顯示全部圖解標註' : '一鍵隱藏圖解標註（抽考）') + '</button>' +
+          '</div>';
+
+        if (kpBlocks.length === 0) {
+          lessonHtml += '<div class="ds-card phys-empty">本難度層級尚無講義重點。</div>';
+        } else {
+          lessonHtml += '<div class="phys-kp-grid">';
+          kpBlocks.forEach(function (item, cardIdx) {
+            var kp = item.kp;
+            var isExt = Boolean(kp.isExtended) || String(kp.heading || '').indexOf('[超綱延伸]') !== -1;
+            var heading = stripExtPrefix(kp.heading || kp.title || ('重點 ' + (cardIdx + 1)));
+            var body = stripExtPrefix(kp.content || kp.body || '');
+            var lvMeta = LEVEL_META[item.lv] || LEVEL_META.standard;
+
+            lessonHtml +=
+              '<article class="ds-card phys-kp-card' + (isExt ? ' is-extended' : '') + '">' +
+                '<div class="phys-kp-head">' +
+                  '<div class="phys-kp-title-wrap">' +
+                    (state.level === 'random' ? '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' : '') +
+                    (isExt ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                    '<h3 class="phys-kp-title">' + esc(heading) + '</h3>' +
+                  '</div>' +
+                '</div>' +
+                (body ? '<p class="phys-kp-content">' + esc(body) + '</p>' : '') +
+                (kp.formula ? '<div class="phys-formula-box" aria-label="物理公式">' + kp.formula + '</div>' : '') +
+                (kp.svgDiagram ? (
+                  '<figure class="phys-svg-figure' + (state.hideAllAnno ? ' is-hide-anno' : '') + '" data-fig-idx="' + cardIdx + '">' +
+                    '<div class="phys-svg-toolbar">' +
+                      '<span class="phys-svg-caption">' + esc(stripExtPrefix(kp.svgCaption || heading)) + '</span>' +
+                      '<div class="phys-svg-actions">' +
+                        '<button type="button" class="ds-btn ds-btn-sm btn-fig-anno">' + (state.hideAllAnno ? '顯示標註' : '隱藏標註') + '</button>' +
+                        '<button type="button" class="ds-btn ds-btn-sm btn-fig-zoom">放大檢視</button>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="phys-svg-stage" title="點擊放大檢視">' + kp.svgDiagram + '</div>' +
+                  '</figure>'
+                ) : '') +
+              '</article>';
+          });
+          lessonHtml += '</div>';
+        }
+
+        if (quickChecks.length > 0) {
+          lessonHtml += '<div class="phys-quick-check"><strong>觀念速檢口訣：</strong>' + esc(quickChecks[0]) + '</div>';
+        }
+        lessonsEl.innerHTML = lessonHtml;
+
+        /* 易混淆與陷阱分頁 */
+        var confs = u.confusions || [];
+        document.getElementById('tabCountConfusions').textContent = confs.length;
+        if (confs.length === 0) {
+          confEl.innerHTML = '<div class="ds-card phys-empty">本單元尚無易混淆分析資料。</div>';
+        } else {
+          confEl.innerHTML = confs.map(function (c) {
+            var tableHtml = '';
+            if (c.compareTable && Array.isArray(c.compareTable.headers) && Array.isArray(c.compareTable.rows)) {
+              tableHtml =
+                '<div class="phys-table-wrap"><table class="phys-compare-table"><thead><tr>' +
+                c.compareTable.headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
+                '</tr></thead><tbody>' +
+                c.compareTable.rows.map(function (r) {
+                  return '<tr>' + r.map(function (cell) { return '<td>' + esc(cell) + '</td>'; }).join('') + '</tr>';
+                }).join('') +
+                '</tbody></table></div>';
+            }
+            var trap = c.trapAlert || c.tip || c.truth || '';
+            return (
+              '<article class="ds-card phys-conf-card">' +
+                '<h3 class="phys-conf-title">' + esc(c.title || '易混淆觀念辨析') + '</h3>' +
+                tableHtml +
+                (trap ? '<div class="phys-trap-box"><strong>命題陷阱提醒：</strong>' + esc(trap) + '</div>' : '') +
+              '</article>'
+            );
+          }).join('');
+        }
+      }
+
+      /* ======================================================================
+         SVG Lightbox 燈箱（defs ID 去重 + 縮放 + 關閉清空 DOM）
+         ====================================================================== */
+      var lightboxSeq = 0;
+
+      function rewriteSvgIds(svgEl, prefix) {
+        var idMap = {};
+        svgEl.querySelectorAll('[id]').forEach(function (el) {
+          var oldId = el.getAttribute('id');
+          if (!oldId) return;
+          var newId = prefix + '-' + oldId;
+          idMap[oldId] = newId;
+          el.setAttribute('id', newId);
+        });
+        var keys = Object.keys(idMap);
+        if (keys.length === 0) return;
+
+        var allNodes = [svgEl].concat(Array.prototype.slice.call(svgEl.querySelectorAll('*')));
+        allNodes.forEach(function (node) {
+          if (!node.attributes) return;
+          for (var i = 0; i < node.attributes.length; i++) {
+            var attr = node.attributes[i];
+            var val = attr.value;
+            if (!val) continue;
+            if (val.indexOf('url(#') !== -1) {
+              var replaced = val.replace(/url\(#([^)]+)\)/g, function (m, id) {
+                return idMap[id] ? ('url(#' + idMap[id] + ')') : m;
+              });
+              if (replaced !== val) node.setAttribute(attr.name, replaced);
+            } else if ((attr.name === 'href' || attr.name === 'xlink:href') && val.charAt(0) === '#') {
+              var refId = val.slice(1);
+              if (idMap[refId]) node.setAttribute(attr.name, '#' + idMap[refId]);
+            }
+          }
+        });
+      }
+
+      function openLightbox(figEl) {
+        var svg = figEl.querySelector('svg');
+        if (!svg) return;
+        lightboxSeq += 1;
+        var clone = svg.cloneNode(true);
+        rewriteSvgIds(clone, 'lb' + lightboxSeq);
+
+        var caption = (figEl.querySelector('.phys-svg-caption') || {}).textContent || '物理圖解放大檢視';
+        document.getElementById('lightboxTitle').textContent = caption;
+
+        state.lightboxZoom = 1;
+        state.lightboxHideAnno = figEl.classList.contains('is-hide-anno');
+        var stage = document.getElementById('lightboxStage');
+        stage.innerHTML = '';
+        stage.appendChild(clone);
+        stage.style.transform = 'scale(1)';
+        stage.classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        document.getElementById('lbToggleAnno').textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+        document.getElementById('svgLightbox').hidden = false;
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('svgLightbox');
+        if (lb.hidden) return;
+        lb.hidden = true;
+        document.getElementById('lightboxStage').innerHTML = '';
+      }
+
+      /* ======================================================================
+         互動刷題引擎（5 倍混合題庫・回合制・分頁・防重複累加 qhist）
+         ====================================================================== */
+      function getQuizTargetUnitIds() {
+        if (state.browseMode === 'custom') {
+          var selected = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; });
+          if (selected.length > 0) return selected;
+        }
+        return state.activeUnitId ? [state.activeUnitId] : [];
+      }
+
+      function rebuildQuizPool(forceNewShuffle) {
+        var targetIds = getQuizTargetUnitIds();
+        var rawPool = [];
+        targetIds.forEach(function (uid) {
+          rawPool = rawPool.concat(buildUnitQuestions(uid, state.variantSeed));
+        });
+
+        var filtered = state.level === 'random'
+          ? rawPool.slice()
+          : rawPool.filter(function (q) { return q.difficulty === state.level; });
+        if (filtered.length === 0) filtered = rawPool.slice();
+
+        document.getElementById('tabCountQuiz').textContent = filtered.length;
+        var scopeLabel = state.browseMode === 'custom'
+          ? ('自訂範圍 ' + targetIds.length + ' 單元')
+          : (unitMap[state.activeUnitId] ? unitMap[state.activeUnitId].code : '單一單元');
+        document.getElementById('quizPoolInfo').textContent = scopeLabel + '・共 ' + filtered.length + ' 題可用（變體 #' + (state.variantSeed + 1) + '）';
+
+        var hist = loadQHist();
+        var rng = mulberry32(hashStr('pool:' + state.level + ':' + state.variantSeed + ':' + (forceNewShuffle ? Date.now() : 0)));
+
+        /* 優先抽未做／曾錯題排序 */
+        var ordered = filtered.slice();
+        for (var i = ordered.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = ordered[i];
+          ordered[i] = ordered[j];
+          ordered[j] = tmp;
+        }
+        if (state.priorityUnsolved) {
+          ordered.sort(function (a, b) {
+            var ra = hist[a.id];
+            var rb = hist[b.id];
+            var pa = !ra ? 0 : (ra.status === 'wrong' ? 1 : 2);
+            var pb = !rb ? 0 : (rb.status === 'wrong' ? 1 : 2);
+            return pa - pb;
+          });
+        }
+
+        var chosen = state.quizMode === 'round' ? ordered.slice(0, state.roundSize) : ordered;
+        var seedOff = state.variantSeed + (forceNewShuffle ? 97 : 0);
+        state.currentQuestions = chosen.map(function (q) {
+          return prepareQuestionDisplay(q, state.shuffleOptions, seedOff);
+        });
+        state.answers = {};
+        state.checked = {};
+        state.page = 1;
+        renderQuizList();
+      }
+
+      function renderQuizList() {
+        var listEl = document.getElementById('quizList');
+        var pagEl = document.getElementById('quizPagination');
+        var sumEl = document.getElementById('quizSummaryBar');
+        var qs = state.currentQuestions;
+
+        if (qs.length === 0) {
+          listEl.innerHTML = '<div class="ds-card phys-empty">目前範圍尚無題目，請切換單元或先在自訂範圍勾選單元。</div>';
+          pagEl.hidden = true;
+          sumEl.hidden = true;
+          return;
+        }
+
+        /* 計算已批改成績摘要 */
+        var checkedCount = 0;
+        var correctCount = 0;
+        qs.forEach(function (q) {
+          if (state.checked[q.id]) {
+            checkedCount += 1;
+            if (state.answers[q.id] === q.displayAnswer) correctCount += 1;
+          }
+        });
+        if (checkedCount > 0) {
+          sumEl.hidden = false;
+          var pct = Math.round((correctCount / checkedCount) * 100);
+          sumEl.innerHTML =
+            '<span>本回已批改 ' + checkedCount + ' / ' + qs.length + ' 題｜答對 ' + correctCount + ' 題（正確率 ' + pct + '%）</span>' +
+            '<span>紀錄已自動同步至首頁儀表板</span>';
+        } else {
+          sumEl.hidden = true;
+        }
+
+        var start = 0;
+        var end = qs.length;
+        if (state.quizMode === 'all' && qs.length > PAGE_SIZE) {
+          var totalPages = Math.ceil(qs.length / PAGE_SIZE);
+          if (state.page > totalPages) state.page = totalPages;
+          start = (state.page - 1) * PAGE_SIZE;
+          end = Math.min(qs.length, start + PAGE_SIZE);
+          pagEl.hidden = false;
+          pagEl.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnPrevPage"' + (state.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span class="ds-badge ds-badge-neutral">第 ' + state.page + ' / ' + totalPages + ' 頁（共 ' + qs.length + ' 題）</span>' +
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnNextPage"' + (state.page >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        } else {
+          pagEl.hidden = true;
+        }
+
+        var slice = qs.slice(start, end);
+        listEl.innerHTML = slice.map(function (q, idx) {
+          var num = start + idx + 1;
+          var chosen = state.answers[q.id] || '';
+          var isChecked = Boolean(state.checked[q.id]);
+          var isCorrect = isChecked && chosen === q.displayAnswer;
+          var cardCls = 'ds-card phys-q-card' + (isChecked ? (isCorrect ? ' is-correct' : ' is-wrong') : '');
+          var lvMeta = LEVEL_META[q.difficulty] || LEVEL_META.standard;
+
+          var optsHtml = q.displayOptions.map(function (o) {
+            var cls = 'phys-opt-btn';
+            if (isChecked) {
+              if (o.label === q.displayAnswer) cls += ' is-correct-ans';
+              else if (o.label === chosen) cls += ' is-wrong-ans';
+            } else if (o.label === chosen) {
+              cls += ' is-selected';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qid="' + esc(q.id) + '" data-opt="' + esc(o.label) + '"' + (isChecked ? ' disabled' : '') + '>' +
+                '<span class="phys-opt-key">' + esc(o.label) + '</span>' +
+                '<span>' + esc(o.text) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          var expHtml = '';
+          if (isChecked) {
+            var exp = q.displayExplanation || {};
+            var stepsHtml = (exp.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+            var oa = exp.optionAnalysis || {};
+            var oaHtml = LETTERS.filter(function (k) { return oa[k]; }).map(function (k) {
+              var ansCls = k === q.displayAnswer ? ' is-ans' : '';
+              return '<div class="phys-opt-analysis-item' + ansCls + '"><strong>(' + k + ')</strong> ' + esc(oa[k]) + '</div>';
+            }).join('');
+
+            expHtml =
+              '<div class="phys-exp-box">' +
+                '<div class="phys-exp-head">正確答案：(' + esc(q.displayAnswer) + ')' + (exp.conceptBasis ? '｜觀念依據：' + esc(exp.conceptBasis) : '') + '</div>' +
+                (exp.formula ? '<div class="phys-formula-box">' + exp.formula + '</div>' : '') +
+                (stepsHtml ? '<ol class="phys-exp-steps">' + stepsHtml + '</ol>' : '') +
+                (oaHtml ? '<div class="phys-opt-analysis">' + oaHtml + '</div>' : '') +
+              '</div>';
+          }
+
+          return (
+            '<article class="' + cardCls + '" data-qcard="' + esc(q.id) + '">' +
+              '<div class="phys-q-meta">' +
+                '<span class="phys-q-num">第 ' + num + ' 題</span>' +
+                '<div class="phys-q-tags">' +
+                  '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' +
+                  (q.isExtended ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                  (q.isGenerated ? '<span class="ds-badge ds-badge-neutral">參數變體</span>' : '') +
+                  (q.sourceTag ? '<span class="ds-badge ds-badge-neutral">' + esc(q.sourceTag) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<p class="phys-q-stem">' + esc(q.stem) + '</p>' +
+              (q.svgDiagram ? '<div class="phys-svg-stage">' + q.svgDiagram + '</div>' : '') +
+              '<div class="phys-q-options">' + optsHtml + '</div>' +
+              '<div class="phys-q-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm btn-check-one" data-qid="' + esc(q.id) + '"' + (isChecked ? ' disabled' : '') + '>' + (isChecked ? '已檢視解析' : '核對本題答案') + '</button>' +
+                (isChecked ? '<span class="phys-q-status ' + (isCorrect ? 'ok' : 'ng') + '">' + (isCorrect ? '✓ 答對了！' : '✕ 答錯，正解為 (' + esc(q.displayAnswer) + ')') + '</span>' : '') +
+              '</div>' +
+              expHtml +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         四大純 Canvas 物理互動實驗室引擎
+         ====================================================================== */
+      var labAnim = {
+        rafId: null,
+        lastTs: 0,
+        projPlaying: true,
+        projTime: 0,
+        shmPlaying: true,
+        shmTime: 0,
+        lensType: 'convex' // 'convex' | 'concave'
+      };
+
+      function setupCanvas(canvas) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = canvas.clientWidth || 640;
+        var h = Math.round(w * (380 / 640));
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, lw) {
+        var dx = x2 - x1;
+        var dy = y2 - y1;
+        var len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        var ang = Math.atan2(dy, dx);
+        var head = Math.min(10, len * 0.35);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = lw || 2;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* --- 實驗 1：斜拋運動軌跡 --- */
+      function drawProjectile(dt) {
+        var v0 = parseFloat(document.getElementById('projV0').value);
+        var deg = parseFloat(document.getElementById('projAngle').value);
+        var g = parseFloat(document.getElementById('projG').value);
+        var h0 = parseFloat(document.getElementById('projH0').value);
+
+        document.getElementById('projV0Val').textContent = v0.toFixed(1) + ' m/s';
+        document.getElementById('projAngleVal').textContent = deg.toFixed(0) + '°';
+        document.getElementById('projGVal').textContent = g.toFixed(1) + ' m/s²';
+        document.getElementById('projH0Val').textContent = h0.toFixed(1) + ' m';
+
+        var rad = (deg * Math.PI) / 180;
+        var vx0 = v0 * Math.cos(rad);
+        var vy0 = v0 * Math.sin(rad);
+        var T = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h0)) / g;
+        var tPeak = vy0 / g;
+        var Hmax = h0 + (vy0 * vy0) / (2 * g);
+        var R = vx0 * T;
+        var vyf = vy0 - g * T;
+        var vf = Math.hypot(vx0, vyf);
+
+        document.getElementById('projTimeOut').textContent = T.toFixed(2) + ' s';
+        document.getElementById('projHmaxOut').textContent = Hmax.toFixed(2) + ' m';
+        document.getElementById('projRangeOut').textContent = R.toFixed(2) + ' m';
+        document.getElementById('projVfOut').textContent = vf.toFixed(2) + ' m/s';
+
+        if (labAnim.projPlaying) {
+          labAnim.projTime += dt;
+          if (labAnim.projTime > T + 0.6) labAnim.projTime = 0;
+        }
+        var curT = Math.min(labAnim.projTime, T);
+
+        var c = setupCanvas(document.getElementById('canvasProjectile'));
+        var ctx = c.ctx, w = c.w, h = c.h;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 48, padR = 26, padT = 26, padB = 38;
+        var plotW = w - padL - padR;
+        var plotH = h - padT - padB;
+        var maxX = Math.max(20, R * 1.15);
+        var maxY = Math.max(15, Hmax * 1.22);
+        var scale = Math.min(plotW / maxX, plotH / maxY);
+
+        function toX(x) { return padL + x * scale; }
+        function toY(y) { return h - padB - y * scale; }
+
+        /* 格線與地面 */
+        ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 1;
+        for (var gx = 0; gx <= 5; gx++) {
+          var xx = padL + (plotW * gx) / 5;
+          ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, h - padB); ctx.stroke();
+        }
+        for (var gy = 0; gy <= 4; gy++) {
+          var yy = padT + (plotH * gy) / 4;
+          ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+        }
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+        /* 發射台 */
+        if (h0 > 0) {
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(padL - 12, toY(h0), 16, toY(0) - toY(h0));
+        }
+
+        /* 完整拋物線軌跡 */
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (var i = 0; i <= 80; i++) {
+          var ti = (T * i) / 80;
+          var px = toX(vx0 * ti);
+          var py = toY(h0 + vy0 * ti - 0.5 * g * ti * ti);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        /* 最高點標記 */
+        var peakX = toX(vx0 * tPeak);
+        var peakY = toY(Hmax);
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(peakX, peakY, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText('Hmax ' + Hmax.toFixed(1) + 'm', Math.min(peakX + 6, w - 95), Math.max(peakY - 8, 16));
+
+        /* 落點標記 */
+        var landX = toX(R);
+        var landY = toY(0);
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(landX, landY, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText('R=' + R.toFixed(1) + 'm', Math.min(landX - 24, w - 76), landY + 16);
+
+        /* 初速向量與末速向量 */
+        var vecScale = 1.4;
+        drawArrow(ctx, toX(0), toY(h0), toX(0) + vx0 * vecScale, toY(h0) - vy0 * vecScale, '#f472b6', 2.2);
+        drawArrow(ctx, landX, landY, landX + vx0 * vecScale * 0.75, landY - vyf * vecScale * 0.75, '#fb7185', 2);
+
+        /* 動態質點與即時速度向量 */
+        var curX = toX(vx0 * curT);
+        var curY = toY(Math.max(0, h0 + vy0 * curT - 0.5 * g * curT * curT));
+        var curVy = vy0 - g * curT;
+        drawArrow(ctx, curX, curY, curX + vx0 * vecScale * 0.9, curY - curVy * vecScale * 0.9, '#facc15', 2.2);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('粉紅: v₀｜黃色: 即時 v(t)｜t = ' + curT.toFixed(2) + ' s', padL, h - 10);
+      }
+
+      /* --- 實驗 2：簡諧運動與能量守恆 --- */
+      function drawShm(dt) {
+        var m = parseFloat(document.getElementById('shmM').value);
+        var k = parseFloat(document.getElementById('shmK').value);
+        var A = parseFloat(document.getElementById('shmA').value);
+
+        document.getElementById('shmMVal').textContent = m.toFixed(1) + ' kg';
+        document.getElementById('shmKVal').textContent = k.toFixed(0) + ' N/m';
+        document.getElementById('shmAVal').textContent = A.toFixed(2) + ' m';
+
+        var omega = Math.sqrt(k / m);
+        var T = (2 * Math.PI) / omega;
+        var vmax = omega * A;
+        var E = 0.5 * k * A * A;
+
+        document.getElementById('shmOmegaOut').textContent = omega.toFixed(2) + ' rad/s';
+        document.getElementById('shmPeriodOut').textContent = T.toFixed(2) + ' s';
+        document.getElementById('shmVmaxOut').textContent = vmax.toFixed(2) + ' m/s';
+        document.getElementById('shmEnergyOut').textContent = E.toFixed(2) + ' J';
+
+        if (labAnim.shmPlaying) labAnim.shmTime += dt;
+        var t = labAnim.shmTime;
+        var x = A * Math.cos(omega * t);
+        var v = -omega * A * Math.sin(omega * t);
+        var U = 0.5 * k * x * x;
+        var K = 0.5 * m * v * v;
+
+        var c = setupCanvas(document.getElementById('canvasShm'));
+        var ctx = c.ctx, w = c.w, h = c.h;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        /* 上半：彈簧振子 */
+        var topMidY = 82;
+        var wallX = 36;
+        var eqX = w * 0.54;
+        var ampPx = Math.min(130, w * 0.24);
+        var massX = eqX + (x / 2.0) * ampPx;
+
+        /* 牆壁與軌道 */
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(wallX - 10, topMidY - 38, 10, 76);
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(eqX, topMidY - 46); ctx.lineTo(eqX, topMidY + 46); ctx.stroke();
+        ctx.setLineDash([]);
+
+        /* 鋸齒彈簧 */
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(wallX, topMidY);
+        var coils = 12;
+        var span = Math.max(24, massX - 24 - wallX);
+        for (var i = 1; i < coils; i++) {
+          var sx = wallX + (span * i) / coils;
+          var sy = topMidY + (i % 2 === 0 ? -12 : 12);
+          ctx.lineTo(sx, sy);
+        }
+        ctx.lineTo(massX - 22, topMidY);
+        ctx.stroke();
+
+        /* 滑塊 */
+        ctx.fillStyle = '#0284c7';
+        ctx.strokeStyle = '#bae6fd';
+        ctx.lineWidth = 2;
+        ctx.fillRect(massX - 22, topMidY - 22, 44, 44);
+        ctx.strokeRect(massX - 22, topMidY - 22, 44, 44);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('m', massX, topMidY + 4);
+
+        /* 回復力向量 */
+        var fLen = (-x / 2.0) * 65;
+        drawArrow(ctx, massX, topMidY - 30, massX + fLen, topMidY - 30, '#fb7185', 2.2);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText('x = 0 平衡點', eqX, topMidY + 58);
+
+        /* 下左：x(t) 與 v(t) 波形圖 */
+        var gx = 36, gy = 178, gw = w * 0.56 - 20, gh = h - gy - 32;
+        ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+        ctx.strokeRect(gx, gy, gw, gh);
+        var gMid = gy + gh / 2;
+        ctx.beginPath(); ctx.moveTo(gx, gMid); ctx.lineTo(gx + gw, gMid); ctx.stroke();
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (var p = 0; p <= 80; p++) {
+          var tp = t - (1 - p / 80) * (2 * T);
+          var xv = Math.cos(omega * tp);
+          var px = gx + (gw * p) / 80;
+          var py = gMid - xv * (gh * 0.4) * (A / 2);
+          if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (var p2 = 0; p2 <= 80; p2++) {
+          var tp2 = t - (1 - p2 / 80) * (2 * T);
+          var vv = -Math.sin(omega * tp2);
+          var px2 = gx + (gw * p2) / 80;
+          var py2 = gMid - vv * (gh * 0.36);
+          if (p2 === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+        }
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('— 位移 x(t)', gx + 6, gy + 14);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('— 速度 v(t)', gx + 84, gy + 14);
+
+        /* 下右：動能 K / 位能 U / 總能 E 柱狀圖 */
+        var bx = gx + gw + 28;
+        var bw = w - bx - 24;
+        var maxBarH = gh - 26;
+        var bars = [
+          { label: '動能 K', val: K, color: '#34d399' },
+          { label: '位能 U', val: U, color: '#f472b6' },
+          { label: '總能 E', val: E, color: '#38bdf8' }
+        ];
+        var colW = Math.min(44, (bw - 24) / 3);
+        var gap = (bw - colW * 3) / 4;
+        bars.forEach(function (b, idx) {
+          var rx = bx + gap + idx * (colW + gap);
+          var bh = E > 0 ? Math.max(2, (b.val / E) * maxBarH) : 2;
+          var ry = gy + gh - bh;
+          ctx.fillStyle = b.color;
+          ctx.fillRect(rx, ry, colW, bh);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.textAlign = 'center';
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.fillText(b.label, rx + colW / 2, gy + gh + 16);
+          ctx.fillText(b.val.toFixed(1), rx + colW / 2, Math.max(gy + 12, ry - 5));
+        });
+      }
+
+      /* --- 實驗 3：薄透鏡成像光路 --- */
+      function drawLens() {
+        var fAbs = parseFloat(document.getElementById('lensF').value);
+        var p = parseFloat(document.getElementById('lensP').value);
+        var ho = parseFloat(document.getElementById('lensHo').value);
+        var f = labAnim.lensType === 'convex' ? fAbs : -fAbs;
+
+        document.getElementById('lensFVal').textContent = fAbs.toFixed(0) + ' cm';
+        document.getElementById('lensPVal').textContent = p.toFixed(0) + ' cm';
+        document.getElementById('lensHoVal').textContent = ho.toFixed(1) + ' cm';
+
+        var denom = p - f;
+        var atInf = Math.abs(denom) < 0.05;
+        var q = atInf ? Infinity : (p * f) / denom;
+        var M = atInf ? Infinity : -q / p;
+        var hi = atInf ? Infinity : M * ho;
+
+        document.getElementById('lensQOut').textContent = atInf ? '∞（不成像）' : (q.toFixed(1) + ' cm');
+        document.getElementById('lensMOut').textContent = atInf ? '∞' : (M.toFixed(2) + '×');
+        document.getElementById('lensHiOut').textContent = atInf ? '∞' : (hi.toFixed(1) + ' cm');
+
+        var nature = '平行光（無窮遠）';
+        if (!atInf) {
+          var ori = M < 0 ? '倒立' : '正立';
+          var mag = Math.abs(Math.abs(M) - 1) < 0.05 ? '等大' : (Math.abs(M) > 1 ? '放大' : '縮小');
+          var type = q > 0 ? '實像' : '虛像';
+          nature = ori + mag + type;
+        }
+        document.getElementById('lensNatureOut').textContent = nature;
+
+        var c = setupCanvas(document.getElementById('canvasLens'));
+        var ctx = c.ctx, w = c.w, h = c.h;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        var cx = w / 2, cy = h / 2;
+        var pxPerCm = Math.min(w / 140, h / 50);
+        function tx(cm) { return cx + cm * pxPerCm; }
+        function ty(cm) { return cy - cm * pxPerCm; }
+
+        /* 主軸與焦點 */
+        ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy); ctx.stroke();
+
+        [-2 * fAbs, -fAbs, fAbs, 2 * fAbs].forEach(function (pos, idx) {
+          var mx = tx(pos);
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.arc(mx, cy, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(['2F', 'F', "F'", "2F'"][idx], mx, cy + 16);
+        });
+
+        /* 透鏡本體 */
+        ctx.strokeStyle = '#38bdf8';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+        ctx.lineWidth = 2.4;
+        var lensH = h * 0.38;
+        ctx.beginPath();
+        if (labAnim.lensType === 'convex') {
+          ctx.moveTo(cx, cy - lensH);
+          ctx.quadraticCurveTo(cx + 16, cy, cx, cy + lensH);
+          ctx.quadraticCurveTo(cx - 16, cy, cx, cy - lensH);
+        } else {
+          ctx.moveTo(cx - 10, cy - lensH);
+          ctx.lineTo(cx + 10, cy - lensH);
+          ctx.quadraticCurveTo(cx + 2, cy, cx + 10, cy + lensH);
+          ctx.lineTo(cx - 10, cy + lensH);
+          ctx.quadraticCurveTo(cx - 2, cy, cx - 10, cy - lensH);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        /* 物體箭頭 */
+        var ox = tx(-p);
+        var oy = ty(ho);
+        drawArrow(ctx, ox, cy, ox, oy, '#34d399', 3);
+        ctx.fillStyle = '#34d399';
+        ctx.textAlign = 'center';
+        ctx.fillText('物體', ox, oy - 8);
+
+        /* 主光線繪製 */
+        var farX = w - 16;
+        // 光線 1：平行主軸 → 通過焦點（或由凹透鏡虛焦點發散）
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(cx, oy);
+        var slope1 = (cy - oy) / (tx(f) - cx);
+        ctx.lineTo(farX, oy + slope1 * (farX - cx));
+        ctx.stroke();
+
+        // 光線 2：通過光心直進
+        ctx.strokeStyle = '#f472b6';
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        var slope2 = (cy - oy) / (cx - ox);
+        ctx.lineTo(farX, cy + slope2 * (farX - cx));
+        ctx.stroke();
+
+        /* 若成虛像，補虛線反推延伸 */
+        if (!atInf && q < 0) {
+          var ixV = tx(q), iyV = ty(hi);
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+          ctx.beginPath(); ctx.moveTo(cx, oy); ctx.lineTo(ixV, iyV); ctx.stroke();
+          ctx.strokeStyle = 'rgba(244, 114, 182, 0.75)';
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ixV, iyV); ctx.stroke();
+          ctx.restore();
+        }
+
+        /* 成像箭頭 */
+        if (!atInf && Math.abs(q) < 120) {
+          var ix = tx(q);
+          var iy = ty(hi);
+          ctx.save();
+          if (q < 0) ctx.setLineDash([5, 3]);
+          drawArrow(ctx, ix, cy, ix, iy, q > 0 ? '#fb7185' : '#a78bfa', 3);
+          ctx.restore();
+          ctx.fillStyle = q > 0 ? '#fb7185' : '#a78bfa';
+          ctx.textAlign = 'center';
+          ctx.fillText(q > 0 ? '實像' : '虛像', ix, hi >= 0 ? iy - 8 : iy + 16);
+        }
+      }
+
+      /* --- 實驗 4：雙狹縫干涉條紋 --- */
+      function wavelengthToRgb(nm) {
+        var r = 0, g = 0, b = 0;
+        if (nm >= 380 && nm < 440) { r = -(nm - 440) / 60; b = 1; }
+        else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+        else if (nm < 510) { g = 1; b = -(nm - 510) / 20; }
+        else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+        else if (nm < 645) { r = 1; g = -(nm - 645) / 65; }
+        else if (nm <= 750) { r = 1; }
+        var factor = nm < 420 ? 0.35 + 0.65 * (nm - 380) / 40 : (nm > 700 ? 0.35 + 0.65 * (750 - nm) / 50 : 1);
+        return [Math.round(r * factor * 255), Math.round(g * factor * 255), Math.round(b * factor * 255)];
+      }
+
+      function drawSlit() {
+        var wlNm = parseFloat(document.getElementById('slitWl').value);
+        var dMm = parseFloat(document.getElementById('slitD').value);
+        var L = parseFloat(document.getElementById('slitL').value);
+
+        document.getElementById('slitWlVal').textContent = wlNm.toFixed(0) + ' nm';
+        document.getElementById('slitDVal').textContent = dMm.toFixed(2) + ' mm';
+        document.getElementById('slitLVal').textContent = L.toFixed(2) + ' m';
+
+        var wlM = wlNm * 1e-9;
+        var dM = dMm * 1e-3;
+        var dyMm = (wlM * L / dM) * 1e3;
+        var freqThz = (3e8 / wlM) / 1e12;
+        var theta1Deg = ((wlM / dM) * 180) / Math.PI;
+
+        document.getElementById('slitDyOut').textContent = dyMm.toFixed(2) + ' mm';
+        document.getElementById('slitDarkOut').textContent = '±' + (dyMm / 2).toFixed(2) + ' mm';
+        document.getElementById('slitFreqOut').textContent = freqThz.toFixed(0) + ' THz';
+        document.getElementById('slitThetaOut').textContent = theta1Deg.toFixed(3) + '°';
+
+        var c = setupCanvas(document.getElementById('canvasSlit'));
+        var ctx = c.ctx, w = c.w, h = c.h;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 36, padR = 24;
+        var plotW = w - padL - padR;
+        var spanMm = 24; // 屏幕顯示範圍 -12mm ~ +12mm
+        var rgb = wavelengthToRgb(wlNm);
+
+        /* 上半：擬真彩光干涉條紋屏幕 */
+        var bandY = 26, bandH = 112;
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(padL, bandY, plotW, bandH);
+        var steps = Math.min(Math.floor(plotW), 320);
+        for (var i = 0; i < steps; i++) {
+          var frac = i / (steps - 1);
+          var yMm = (frac - 0.5) * spanMm;
+          var phase = (Math.PI * yMm) / dyMm;
+          var env = Math.exp(-Math.pow(yMm / 11, 2) * 0.45);
+          var intensity = Math.pow(Math.cos(phase), 2) * env;
+          var xPx = padL + (plotW * i) / steps;
+          var colW = plotW / steps + 1;
+          ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + intensity.toFixed(3) + ')';
+          ctx.fillRect(xPx, bandY, colW, bandH);
+        }
+        ctx.strokeStyle = '#334155';
+        ctx.strokeRect(padL, bandY, plotW, bandH);
+
+        /* 下半：光強分佈曲線 I(y) / I0 */
+        var gy = 176, gh = h - gy - 42;
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.beginPath();
+        ctx.moveTo(padL, gy + gh);
+        ctx.lineTo(padL + plotW, gy + gh);
+        ctx.moveTo(padL + plotW / 2, gy);
+        ctx.lineTo(padL + plotW / 2, gy + gh);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (var j = 0; j <= 260; j++) {
+          var f2 = j / 260;
+          var ym = (f2 - 0.5) * spanMm;
+          var ph2 = (Math.PI * ym) / dyMm;
+          var inten = Math.pow(Math.cos(ph2), 2);
+          var px = padL + plotW * f2;
+          var py = gy + gh - inten * (gh - 8);
+          if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        /* 級數標記與 Δy 標尺 */
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        for (var m = -3; m <= 3; m++) {
+          var posMm = m * dyMm;
+          if (Math.abs(posMm) <= spanMm / 2) {
+            var mx = padL + ((posMm + spanMm / 2) / spanMm) * plotW;
+            ctx.fillText('m=' + m, mx, gy + gh + 16);
+          }
+        }
+        var x0 = padL + plotW / 2;
+        var x1 = padL + ((dyMm + spanMm / 2) / spanMm) * plotW;
+        if (x1 < padL + plotW - 10) {
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x0, bandY + bandH + 14);
+          ctx.lineTo(x1, bandY + bandH + 14);
+          ctx.stroke();
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillText('Δy = ' + dyMm.toFixed(2) + ' mm', (x0 + x1) / 2, bandY + bandH + 28);
+        }
+      }
+
+      function labTick(ts) {
+        if (state.activeTab !== 'labs') {
+          labAnim.rafId = null;
+          return;
+        }
+        var dt = labAnim.lastTs ? Math.min(0.05, (ts - labAnim.lastTs) / 1000) : 0.016;
+        labAnim.lastTs = ts;
+        if (state.activeLab === 'projectile') drawProjectile(dt);
+        else if (state.activeLab === 'shm') drawShm(dt);
+        else if (state.activeLab === 'lens') drawLens();
+        else if (state.activeLab === 'slit') drawSlit();
+        labAnim.rafId = window.requestAnimationFrame(labTick);
+      }
+
+      function ensureLabLoop() {
+        if (state.activeTab === 'labs' && !labAnim.rafId) {
+          labAnim.lastTs = 0;
+          labAnim.rafId = window.requestAnimationFrame(labTick);
+        }
+      }
+
+      /* ======================================================================
+         事件委派與互動綁定
+         ====================================================================== */
+      /* 難度切換 */
+      document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setDifficulty(btn.getAttribute('data-level-btn'), true);
+        });
+      });
+
+      /* 標準瀏覽 vs 自訂範圍 */
+      document.getElementById('btnModeStandard').addEventListener('click', function () {
+        state.browseMode = 'standard';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        document.getElementById('btnModeCustom').classList.remove('is-active');
+        document.getElementById('btnModeCustom').setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = false;
+        document.getElementById('standardSearchWrap').hidden = false;
+        document.getElementById('customReviewPanel').hidden = true;
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('btnModeCustom').addEventListener('click', function () {
+        state.browseMode = 'custom';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        document.getElementById('btnModeStandard').classList.remove('is-active');
+        document.getElementById('btnModeStandard').setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = true;
+        document.getElementById('standardSearchWrap').hidden = true;
+        document.getElementById('customReviewPanel').hidden = false;
+        renderCustomGrid();
+        rebuildQuizPool(false);
+      });
+
+      /* 篩選按鈕 */
+      document.getElementById('gradeFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-grade]');
+        if (!btn) return;
+        state.gradeFilter = btn.getAttribute('data-grade');
+        state.semesterFilter = 'all';
+        renderFilters();
+        renderSidebar();
+        renderActiveUnitContent();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('semesterFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sem]');
+        if (!btn) return;
+        state.semesterFilter = btn.getAttribute('data-sem');
+        renderFilters();
+        renderSidebar();
+        renderActiveUnitContent();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('trackFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-track]');
+        if (!btn) return;
+        state.trackFilter = btn.getAttribute('data-track');
+        renderFilters();
+        renderSidebar();
+        renderActiveUnitContent();
+        rebuildQuizPool(false);
+      });
+
+      /* 搜尋框 */
+      var searchInput = document.getElementById('unitSearchInput');
+      var searchClear = document.getElementById('unitSearchClear');
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = this.value;
+        searchClear.hidden = !this.value;
+        renderSidebar();
+        renderActiveUnitContent();
+      });
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        this.hidden = true;
+        renderSidebar();
+        renderActiveUnitContent();
+      });
+
+      /* 自訂範圍多選操作 */
+      document.getElementById('customCheckGrid').addEventListener('change', function (e) {
+        var cb = e.target.closest('[data-custom-uid]');
+        if (!cb) return;
+        var uid = cb.getAttribute('data-custom-uid');
+        if (cb.checked) state.customUnitIds[uid] = true;
+        else delete state.customUnitIds[uid];
+        updateCustomCountBadge();
+        rebuildQuizPool(false);
+      });
+
+      document.getElementById('btnCustomAll').addEventListener('click', function () {
+        allUnits.forEach(function (u) { state.customUnitIds[u.id] = true; });
+        renderCustomGrid();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomClear').addEventListener('click', function () {
+        state.customUnitIds = {};
+        renderCustomGrid();
+        rebuildQuizPool(false);
+      });
+      function selectOnlyGrade(gid) {
+        state.customUnitIds = {};
+        allUnits.forEach(function (u) { if (u.gradeId === gid) state.customUnitIds[u.id] = true; });
+        renderCustomGrid();
+        rebuildQuizPool(false);
+      }
+      document.getElementById('btnCustomG1').addEventListener('click', function () { selectOnlyGrade('p1'); });
+      document.getElementById('btnCustomG2').addEventListener('click', function () { selectOnlyGrade('p2'); });
+      document.getElementById('btnCustomG3').addEventListener('click', function () { selectOnlyGrade('p3'); });
+      document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        switchTab('quiz');
+        rebuildQuizPool(true);
+      });
+
+      /* 側欄單元切換 */
+      document.getElementById('unitList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-unit-id]');
+        if (!btn) return;
+        state.activeUnitId = btn.getAttribute('data-unit-id');
+        renderSidebar();
+        renderActiveUnitContent();
+        rebuildQuizPool(false);
+      });
+
+      /* 四大分頁切換 */
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.phys-tab-btn').forEach(function (b) {
+          var active = b.getAttribute('data-tab') === tab;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        ['lessons', 'confusions', 'labs', 'quiz'].forEach(function (t) {
+          document.getElementById('panel-' + t).hidden = (t !== tab);
+        });
+        if (tab === 'labs') ensureLabLoop();
+      }
+
+      document.querySelectorAll('.phys-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+      });
+
+      /* 講義內 SVG 標註抽考與 Lightbox */
+      document.getElementById('panel-lessons').addEventListener('click', function (e) {
+        if (e.target.closest('#btnToggleAllAnno')) {
+          state.hideAllAnno = !state.hideAllAnno;
+          renderActiveUnitContent();
+          return;
+        }
+        var annoBtn = e.target.closest('.btn-fig-anno');
+        if (annoBtn) {
+          var fig = annoBtn.closest('.phys-svg-figure');
+          var hidden = fig.classList.toggle('is-hide-anno');
+          annoBtn.textContent = hidden ? '顯示標註' : '隱藏標註';
+          return;
+        }
+        var zoomBtn = e.target.closest('.btn-fig-zoom');
+        if (zoomBtn) {
+          openLightbox(zoomBtn.closest('.phys-svg-figure'));
+          return;
+        }
+        var stage = e.target.closest('.phys-svg-stage');
+        if (stage && stage.closest('.phys-svg-figure')) {
+          openLightbox(stage.closest('.phys-svg-figure'));
+        }
+      });
+
+      /* Lightbox 控制 */
+      document.getElementById('lbZoomIn').addEventListener('click', function () {
+        state.lightboxZoom = Math.min(2.5, state.lightboxZoom + 0.25);
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomOut').addEventListener('click', function () {
+        state.lightboxZoom = Math.max(0.5, state.lightboxZoom - 0.25);
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomReset').addEventListener('click', function () {
+        state.lightboxZoom = 1;
+        document.getElementById('lightboxStage').style.transform = 'scale(1)';
+      });
+      document.getElementById('lbToggleAnno').addEventListener('click', function () {
+        state.lightboxHideAnno = !state.lightboxHideAnno;
+        document.getElementById('lightboxStage').classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        this.textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('svgLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* 四大實驗室切換與控制 */
+      document.querySelectorAll('.phys-lab-pick').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeLab = btn.getAttribute('data-lab');
+          document.querySelectorAll('.phys-lab-pick').forEach(function (b) {
+            var active = b.getAttribute('data-lab') === state.activeLab;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          ['projectile', 'shm', 'lens', 'slit'].forEach(function (k) {
+            document.getElementById('lab-' + k).hidden = (k !== state.activeLab);
+          });
+          ensureLabLoop();
+        });
+      });
+
+      document.getElementById('projPlayBtn').addEventListener('click', function () {
+        labAnim.projPlaying = !labAnim.projPlaying;
+        this.textContent = labAnim.projPlaying ? '暫停模擬' : '繼續模擬';
+      });
+      document.getElementById('projResetBtn').addEventListener('click', function () {
+        document.getElementById('projV0').value = 25;
+        document.getElementById('projAngle').value = 45;
+        document.getElementById('projG').value = 9.8;
+        document.getElementById('projH0').value = 0;
+        labAnim.projTime = 0;
+      });
+      document.querySelectorAll('.proj-g-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('projG').value = btn.getAttribute('data-g');
+          labAnim.projTime = 0;
+        });
+      });
+
+      document.getElementById('shmPlayBtn').addEventListener('click', function () {
+        labAnim.shmPlaying = !labAnim.shmPlaying;
+        this.textContent = labAnim.shmPlaying ? '暫停模擬' : '繼續模擬';
+      });
+      document.getElementById('shmResetBtn').addEventListener('click', function () {
+        document.getElementById('shmM').value = 2;
+        document.getElementById('shmK').value = 32;
+        document.getElementById('shmA').value = 1.0;
+        labAnim.shmTime = 0;
+      });
+
+      document.getElementById('lensConvexBtn').addEventListener('click', function () {
+        labAnim.lensType = 'convex';
+        this.classList.add('ds-btn-primary');
+        document.getElementById('lensConcaveBtn').classList.remove('ds-btn-primary');
+      });
+      document.getElementById('lensConcaveBtn').addEventListener('click', function () {
+        labAnim.lensType = 'concave';
+        this.classList.add('ds-btn-primary');
+        document.getElementById('lensConvexBtn').classList.remove('ds-btn-primary');
+      });
+      document.getElementById('lensResetBtn').addEventListener('click', function () {
+        labAnim.lensType = 'convex';
+        document.getElementById('lensConvexBtn').classList.add('ds-btn-primary');
+        document.getElementById('lensConcaveBtn').classList.remove('ds-btn-primary');
+        document.getElementById('lensF').value = 15;
+        document.getElementById('lensP').value = 25;
+        document.getElementById('lensHo').value = 6;
+      });
+
+      document.querySelectorAll('.slit-wl-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('slitWl').value = btn.getAttribute('data-wl');
+        });
+      });
+
+      /* 刷題工具列事件 */
+      document.getElementById('btnQuizModeRound').addEventListener('click', function () {
+        state.quizMode = 'round';
+        this.classList.add('is-active');
+        document.getElementById('btnQuizModeAll').classList.remove('is-active');
+        document.getElementById('roundSizeGroup').hidden = false;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnQuizModeAll').addEventListener('click', function () {
+        state.quizMode = 'all';
+        this.classList.add('is-active');
+        document.getElementById('btnQuizModeRound').classList.remove('is-active');
+        document.getElementById('roundSizeGroup').hidden = true;
+        rebuildQuizPool(false);
+      });
+      document.querySelectorAll('.quiz-size-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.roundSize = parseInt(btn.getAttribute('data-size'), 10) || 10;
+          document.querySelectorAll('.quiz-size-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          rebuildQuizPool(false);
+        });
+      });
+      document.getElementById('chkShuffleOptions').addEventListener('change', function () {
+        state.shuffleOptions = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('chkPriorityUnsolved').addEventListener('change', function () {
+        state.priorityUnsolved = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnVariantShift').addEventListener('click', function () {
+        state.variantSeed += 1;
+        rebuildQuizPool(true);
+      });
+      document.getElementById('btnQuizResample').addEventListener('click', function () {
+        rebuildQuizPool(true);
+      });
+      document.getElementById('btnQuizReset').addEventListener('click', function () {
+        state.answers = {};
+        state.checked = {};
+        renderQuizList();
+      });
+
+      /* 全部批改：對已逐題批改（state.checked[q.id]）直接略過 recordQuestionHistory，防止重複累加 */
+      document.getElementById('btnQuizSubmitAll').addEventListener('click', function () {
+        var changed = false;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) return;
+          state.checked[q.id] = true;
+          var chosen = state.answers[q.id];
+          if (chosen) {
+            recordQuestionHistory(q.id, chosen === q.displayAnswer);
+            changed = true;
+          }
+        });
+        if (changed) saveProgressSnapshot();
+        renderQuizList();
+      });
+
+      /* 題目作答與逐題核對 */
+      document.getElementById('quizList').addEventListener('click', function (e) {
+        var optBtn = e.target.closest('.phys-opt-btn');
+        if (optBtn && !optBtn.disabled) {
+          var qid = optBtn.getAttribute('data-qid');
+          var opt = optBtn.getAttribute('data-opt');
+          state.answers[qid] = opt;
+          renderQuizList();
+          return;
+        }
+        var chkBtn = e.target.closest('.btn-check-one');
+        if (chkBtn && !chkBtn.disabled) {
+          var id = chkBtn.getAttribute('data-qid');
+          var qObj = state.currentQuestions.find(function (x) { return x.id === id; });
+          if (!qObj) return;
+          if (!state.checked[id]) {
+            state.checked[id] = true;
+            if (state.answers[id]) {
+              recordQuestionHistory(id, state.answers[id] === qObj.displayAnswer);
+              saveProgressSnapshot();
+            }
+          }
+          renderQuizList();
+        }
+      });
+
+      /* 分頁按鈕 */
+      document.getElementById('quizPagination').addEventListener('click', function (e) {
+        if (e.target.closest('#btnPrevPage') && state.page > 1) {
+          state.page -= 1;
+          renderQuizList();
+        } else if (e.target.closest('#btnNextPage')) {
+          state.page += 1;
+          renderQuizList();
+        }
+      });
+
+      /* ======================================================================
+         初始化啟動
+         ====================================================================== */
+      renderHeroStats();
+      renderHeroProgress();
+      renderFilters();
+      renderSidebar();
+      renderCustomGrid();
+      setDifficulty(state.level, false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4478 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人錯題與考前衝刺專區｜台灣高中全科互動學習網（108 課綱）</title>
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/design-system.css" />
+  <style>
+    /* ========================================================================
+       個人錯題與考前衝刺專區專屬樣式（延續全站 Design Tokens）
+       ======================================================================== */
+    :root {
+      --mk-accent: #e11d48;
+      --mk-accent-dark: #be123c;
+      --mk-accent-soft: #fff1f2;
+      --mk-accent-border: #fecdd3;
+      --mk-review: #d97706;
+      --mk-review-dark: #b45309;
+      --mk-review-soft: #fffbeb;
+      --mk-review-border: #fde68a;
+      --mk-mastered: #059669;
+      --mk-mastered-dark: #047857;
+      --mk-mastered-soft: #ecfdf5;
+      --mk-mastered-border: #a7f3d0;
+      --ds-random: #d97706;
+      --ds-random-dark: #b45309;
+      --ds-random-soft: #fffbeb;
+      --ds-random-border: #fde68a;
+      --subj-geo: #0f766e;
+      --subj-geo-soft: #f0fdfa;
+      --subj-civics: #6d28d9;
+      --subj-civics-soft: #f5f3ff;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html[data-level="random"] {
+      --ds-active: var(--ds-random);
+      --ds-active-dark: var(--ds-random-dark);
+      --ds-active-soft: var(--ds-random-soft);
+      --ds-active-border: var(--ds-random-border);
+    }
+
+    html[data-level="random"] .only-basic,
+    html[data-level="random"] .only-standard,
+    html[data-level="random"] .only-advanced {
+      display: none !important;
+    }
+
+    html:not([data-level="random"]) .only-random {
+      display: none !important;
+    }
+
+    .ds-diff-btn[data-level-btn="random"] .ds-diff-dot {
+      background: var(--ds-random);
+    }
+
+    .ds-diff-btn[data-level-btn="random"].is-active {
+      background: var(--ds-random);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+    }
+
+    .ds-badge-random {
+      background: var(--ds-random-soft);
+      color: var(--ds-random-dark);
+      border-color: var(--ds-random-border);
+    }
+
+    body.is-sprint-mode {
+      background: linear-gradient(180deg, #fff7ed 0%, #f8fafc 320px);
+    }
+
+    /* Topbar 返回連結與定位 */
+    .mk-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .mk-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--ds-radius-pill);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+      color: var(--ds-ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all var(--ds-transition);
+      white-space: nowrap;
+    }
+
+    .mk-back-link:hover {
+      border-color: var(--ds-active);
+      color: var(--ds-active-dark);
+      background: var(--ds-active-soft);
+    }
+
+    .mk-brand-mark {
+      background: linear-gradient(135deg, #e11d48 0%, #f97316 55%, #d97706 100%);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.24);
+    }
+
+    /* 主容器間距 */
+    .mk-main {
+      padding: 24px 0 64px;
+    }
+
+    /* 英雄橫幅與衝刺儀表板 */
+    .mk-hero {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-lg);
+      box-shadow: var(--ds-shadow-sm);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mk-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ds-active) 0%, #e11d48 55%, #f59e0b 100%);
+    }
+
+    .mk-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .mk-hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .mk-hero h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ds-ink);
+      line-height: 1.25;
+    }
+
+    .mk-hero-desc {
+      margin: 0;
+      max-width: 720px;
+      font-size: 0.92rem;
+      color: var(--ds-ink-secondary);
+    }
+
+    .mk-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 進階模式提示條 */
+    .mk-level-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--ds-radius-sm);
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--ds-active-border);
+      background: var(--ds-active-soft);
+      color: var(--ds-active-dark);
+    }
+
+    .mk-level-banner strong {
+      font-weight: 800;
+    }
+
+    /* 統計儀表板格線 */
+    .mk-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mk-stat-box {
+      padding: 12px 14px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mk-stat-box.is-mastered {
+      background: var(--mk-mastered-soft);
+      border-color: var(--mk-mastered-border);
+    }
+
+    .mk-stat-box.is-review {
+      background: var(--mk-review-soft);
+      border-color: var(--mk-review-border);
+    }
+
+    .mk-stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ds-ink-muted);
+    }
+
+    .mk-stat-value {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--ds-ink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mk-stat-box.is-mastered .mk-stat-value {
+      color: var(--mk-mastered-dark);
+    }
+
+    .mk-stat-box.is-review .mk-stat-value {
+      color: var(--mk-review-dark);
+    }
+
+    .mk-stat-sub {
+      font-size: 0.74rem;
+      color: var(--ds-ink-subtle);
+      font-weight: 600;
+    }
+
+    /* 雙段進度條 */
+    .mk-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ds-ink-muted);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mk-progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--ds-radius-pill);
+      background: var(--ds-bg-subtle);
+      border: 1px solid var(--ds-border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .mk-progress-seg-mastered {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      transition: width 0.35s ease;
+    }
+
+    .mk-progress-seg-review {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      transition: width 0.35s ease;
+    }
+
+    /* 考前衝刺模式專屬列 */
+    .mk-sprint-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border-radius: var(--ds-radius-md);
+      background: linear-gradient(135deg, #7c2d12 0%, #b91c1c 60%, #9f1239 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(185, 28, 28, 0.22);
+    }
+
+    body.is-sprint-mode .mk-sprint-bar {
+      display: flex;
+    }
+
+    .mk-sprint-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mk-sprint-badge {
+      padding: 4px 10px;
+      border-radius: var(--ds-radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .mk-sprint-msg {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .mk-sprint-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mk-timer-display {
+      font-family: var(--ds-font-mono);
+      font-size: 1.02rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: var(--ds-radius-sm);
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      min-width: 82px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mk-btn-sprint-light {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .mk-btn-sprint-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+    }
+
+    /* 工具與篩選控制區 */
+    .mk-toolbar {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--ds-shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mk-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mk-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mk-select {
+      padding: 8px 30px 8px 13px;
+      border-radius: var(--ds-radius-pill);
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-surface);
+      color: var(--ds-ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mk-select:focus {
+      outline: none;
+      border-color: var(--ds-active);
+      box-shadow: 0 0 0 3px var(--ds-active-soft);
+    }
+
+    .mk-btn-sprint-toggle {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      border-color: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.22);
+    }
+
+    .mk-btn-sprint-toggle:hover {
+      background: linear-gradient(135deg, #b91c1c, #c2410c);
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .mk-btn-sprint-toggle.is-active {
+      background: var(--ds-ink);
+      border-color: var(--ds-ink);
+      box-shadow: none;
+    }
+
+    /* 新增／編輯自建錯題表單面板 */
+    .mk-creator-panel {
+      display: none;
+      background: var(--ds-surface);
+      border: 2px solid var(--ds-active-border);
+      border-radius: var(--ds-radius-md);
+      box-shadow: var(--ds-shadow-md);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+
+    .mk-creator-panel.is-open {
+      display: block;
+      animation: dsModalIn 0.2s ease-out;
+    }
+
+    .mk-creator-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mk-creator-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mk-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mk-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mk-field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .mk-field label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ds-ink-secondary);
+    }
+
+    .mk-field label .mk-req {
+      color: var(--ds-danger);
+      margin-left: 3px;
+    }
+
+    .mk-input,
+    .mk-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-surface);
+      color: var(--ds-ink);
+      font-size: 0.9rem;
+      font-family: inherit;
+      line-height: 1.5;
+      transition: border-color var(--ds-transition), box-shadow var(--ds-transition);
+    }
+
+    .mk-textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .mk-input:focus,
+    .mk-textarea:focus {
+      outline: none;
+      border-color: var(--ds-active);
+      box-shadow: 0 0 0 3px var(--ds-active-soft);
+    }
+
+    /* 圖片拖放／選檔／貼圖區 */
+    .mk-dropzone {
+      border: 2px dashed var(--ds-border-strong);
+      border-radius: var(--ds-radius-md);
+      background: var(--ds-bg-subtle);
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--ds-transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mk-dropzone:hover,
+    .mk-dropzone.is-dragover {
+      border-color: var(--ds-active);
+      background: var(--ds-active-soft);
+    }
+
+    .mk-dropzone-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+    }
+
+    .mk-dropzone-sub {
+      font-size: 0.8rem;
+      color: var(--ds-ink-muted);
+    }
+
+    .mk-upload-preview {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+      flex-wrap: wrap;
+    }
+
+    .mk-upload-preview.has-image {
+      display: flex;
+    }
+
+    .mk-upload-preview img {
+      width: 140px;
+      height: 88px;
+      object-fit: contain;
+      border-radius: var(--ds-radius-xs);
+      border: 1px solid var(--ds-border);
+      background: #f8fafc;
+    }
+
+    .mk-upload-meta {
+      flex: 1 1 200px;
+      font-size: 0.82rem;
+      color: var(--ds-ink-secondary);
+    }
+
+    .mk-creator-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ds-border);
+      flex-wrap: wrap;
+    }
+
+    /* 錯題列表與卡片 */
+    .mk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mk-card {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-left: 5px solid var(--card-subj-color, var(--ds-active));
+      border-radius: var(--ds-radius-md);
+      box-shadow: var(--ds-shadow-sm);
+      overflow: hidden;
+      transition: box-shadow var(--ds-transition), border-color var(--ds-transition);
+    }
+
+    .mk-card:hover {
+      box-shadow: var(--ds-shadow-md);
+    }
+
+    .mk-card.is-status-mastered {
+      border-color: var(--mk-mastered-border);
+      border-left-color: var(--mk-mastered);
+    }
+
+    .mk-card.is-status-review {
+      border-color: var(--mk-review-border);
+      border-left-color: var(--mk-review);
+    }
+
+    .mk-card-head {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--ds-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+    }
+
+    .mk-card-tags {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mk-num-badge {
+      font-family: var(--ds-font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--ds-radius-xs);
+      background: var(--ds-ink);
+      color: #ffffff;
+    }
+
+    .mk-subj-badge {
+      padding: 3px 10px;
+      border-radius: var(--ds-radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--card-subj-soft, var(--ds-brand-soft));
+      color: var(--card-subj-color, var(--ds-brand));
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .mk-sample-badge {
+      padding: 3px 9px;
+      border-radius: var(--ds-radius-xs);
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .mk-custom-badge {
+      padding: 3px 9px;
+      border-radius: var(--ds-radius-xs);
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
+    .mk-unit-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ds-ink-muted);
+      padding: 3px 8px;
+      border-radius: var(--ds-radius-xs);
+      background: var(--ds-bg-subtle);
+    }
+
+    .mk-status-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mk-status-btn {
+      appearance: none;
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+      color: var(--ds-ink-secondary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: var(--ds-radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all var(--ds-transition);
+    }
+
+    .mk-status-btn:hover {
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink);
+    }
+
+    .mk-status-btn[data-mark="mastered"].is-selected {
+      background: var(--mk-mastered);
+      border-color: var(--mk-mastered);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+    }
+
+    .mk-status-btn[data-mark="review"].is-selected {
+      background: var(--mk-review);
+      border-color: var(--mk-review);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28);
+    }
+
+    /* 卡片主體：左原圖／右題幹 */
+    .mk-card-body {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .mk-card-body.is-no-image {
+      grid-template-columns: 1fr;
+    }
+
+    .mk-thumb-wrap {
+      position: relative;
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-sm);
+      background: #f8fafc;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color var(--ds-transition), box-shadow var(--ds-transition);
+    }
+
+    .mk-thumb-wrap:hover {
+      border-color: var(--ds-active);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .mk-thumb-img {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .mk-thumb-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ds-ink-muted);
+      background: var(--ds-bg-subtle);
+      border-top: 1px solid var(--ds-border);
+    }
+
+    .mk-question-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mk-q-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+      line-height: 1.4;
+    }
+
+    .mk-q-stem {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ds-ink);
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+
+    .mk-q-quote {
+      margin: 2px 0;
+      padding: 11px 14px;
+      border-left: 3px solid var(--card-subj-color, var(--ds-active));
+      background: var(--ds-surface-muted);
+      border-radius: 0 var(--ds-radius-xs) var(--ds-radius-xs) 0;
+      font-family: var(--ds-font-serif);
+      font-size: 0.96rem;
+      color: var(--ds-ink);
+      line-height: 1.75;
+    }
+
+    .mk-q-quote.is-english {
+      font-family: var(--ds-font-sans);
+      font-weight: 600;
+    }
+
+    .mk-options-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .mk-option-item {
+      padding: 8px 12px;
+      border-radius: var(--ds-radius-xs);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface-muted);
+      font-size: 0.89rem;
+      color: var(--ds-ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* 隨難度切換的專屬學習模組 */
+    .mk-diff-box {
+      border-radius: var(--ds-radius-sm);
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      line-height: 1.62;
+    }
+
+    .mk-diff-box-basic {
+      background: var(--ds-basic-soft);
+      border: 1px solid var(--ds-basic-border);
+      border-left: 4px solid var(--ds-basic);
+      color: #064e3b;
+    }
+
+    .mk-diff-box-standard {
+      background: var(--ds-standard-soft);
+      border: 1px solid var(--ds-standard-border);
+      border-left: 4px solid var(--ds-standard);
+      color: #1e3a8a;
+    }
+
+    .mk-diff-box-random {
+      background: var(--ds-random-soft);
+      border: 1px solid var(--ds-random-border);
+      border-left: 4px solid var(--ds-random);
+      color: #78350f;
+    }
+
+    /* 各科 v2 刷題錯題履歷同步專區 */
+    .mk-qhist-section {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-md);
+      box-shadow: var(--ds-shadow-xs);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .mk-qhist-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .mk-qhist-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mk-qhist-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mk-qhist-sub {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--ds-ink-muted);
+    }
+
+    .mk-qhist-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mk-qhist-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mk-qhist-subj-card {
+      padding: 12px 14px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      border-top: 3px solid var(--qhist-color, var(--ds-active));
+      background: var(--ds-surface-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color var(--ds-transition), box-shadow var(--ds-transition);
+    }
+
+    .mk-qhist-subj-card.is-active {
+      border-color: var(--qhist-color, var(--ds-active));
+      background: #ffffff;
+      box-shadow: var(--ds-shadow-xs);
+    }
+
+    .mk-qhist-subj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mk-qhist-subj-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+    }
+
+    .mk-qhist-subj-nums {
+      font-size: 0.8rem;
+      color: var(--ds-ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mk-qhist-subj-nums strong {
+      color: #be123c;
+    }
+
+    .mk-qhist-subj-ops {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .mk-qhist-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: var(--ds-radius-sm);
+      background: var(--ds-bg-subtle);
+      border: 1px solid var(--ds-border);
+    }
+
+    .mk-qhist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mk-qhist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      border-left: 4px solid var(--qhist-color, var(--ds-active));
+      background: var(--ds-surface);
+    }
+
+    .mk-qhist-item.is-reviewed {
+      background: var(--mk-mastered-soft);
+      border-color: var(--mk-mastered-border);
+      border-left-color: var(--mk-mastered);
+      opacity: 0.9;
+    }
+
+    .mk-qhist-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .mk-qhist-item-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mk-qhist-qid {
+      font-family: var(--ds-font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--ds-radius-xs);
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink);
+      border: 1px solid var(--ds-border);
+    }
+
+    .mk-qhist-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--ds-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mk-qhist-wrong-pill {
+      padding: 2px 8px;
+      border-radius: var(--ds-radius-pill);
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .mk-qhist-reviewed-pill {
+      padding: 2px 8px;
+      border-radius: var(--ds-radius-pill);
+      background: var(--mk-mastered-soft);
+      color: var(--mk-mastered-dark);
+      border: 1px solid var(--mk-mastered-border);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .mk-qhist-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mk-qhist-empty {
+      padding: 16px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px dashed var(--ds-border-strong);
+      background: var(--ds-surface-muted);
+      font-size: 0.86rem;
+      color: var(--ds-ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mk-diff-box-head {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 三段式漸進提示互動區 */
+    .mk-hints-section {
+      padding: 0 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mk-hints-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px dashed var(--ds-border-strong);
+    }
+
+    .mk-hint-tabs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mk-hint-btn {
+      appearance: none;
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-surface);
+      color: var(--ds-ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: var(--ds-radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--ds-transition);
+    }
+
+    .mk-hint-btn:hover {
+      border-color: var(--ds-active);
+      color: var(--ds-active-dark);
+      background: var(--ds-active-soft);
+    }
+
+    .mk-hint-btn.is-open {
+      background: var(--ds-active);
+      border-color: var(--ds-active);
+      color: #ffffff;
+    }
+
+    .mk-hint-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      background: var(--ds-bg-subtle);
+      color: var(--ds-ink);
+    }
+
+    .mk-hint-btn.is-open .mk-hint-step-num {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .mk-hint-panels {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mk-hint-panel {
+      display: none;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface-muted);
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: var(--ds-ink);
+    }
+
+    .mk-hint-panel.is-open {
+      display: block;
+      animation: dsModalIn 0.16s ease-out;
+    }
+
+    .mk-hint-panel[data-hint-level="1"] {
+      border-left: 4px solid #0284c7;
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .mk-hint-panel[data-hint-level="2"] {
+      border-left: 4px solid #d97706;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .mk-hint-panel[data-hint-level="3"] {
+      border-left: 4px solid #059669;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .mk-hint-panel-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mk-answer-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--ds-radius-pill);
+      background: #059669;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .mk-trap-box {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: var(--ds-radius-xs);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      font-size: 0.85rem;
+      color: #064e3b;
+    }
+
+    .mk-formula {
+      font-family: var(--ds-font-mono);
+      background: rgba(15, 23, 42, 0.06);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.86em;
+    }
+
+    /* 個人筆記列與自訂題操作 */
+    .mk-card-foot {
+      padding: 12px 20px 15px;
+      border-top: 1px solid var(--ds-border);
+      background: var(--ds-surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mk-note-wrap {
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mk-note-input {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+      color: var(--ds-ink);
+      font-size: 0.84rem;
+    }
+
+    .mk-note-input:focus {
+      outline: none;
+      border-color: var(--ds-active);
+      box-shadow: 0 0 0 3px var(--ds-active-soft);
+    }
+
+    .mk-note-saved {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--mk-mastered);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .mk-note-saved.is-visible {
+      opacity: 1;
+    }
+
+    .mk-custom-ops {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 空狀態 */
+    .mk-empty {
+      text-align: center;
+      padding: 46px 24px;
+      background: var(--ds-surface);
+      border: 1px dashed var(--ds-border-strong);
+      border-radius: var(--ds-radius-md);
+      color: var(--ds-ink-muted);
+    }
+
+    .mk-empty h3 {
+      margin: 0 0 8px;
+      color: var(--ds-ink);
+      font-size: 1.08rem;
+    }
+
+    .mk-empty p {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox 圖片放大檢視 */
+    .mk-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 700;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .mk-lightbox.is-open {
+      display: flex;
+    }
+
+    .mk-lightbox-inner {
+      position: relative;
+      max-width: min(1040px, 95vw);
+      max-height: 92vh;
+      background: var(--ds-surface);
+      border-radius: var(--ds-radius-md);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mk-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+    }
+
+    .mk-lightbox-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+    }
+
+    .mk-lightbox-stage {
+      padding: 16px;
+      background: #f1f5f9;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: calc(92vh - 58px);
+    }
+
+    .mk-lightbox-stage img {
+      max-width: 100%;
+      max-height: calc(88vh - 88px);
+      width: auto;
+      height: auto;
+      border-radius: var(--ds-radius-xs);
+      background: #ffffff;
+      box-shadow: var(--ds-shadow-sm);
+    }
+
+    /* 頁尾 */
+    .mk-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--ds-border);
+      font-size: 0.82rem;
+      color: var(--ds-ink-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 響應式調整 */
+    @media (max-width: 900px) {
+      .mk-card-body {
+        grid-template-columns: 1fr;
+      }
+
+      .mk-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .ds-diff-switcher {
+        flex-wrap: wrap;
+        border-radius: var(--ds-radius-md);
+      }
+
+      .mk-hero {
+        padding: 18px 16px;
+      }
+
+      .mk-hero h1 {
+        font-size: 1.3rem;
+      }
+
+      .mk-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mk-card-head,
+      .mk-card-body,
+      .mk-hints-section,
+      .mk-card-foot {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .mk-options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <!-- 頂部黏性導覽列與全站統一四段難度切換器 -->
+  <header class="ds-topbar">
+    <div class="ds-topbar-inner">
+      <div class="mk-topbar-left">
+        <a class="mk-back-link" id="back-home-link" data-base-href="../index.html" href="../index.html">← 返回全科總導覽</a>
+        <div class="ds-brand">
+          <div class="ds-brand-mark mk-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">個人錯題與考前衝刺專區</span>
+            <span class="ds-brand-sub">108 課綱跨科高頻範例 × 各科 v2 錯題同步 × 離線自建題卡</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="學習難度切換">
+        <span class="ds-diff-label">解析難度</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四段難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <span class="ds-diff-dot" aria-hidden="true"></span>基礎觀念
+          </button>
+          <button type="button" class="ds-diff-btn is-active" data-level-btn="standard" aria-pressed="true">
+            <span class="ds-diff-dot" aria-hidden="true"></span>標準段考／學測
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <span class="ds-diff-dot" aria-hidden="true"></span>進階／超綱挑戰
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <span class="ds-diff-dot" aria-hidden="true"></span>隨機
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="ds-container mk-main">
+    <!-- 頂部英雄區與衝刺進度儀表板 -->
+    <section class="mk-hero" aria-label="錯題統計與操作總覽">
+      <div class="mk-hero-top">
+        <div>
+          <div class="mk-hero-title-row">
+            <h1>個人錯題與考前衝刺專區</h1>
+            <span class="ds-badge ds-badge-standard" id="hero-level-badge">目前模式：標準段考／學測</span>
+          </div>
+          <p class="mk-hero-desc">
+            內建 8 題 108 課綱跨科真實高頻易錯範例，並支援直接拖放、選檔或 <kbd>Ctrl+V</kbd> 貼上題目截圖建立個人錯題卡。所有圖片、狀態與筆記皆離線保存於本機瀏覽器，雙擊即可複習。
+          </p>
+        </div>
+        <div class="mk-hero-actions">
+          <button type="button" class="ds-btn ds-btn-primary" id="btn-toggle-creator">＋ 新增我的錯題</button>
+          <button type="button" class="ds-btn mk-btn-sprint-toggle" id="btn-sprint-mode">⚡ 考前衝刺模式</button>
+        </div>
+      </div>
+
+      <!-- 隨難度動態切換的導引提示條 -->
+      <div class="mk-level-banner only-basic">
+        <span>🌱</span>
+        <span><strong>基礎觀念模式：</strong>每題展開「前置觀念暖身與直觀步驟拆解」，先穩住基本定義再看三段提示。</span>
+      </div>
+      <div class="mk-level-banner only-standard">
+        <span>📘</span>
+        <span><strong>標準段考／學測模式：</strong>聚焦大考破題節奏、關鍵陷阱選項辨析與防呆口訣，最貼近實戰考場。</span>
+      </div>
+      <div class="mk-level-banner only-advanced">
+        <span class="ds-ext-tag">[超綱延伸]</span>
+        <span><strong>進階／分科與超綱挑戰模式已開啟：</strong>每題下方自動展開專屬 <strong>[超綱延伸]</strong> 區塊，提供進階變形、跨章整合與速解推導。</span>
+      </div>
+      <div class="mk-level-banner only-random">
+        <span class="ds-badge ds-badge-random">隨機抽測</span>
+        <span><strong>隨機綜合抽測模式：</strong>混合各難度盲測檢核，並同步全站 <code>?level=random</code> 偏好；可搭配下方「考前衝刺模式」洗牌盲測與「各科 v2 刷題錯題履歷」即時補強。</span>
+      </div>
+
+      <!-- 統計數據格 -->
+      <div class="mk-stats-grid" aria-live="polite">
+        <div class="mk-stat-box">
+          <span class="mk-stat-label">目前題庫總數</span>
+          <span class="mk-stat-value" id="stat-total">0</span>
+          <span class="mk-stat-sub" id="stat-breakdown">範例 8 題 · 自建 0 題</span>
+        </div>
+        <div class="mk-stat-box is-mastered">
+          <span class="mk-stat-label">✓ 已搞懂</span>
+          <span class="mk-stat-value" id="stat-mastered">0</span>
+          <span class="mk-stat-sub" id="stat-mastered-pct">掌握率 0%</span>
+        </div>
+        <div class="mk-stat-box is-review">
+          <span class="mk-stat-label">🔥 需再練</span>
+          <span class="mk-stat-value" id="stat-review">0</span>
+          <span class="mk-stat-sub" id="stat-review-pct">考前優先掃雷</span>
+        </div>
+        <div class="mk-stat-box">
+          <span class="mk-stat-label">待複習（含未標記）</span>
+          <span class="mk-stat-value" id="stat-pending">0</span>
+          <span class="mk-stat-sub" id="stat-pending-pct">待完成比例 100%</span>
+        </div>
+      </div>
+
+      <div class="mk-progress-meta">
+        <span id="progress-label-left">整體掌握進度：0 / 0 題已搞懂</span>
+        <span id="progress-label-right">待複習比例：100%</span>
+      </div>
+      <div class="mk-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+        <div class="mk-progress-seg-mastered" id="progress-seg-mastered" style="width: 0%;"></div>
+        <div class="mk-progress-seg-review" id="progress-seg-review" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- 考前衝刺模式專屬控制列 -->
+    <section class="mk-sprint-bar" id="sprint-bar" aria-label="考前衝刺模式控制列">
+      <div class="mk-sprint-info">
+        <span class="mk-sprint-badge">⚡ 考前衝刺模式進行中</span>
+        <span class="mk-sprint-msg" id="sprint-status-text">已強制收合全部提示，專攻「需再練」錯題！先自己想再點提示。</span>
+      </div>
+      <div class="mk-sprint-controls">
+        <span class="mk-timer-display" id="sprint-timer-display" aria-label="衝刺計時器">15:00</span>
+        <button type="button" class="ds-btn ds-btn-sm mk-btn-sprint-light" id="btn-timer-toggle">開始計時</button>
+        <button type="button" class="ds-btn ds-btn-sm mk-btn-sprint-light" id="btn-timer-mode" title="切換 15 分鐘倒數／正計時">切換正計時</button>
+        <button type="button" class="ds-btn ds-btn-sm mk-btn-sprint-light" id="btn-timer-reset">歸零</button>
+        <button type="button" class="ds-btn ds-btn-sm mk-btn-sprint-light" id="btn-sprint-shuffle">🔀 隨機洗牌</button>
+        <button type="button" class="ds-btn ds-btn-sm mk-btn-sprint-light" id="btn-sprint-exit">退出衝刺</button>
+      </div>
+    </section>
+
+    <!-- 新增／編輯自建錯題卡表單 -->
+    <section class="mk-creator-panel" id="creator-panel" aria-label="新增或編輯自建錯題表單">
+      <div class="mk-creator-head">
+        <h2 class="mk-creator-title" id="creator-form-heading">📝 新增我的錯題卡（離線儲存）</h2>
+        <button type="button" class="ds-btn ds-btn-sm ds-btn-ghost" id="btn-close-creator">✕ 關閉表單</button>
+      </div>
+
+      <form id="custom-mistake-form" novalidate>
+        <input type="hidden" id="edit-mistake-id" value="" />
+        <div class="mk-form-grid">
+          <div class="mk-field">
+            <label for="f-subject">科目<span class="mk-req">*</span></label>
+            <select id="f-subject" class="mk-input" required>
+              <option value="math">數學</option>
+              <option value="physics">物理</option>
+              <option value="chem">化學</option>
+              <option value="bio">生物</option>
+              <option value="earth">地科</option>
+              <option value="english">英文</option>
+              <option value="chinese">國文</option>
+              <option value="history">歷史</option>
+              <option value="geo">地理</option>
+              <option value="civics">公民與社會</option>
+            </select>
+          </div>
+          <div class="mk-field">
+            <label for="f-unit">對應單元／段考範圍</label>
+            <input type="text" id="f-unit" class="mk-input" placeholder="例：高二下指對數、第二次段考第 12 題" />
+          </div>
+
+          <div class="mk-field is-full">
+            <label for="f-title">錯題標題<span class="mk-req">*</span></label>
+            <input type="text" id="f-title" class="mk-input" placeholder="例：三角函數疊合求極值漏看角度範圍" required />
+          </div>
+
+          <div class="mk-field is-full">
+            <label>題目圖片（支援拖放、點選檔案或直接按 <kbd>Ctrl+V</kbd> 貼上截圖，自動 Canvas 壓縮存本機）</label>
+            <div class="mk-dropzone" id="image-dropzone" tabindex="0" role="button" aria-label="拖放或點選上傳錯題圖片">
+              <div class="mk-dropzone-title">📷 拖放圖片到此處、點擊選擇檔案，或直接 Ctrl+V 貼圖</div>
+              <div class="mk-dropzone-sub">支援 JPG / PNG / WebP / GIF / SVG；超過 1200px 會自動壓縮節省 localStorage 空間</div>
+              <input type="file" id="f-image-file" accept="image/*" class="sr-only" />
+            </div>
+            <div class="mk-upload-preview" id="upload-preview">
+              <img id="upload-preview-img" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%2F%3E" alt="待上傳錯題預覽圖" />
+              <div class="mk-upload-meta" id="upload-preview-meta">已載入圖片</div>
+              <button type="button" class="ds-btn ds-btn-sm ds-btn-danger-outline" id="btn-clear-upload-img">移除圖片</button>
+            </div>
+          </div>
+
+          <div class="mk-field is-full">
+            <label for="f-question">題幹內容（可簡寫重點或完整抄錄）<span class="mk-req">*</span></label>
+            <textarea id="f-question" class="mk-textarea" placeholder="輸入題目敘述與數值條件..." required></textarea>
+          </div>
+
+          <div class="mk-field is-full">
+            <label for="f-options">選項（選填，每行一個選項，例如 (A) ...）</label>
+            <textarea id="f-options" class="mk-textarea" style="min-height: 62px;" placeholder="(A) ...&#10;(B) ...&#10;(C) ..."></textarea>
+          </div>
+
+          <div class="mk-field">
+            <label for="f-answer">正確答案<span class="mk-req">*</span></label>
+            <input type="text" id="f-answer" class="mk-input" placeholder="例：(B) 8 N 或 x = 3" required />
+          </div>
+          <div class="mk-field">
+            <label for="f-hint1">提示 1：考點方向</label>
+            <input type="text" id="f-hint1" class="mk-input" placeholder="本題考哪個核心公式或觀念？" />
+          </div>
+
+          <div class="mk-field">
+            <label for="f-hint2">提示 2：起手式／關鍵算式</label>
+            <textarea id="f-hint2" class="mk-textarea" style="min-height: 66px;" placeholder="第一步怎麼列式？怎麼刪掉錯誤選項？"></textarea>
+          </div>
+          <div class="mk-field">
+            <label for="f-hint3">提示 3：完整詳解與我的易錯原因</label>
+            <textarea id="f-hint3" class="mk-textarea" style="min-height: 66px;" placeholder="完整解題步驟＋當初為什麼寫錯？"></textarea>
+          </div>
+
+          <div class="mk-field is-full">
+            <label for="f-ext">進階／[超綱延伸] 補充筆記（選填，切換「進階／超綱挑戰」時顯示）</label>
+            <input type="text" id="f-ext" class="mk-input" placeholder="例：速解法、變形題型或分科延伸觀念" />
+          </div>
+        </div>
+
+        <div class="mk-creator-actions">
+          <button type="button" class="ds-btn ds-btn-ghost" id="btn-cancel-creator">取消</button>
+          <button type="submit" class="ds-btn ds-btn-primary" id="btn-submit-creator">💾 儲存至本機錯題庫</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 各科 v2 刷題錯題履歷同步專區（自動掃描 localStorage: tw_hs_*_qhist） -->
+    <section class="mk-qhist-section" id="qhist-section" aria-labelledby="qhist-heading">
+      <div class="mk-qhist-head">
+        <div>
+          <div class="mk-qhist-title-row">
+            <h2 class="mk-qhist-title" id="qhist-heading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>各科 v2 刷題錯題履歷同步</span>
+            </h2>
+            <span class="ds-badge ds-badge-neutral" id="qhist-total-badge">共 0 筆錯題紀錄</span>
+          </div>
+          <p class="mk-qhist-sub">自動掃描本機全 10 科 <code>tw_hs_*_qhist</code>（國、英、數、物、化、生、地科、歷史、地理、公民）刷題紀錄，彙整曾答錯題目與複習進度。</p>
+        </div>
+        <div class="mk-qhist-actions">
+          <button type="button" class="ds-btn ds-btn-sm" id="btn-qhist-only-unreviewed" aria-pressed="false">只看待複習</button>
+          <button type="button" class="ds-btn ds-btn-sm" id="btn-qhist-refresh">重新掃描本機履歷</button>
+        </div>
+      </div>
+
+      <div class="mk-qhist-summary-grid" id="qhist-summary-grid"></div>
+      <div class="mk-qhist-filter-bar" id="qhist-filter-bar" hidden></div>
+      <div class="mk-qhist-list" id="qhist-list"></div>
+    </section>
+
+    <!-- 篩選器、搜尋與批次操作列 -->
+    <section class="mk-toolbar" aria-label="篩選與管理工具列">
+      <div class="mk-toolbar-row">
+        <div class="mk-pill-group" role="group" aria-label="複習狀態篩選" id="status-filter-group">
+          <button type="button" class="ds-pill is-active" data-status-filter="all">
+            全部 <span class="ds-pill-count" id="cnt-all">0</span>
+          </button>
+          <button type="button" class="ds-pill" data-status-filter="review">
+            🔥 需再練 <span class="ds-pill-count" id="cnt-review">0</span>
+          </button>
+          <button type="button" class="ds-pill" data-status-filter="mastered">
+            ✓ 已搞懂 <span class="ds-pill-count" id="cnt-mastered">0</span>
+          </button>
+          <button type="button" class="ds-pill" data-status-filter="unmarked">
+            未標記 <span class="ds-pill-count" id="cnt-unmarked">0</span>
+          </button>
+        </div>
+
+        <div class="ds-search-box">
+          <span class="ds-search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="search" id="search-input" class="ds-search-input" placeholder="搜尋科目、單元、題幹、考點或個人筆記..." aria-label="關鍵字搜尋錯題" />
+          <button type="button" id="search-clear" class="ds-search-clear" aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <div class="mk-toolbar-row">
+        <div class="mk-pill-group">
+          <label for="subject-filter" class="sr-only">科目篩選</label>
+          <select id="subject-filter" class="mk-select" aria-label="依科目篩選">
+            <option value="all">全部科目</option>
+            <option value="math">數學</option>
+            <option value="physics">物理</option>
+            <option value="chem">化學</option>
+            <option value="bio">生物</option>
+            <option value="earth">地科</option>
+            <option value="english">英文</option>
+            <option value="chinese">國文</option>
+            <option value="history">歷史</option>
+            <option value="geo">地理</option>
+            <option value="civics">公民與社會</option>
+          </select>
+
+          <button type="button" class="ds-btn ds-btn-sm" id="btn-toggle-samples" aria-pressed="false">隱藏範例題</button>
+          <button type="button" class="ds-btn ds-btn-sm" id="btn-collapse-all-hints">全部收合提示</button>
+        </div>
+
+        <div class="mk-pill-group">
+          <button type="button" class="ds-btn ds-btn-sm" id="btn-export-json">匯出 JSON 備份</button>
+          <button type="button" class="ds-btn ds-btn-sm" id="btn-import-json">匯入 JSON</button>
+          <input type="file" id="import-json-file" accept=".json,application/json" class="sr-only" />
+          <button type="button" class="ds-btn ds-btn-sm ds-btn-danger-outline" id="btn-reset-modal">重設狀態</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 錯題卡片列表容器 -->
+    <section id="mistakes-list" class="mk-list" aria-label="錯題列表"></section>
+
+    <footer class="mk-footer">
+      <div>
+        <div><strong>台灣高中全科互動學習網（108 課綱）</strong>｜個人錯題與考前衝刺專區（純本機離線運行，零資料外傳）</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.9;">雙軌非商業授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義／題庫／詳解／SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與公益教學；任何形式之商業使用均須事先取得原作者書面同意。</div>
+      </div>
+      <span id="storage-usage-text">本機儲存狀態：正常</span>
+    </footer>
+  </main>
+
+  <!-- 圖片放大 Lightbox -->
+  <div class="mk-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="mk-lightbox-inner">
+      <div class="mk-lightbox-bar">
+        <span class="mk-lightbox-title" id="lightbox-title">題目原圖放大檢視</span>
+        <button type="button" class="ds-btn ds-btn-sm" id="btn-close-lightbox">✕ 關閉 (Esc)</button>
+      </div>
+      <div class="mk-lightbox-stage">
+        <img id="lightbox-img" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%2F%3E" alt="放大檢視錯題圖片" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 二次確認重設彈窗 -->
+  <div class="ds-modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-hidden="true">
+    <div class="ds-modal">
+      <h2 class="ds-modal-title" id="reset-modal-title">重設錯題本機狀態</h2>
+      <p class="ds-modal-desc">確定要清除目前的「已搞懂／需再練」複習標記嗎？此操作無法復原，建議先匯出 JSON 備份。</p>
+      <label class="ds-modal-option">
+        <input type="checkbox" id="reset-include-notes" />
+        <span>同時清空所有題目的個人筆記</span>
+      </label>
+      <label class="ds-modal-option">
+        <input type="checkbox" id="reset-include-custom" />
+        <span>同時刪除所有我自行建立的錯題卡（請謹慎勾選）</span>
+      </label>
+      <div class="ds-modal-actions">
+        <button type="button" class="ds-btn" id="btn-reset-cancel">取消</button>
+        <button type="button" class="ds-btn ds-btn-danger" id="btn-reset-confirm">確認重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 狀態提示 Toast -->
+  <div class="ds-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         常數與儲存鍵定義（與全站契約完全同步）
+         ====================================================================== */
+      const STORAGE_KEYS = {
+        DIFFICULTY: 'tw_hs_difficulty',
+        STATUS: 'tw_hs_mistakes_status',
+        PROGRESS: 'tw_hs_progress_mistakes',
+        CUSTOM: 'tw_hs_mistakes_custom',
+        PREFS: 'tw_hs_mistakes_prefs',
+        QHIST_REVIEWED: 'tw_hs_mistakes_qhist_reviewed'
+      };
+
+      const VALID_LEVELS = ['basic', 'standard', 'advanced', 'random'];
+
+      const LEVEL_LABELS = {
+        basic: '基礎觀念',
+        standard: '標準段考／學測',
+        advanced: '進階／分科與超綱挑戰',
+        random: '隨機綜合抽測'
+      };
+
+      const SUBJECT_META = {
+        chinese: { name: '國文', color: 'var(--subj-chinese)', soft: 'var(--subj-chinese-soft)', hex: '#4338ca', href: '../chinese/index.html' },
+        english: { name: '英文', color: 'var(--subj-english)', soft: 'var(--subj-english-soft)', hex: '#0284c7', href: '../english/index.html' },
+        math: { name: '數學', color: 'var(--subj-math)', soft: 'var(--subj-math-soft)', hex: '#2563eb', href: '../math/index.html' },
+        physics: { name: '物理', color: 'var(--subj-physics)', soft: 'var(--subj-physics-soft)', hex: '#0369a1', href: '../physics/index.html' },
+        chem: { name: '化學', color: 'var(--subj-chem)', soft: 'var(--subj-chem-soft)', hex: '#0d9488', href: '../chem/index.html' },
+        bio: { name: '生物', color: 'var(--subj-bio)', soft: 'var(--subj-bio-soft)', hex: '#059669', href: '../bio/index.html' },
+        earth: { name: '地科', color: 'var(--subj-earth)', soft: 'var(--subj-earth-soft)', hex: '#ea580c', href: '../earth/index.html' },
+        history: { name: '歷史', color: 'var(--subj-history)', soft: 'var(--subj-history-soft)', hex: '#9e2a2b', href: '../history/index.html' },
+        geo: { name: '地理', color: 'var(--subj-geo)', soft: 'var(--subj-geo-soft)', hex: '#0f766e', href: '../geo/index.html' },
+        civics: { name: '公民', color: 'var(--subj-civics)', soft: 'var(--subj-civics-soft)', hex: '#6d28d9', href: '../civics/index.html' },
+        'geo-civics': { name: '地理與公民', color: 'var(--subj-geo-civics)', soft: 'var(--subj-geo-civics-soft)', hex: '#0f766e', href: '../civics/index.html' }
+      };
+
+      const DEFAULT_V2_SUBJECTS = ['chinese', 'english', 'math', 'physics', 'chem', 'bio', 'earth', 'history', 'geo', 'civics'];
+
+      /* ======================================================================
+         工具函式：SVG DataURL 轉換、安全 URL 編碼、HTML 跳脫
+         ====================================================================== */
+      function svgToDataUrl(svgMarkup) {
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup.trim());
+      }
+
+      function safeImageSrc(src) {
+        if (!src || typeof src !== 'string') return '';
+        if (src.startsWith('data:') || src.startsWith('blob:')) return src;
+        return src
+          .split('/')
+          .map(function (seg) {
+            if (seg === '.' || seg === '..' || seg === '') return seg;
+            try {
+              return encodeURIComponent(decodeURIComponent(seg));
+            } catch (_) {
+              return encodeURIComponent(seg);
+            }
+          })
+          .join('/');
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatMultiline(str) {
+        return escapeHtml(str).replace(/\n/g, '<br />');
+      }
+
+      /* ======================================================================
+         靜態圖片陣列擴充點（日後直接將實體照片放入 mistakes/ 資料夾即可擴充）
+         ----------------------------------------------------------------------
+         使用方式：將題目照片（例如 "段考數學 第5題.jpg"）複製到本資料夾，
+         並依下方格式新增物件至 STATIC_IMAGE_MISTAKES（系統會自動處理中文與空白編碼）：
+         {
+           id: 'static-01',
+           isSample: false,
+           isStaticFile: true,
+           subject: 'math',
+           unit: '高二上｜三角函數',
+           title: '段考數學第 5 題',
+           imageSrc: './段考數學 第5題.jpg',
+           imageAlt: '段考數學第 5 題原圖',
+           question: '在此填寫辨識後的題幹...',
+           options: ['(A) ...', '(B) ...'],
+           answer: '(A)',
+           basicNote: '基礎觀念拆解...',
+           standardNote: '標準段考陷阱...',
+           extNote: '進階超綱延伸...',
+           hint1: '考點方向...',
+           hint2: '起手式與關鍵算式...',
+           hint3: '完整詳解...',
+           trap: '易錯原因與防呆口訣...'
+         }
+         ====================================================================== */
+      const STATIC_IMAGE_MISTAKES = [];
+
+      /* ======================================================================
+         8 道 108 課綱跨科真實高頻易錯範例題（含精準內嵌 SVG 題目圖卡）
+         ====================================================================== */
+      const SAMPLE_MISTAKES = [
+        /* 1. 數學：條件機率與貝氏定理 */
+        {
+          id: 'sample-math-01',
+          isSample: true,
+          subject: 'math',
+          unit: '高一下｜條件機率與貝氏定理',
+          title: '快篩偽陽性陷阱：貝氏定理與基率謬誤',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="800" fill="#1e3a8a">社區快篩機率樹狀圖（以 10,000 人為例）</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#475569">求：已知快篩結果為「陽性(+)」，受檢者「實際染病(D)」之機率 P(D | +) = ?</text>
+
+              <!-- Root -->
+              <rect x="34" y="156" width="112" height="54" rx="10" fill="#2563eb"/>
+              <text x="90" y="180" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="800" fill="#ffffff">全體受檢者</text>
+              <text x="90" y="199" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#dbeafe">10,000 人</text>
+
+              <!-- Branches level 1 -->
+              <line x1="146" y1="175" x2="236" y2="122" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="146" y1="191" x2="236" y2="246" stroke="#059669" stroke-width="2.5"/>
+              <text x="180" y="138" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#b91c1c">2%</text>
+              <text x="176" y="236" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#047857">98%</text>
+
+              <!-- Node D / Dc -->
+              <rect x="236" y="96" width="128" height="52" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+              <text x="300" y="119" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="800" fill="#991b1b">實際染病 (D)</text>
+              <text x="300" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#b91c1c">200 人</text>
+
+              <rect x="236" y="220" width="128" height="52" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+              <text x="300" y="243" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="800" fill="#065f46">未染病 (Dᶜ)</text>
+              <text x="300" y="262" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#047857">9,800 人</text>
+
+              <!-- Branches level 2 -->
+              <line x1="364" y1="114" x2="452" y2="96" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="364" y1="130" x2="452" y2="152" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+              <line x1="364" y1="238" x2="452" y2="216" stroke="#ea580c" stroke-width="2.2"/>
+              <line x1="364" y1="256" x2="452" y2="282" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+
+              <text x="394" y="97" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#b91c1c">95%</text>
+              <text x="396" y="156" font-family="Consolas, monospace" font-size="12" fill="#64748b">5%</text>
+              <text x="394" y="218" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#c2410c">10%</text>
+              <text x="394" y="286" font-family="Consolas, monospace" font-size="12" fill="#64748b">90%</text>
+
+              <!-- Leaves -->
+              <rect x="452" y="76" width="154" height="40" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+              <text x="529" y="101" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#991b1b">真陽性 (+)：？人</text>
+
+              <rect x="452" y="132" width="154" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text x="529" y="155" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#64748b">偽陰性 (-)：略</text>
+
+              <rect x="452" y="196" width="154" height="40" rx="8" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+              <text x="529" y="221" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#9a3412">偽陽性 (+)：？人</text>
+
+              <rect x="452" y="262" width="154" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text x="529" y="285" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#64748b">真陰性 (-)：略</text>
+
+              <rect x="34" y="308" width="572" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+              <text x="320" y="325" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">關鍵提問：所有「陽性」人之中，真正染病的比例有多高？</text>
+            </svg>
+          `),
+          imageAlt: '社區快篩貝氏定理樹狀圖示意圖',
+          question:
+            '某社區進行特定傳染病快篩，已知該社區實際染病者的比例（盛行率）為 2%。此快篩試劑的檢驗效能如下：\n• 若受檢者實際染病，快篩呈現陽性的機率（靈敏度）為 95%；\n• 若受檢者未染病，快篩呈現陰性的機率（特異度）為 90%（即偽陽性率為 10%）。\n今隨機抽選一名社區居民進行快篩，結果呈現「陽性」，請問該居民「確實染病」的機率最接近下列何者？',
+          options: ['(A) 16.2%', '(B) 19.0%', '(C) 50.0%', '(D) 85.0%', '(E) 95.0%'],
+          answer: '(A) 16.2%',
+          basicNote:
+            '先忘掉抽象公式，直接把母體假想成「10,000 名居民」：其中染病 200 人、未染病 9,800 人。分別算出這兩群人各自驗出陽性的人數，再把「真陽性人數 ÷ 總陽性人數」就是答案！',
+          standardNote:
+            '學測數A/數B 幾乎必考貝氏定理素養題。關鍵在於分清「條件在誰後面」：題目給的是 P(+ | 染病) = 95%，但要求的是反向條件機率 P(染病 | +)，必須用全機率公式把兩條通往陽性的分支加總當分母。',
+          extNote:
+            '使用「勝算比形式貝氏定理（Odds Form）」可秒殺連續篩檢題：事後勝算 = 事前勝算 × 陽性似然比(LR+)。本題事前勝算 = 2/98 = 1/49，LR+ = 0.95 / 0.10 = 9.5，故事後勝算 = 9.5/49 = 19/98，換算機率為 19 / (19 + 98) = 19/117 ≈ 16.2%。若此人立刻再做第二次獨立快篩又呈陽性，只需再乘一次 9.5，事後勝算變成 180.5/98，染病機率即躍升至 180.5 / 278.5 ≈ 64.8%！',
+          hint1:
+            '本題測驗「條件機率與貝氏定理（Bayes\' Theorem）」。當疾病盛行率極低（2%）時，龐大的未染病族群即使只有 10% 偽陽性，也會產生大量偽陽性案例，必須以「全部陽性者」作為新的樣本空間分母。',
+          hint2:
+            '設 D 表實際染病、Dᶜ 表未染病、+ 表快篩陽性。\n1. 算出真陽性聯合機率：P(D ∩ +) = P(D) × P(+ | D) = 0.02 × 0.95 = 0.019\n2. 算出偽陽性聯合機率：P(Dᶜ ∩ +) = P(Dᶜ) × P(+ | Dᶜ) = 0.98 × (1 - 0.90) = 0.098\n3. 套用貝氏定理：P(D | +) = P(D ∩ +) / [ P(D ∩ +) + P(Dᶜ ∩ +) ]',
+          hint3:
+            '【完整計算】\n• 假設共有 10,000 名居民：\n  - 染病者 200 人 → 篩檢陽性（真陽性）= 200 × 95% = 190 人\n  - 未染病者 9,800 人 → 篩檢陽性（偽陽性）= 9,800 × 10% = 980 人\n• 全體篩檢陽性人數 = 190 + 980 = 1,170 人\n• 所求條件機率 P(D | +) = 190 / 1,170 = 19 / 117 ≈ 0.16239 ≈ 16.2%，故選 (A)。',
+          trap:
+            '【易錯原因與防呆口訣】直覺會犯「基率謬誤」，把靈敏度 P(+ | D) = 95% 直接誤當成 P(D | +) 而錯選 (E)。防呆口訣：「見已知放分母，兩路陽性都要算；寫人數不寫小數，畫樹狀圖零失誤！」'
+        },
+
+        /* 2. 物理：牛頓第二定律與連接體張力 */
+        {
+          id: 'sample-physics-01',
+          isSample: true,
+          subject: 'physics',
+          unit: '選修物理 I｜牛頓運動定律與連接體系統',
+          title: '光滑水平面連接體：系統法與隔離法求繩張力',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="800" fill="#0369a1">連接體等加速度運動示意圖（光滑水平面 μ = 0）</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#475569">輕繩質量忽略不計、不可伸長，求兩木塊之間的繩張力 T</text>
+
+              <!-- Table surface -->
+              <line x1="56" y1="248" x2="584" y2="248" stroke="#334155" stroke-width="3.5"/>
+              <g stroke="#94a3b8" stroke-width="1.5">
+                <line x1="76" y1="248" x2="62" y2="266"/>
+                <line x1="116" y1="248" x2="102" y2="266"/>
+                <line x1="156" y1="248" x2="142" y2="266"/>
+                <line x1="196" y1="248" x2="182" y2="266"/>
+                <line x1="236" y1="248" x2="222" y2="266"/>
+                <line x1="276" y1="248" x2="262" y2="266"/>
+                <line x1="316" y1="248" x2="302" y2="266"/>
+                <line x1="356" y1="248" x2="342" y2="266"/>
+                <line x1="396" y1="248" x2="382" y2="266"/>
+                <line x1="436" y1="248" x2="422" y2="266"/>
+                <line x1="476" y1="248" x2="462" y2="266"/>
+                <line x1="516" y1="248" x2="502" y2="266"/>
+                <line x1="556" y1="248" x2="542" y2="266"/>
+              </g>
+              <text x="320" y="288" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="#475569">光滑無摩擦水平桌面（μ = 0）</text>
+
+              <!-- Block A -->
+              <rect x="116" y="162" width="102" height="86" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="167" y="198" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="900" fill="#0c4a6e">木塊 A</text>
+              <text x="167" y="224" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#0369a1">mₐ = 2 kg</text>
+
+              <!-- Rope -->
+              <line x1="218" y1="205" x2="338" y2="205" stroke="#d97706" stroke-width="4"/>
+              <rect x="242" y="168" width="72" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="278" y="187" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="800" fill="#b45309">T = ?</text>
+
+              <!-- Block B -->
+              <rect x="338" y="148" width="126" height="100" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="401" y="192" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="900" fill="#1e3a8a">木塊 B</text>
+              <text x="401" y="218" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1d4ed8">m_B = 3 kg</text>
+
+              <!-- Force F -->
+              <line x1="464" y1="198" x2="562" y2="198" stroke="#dc2626" stroke-width="4"/>
+              <polygon points="576,198 556,188 556,208" fill="#dc2626"/>
+              <text x="520" y="182" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="900" fill="#dc2626">F = 20 N</text>
+
+              <!-- Acceleration indicator -->
+              <line x1="240" y1="112" x2="375" y2="112" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <polygon points="388,112 372,105 372,119" fill="#059669"/>
+              <text x="312" y="102" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#047857">共同加速度 a 向右</text>
+            </svg>
+          `),
+          imageAlt: '兩木塊連接體受水平拉力 F = 20 N 的力學示意圖',
+          question:
+            '如圖所示，在光滑無摩擦的水平桌面上，有質量分別為 mₐ = 2 kg 與 m_B = 3 kg 的兩木塊 A、B，以一條不可伸長且質量可忽略的輕繩相連。今以大小為 F = 20 N 的水平向右定力拉動木塊 B，使兩木塊一起向右做等加速度運動。請問連接 A、B 之間的輕繩張力 T 大小為何？',
+          options: ['(A) 4 N', '(B) 8 N', '(C) 10 N', '(D) 12 N', '(E) 20 N'],
+          answer: '(B) 8 N',
+          basicNote:
+            '繩子只負責「拉動它後面的車廂」！先用整體質量算出共同加速度 a = 總力 ÷ 總質量，再單獨看後面的木塊 A：推動 A 的唯一水平力就是繩張力 T，所以 T = mₐ × a。',
+          standardNote:
+            '連接體標準二步法：「先整體（求共同加速度 a），再隔離（挑受力最單純的尾端物體求內力 T）」。切記檢查拉力 F 是施在左邊還是右邊，若改從左邊向左拉 A，繩張力就會變成 12 N！',
+          extNote:
+            '【內力比例分配不變性】若桌面改為有相同動摩擦係數 μ_k（甚至改為沿傾角 θ 的粗糙斜面向上拉動），只要系統滑動且兩物體 μ_k 相同：a = F/(mₐ+m_B) - μ_k g，對 A 列式 T - μ_k mₐ g = mₐ a，左右兩邊的 μ_k mₐ g 恰好消去，仍得 T = [mₐ / (mₐ + m_B)] × F = 8 N！內力張力僅按「後方被拉質量佔總質量比」分配（注意：若 μₐ ≠ μ_B 則不適用，須重列自由體圖）。',
+          hint1:
+            '本題測驗「牛頓第二運動定律（F = ma）」於連接體系統的應用。兩木塊以不可伸長輕繩相連，必具有相同的向右加速度 a；繩張力 T 屬於系統內力，整體分析時會互相抵銷。',
+          hint2:
+            '1. 系統法（將 A + B 視為單一整體）：F = (mₐ + m_B) a，先解出共同加速度 a。\n2. 隔離法（單獨畫出木塊 A 的自由體圖）：水平方向僅受向右繩張力 T，故 T = mₐ · a。\n3. 反向驗算（畫木塊 B）：水平合力為 F - T = m_B · a。',
+          hint3:
+            '【完整推導】\n• 步驟 1（系統法）：總質量 M = 2 + 3 = 5 kg\n  共同加速度 a = F / M = 20 / 5 = 4 m/s²\n• 步驟 2（隔離木塊 A）：水平方向只有繩張力 T 向右拉動 A\n  T = mₐ · a = 2 × 4 = 8 N\n• 步驟 3（以木塊 B 雙重驗算）：F - T = m_B · a → 20 - T = 3 × 4 = 12 → T = 8 N（吻合！），故選 (B)。',
+          trap:
+            '【易錯原因與防呆口訣】最常誤選 (D) 12 N，是因為沒畫自由體圖，誤把前面木塊 B 的質量乘上加速度（3 × 4 = 12 N）；另一誤區是以為繩子會把 20 N 完整傳過去而選 (E)。防呆口訣：「內力只拉身後車，先合求 a 再拆尾！」'
+        },
+
+        /* 3. 化學：化學計量與限量試劑 */
+        {
+          id: 'sample-chem-01',
+          isSample: true,
+          subject: 'chem',
+          unit: '必修化學／選修化學 I｜化學計量與限量試劑',
+          title: '哈柏法合成氨：限量試劑判斷與質量守恆陷阱',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="800" fill="#0f766e">密閉反應槽：哈柏法合成氨（理想完全反應）</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#475569">原子量：N = 14，H = 1 ｜ 反應前請先平衡反應式並判斷限量試劑！</text>
+
+              <!-- Left box: Reactants -->
+              <rect x="34" y="96" width="186" height="176" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+              <text x="127" y="124" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="15" font-weight="800" fill="#115e59">反應前投入</text>
+              <rect x="52" y="140" width="150" height="48" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+              <text x="127" y="161" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="800" fill="#0f766e">N₂：28 g</text>
+              <text x="127" y="180" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#475569">分子量 = 28</text>
+              <rect x="52" y="202" width="150" height="48" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+              <text x="127" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="800" fill="#0284c7">H₂：9 g</text>
+              <text x="127" y="242" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#475569">分子量 = 2</text>
+
+              <!-- Arrow & equation -->
+              <line x1="234" y1="184" x2="394" y2="184" stroke="#0f766e" stroke-width="3.5"/>
+              <polygon points="408,184 390,175 390,193" fill="#0f766e"/>
+              <rect x="236" y="132" width="164" height="36" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+              <text x="318" y="155" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="800" fill="#b45309">N₂ + H₂ → NH₃</text>
+              <text x="318" y="208" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#dc2626">⚠ 尚未平衡係數！</text>
+
+              <!-- Right box: Products -->
+              <rect x="420" y="96" width="186" height="176" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+              <text x="513" y="124" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="15" font-weight="800" fill="#1e40af">反應後產物</text>
+              <rect x="438" y="144" width="150" height="62" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="513" y="170" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="900" fill="#1d4ed8">NH₃ = ? g</text>
+              <text x="513" y="192" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#475569">分子量 = 17</text>
+              <text x="513" y="236" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#64748b">（可能有未反應完之</text>
+              <text x="513" y="254" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#64748b">過量反應物留存槽內）</text>
+
+              <!-- Footer note -->
+              <rect x="34" y="292" width="572" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text x="320" y="315" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="700" fill="#334155">提醒：投入總質量 28 + 9 = 37 g，但只有「完全消耗的反應物」才會變成產物！</text>
+            </svg>
+          `),
+          imageAlt: '哈柏法合成氨化學計量反應槽示意圖',
+          question:
+            '工業上利用哈柏法以氮氣（N₂）與氫氣（H₂）合成氨氣（NH₃），其未平衡反應式為：N₂ + H₂ → NH₃。\n今在密閉容器中置入 28 g 氮氣與 9 g 氫氣，假設在理想條件下反應完全進行（產率 100%，原子量：N = 14、H = 1）。請問反應結束後，容器中最多可生成多少克氨氣（NH₃）？',
+          options: ['(A) 17 g', '(B) 34 g', '(C) 37 g', '(D) 51 g', '(E) 68 g'],
+          answer: '(B) 34 g',
+          basicNote:
+            '化學反應是「數分子個數（莫耳數）」，不是「比克數誰比較輕」！務必依序走完四步：①平衡係數 → ②克數換莫耳數 → ③比較「莫耳數÷係數」找限量試劑 → ④依係數比算產物克數。',
+          standardNote:
+            '這題一次埋了三個段考常見陷阱：37 g（把質量直接相加忘記有剩料）、51 g（誤把克數小的 H₂ 當限量試劑）、17 g（忘記 N₂ 到 NH₃ 係數是 1:2）。寫出「初、變、末」莫耳表最穩妥。',
+          extNote:
+            '真實工業哈柏法 N₂(g) + 3H₂(g) ⇌ 2NH₃(g)（ΔH° = -92.2 kJ/mol）為可逆放熱反應，不可能達 100% 轉化。依勒沙特列原理，高壓、低溫有利平衡右移，但過低溫反應速率太慢，故工業折衷採用 400–500°C、150–300 atm 與鐵粉催化劑，並持續冷凝移除液態 NH₃ 迫使平衡右移。若題目進一步給定限量試劑轉化率為 25%，則實際產量為 34 × 25% = 8.5 g，並可接續計算平衡常數 K_c 與 K_p（選修化學 III）。',
+          hint1:
+            '本題測驗「化學反應式平衡、莫耳數換算與限量試劑（Limiting Reagent）」。兩種反應物都給了初始量時，絕不能直接假設兩者剛好完全反應完。',
+          hint2:
+            '1. 平衡反應式：N₂ + 3H₂ → 2NH₃（係數比 1 : 3 : 2）\n2. 換算初始莫耳數：n(N₂) = 28 / 28 = 1.0 mol；n(H₂) = 9 / 2 = 4.5 mol\n3. 判定限量試劑：比較「莫耳數 ÷ 係數」，數值較小者先用完，由它決定生成多少 NH₃。',
+          hint3:
+            '【完整計算】\n• 平衡式：N₂ + 3H₂ → 2NH₃\n• 比較（莫耳數 ÷ 係數）：\n  - N₂：1.0 / 1 = 1.0（較小 → N₂ 為限量試劑）\n  - H₂：4.5 / 3 = 1.5（過量）\n• 反應變化量：消耗 1.0 mol N₂、消耗 3.0 mol H₂（剩餘 1.5 mol = 3 g H₂），生成 2.0 mol NH₃。\n• 生成 NH₃ 質量 = 2.0 mol × 17 g/mol = 34 g（驗算質量守恆：34 g 氨氣 + 3 g 剩餘氫氣 = 37 g 初始總質量）。故選 (B)。',
+          trap:
+            '【易錯原因與防呆口訣】誤選 (C) 37 g 是誤用質量守恆以為全部變產物；誤選 (D) 51 g 是看「9 g < 28 g」就猜 H₂ 是限量試劑。防呆口訣：「先平衡、換莫耳、除以係數比大小；誰最小、誰限量，質量守恆含剩料！」'
+        },
+
+        /* 4. 生物：細胞分裂染色體與 DNA 變化 */
+        {
+          id: 'sample-bio-01',
+          isSample: true,
+          subject: 'bio',
+          unit: '必修生物｜細胞分裂（有絲分裂與減數分裂）',
+          title: '減數分裂 I 中期：染色體數、染色分體數與 DNA 含量辨析',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="800" fill="#047857">初級精母細胞：減數分裂 I 中期（Metaphase I）示意圖</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#475569">已知體細胞 2n = 8（G₁ 期核 DNA = 2C），數一數此時著絲點與染色分體！</text>
+
+              <!-- Cell outline -->
+              <ellipse cx="220" cy="206" rx="166" ry="112" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <!-- Equator dashed line -->
+              <line x1="220" y1="98" x2="220" y2="314" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4"/>
+              <text x="220" y="334" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#475569">赤道板（4 對同源染色體成對排列於兩側）</text>
+
+              <!-- 4 pairs of homologous chromosomes (X shapes: left red/blue) -->
+              <g stroke-width="4" stroke-linecap="round">
+                <!-- Pair 1 -->
+                <line x1="168" y1="126" x2="194" y2="146" stroke="#2563eb"/>
+                <line x1="194" y1="126" x2="168" y2="146" stroke="#2563eb"/>
+                <circle cx="181" cy="136" r="4.5" fill="#0f172a"/>
+                <line x1="246" y1="126" x2="272" y2="146" stroke="#dc2626"/>
+                <line x1="272" y1="126" x2="246" y2="146" stroke="#dc2626"/>
+                <circle cx="259" cy="136" r="4.5" fill="#0f172a"/>
+
+                <!-- Pair 2 -->
+                <line x1="168" y1="170" x2="194" y2="190" stroke="#2563eb"/>
+                <line x1="194" y1="170" x2="168" y2="190" stroke="#2563eb"/>
+                <circle cx="181" cy="180" r="4.5" fill="#0f172a"/>
+                <line x1="246" y1="170" x2="272" y2="190" stroke="#dc2626"/>
+                <line x1="272" y1="170" x2="246" y2="190" stroke="#dc2626"/>
+                <circle cx="259" cy="180" r="4.5" fill="#0f172a"/>
+
+                <!-- Pair 3 -->
+                <line x1="172" y1="216" x2="192" y2="234" stroke="#2563eb"/>
+                <line x1="192" y1="216" x2="172" y2="234" stroke="#2563eb"/>
+                <circle cx="182" cy="225" r="4.5" fill="#0f172a"/>
+                <line x1="248" y1="216" x2="268" y2="234" stroke="#dc2626"/>
+                <line x1="268" y1="216" x2="248" y2="234" stroke="#dc2626"/>
+                <circle cx="258" cy="225" r="4.5" fill="#0f172a"/>
+
+                <!-- Pair 4 -->
+                <line x1="174" y1="262" x2="190" y2="276" stroke="#2563eb"/>
+                <line x1="190" y1="262" x2="174" y2="276" stroke="#2563eb"/>
+                <circle cx="182" cy="269" r="4.5" fill="#0f172a"/>
+                <line x1="250" y1="262" x2="266" y2="276" stroke="#dc2626"/>
+                <line x1="266" y1="262" x2="250" y2="276" stroke="#dc2626"/>
+                <circle cx="258" cy="269" r="4.5" fill="#0f172a"/>
+              </g>
+
+              <!-- Info panel on right -->
+              <rect x="412" y="102" width="194" height="210" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+              <text x="509" y="130" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="800" fill="#065f46">計數檢核表（Metaphase I）</text>
+              <line x1="428" y1="142" x2="590" y2="142" stroke="#d1fae5" stroke-width="1.5"/>
+
+              <text x="430" y="170" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="#334155">● 黑點＝著絲點（中節）</text>
+              <text x="430" y="198" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13.5" font-weight="800" fill="#047857">1. 染色體數目 = ？ 條</text>
+              <text x="430" y="232" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13.5" font-weight="800" fill="#0284c7">2. 染色分體總數 = ？ 條</text>
+              <text x="430" y="266" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13.5" font-weight="800" fill="#7c3aed">3. 核 DNA 含量 = ？ C</text>
+              <text x="430" y="298" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="11.5" fill="#64748b">提示：同源染色體尚未分開</text>
+            </svg>
+          `),
+          imageAlt: '減數分裂第一階段中期 2n = 8 染色體排列示意圖',
+          question:
+            '已知某二倍體動物的體細胞具有 2n = 8 條染色體，且細胞週期 G₁ 期時的細胞核 DNA 總含量為 2C。若此動物的初級精母細胞正處於「減數分裂第一階段中期（Metaphase I）」，請問此時單一細胞內的「染色體數目」、「姊妹染色分體總數」與「核 DNA 含量」依序為何？',
+          options: [
+            '(A) 4 條染色體、8 條染色分體、2C',
+            '(B) 8 條染色體、8 條染色分體、2C',
+            '(C) 8 條染色體、16 條染色分體、4C',
+            '(D) 16 條染色體、16 條染色分體、4C',
+            '(E) 4 條染色體、16 條染色分體、4C'
+          ],
+          answer: '(C) 8 條染色體、16 條染色分體、4C',
+          basicNote:
+            '記住生物學最實用的鐵律：「數染色體＝數著絲點（X 中心那顆黑點）！」DNA 複製時，單條變 X 狀，DNA 變 2 倍，但著絲點數目完全沒變，所以染色體數不會增加。',
+          standardNote:
+            '大考最愛在「減數分裂 I 中期」跟「減數分裂 II 中期」之間設陷阱。選項 (A) 4 條 / 8 染色分體 / 2C 其實是「減數分裂 II 中期（次級精母細胞）」的數值！',
+          extNote:
+            '【減數分裂無分離（Nondisjunction）跨章整合】若「無分離」發生在減數分裂 I（同源染色體未分離），則最終產生的 4 個配子「100% 全部異常」（2 個 n+1、2 個 n-1）；若發生在減數分裂 II（姊妹染色分體未分離），則有 2 個正常（n）、1 個 n+1、1 個 n-1。此外，同源染色體聯會與互換（Crossing over）發生於減數分裂 I 前期（Prophase I），是增加配子遺傳變異的關鍵機制之一。',
+          hint1:
+            '本題測驗「減數分裂過程中染色體數目、姊妹染色分體與 DNA 含量的階段變化」。重點在於辨別 S 期 DNA 複製後與減數分裂 I 結束前，各指標何時加倍、何時減半。',
+          hint2:
+            '追蹤初級精母細胞進程：\n1. G₁ 期：8 條未複製染色體，DNA = 2C。\n2. 經 S 期複製後（進入減數分裂 I 前、中、後期，直到細胞分裂成兩個之前）：\n   • 著絲點數目變了嗎？（決定染色體數）\n   • 每個著絲點連著幾條姊妹染色分體？\n   • DNA 總量在 S 期已經加倍，此時細胞還沒分裂！',
+          hint3:
+            '【完整推導】\n• S 期複製使每條染色體成為由 1 個著絲點連接的 2 條姊妹染色分體（X 形），核 DNA 含量由 2C 倍增為 4C。\n• 在「減數分裂 I 中期」，4 對同源染色體（四分體）排列於赤道板兩側，尚未分離成兩個子細胞：\n  1. 染色體數目 ＝ 著絲點數目 ＝ 8 條（仍為 2n）。\n  2. 姊妹染色分體總數 ＝ 8 × 2 ＝ 16 條。\n  3. 核 DNA 含量 ＝ 4C。\n• 直到減數分裂 I 結束形成次級精母細胞，才會減半為 (A) 的 4 條、8 分體、2C。故選 (C)。',
+          trap:
+            '【易錯原因與防呆口訣】誤選 (D) 是把 DNA 加倍誤當成染色體數加倍；誤選 (A) 是提早把減數分裂 I 的結果算在中期。防呆口訣：「複製 DNA 加倍但著絲點不變；減一結束才減半，減二著絲點才裂開！」'
+        },
+
+        /* 5. 地科：星等與亮度比 */
+        {
+          id: 'sample-earth-01',
+          isSample: true,
+          subject: 'earth',
+          unit: '必修地球科學｜天文觀測（星等與亮度關係）',
+          title: '視星等對數尺度：織女星與北極星的亮度倍數計算',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="800" fill="#f8fafc">視星等（Apparent Magnitude）對數數線示意圖</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#94a3b8">規定：每差 5 個星等，亮度相差 100 倍（每差 1 等約差 2.512 倍）</text>
+
+              <!-- Direction arrows -->
+              <text x="48" y="108" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#fde047">◀ 數值越小越亮</text>
+              <text x="592" y="108" text-anchor="end" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#94a3b8">數值越大越暗 ▶</text>
+
+              <!-- Axis line -->
+              <line x1="56" y1="212" x2="584" y2="212" stroke="#64748b" stroke-width="3"/>
+              <!-- Ticks from -2 to +6 (step = 66px per 1 mag, -2 at x=56, 0 at x=188, +2 at x=320, +6 at x=584) -->
+              <g stroke="#94a3b8" stroke-width="2">
+                <line x1="56" y1="204" x2="56" y2="220"/>
+                <line x1="122" y1="204" x2="122" y2="220"/>
+                <line x1="188" y1="200" x2="188" y2="224" stroke="#f8fafc" stroke-width="2.5"/>
+                <line x1="254" y1="204" x2="254" y2="220"/>
+                <line x1="320" y1="200" x2="320" y2="224" stroke="#f8fafc" stroke-width="2.5"/>
+                <line x1="386" y1="204" x2="386" y2="220"/>
+                <line x1="452" y1="204" x2="452" y2="220"/>
+                <line x1="518" y1="204" x2="518" y2="220"/>
+                <line x1="584" y1="204" x2="584" y2="220"/>
+              </g>
+              <g font-family="Consolas, monospace" font-size="13" fill="#cbd5e1" text-anchor="middle">
+                <text x="56" y="242">-2</text>
+                <text x="122" y="242">-1</text>
+                <text x="188" y="242" fill="#fde047" font-weight="800">0.0</text>
+                <text x="254" y="242">+1</text>
+                <text x="320" y="242" fill="#38bdf8" font-weight="800">+2.0</text>
+                <text x="386" y="242">+3</text>
+                <text x="452" y="242">+4</text>
+                <text x="518" y="242">+5</text>
+                <text x="584" y="242">+6</text>
+              </g>
+
+              <!-- Stars -->
+              <!-- Sirius -1.5 -> x = 89 -->
+              <circle cx="89" cy="176" r="10" fill="#fef08a"/>
+              <text x="89" y="152" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#fef08a">天狼星 (-1.5)</text>
+              <line x1="89" y1="188" x2="89" y2="210" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+              <!-- Vega 0.0 -> x = 188 -->
+              <circle cx="188" cy="176" r="8" fill="#ffffff"/>
+              <text x="188" y="152" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#ffffff">織女星 (0.0)</text>
+
+              <!-- Polaris +2.0 -> x = 320 -->
+              <circle cx="320" cy="176" r="5.5" fill="#7dd3fc"/>
+              <text x="320" y="152" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#7dd3fc">北極星 (+2.0)</text>
+
+              <!-- Naked eye limit +6 -->
+              <circle cx="584" cy="176" r="3" fill="#94a3b8"/>
+              <text x="564" y="156" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="11.5" fill="#94a3b8">肉眼極限 (+6)</text>
+
+              <!-- Bracket between Vega and Polaris -->
+              <path d="M 188 260 L 188 276 L 320 276 L 320 260" fill="none" stroke="#fb923c" stroke-width="2.5"/>
+              <rect x="172" y="286" width="166" height="32" rx="8" fill="#ea580c"/>
+              <text x="255" y="307" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#ffffff">Δm = 2.0 → 亮度比 = ? 倍</text>
+            </svg>
+          `),
+          imageAlt: '天狼星、織女星與北極星之視星等數線對照圖',
+          question:
+            '天文學以「星等」表示天體的明暗程度，規定星等相差 5 等時，亮度（能量通量）相差 100 倍。今於某夜空觀測到織女星的視星等為 0.0 等，北極星的視星等為 2.0 等，而天狼星的視星等為 -1.5 等。請問在地球上看起來，織女星的視亮度大約是北極星視亮度的幾倍？（註：100^(1/5) ≈ 2.512）',
+          options: ['(A) 0.16 倍', '(B) 2.0 倍', '(C) 5.0 倍', '(D) 6.3 倍', '(E) 40.0 倍'],
+          answer: '(D) 6.3 倍',
+          basicNote:
+            '先確認誰比較亮：「星等越小越亮」，所以 0.0 等的織女星比 2.0 等的北極星亮（答案一定大於 1）。再記住星等是「乘法放大」：每差 1 等乘一次 2.512，差 2 等就是 2.512 × 2.512！',
+          standardNote:
+            '這題故意安插「天狼星 -1.5 等」作為干擾資訊，並用「2.5 × 2 = 5.0 倍」(C) 與倒數「0.16 倍」(A) 當誘答。記牢常考對照值：差 1 等≈2.5 倍、差 2 等≈6.3 倍、差 3 等≈16 倍、差 4 等≈40 倍、差 5 等=100 倍。',
+          extNote:
+            '【普格森公式與距離模數】星等與亮度的精確對數關係為 m₂ - m₁ = -2.5 log₁₀(b₂ / b₁)；結合絕對星等 M（移至 10 秒差距 pc 處的亮度）可得距離模數 m - M = 5 log₁₀(d) - 5。有趣的是，北極星距地球約 133 pc（遠大於 10 pc），其絕對星等高達約 -3.6 等，真實發光能力（光度）其實是織女星（距地僅 7.7 pc、絕對星等約 +0.6 等）的數十倍！只是距離太遠，才讓北極星看起來比織女星暗。',
+          hint1:
+            '本題測驗「星等與亮度的指數（對數）關係」以及「星等數值越小越亮」的方向判讀。注意題目問的是「織女星 vs. 北極星」，天狼星為多餘干擾條件。',
+          hint2:
+            '1. 判斷明暗：0.0 < 2.0，故織女星較亮，倍數 > 1。\n2. 求星等差：Δm = 2.0 - 0.0 = 2.0 等。\n3. 亮度比公式：亮度比 = (100^(1/5))^Δm ≈ (2.512)^2（切記是「次方」，不是乘以 2！）。',
+          hint3:
+            '【完整計算】\n• 織女星（0.0 等）比北極星（2.0 等）亮 Δm = 2.0 個星等。\n• 視亮度比 = 100^(2.0 / 5) = 10^(0.8) = (2.512)² ≈ 6.31 ≈ 6.3 倍。\n• 補充：若問天狼星 (-1.5) 比織女星 (0.0) 亮幾倍，Δm = 1.5 → 2.512^1.5 ≈ 3.98 ≈ 4 倍。本題選 (D)。',
+          trap:
+            '【易錯原因與防呆口訣】最常誤選 (C) 5.0 倍（誤算成 2.5 × 2）或 (A) 0.16 倍（搞反誰亮誰暗，算成 1/6.31）。防呆口訣：「星等越小越閃亮，差幾等就幾次方；1→2.5、2→6.3、5→100 記心上！」'
+        },
+
+        /* 6. 英文：分詞構句與懸垂修飾語 */
+        {
+          id: 'sample-english-01',
+          isSample: true,
+          subject: 'english',
+          unit: '高中英文核心文法｜分詞構句與主詞一致性',
+          title: 'Participle Construction：主被動判讀與懸垂修飾語陷阱',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="800" fill="#0284c7">分詞構句雙重檢核圖（Participle Clause Check）</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#475569">學測綜合測驗／翻譯最高頻失分點：務必確認「誰遇上大雨」與「主被動」</text>
+
+              <!-- Clause 1 -->
+              <rect x="36" y="106" width="246" height="92" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="159" y="132" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#0369a1">分詞片語（省略了連接詞與主詞）</text>
+              <text x="159" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0f172a">______ by the heavy rain,</text>
+              <text x="159" y="185" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#0369a1">檢核 ②：主動 V-ing 還是被動 p.p.？</text>
+
+              <!-- Comma badge -->
+              <circle cx="316" cy="152" r="18" fill="#0f172a"/>
+              <text x="316" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="900" fill="#ffffff">,</text>
+
+              <!-- Clause 2 -->
+              <rect x="350" y="106" width="254" height="92" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="477" y="132" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#1d4ed8">主要子句（決定前半句的真正主詞！）</text>
+              <text x="477" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="800" fill="#0f172a">[ Subject ] + V ...</text>
+              <text x="477" y="185" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#1d4ed8">檢核 ①：主詞是 hikers 還是 tents？</text>
+
+              <!-- Bridge arrow -->
+              <path d="M 159 202 C 159 246, 477 246, 477 202" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+              <polygon points="477,200 470,213 484,213" fill="#dc2626"/>
+              <rect x="206" y="232" width="228" height="30" rx="15" fill="#dc2626"/>
+              <text x="320" y="252" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff">主詞必須 100% 相同（忌懸垂修飾）</text>
+
+              <!-- Warning compare -->
+              <rect x="36" y="280" width="568" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="54" y="301" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">✗ the hikers' tents → 真正主詞是名詞 tents（帳篷不會「被困在雨中並打包」）</text>
+              <text x="54" y="320" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#047857">✓ 片語還原：be caught in/by the rain（遭遇大雨／被雨困住 → 被動語態）</text>
+            </svg>
+          `),
+          imageAlt: '英文分詞構句主詞一致性與主被動檢核示意圖',
+          question: 'Choose the grammatically correct option to complete the sentence:',
+          quote: '________ by the sudden heavy rain, ________.',
+          isEnglishQuote: true,
+          options: [
+            "(A) Catching / the hikers' tents were quickly packed up",
+            "(B) Caught / the hikers' tents were quickly packed up",
+            '(C) Catching / the hikers quickly packed up their tents',
+            '(D) Caught / the hikers quickly packed up their tents',
+            '(E) Having caught / the hikers quickly packed up their tents'
+          ],
+          answer: '(D) Caught / the hikers quickly packed up their tents',
+          basicNote:
+            '遇到「逗號開頭的分詞題」，先做還原練習：把原句寫回 Because [主詞] [動詞]...。這題原意是「因為登山客遇上突然的大雨」，英文慣用被動 be caught by/in the rain，且後半句開頭主詞一定要寫人（the hikers）。',
+          standardNote:
+            '所有格名詞片語（the hikers\' tents）是學測最陰險的主詞陷阱！看到 the hikers 開頭別急著選，要看到整個主詞核心名詞其實是 tents（帳篷），立刻刪掉 (A)(B)。',
+          extNote:
+            '【獨立分詞構句與合法懸垂結構】若前後子句主詞不同，不可直接省略主詞，必須保留原主詞構成「獨立分詞構句（Absolute Construction）」：The rain pouring down heavily, the hikers packed up their tents. 或使用 With + O + V-ing/p.p. 結構：With the heavy rain pouring down, ...。唯少數慣用語屬於合法懸垂結構（不要求與主句主詞一致）：Generally speaking、Judging from...、Considering that...、Frankly speaking。',
+          hint1:
+            '本題測驗「分詞構句（Participle Construction）」的兩大黃金法則：① 省略的主詞必須與主要子句主詞一致（避免 Dangling Participle）；② 依主詞與動詞的主被動關係選 V-ing 或 p.p.。',
+          hint2:
+            '1. 檢查主詞：Who was caught by the rain? 是「登山客 the hikers」，不是「帳篷 the hikers\' tents」→ 先刪去 (A)(B)。\n2. 檢查語態：英文「遭遇大雨／被雨困住」是主動 catch 還是被動 be caught？注意後方還有線索字 "by"！',
+          hint3:
+            '【完整解析】\n• 還原完整副詞子句：Because the hikers were caught by the sudden heavy rain, the hikers quickly packed up their tents.\n• 化簡步驟：刪除連接詞 Because、相同主詞 the hikers 與 be 動詞 were，保留過去分詞 Caught。\n• (A)(B) 犯懸垂修飾語錯誤（主要子句主詞變成 tents）；(C)(E) 皆為主動語態，語意變成「登山客抓住大雨」，不合邏輯。故選 (D)。',
+          trap:
+            '【易錯原因與防呆口訣】學生常因中文說「遇上大雨」而誤選主動 Catching (C)，或只盯著前半句選 Caught 卻沒發現 (B) 的真正主詞是 tents。防呆口訣：「分詞開頭找主詞，所有格後才是真主；遇雨受困用被動，Caught 搭人最穩固！」'
+        },
+
+        /* 7. 國文：108課綱15篇核心古文〈赤壁賦〉 */
+        {
+          id: 'sample-chinese-01',
+          isSample: true,
+          subject: 'chinese',
+          unit: '108 課綱十五篇古文｜蘇軾〈赤壁賦〉',
+          title: '〈赤壁賦〉水月辯證與關鍵字音義「曾／卒」辨析',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#faf9f6" stroke="#d6d3d1" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Serif TC, PMingLiU, serif" font-size="19" font-weight="800" fill="#312e81">蘇軾〈赤壁賦〉情志轉折與「水月變／不變」結構圖</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#57534e">主客問答實為蘇軾內心雙重自我之辯證，由「樂 → 悲 → 喜」完成生命超脫</text>
+
+              <!-- Mood curve -->
+              <path d="M 66 146 Q 158 106, 218 164 T 360 228 T 566 122" fill="none" stroke="#4338ca" stroke-width="3.5"/>
+              <circle cx="96" cy="134" r="8" fill="#059669"/>
+              <circle cx="320" cy="222" r="8" fill="#dc2626"/>
+              <circle cx="548" cy="130" r="8" fill="#4338ca"/>
+
+              <!-- Labels on curve -->
+              <rect x="40" y="92" width="128" height="32" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+              <text x="104" y="113" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#065f46">① 樂：泛舟清風明月</text>
+
+              <rect x="220" y="236" width="204" height="36" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+              <text x="322" y="259" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#991b1b">② 悲：客嘆人生須臾、功業難成</text>
+
+              <rect x="444" y="84" width="160" height="34" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+              <text x="524" y="106" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#312e81">③ 喜：物我無盡、曠達自適</text>
+
+              <!-- Key words box -->
+              <rect x="36" y="286" width="276" height="44" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+              <text x="174" y="305" text-anchor="middle" font-family="Noto Serif TC, PMingLiU, serif" font-size="13.5" font-weight="800" fill="#312e81">「天地曾不能以一瞬」</text>
+              <text x="174" y="322" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#4338ca">檢核字音義：「曾」讀 céng 還是 zēng？</text>
+
+              <rect x="328" y="286" width="276" height="44" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+              <text x="466" y="305" text-anchor="middle" font-family="Noto Serif TC, PMingLiU, serif" font-size="13.5" font-weight="800" fill="#312e81">「而卒莫消長也」</text>
+              <text x="466" y="322" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" fill="#4338ca">檢核字音義：「卒」是突然還是終究？</text>
+            </svg>
+          `),
+          imageAlt: '蘇軾赤壁賦情志轉折與關鍵字詞檢核結構圖',
+          question: '閱讀蘇軾〈赤壁賦〉選段，並判斷下列敘述何者正確：',
+          quote:
+            '「客亦知夫水與月乎？逝者如斯，而未嘗往也；盈虛者如彼，而卒莫消長也。蓋將自其變者而觀之，則天地曾不能以一瞬；自其不變者而觀之，則物與我皆無盡也，而又何羨乎！」',
+          options: [
+            '(A) 「逝者如斯，而未嘗往也」意指江水一去不復返，感嘆光陰易逝、人生苦短',
+            '(B) 「盈虛者如彼，而卒莫消長也」中的「卒」字意指「突然、猝然」',
+            '(C) 「天地曾不能以一瞬」的「曾」字音 céng，意指「曾經」',
+            '(D) 蘇軾在此段藉由「變與不變」的辯證，呈現從悲觀無奈轉為曠達自適的道家與佛學融通思維',
+            '(E) 全篇中「客」實指同行友人楊世昌的悲觀抱怨，與蘇軾內心情感毫無關聯'
+          ],
+          answer: '(D) 蘇軾在此段藉由「變與不變」的辯證，呈現從悲觀無奈轉為曠達自適的道家與佛學融通思維',
+          basicNote:
+            '讀這段先抓關鍵對照詞：「變者」對應「天地連一眨眼都留不住」，「不變者」對應「萬物與我都沒有窮盡」。蘇軾不是在哀嘆，而是在安慰「客（其實也是失意的自己）」放下執著。',
+          standardNote:
+            '學測國文 15 篇古文最愛考「古今異義＋多音字」：『曾不能』幾乎一律讀 zēng（竟、簡直），『卒莫』讀 zú（終究、到底）。另外，「主客問答＝內心自我對話」是漢賦到宋代文賦必考常識！',
+          extNote:
+            '【跨篇整合：「曾（zēng）」字大考高頻集錦】①〈赤壁賦〉「天地曾不能以一瞬」；②《列子·愚公移山》「曾不能損魁父之丘」；③《戰國策·馮諼客孟嘗君》「曾不如早索我於枯魚之肆」（皆作副詞「竟然、簡直、連……都」）；④《孟子》「曾益其所不能」（通「增」）。另可對照〈前赤壁賦〉（夏秋之交、偏理趣思辨）與〈後赤壁賦〉（冬夜霜露、孤鶴入夢之奇峭蒼涼）的心境層次差異。',
+          hint1:
+            '本題同時測驗 108 課綱核心古文〈赤壁賦〉的「主旨思辨（變與不變）」、「賦體主客問答傳統」以及高頻古文詞語「曾」、「卒」的字音字義。',
+          hint2:
+            '逐一排除錯誤選項：\n• 看 (A)：後半句「而未嘗往也」是轉折反駁，代表水「並未真正離去」。\n• 看 (B)(C)：古文「卒莫～」的卒＝終究（zú）；「曾不能～」的曾＝竟、簡直（zēng），常搭配否定詞。\n• 看 (E)：漢賦以來「主客問答」通常代表什麼寫作手法？',
+          hint3:
+            '【完整逐項解析】\n• (A) 錯：雖化用《論語》「逝者如斯夫」，但隨即以「而未嘗往也」翻轉，指江水本質長存、未曾消失，用以開導客的悲傷。\n• (B) 錯：「卒」音 zú，意為「終究、到底」（月亮盈虧，終究沒有真正增減），非「突然（通猝）」。\n• (C) 錯：「曾」音 zēng，意為「竟、簡直」（天地簡直連一眨眼都無法保持不變），非 céng（曾經）。\n• (D) 正確：融合莊子齊物相對觀與佛學常／無常思辨，化貶謫失意為曠達超脫。\n• (E) 錯：主客問答為賦體傳統，客與蘇子實為蘇軾內心失意與曠達兩面的對話投射。故選 (D)。',
+          trap:
+            '【易錯原因與防呆口訣】最多學生栽在 (C)，憑現代漢語直覺把「曾」讀成 céng（曾經）。防呆口訣：「曾不曾無都念 zēng（竟然），卒莫終究不是猝；主客其實同一人，水月變中見不變！」'
+        },
+
+        /* 8. 公民與社會：價格上限與供需變動 */
+        {
+          id: 'sample-civics-01',
+          isSample: true,
+          subject: 'civics',
+          unit: '必修公民與社會｜市場機能、供需模型與價格上限',
+          title: '租金上限（最高限價）：超額需求、實際成交量與線移動陷阱',
+          imageSrc: svgToDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#ffffff"/>
+              <rect x="14" y="14" width="612" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="18" font-weight="800" fill="#0f766e">租屋市場供需圖：設定租金上限 Pc = 9,000 元</text>
+              <text x="34" y="70" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#475569">原市場均衡 E（10,000 戶，12,000 元），判斷短缺戶數與實際成交量</text>
+
+              <!-- Axes -->
+              <line x1="106" y1="90" x2="106" y2="296" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="106" y1="296" x2="546" y2="296" stroke="#0f172a" stroke-width="2.5"/>
+              <polygon points="106,82 101,94 111,94" fill="#0f172a"/>
+              <polygon points="554,296 542,291 542,301" fill="#0f172a"/>
+              <text x="92" y="96" text-anchor="end" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#0f172a">P (租金)</text>
+              <text x="554" y="318" text-anchor="end" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Q (戶數)</text>
+
+              <!-- Supply S & Demand D -->
+              <line x1="146" y1="274" x2="486" y2="104" stroke="#0284c7" stroke-width="3"/>
+              <text x="494" y="108" font-family="Consolas, monospace" font-size="16" font-weight="900" fill="#0284c7">S</text>
+
+              <line x1="156" y1="104" x2="496" y2="274" stroke="#e11d48" stroke-width="3"/>
+              <text x="504" y="278" font-family="Consolas, monospace" font-size="16" font-weight="900" fill="#e11d48">D</text>
+
+              <!-- Equilibrium E (x=321, y=187) -->
+              <line x1="106" y1="187" x2="321" y2="187" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <line x1="321" y1="187" x2="321" y2="296" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <circle cx="321" cy="187" r="5.5" fill="#0f172a"/>
+              <text x="334" y="182" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#0f172a">E</text>
+              <text x="98" y="191" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#334155">12,000</text>
+              <text x="321" y="314" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#334155">10,000</text>
+
+              <!-- Price Ceiling Pc = 9,000 at y = 232 -->
+              <!-- On S: y=232 -> x = 146 + (274-232)*2 = 230 -->
+              <!-- On D: y=232 -> x = 156 + (232-104)*2 = 412 -->
+              <line x1="106" y1="232" x2="508" y2="232" stroke="#d97706" stroke-width="2.6" stroke-dasharray="8,4"/>
+              <text x="98" y="236" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="800" fill="#b45309">Pc=9,000</text>
+              <text x="514" y="236" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="800" fill="#b45309">租金上限</text>
+
+              <!-- Qs and Qd vertical lines -->
+              <line x1="230" y1="232" x2="230" y2="296" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <line x1="412" y1="232" x2="412" y2="296" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <circle cx="230" cy="232" r="5" fill="#0284c7"/>
+              <circle cx="412" cy="232" r="5" fill="#e11d48"/>
+
+              <text x="230" y="314" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="800" fill="#0284c7">Qs=7,500</text>
+              <text x="412" y="314" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="800" fill="#e11d48">Qd=13,000</text>
+
+              <!-- Shortage bracket -->
+              <line x1="236" y1="256" x2="406" y2="256" stroke="#b91c1c" stroke-width="2.2"/>
+              <polygon points="232,256 242,251 242,261" fill="#b91c1c"/>
+              <polygon points="410,256 400,251 400,261" fill="#b91c1c"/>
+              <rect x="266" y="261" width="110" height="24" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+              <text x="321" y="277" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="800" fill="#b91c1c">供需缺口 = ?</text>
+            </svg>
+          `),
+          imageAlt: '租屋市場租金上限價格管制之供需曲線圖',
+          question:
+            '某城市租屋市場原處於均衡狀態（均衡租金 Pe = 12,000 元／月，均衡數量 Qe = 10,000 戶）。市政府為減輕年輕人負擔，規定該市同規格套房的「租金上限（最高限價）」為 9,000 元／月。在該租金上限下，市場需求量上升至 13,000 戶，但房東願意出租的供給量下降至 7,500 戶。在其他條件不變下，關於此政策的經濟效果，下列敘述何者正確？',
+          options: [
+            '(A) 此租金上限屬於「無效的價格上限」，不會影響市場均衡',
+            '(B) 市場將產生 5,500 戶的「超額供給（剩餘）」，迫使房東降價求租',
+            '(C) 實際市場成交量為 13,000 戶，共有 3,000 名年輕人因此受惠租到便宜房子',
+            '(D) 市場將產生 5,500 戶的「超額需求（短缺）」，實際成交量縮減為 7,500 戶，且可能衍生黑市或排隊等非價格競爭',
+            '(E) 此政策使租金下降，將導致租屋的「需求曲線整條向右移動」'
+          ],
+          answer: '(D) 市場將產生 5,500 戶的「超額需求（短缺）」，實際成交量縮減為 7,500 戶，且可能衍生黑市或排隊等非價格競爭',
+          basicNote:
+            '想像菜市場：「菜價被壓低，搶買的人變多（Qd = 13,000），但農夫不想賣那麼多（Qs = 7,500）」，所以一定會「缺貨（短缺）」！而實際上能賣出去的份數，只能是「架上有的 7,500 份」。',
+          standardNote:
+            '公民經濟學兩大魔王關都在這題：① 價格上限低於均衡才有效（會短缺）；② 自身價格改變只會造成「點沿著線移動（需求量變動）」，絕不是整條需求曲線右移，別掉入 (E) 陷阱！',
+          extNote:
+            '【無謂損失（Deadweight Loss, DWL）與長期彈性】有效價格上限使成交量從 Qe（10,000）萎縮至 Qs（7,500），在圖中 Qs 到 Qe 之間由需求線與供給線所夾之三角形面積即為「無謂損失（DWL）」，代表因管制而憑空蒸發的社會總剩餘。更關鍵的是，長期下租屋供給與需求彈性皆大於短期（建商停建、房東轉作自住或商辦），導致長期短缺缺口進一步擴大、房屋維護品質惡化。',
+          hint1:
+            '本題測驗「價格上限（Price Ceiling）的有效性判斷」、「短缺／剩餘與短邊成交原則」，以及「需求量變動 vs. 需求變動」的嚴格區分。',
+          hint2:
+            '1. 比較法定上限與均衡價：Pc = 9,000 < Pe = 12,000 → 壓低市價，屬「有效」價格上限。\n2. 比較 Qd 與 Qs：Qd (13,000) > Qs (7,500) → 買方多於賣方，屬超額需求（短缺），缺口 = 13,000 - 7,500。\n3. 實際成交量 = min(Qd, Qs)（市場由較少的那一邊決定）。',
+          hint3:
+            '【完整逐項解析】\n• (A) 錯：價格上限「低於」均衡價格才具約束力，為有效價格上限。\n• (B) 錯：Qd (13,000) > Qs (7,500)，應為 5,500 戶的「超額需求（短缺）」，非超額供給。\n• (C) 錯：房東只願釋出 7,500 戶，依短邊原則實際成交量反由 10,000 戶縮減為 7,500 戶。\n• (D) 正確：短缺 5,500 戶、成交 7,500 戶，且過多租客搶少數房屋將引發排隊、房東挑客、私下加價（黑市）或屋況惡化。\n• (E) 錯：自身租金下降僅導致「需求量增加（沿原需求線右下滑動）」，需求曲線本身不會移動。故選 (D)。',
+          trap:
+            '【易錯原因與防呆口訣】極多學生看到「租金變便宜、想租的人變多」就秒選 (E) 需求曲線右移。防呆口訣：「自身價格點上滑，非價因素整條移；上限低均會缺貨，成交永遠看短邊！」'
+        }
+      ];
+
+      /* ======================================================================
+         應用程式狀態
+         ====================================================================== */
+      const state = {
+        level: 'standard',
+        statusMap: {}, // { [id]: { status: 'mastered'|'review'|'', note: '', updatedAt: '' } }
+        customMistakes: [],
+        prefs: { hideSamples: false },
+        filterStatus: 'all',
+        filterSubject: 'all',
+        searchQuery: '',
+        sprintMode: false,
+        sprintOrder: null, // array of ids when shuffled
+        openHints: {}, // { [id]: { 1: bool, 2: bool, 3: bool } }
+        pendingUploadDataUrl: '',
+        pendingImagePromise: null,
+        timer: {
+          mode: 'countdown', // 'countdown' (15 min) | 'stopwatch'
+          seconds: 900,
+          running: false,
+          intervalId: null
+        },
+        qhistSubjects: [],
+        qhistRecords: [],
+        qhistFilterSubject: 'all',
+        qhistOnlyUnreviewed: false,
+        qhistReviewedMap: {} // { 'subj::qid': { reviewedAt: ms } }
+      };
+
+      /* ======================================================================
+         DOM 參照
+         ====================================================================== */
+      const dom = {
+        backHomeLink: document.getElementById('back-home-link'),
+        diffBtns: document.querySelectorAll('[data-level-btn]'),
+        heroLevelBadge: document.getElementById('hero-level-badge'),
+        qhistSection: document.getElementById('qhist-section'),
+        qhistTotalBadge: document.getElementById('qhist-total-badge'),
+        qhistSummaryGrid: document.getElementById('qhist-summary-grid'),
+        qhistFilterBar: document.getElementById('qhist-filter-bar'),
+        qhistList: document.getElementById('qhist-list'),
+        btnQhistOnlyUnreviewed: document.getElementById('btn-qhist-only-unreviewed'),
+        btnQhistRefresh: document.getElementById('btn-qhist-refresh'),
+        statTotal: document.getElementById('stat-total'),
+        statBreakdown: document.getElementById('stat-breakdown'),
+        statMastered: document.getElementById('stat-mastered'),
+        statMasteredPct: document.getElementById('stat-mastered-pct'),
+        statReview: document.getElementById('stat-review'),
+        statReviewPct: document.getElementById('stat-review-pct'),
+        statPending: document.getElementById('stat-pending'),
+        statPendingPct: document.getElementById('stat-pending-pct'),
+        progressLabelLeft: document.getElementById('progress-label-left'),
+        progressLabelRight: document.getElementById('progress-label-right'),
+        progressBarAria: document.getElementById('progress-bar-aria'),
+        progressSegMastered: document.getElementById('progress-seg-mastered'),
+        progressSegReview: document.getElementById('progress-seg-review'),
+        cntAll: document.getElementById('cnt-all'),
+        cntReview: document.getElementById('cnt-review'),
+        cntMastered: document.getElementById('cnt-mastered'),
+        cntUnmarked: document.getElementById('cnt-unmarked'),
+        statusFilterBtns: document.querySelectorAll('[data-status-filter]'),
+        subjectFilter: document.getElementById('subject-filter'),
+        searchInput: document.getElementById('search-input'),
+        searchClear: document.getElementById('search-clear'),
+        btnToggleSamples: document.getElementById('btn-toggle-samples'),
+        btnCollapseAllHints: document.getElementById('btn-collapse-all-hints'),
+        btnSprintMode: document.getElementById('btn-sprint-mode'),
+        sprintStatusText: document.getElementById('sprint-status-text'),
+        sprintTimerDisplay: document.getElementById('sprint-timer-display'),
+        btnTimerToggle: document.getElementById('btn-timer-toggle'),
+        btnTimerMode: document.getElementById('btn-timer-mode'),
+        btnTimerReset: document.getElementById('btn-timer-reset'),
+        btnSprintShuffle: document.getElementById('btn-sprint-shuffle'),
+        btnSprintExit: document.getElementById('btn-sprint-exit'),
+        btnToggleCreator: document.getElementById('btn-toggle-creator'),
+        creatorPanel: document.getElementById('creator-panel'),
+        creatorHeading: document.getElementById('creator-form-heading'),
+        btnCloseCreator: document.getElementById('btn-close-creator'),
+        btnCancelCreator: document.getElementById('btn-cancel-creator'),
+        btnSubmitCreator: document.getElementById('btn-submit-creator'),
+        customForm: document.getElementById('custom-mistake-form'),
+        editIdInput: document.getElementById('edit-mistake-id'),
+        fSubject: document.getElementById('f-subject'),
+        fUnit: document.getElementById('f-unit'),
+        fTitle: document.getElementById('f-title'),
+        fImageFile: document.getElementById('f-image-file'),
+        imageDropzone: document.getElementById('image-dropzone'),
+        uploadPreview: document.getElementById('upload-preview'),
+        uploadPreviewImg: document.getElementById('upload-preview-img'),
+        uploadPreviewMeta: document.getElementById('upload-preview-meta'),
+        btnClearUploadImg: document.getElementById('btn-clear-upload-img'),
+        fQuestion: document.getElementById('f-question'),
+        fOptions: document.getElementById('f-options'),
+        fAnswer: document.getElementById('f-answer'),
+        fHint1: document.getElementById('f-hint1'),
+        fHint2: document.getElementById('f-hint2'),
+        fHint3: document.getElementById('f-hint3'),
+        fExt: document.getElementById('f-ext'),
+        btnExportJson: document.getElementById('btn-export-json'),
+        btnImportJson: document.getElementById('btn-import-json'),
+        importJsonFile: document.getElementById('import-json-file'),
+        btnResetModal: document.getElementById('btn-reset-modal'),
+        resetModal: document.getElementById('reset-modal'),
+        resetIncludeNotes: document.getElementById('reset-include-notes'),
+        resetIncludeCustom: document.getElementById('reset-include-custom'),
+        btnResetCancel: document.getElementById('btn-reset-cancel'),
+        btnResetConfirm: document.getElementById('btn-reset-confirm'),
+        mistakesList: document.getElementById('mistakes-list'),
+        lightbox: document.getElementById('lightbox'),
+        lightboxImg: document.getElementById('lightbox-img'),
+        lightboxTitle: document.getElementById('lightbox-title'),
+        btnCloseLightbox: document.getElementById('btn-close-lightbox'),
+        toast: document.getElementById('toast'),
+        storageUsageText: document.getElementById('storage-usage-text')
+      };
+
+      /* ======================================================================
+         Toast 通知
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add('is-show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          dom.toast.classList.remove('is-show');
+        }, 2800);
+      }
+
+      /* ======================================================================
+         安全的 localStorage 讀寫
+         ====================================================================== */
+      function readStorageJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed != null ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeStorageJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: err };
+        }
+      }
+
+      function updateStorageIndicator() {
+        try {
+          let totalChars = 0;
+          [STORAGE_KEYS.STATUS, STORAGE_KEYS.PROGRESS, STORAGE_KEYS.CUSTOM, STORAGE_KEYS.PREFS].forEach(function (k) {
+            const v = localStorage.getItem(k);
+            if (v) totalChars += v.length;
+          });
+          const kb = Math.round((totalChars * 2) / 1024);
+          dom.storageUsageText.textContent = '本機離線儲存：已使用約 ' + kb + ' KB（圖片自動壓縮）';
+        } catch (_) {
+          dom.storageUsageText.textContent = '本機離線儲存：瀏覽器限制存取';
+        }
+      }
+
+      /* ======================================================================
+         難度解析與同步（?level= → tw_hs_difficulty → standard）
+         ====================================================================== */
+      function resolveInitialLevel() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qLevel = params.get('level');
+          if (VALID_LEVELS.includes(qLevel)) return { level: qLevel, fromQuery: true };
+        } catch (_) {
+          // ignore
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.DIFFICULTY);
+          if (VALID_LEVELS.includes(saved)) return { level: saved, fromQuery: false };
+        } catch (_) {
+          // ignore
+        }
+        return { level: 'standard', fromQuery: false };
+      }
+
+      function applyDifficulty(level, persist) {
+        const nextLevel = VALID_LEVELS.includes(level) ? level : 'standard';
+        state.level = nextLevel;
+        document.documentElement.dataset.level = nextLevel;
+
+        dom.diffBtns.forEach(function (btn) {
+          const active = btn.dataset.levelBtn === nextLevel;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        dom.heroLevelBadge.textContent = '目前模式：' + LEVEL_LABELS[nextLevel];
+        dom.heroLevelBadge.className = 'ds-badge ds-badge-' + nextLevel;
+
+        if (dom.backHomeLink) {
+          const base = dom.backHomeLink.getAttribute('data-base-href') || '../index.html';
+          dom.backHomeLink.setAttribute('href', base + '?level=' + encodeURIComponent(nextLevel));
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEYS.DIFFICULTY, nextLevel);
+          } catch (_) {
+            // ignore
+          }
+          try {
+            const urlParams = new URLSearchParams(window.location.search);
+            urlParams.set('level', nextLevel);
+            window.history.replaceState(null, '', '?' + urlParams.toString());
+          } catch (_) {
+            // ignore
+          }
+        }
+        syncProgressSummary();
+        renderQhistSection();
+      }
+
+      /* ======================================================================
+         各科 v2 刷題錯題履歷（tw_hs_*_qhist）自動掃描與渲染
+         ====================================================================== */
+      function formatShortTimestamp(raw) {
+        if (!raw) return '時間未紀錄';
+        let ts = raw;
+        if (typeof raw === 'number' && raw < 1e12) ts = raw * 1000;
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return '時間未紀錄';
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return m + '/' + day + ' ' + hh + ':' + mm;
+      }
+
+      function normalizeTimestampMs(raw) {
+        if (!raw) return 0;
+        if (typeof raw === 'number') {
+          if (!isFinite(raw) || raw <= 0) return 0;
+          return raw < 1e12 ? raw * 1000 : raw;
+        }
+        const parsed = Date.parse(raw);
+        return isFinite(parsed) ? parsed : 0;
+      }
+
+      function getQhistSubjectMeta(subjKey) {
+        if (SUBJECT_META[subjKey]) return SUBJECT_META[subjKey];
+        return {
+          name: subjKey.toUpperCase(),
+          color: 'var(--ds-active)',
+          soft: 'var(--ds-active-soft)',
+          hex: '#2563eb',
+          href: '../' + encodeURIComponent(subjKey) + '/index.html'
+        };
+      }
+
+      function inferUnitLabelFromQid(qid, entry) {
+        if (entry && typeof entry === 'object') {
+          const explicit = entry.unitTitle || entry.unit || entry.chapter || entry.unitId;
+          if (explicit && typeof explicit === 'string') return explicit.trim();
+        }
+        const idStr = String(qid || '');
+        const parts = [];
+        const gradeMatch = idStr.match(/(?:^|[_-])(?:g|m|c|p|e|b|h|zh|en|geo_g)(\d)(?:[_-]|$)/i);
+        if (gradeMatch) {
+          const gMap = { '1': '高一', '2': '高二', '3': '高三' };
+          if (gMap[gradeMatch[1]]) parts.push(gMap[gradeMatch[1]]);
+        }
+        const semMatch = idStr.match(/(?:^|[_-])(?:s([12])|(?:g|m|c|p|e|b|h|zh|en)\d[_-]([12]))(?:[_-]|$)/i);
+        if (semMatch) {
+          const semNum = semMatch[1] || semMatch[2];
+          if (semNum) parts.push(semNum === '1' ? '上學期' : '下學期');
+        }
+        const unitMatch = idStr.match(/(?:^|[_-])(?:u|ch)(\d+)(?:[_-]|$)/i);
+        if (unitMatch) {
+          parts.push('單元 ' + unitMatch[1]);
+        }
+        if (/(?:_p\d+|_v\d+|param|gen)/i.test(idStr)) {
+          parts.push('參數變體');
+        }
+        return parts.length > 0 ? parts.join('・') : '刷題紀錄題目';
+      }
+
+      function isQhistRecordReviewed(rec) {
+        const key = rec.subject + '::' + rec.qid;
+        const mark = state.qhistReviewedMap[key];
+        if (!mark || !mark.reviewedAt) return false;
+        /* 若該題在標記已複習後又再次答錯（updatedAt 較新且狀態為錯），自動重新浮出為待複習 */
+        if (rec.isLastWrong && rec.updatedAtMs > mark.reviewedAt) {
+          return false;
+        }
+        return true;
+      }
+
+      function scanAllQhistRecords() {
+        const discoveredSubjects = [];
+        const subjectSet = new Set();
+
+        DEFAULT_V2_SUBJECTS.forEach(function (s) {
+          discoveredSubjects.push(s);
+          subjectSet.add(s);
+        });
+
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k) continue;
+            const m = k.match(/^tw_hs_([a-z0-9_-]+)_qhist$/i);
+            if (m && m[1]) {
+              const subjKey = m[1].toLowerCase();
+              if (!subjectSet.has(subjKey)) {
+                subjectSet.add(subjKey);
+                discoveredSubjects.push(subjKey);
+              }
+            }
+          }
+        } catch (_) {
+          // ignore
+        }
+
+        const subjectsSummary = [];
+        const allWrongRecords = [];
+
+        discoveredSubjects.forEach(function (subjKey) {
+          const storageKey = 'tw_hs_' + subjKey + '_qhist';
+          const rawObj = readStorageJson(storageKey, null);
+          let trackedCount = 0;
+          let wrongItemsCount = 0;
+          let unreviewedCount = 0;
+
+          if (rawObj && typeof rawObj === 'object' && !Array.isArray(rawObj)) {
+            Object.keys(rawObj).forEach(function (qid) {
+              const entry = rawObj[qid];
+              if (!entry) return;
+              trackedCount++;
+
+              let status = '';
+              let wrongCount = 0;
+              let correctCount = 0;
+              let lastCorrect = null;
+              let updatedAtMs = 0;
+              let title = '';
+
+              if (typeof entry === 'string') {
+                status = entry === 'wrong' || entry === 'correct' ? entry : '';
+                if (status === 'wrong') {
+                  wrongCount = 1;
+                  lastCorrect = false;
+                } else if (status === 'correct') {
+                  correctCount = 1;
+                  lastCorrect = true;
+                }
+              } else if (typeof entry === 'object') {
+                status = typeof entry.status === 'string' ? entry.status : '';
+                const rawWrong = entry.wrongCount != null ? entry.wrongCount : entry.wrong;
+                const rawCorrect = entry.correctCount != null ? entry.correctCount : entry.correct;
+                wrongCount = Number(rawWrong) || 0;
+                correctCount = Number(rawCorrect) || 0;
+                if (typeof entry.lastCorrect === 'boolean') {
+                  lastCorrect = entry.lastCorrect;
+                } else if (status === 'wrong') {
+                  lastCorrect = false;
+                } else if (status === 'correct') {
+                  lastCorrect = true;
+                }
+                updatedAtMs = normalizeTimestampMs(entry.updatedAt || entry.lastAt || entry.timestamp);
+                title = typeof entry.title === 'string' ? entry.title.trim() : (typeof entry.stem === 'string' ? entry.stem.trim().slice(0, 60) : '');
+              }
+
+              const isLastWrong = status === 'wrong' || lastCorrect === false;
+              const isMistake = wrongCount > 0 || isLastWrong;
+              if (!isMistake) return;
+
+              const rec = {
+                subject: subjKey,
+                storageKey: storageKey,
+                qid: qid,
+                unitLabel: inferUnitLabelFromQid(qid, entry),
+                title: title,
+                wrongCount: Math.max(1, wrongCount),
+                correctCount: Math.max(0, correctCount),
+                isLastWrong: isLastWrong,
+                updatedAtMs: updatedAtMs
+              };
+              const reviewed = isQhistRecordReviewed(rec);
+              rec.reviewed = reviewed;
+
+              wrongItemsCount++;
+              if (!reviewed) unreviewedCount++;
+              allWrongRecords.push(rec);
+            });
+          }
+
+          subjectsSummary.push({
+            subject: subjKey,
+            storageKey: storageKey,
+            trackedCount: trackedCount,
+            wrongItemsCount: wrongItemsCount,
+            unreviewedCount: unreviewedCount
+          });
+        });
+
+        allWrongRecords.sort(function (a, b) {
+          if (a.reviewed !== b.reviewed) return a.reviewed ? 1 : -1;
+          if (b.updatedAtMs !== a.updatedAtMs) return b.updatedAtMs - a.updatedAtMs;
+          return b.wrongCount - a.wrongCount;
+        });
+
+        state.qhistSubjects = subjectsSummary;
+        state.qhistRecords = allWrongRecords;
+
+        if (
+          state.qhistFilterSubject !== 'all' &&
+          !subjectsSummary.some(function (s) { return s.subject === state.qhistFilterSubject; })
+        ) {
+          state.qhistFilterSubject = 'all';
+        }
+      }
+
+      function renderQhistSection() {
+        if (!dom.qhistSection) return;
+        scanAllQhistRecords();
+
+        const totalWrong = state.qhistRecords.length;
+        const totalUnreviewed = state.qhistRecords.filter(function (r) { return !r.reviewed; }).length;
+        dom.qhistTotalBadge.textContent =
+          totalWrong > 0
+            ? '共 ' + totalWrong + ' 題曾錯（待複習 ' + totalUnreviewed + ' 題）'
+            : '目前 0 筆刷題錯題紀錄';
+
+        dom.btnQhistOnlyUnreviewed.classList.toggle('ds-btn-primary', state.qhistOnlyUnreviewed);
+        dom.btnQhistOnlyUnreviewed.setAttribute('aria-pressed', state.qhistOnlyUnreviewed ? 'true' : 'false');
+
+        const levelQuery = '?level=' + encodeURIComponent(state.level);
+
+        dom.qhistSummaryGrid.innerHTML = state.qhistSubjects.map(function (s) {
+          const meta = getQhistSubjectMeta(s.subject);
+          const isAct = state.qhistFilterSubject === s.subject;
+          const practiceUrl = meta.href + levelQuery;
+          return (
+            '<div class="mk-qhist-subj-card' + (isAct ? ' is-active' : '') + '" style="--qhist-color:' + meta.color + ';">' +
+              '<div class="mk-qhist-subj-top">' +
+                '<span class="mk-qhist-subj-name">' + escapeHtml(meta.name) + '</span>' +
+                '<span class="ds-badge ' + (s.unreviewedCount > 0 ? 'ds-badge-random' : 'ds-badge-neutral') + '">' +
+                  (s.unreviewedCount > 0 ? '待複習 ' + s.unreviewedCount + ' 題' : '無待複習') +
+                '</span>' +
+              '</div>' +
+              '<div class="mk-qhist-subj-nums">' +
+                '曾答錯 <strong>' + s.wrongItemsCount + '</strong> 題 · 已追蹤 ' + s.trackedCount + ' 題' +
+              '</div>' +
+              '<div class="mk-qhist-subj-ops">' +
+                '<button type="button" class="ds-btn ds-btn-sm' + (isAct ? ' ds-btn-primary' : '') + '" data-qhist-action="filter-subj" data-subj="' + escapeHtml(s.subject) + '">' +
+                  (isAct ? '顯示全部' : '篩選本科') +
+                '</button>' +
+                '<a class="ds-btn ds-btn-sm mk-qhist-practice-link" href="' + practiceUrl + '">前往練習 →</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        let visibleRecords = state.qhistRecords.slice();
+        if (state.qhistFilterSubject !== 'all') {
+          visibleRecords = visibleRecords.filter(function (r) {
+            return r.subject === state.qhistFilterSubject;
+          });
+        }
+        if (state.qhistOnlyUnreviewed) {
+          visibleRecords = visibleRecords.filter(function (r) {
+            return !r.reviewed;
+          });
+        }
+
+        if (totalWrong > 0) {
+          const activeSubjName =
+            state.qhistFilterSubject === 'all'
+              ? '全部已同步科目'
+              : getQhistSubjectMeta(state.qhistFilterSubject).name;
+          const subjActionBtns =
+            state.qhistFilterSubject !== 'all'
+              ? '<button type="button" class="ds-btn ds-btn-sm" data-qhist-action="mark-subj-reviewed" data-subj="' + escapeHtml(state.qhistFilterSubject) + '">✓ 一鍵標記本科已複習</button>' +
+                '<button type="button" class="ds-btn ds-btn-sm ds-btn-danger-outline" data-qhist-action="reset-subj-view" data-subj="' + escapeHtml(state.qhistFilterSubject) + '">重設本科檢視</button>'
+              : '<button type="button" class="ds-btn ds-btn-sm" data-qhist-action="reset-all-view">重設全部已複習標記</button>';
+
+          dom.qhistFilterBar.hidden = false;
+          dom.qhistFilterBar.innerHTML =
+            '<span style="font-size:0.83rem; font-weight:700; color:var(--ds-ink-secondary);">' +
+              '檢視範圍：<strong>' + escapeHtml(activeSubjName) + '</strong>（顯示 ' + visibleRecords.length + ' / ' + totalWrong + ' 題）' +
+            '</span>' +
+            '<div class="mk-qhist-actions">' +
+              (state.qhistFilterSubject !== 'all'
+                ? '<button type="button" class="ds-btn ds-btn-sm" data-qhist-action="filter-subj" data-subj="all">檢視全部科目</button>'
+                : '') +
+              subjActionBtns +
+            '</div>';
+        } else {
+          dom.qhistFilterBar.hidden = true;
+          dom.qhistFilterBar.innerHTML = '';
+        }
+
+        if (visibleRecords.length === 0) {
+          const emptyMsg =
+            totalWrong === 0
+              ? '尚未偵測到各科 v2 刷題錯題紀錄。前往任一學科（全 10 科）互動題庫作答後，答錯題目將自動同步至此清單！'
+              : '目前篩選條件下沒有待顯示的刷題錯題（可關閉「只看待複習」或切換檢視全部科目）。';
+          dom.qhistList.innerHTML =
+            '<div class="mk-qhist-empty">' +
+              '<span>' + escapeHtml(emptyMsg) + '</span>' +
+              (totalWrong > 0
+                ? '<button type="button" class="ds-btn ds-btn-sm" data-qhist-action="reset-filters">顯示全部同步錯題</button>'
+                : '') +
+            '</div>';
+          return;
+        }
+
+        dom.qhistList.innerHTML = visibleRecords.map(function (rec) {
+          const meta = getQhistSubjectMeta(rec.subject);
+          const practiceUrl = meta.href + levelQuery;
+          const statusPill = rec.reviewed
+            ? '<span class="mk-qhist-reviewed-pill">✓ 已標記複習</span>'
+            : (rec.isLastWrong
+              ? '<span class="mk-qhist-wrong-pill">待複習（最近答錯）</span>'
+              : '<span class="ds-badge ds-badge-neutral">曾答錯・最近已答對</span>');
+
+          return (
+            '<article class="mk-qhist-item' + (rec.reviewed ? ' is-reviewed' : '') + '" style="--qhist-color:' + meta.color + ';">' +
+              '<div class="mk-qhist-item-main">' +
+                '<div class="mk-qhist-item-tags">' +
+                  '<span class="mk-subj-badge" style="--card-subj-color:' + meta.color + '; --card-subj-soft:' + meta.soft + ';">' + escapeHtml(meta.name) + '</span>' +
+                  '<span class="mk-qhist-qid">' + escapeHtml(rec.qid) + '</span>' +
+                  '<span class="mk-unit-badge">' + escapeHtml(rec.unitLabel) + '</span>' +
+                  statusPill +
+                '</div>' +
+                (rec.title ? '<div style="font-size:0.86rem; font-weight:700; color:var(--ds-ink);">' + escapeHtml(rec.title) + '</div>' : '') +
+                '<div class="mk-qhist-meta-row">' +
+                  '<span>錯誤次數：<strong>' + rec.wrongCount + ' 次</strong></span>' +
+                  (rec.correctCount > 0 ? '<span>答對次數：' + rec.correctCount + ' 次</span>' : '') +
+                  '<span>最後作答：' + escapeHtml(formatShortTimestamp(rec.updatedAtMs)) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mk-qhist-item-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm' + (rec.reviewed ? '' : ' ds-btn-primary') + '" data-qhist-action="toggle-reviewed" data-subj="' + escapeHtml(rec.subject) + '" data-qid="' + escapeHtml(rec.qid) + '">' +
+                  (rec.reviewed ? '取消已複習' : '✓ 標記已複習') +
+                '</button>' +
+                '<a class="ds-btn ds-btn-sm mk-qhist-practice-link" href="' + practiceUrl + '">前往' + escapeHtml(meta.name) + '練習 →</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         資料整合與摘要進度鍵同步（tw_hs_progress_mistakes）
+         ====================================================================== */
+      function getActiveMistakesPool() {
+        const list = [];
+        // 自建題排前面方便立刻看到自己新建的錯題，接著靜態實體圖檔，最後預載範例題
+        state.customMistakes.forEach(function (item) {
+          list.push(item);
+        });
+        STATIC_IMAGE_MISTAKES.forEach(function (item) {
+          list.push(item);
+        });
+        if (!state.prefs.hideSamples) {
+          SAMPLE_MISTAKES.forEach(function (item) {
+            list.push(item);
+          });
+        }
+        return list;
+      }
+
+      function getStatusEntry(id) {
+        const entry = state.statusMap[id];
+        if (!entry || typeof entry !== 'object') {
+          return { status: '', note: '', updatedAt: '' };
+        }
+        return {
+          status: entry.status === 'mastered' || entry.status === 'review' ? entry.status : '',
+          note: typeof entry.note === 'string' ? entry.note : '',
+          updatedAt: typeof entry.updatedAt === 'string' ? entry.updatedAt : ''
+        };
+      }
+
+      function syncProgressSummary() {
+        const pool = getActiveMistakesPool();
+        let mastered = 0;
+        let review = 0;
+        pool.forEach(function (item) {
+          const st = getStatusEntry(item.id).status;
+          if (st === 'mastered') mastered++;
+          else if (st === 'review') review++;
+        });
+        const total = pool.length;
+        const payload = {
+          mastered: mastered,
+          review: review,
+          total: total,
+          customCount: state.customMistakes.length,
+          level: state.level,
+          updatedAt: new Date().toISOString()
+        };
+        writeStorageJson(STORAGE_KEYS.PROGRESS, payload);
+        updateStorageIndicator();
+        return payload;
+      }
+
+      function persistStatusMap() {
+        const res = writeStorageJson(STORAGE_KEYS.STATUS, state.statusMap);
+        if (!res.ok) {
+          showToast('⚠ 本機儲存空間不足，無法保存狀態變更');
+        }
+        syncProgressSummary();
+      }
+
+      /* ======================================================================
+         圖片壓縮處理（Canvas 壓縮 + fallback 確保零錯誤）
+         ====================================================================== */
+      function generateCustomSvgCard(subjectKey, title) {
+        const meta = SUBJECT_META[subjectKey] || SUBJECT_META.math;
+        const safeTitle = escapeHtml((title || '個人自建錯題').slice(0, 26));
+        const safeSubj = escapeHtml(meta.name);
+        return svgToDataUrl(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">' +
+            '<rect width="640" height="320" fill="#ffffff"/>' +
+            '<rect x="14" y="14" width="612" height="292" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<rect x="34" y="34" width="110" height="32" rx="16" fill="' + meta.hex + '"/>' +
+            '<text x="89" y="55" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="800" fill="#ffffff">' + safeSubj + '錯題</text>' +
+            '<text x="320" y="156" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="24" font-weight="900" fill="#0f172a">' + safeTitle + '</text>' +
+            '<text x="320" y="196" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="14" fill="#64748b">個人離線自建錯題卡（未附加原題照片，可隨時點擊編輯補圖）</text>' +
+            '<line x1="160" y1="228" x2="480" y2="228" stroke="#e2e8f0" stroke-width="2"/>' +
+            '<text x="320" y="260" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="' + meta.hex + '">台灣高中全科互動學習網 · 考前衝刺專區</text>' +
+          '</svg>'
+        );
+      }
+
+      function compressImageFile(file, maxWidth, quality) {
+        return new Promise(function (resolve, reject) {
+          if (!file || !file.type || !file.type.startsWith('image/')) {
+            reject(new Error('請選擇有效的圖片檔案（JPG / PNG / WebP / GIF / SVG）'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = function () {
+            reject(new Error('讀取圖片失敗'));
+          };
+          reader.onload = function () {
+            const rawDataUrl = reader.result;
+            // SVG 直接保留 DataURL 避免失真
+            if (file.type === 'image/svg+xml') {
+              resolve({ dataUrl: rawDataUrl, width: 640, height: 360, compressed: false });
+              return;
+            }
+            const img = new Image();
+            img.onerror = function () {
+              // 無法繪製時安全回退原 DataURL
+              resolve({ dataUrl: rawDataUrl, width: 0, height: 0, compressed: false });
+            };
+            img.onload = function () {
+              try {
+                const origW = img.naturalWidth || img.width || 800;
+                const origH = img.naturalHeight || img.height || 600;
+                const limitW = maxWidth || 1200;
+                let targetW = origW;
+                let targetH = origH;
+                if (origW > limitW) {
+                  targetW = limitW;
+                  targetH = Math.max(1, Math.round((origH * limitW) / origW));
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                  resolve({ dataUrl: rawDataUrl, width: origW, height: origH, compressed: false });
+                  return;
+                }
+                // 填白底避免透明 PNG 轉 JPEG 變黑底
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, targetW, targetH);
+                ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                // 若原檔小於 120KB 且尺寸未超出，保留較小者
+                const jpegUrl = canvas.toDataURL('image/jpeg', quality || 0.8);
+                const finalUrl = jpegUrl.length < rawDataUrl.length ? jpegUrl : rawDataUrl;
+                resolve({ dataUrl: finalUrl, width: targetW, height: targetH, compressed: finalUrl === jpegUrl });
+              } catch (_) {
+                resolve({ dataUrl: rawDataUrl, width: 0, height: 0, compressed: false });
+              }
+            };
+            img.src = rawDataUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function recompressDataUrl(dataUrl, maxWidth, quality) {
+        return new Promise(function (resolve) {
+          if (!dataUrl || dataUrl.startsWith('data:image/svg+xml')) {
+            resolve(dataUrl);
+            return;
+          }
+          const img = new Image();
+          img.onerror = function () {
+            resolve(dataUrl);
+          };
+          img.onload = function () {
+            try {
+              const origW = img.naturalWidth || 800;
+              const origH = img.naturalHeight || 600;
+              const scale = origW > maxWidth ? maxWidth / origW : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(origW * scale));
+              canvas.height = Math.max(1, Math.round(origH * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (_) {
+              resolve(dataUrl);
+            }
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      const EMPTY_IMG_PLACEHOLDER =
+        'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%2F%3E';
+
+      function setUploadPreview(dataUrl, labelText) {
+        state.pendingUploadDataUrl = dataUrl || '';
+        if (dataUrl) {
+          dom.uploadPreviewImg.src = dataUrl;
+          const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+          dom.uploadPreviewMeta.textContent = (labelText || '已載入錯題圖片') + '（約 ' + kb + ' KB）';
+          dom.uploadPreview.classList.add('has-image');
+        } else {
+          dom.uploadPreviewImg.src = EMPTY_IMG_PLACEHOLDER;
+          dom.uploadPreview.classList.remove('has-image');
+          dom.fImageFile.value = '';
+        }
+      }
+
+      function handleIncomingImageFile(file) {
+        const task = compressImageFile(file, 1200, 0.8)
+          .then(function (result) {
+            const dimText = result.width ? result.width + '×' + result.height + 'px' : '圖片已就緒';
+            setUploadPreview(result.dataUrl, (file.name || '剪貼簿截圖') + ' · ' + dimText);
+            showToast('已載入並壓縮錯題圖片');
+          })
+          .catch(function (err) {
+            showToast('⚠ ' + (err && err.message ? err.message : '無法處理此圖片檔案'));
+          })
+          .finally(function () {
+            if (state.pendingImagePromise === task) {
+              state.pendingImagePromise = null;
+            }
+          });
+        state.pendingImagePromise = task;
+        return task;
+      }
+
+      /* ======================================================================
+         篩選與渲染
+         ====================================================================== */
+      function getFilteredList() {
+        const pool = getActiveMistakesPool();
+        const q = state.searchQuery.trim().toLowerCase();
+
+        // 考前衝刺模式：優先只顯示「需再練」；若完全沒有「需再練」，改顯示所有「未搞懂」題目並提示
+        let items = pool.slice();
+        if (state.sprintMode) {
+          const reviewItems = items.filter(function (it) {
+            return getStatusEntry(it.id).status === 'review';
+          });
+          if (reviewItems.length > 0) {
+            items = reviewItems;
+            dom.sprintStatusText.textContent =
+              '已強制收合全部提示，鎖定 ' + reviewItems.length + ' 道「需再練」錯題！先獨立思考再點開提示。';
+          } else {
+            const nonMastered = items.filter(function (it) {
+              return getStatusEntry(it.id).status !== 'mastered';
+            });
+            items = nonMastered;
+            dom.sprintStatusText.textContent =
+              '目前尚無標記「需再練」題目，已自動載入 ' + nonMastered.length + ' 道「尚未搞懂」題目供衝刺盲測！';
+          }
+
+          if (Array.isArray(state.sprintOrder) && state.sprintOrder.length > 0) {
+            const rank = new Map();
+            state.sprintOrder.forEach(function (id, idx) {
+              rank.set(id, idx);
+            });
+            items.sort(function (a, b) {
+              const ra = rank.has(a.id) ? rank.get(a.id) : 9999;
+              const rb = rank.has(b.id) ? rank.get(b.id) : 9999;
+              return ra - rb;
+            });
+          }
+        } else {
+          if (state.filterStatus !== 'all') {
+            items = items.filter(function (it) {
+              const st = getStatusEntry(it.id).status;
+              if (state.filterStatus === 'unmarked') return st === '';
+              return st === state.filterStatus;
+            });
+          }
+        }
+
+        if (state.filterSubject !== 'all') {
+          items = items.filter(function (it) {
+            return it.subject === state.filterSubject;
+          });
+        }
+
+        if (q) {
+          items = items.filter(function (it) {
+            const subjName = (SUBJECT_META[it.subject] || {}).name || '';
+            const note = getStatusEntry(it.id).note || '';
+            const hay = [
+              subjName,
+              it.unit,
+              it.title,
+              it.question,
+              it.quote || '',
+              (it.options || []).join(' '),
+              it.hint1,
+              it.hint2,
+              it.hint3,
+              it.trap || '',
+              it.extNote || '',
+              note
+            ]
+              .join(' ')
+              .toLowerCase();
+            return hay.includes(q);
+          });
+        }
+
+        return items;
+      }
+
+      function renderStatsAndCounts() {
+        const pool = getActiveMistakesPool();
+        const total = pool.length;
+        const customCount = state.customMistakes.length;
+        const sampleCount = state.prefs.hideSamples ? 0 : SAMPLE_MISTAKES.length;
+
+        let mastered = 0;
+        let review = 0;
+        let unmarked = 0;
+        pool.forEach(function (it) {
+          const st = getStatusEntry(it.id).status;
+          if (st === 'mastered') mastered++;
+          else if (st === 'review') review++;
+          else unmarked++;
+        });
+        const pending = total - mastered;
+        const masteredPct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+        const reviewPct = total > 0 ? Math.round((review / total) * 100) : 0;
+        const pendingPct = total > 0 ? Math.round((pending / total) * 100) : 0;
+
+        dom.statTotal.textContent = String(total);
+        dom.statBreakdown.textContent =
+          '範例 ' + sampleCount + ' 題 · 自建 ' + customCount + ' 題' + (STATIC_IMAGE_MISTAKES.length ? ' · 靜態 ' + STATIC_IMAGE_MISTAKES.length + ' 題' : '');
+        dom.statMastered.textContent = String(mastered);
+        dom.statMasteredPct.textContent = '掌握率 ' + masteredPct + '%';
+        dom.statReview.textContent = String(review);
+        dom.statReviewPct.textContent = review > 0 ? '佔題庫 ' + reviewPct + '%，建議衝刺' : '目前無待補強題';
+        dom.statPending.textContent = String(pending);
+        dom.statPendingPct.textContent = '待複習比例 ' + pendingPct + '%';
+
+        dom.progressLabelLeft.textContent = '整體掌握進度：' + mastered + ' / ' + total + ' 題已搞懂（' + masteredPct + '%）';
+        dom.progressLabelRight.textContent = '待複習比例：' + pendingPct + '%（含需再練 ' + review + ' 題）';
+        dom.progressBarAria.setAttribute('aria-valuenow', String(masteredPct));
+        dom.progressSegMastered.style.width = masteredPct + '%';
+        dom.progressSegReview.style.width = Math.min(100 - masteredPct, reviewPct) + '%';
+
+        dom.cntAll.textContent = String(total);
+        dom.cntReview.textContent = String(review);
+        dom.cntMastered.textContent = String(mastered);
+        dom.cntUnmarked.textContent = String(unmarked);
+
+        dom.btnToggleSamples.textContent = state.prefs.hideSamples ? '顯示 8 道範例題' : '隱藏範例題';
+        dom.btnToggleSamples.setAttribute('aria-pressed', state.prefs.hideSamples ? 'true' : 'false');
+      }
+
+      function buildCardHtml(item, index) {
+        const subj = SUBJECT_META[item.subject] || SUBJECT_META.math;
+        const entry = getStatusEntry(item.id);
+        const openState = state.openHints[item.id] || { 1: false, 2: false, 3: false };
+        const imgUrl = safeImageSrc(item.imageSrc);
+        const statusClass =
+          entry.status === 'mastered'
+            ? ' is-status-mastered'
+            : entry.status === 'review'
+            ? ' is-status-review'
+            : '';
+
+        const numTag = '#' + String(index + 1).padStart(2, '0');
+        const sourceBadge = item.isSample
+          ? '<span class="mk-sample-badge">[範例錯題]</span>'
+          : '<span class="mk-custom-badge">★ 個人自建</span>';
+
+        const optionsHtml =
+          Array.isArray(item.options) && item.options.length > 0
+            ? '<ul class="mk-options-list">' +
+              item.options
+                .map(function (opt) {
+                  return '<li class="mk-option-item">' + escapeHtml(opt) + '</li>';
+                })
+                .join('') +
+              '</ul>'
+            : '';
+
+        const quoteHtml = item.quote
+          ? '<blockquote class="mk-q-quote' + (item.isEnglishQuote ? ' is-english' : '') + '">' + formatMultiline(item.quote) + '</blockquote>'
+          : '';
+
+        const basicHtml = item.basicNote
+          ? '<div class="mk-diff-box mk-diff-box-basic only-basic">' +
+              '<div class="mk-diff-box-head">🌱 基礎前置觀念與慢速拆解</div>' +
+              '<div>' + formatMultiline(item.basicNote) + '</div>' +
+            '</div>'
+          : '';
+
+        const standardHtml = item.standardNote
+          ? '<div class="mk-diff-box mk-diff-box-standard only-standard">' +
+              '<div class="mk-diff-box-head">📘 段考／學測破題節奏與陷阱掃描</div>' +
+              '<div>' + formatMultiline(item.standardNote) + '</div>' +
+            '</div>'
+          : '';
+
+        const extHtml =
+          '<div class="ds-ext-box only-advanced">' +
+            '<div class="ds-ext-box-head">' +
+              '<span class="ds-ext-tag">[超綱延伸]</span>' +
+              '<span class="ds-ext-box-title">進階變形／分科與跨章延伸思維</span>' +
+            '</div>' +
+            '<div>' + formatMultiline(item.extNote || '可嘗試將本題條件一般化、變換已知與未知量，或結合跨單元觀念自行出一道變形題驗證掌握度。') + '</div>' +
+          '</div>';
+
+        const randomHtml =
+          '<div class="mk-diff-box mk-diff-box-random only-random">' +
+            '<div class="mk-diff-box-head">🎲 隨機盲測自檢提示</div>' +
+            '<div>請先不看提示獨立作答，完成後再依序展開提示 1～3 核對考點與易錯陷阱。</div>' +
+          '</div>';
+
+        const nextStepNum = !openState[1] ? 1 : !openState[2] ? 2 : !openState[3] ? 3 : 0;
+        const nextBtnText = nextStepNum > 0 ? '▶ 展開下一步（提示 ' + nextStepNum + '）' : '▲ 收合本題全部提示';
+
+        const customOpsHtml = !item.isSample && !item.isStaticFile
+          ? '<div class="mk-custom-ops">' +
+              '<button type="button" class="ds-btn ds-btn-sm" data-action="edit-custom" data-id="' + escapeHtml(item.id) + '">編輯</button>' +
+              '<button type="button" class="ds-btn ds-btn-sm ds-btn-danger-outline" data-action="delete-custom" data-id="' + escapeHtml(item.id) + '">刪除</button>' +
+            '</div>'
+          : '';
+
+        return (
+          '<article class="mk-card' + statusClass + '" data-card-id="' + escapeHtml(item.id) + '" style="--card-subj-color:' + subj.color + '; --card-subj-soft:' + subj.soft + ';">' +
+            '<div class="mk-card-head">' +
+              '<div class="mk-card-tags">' +
+                '<span class="mk-num-badge">' + numTag + '</span>' +
+                '<span class="mk-subj-badge">' + escapeHtml(subj.name) + '</span>' +
+                sourceBadge +
+                '<span class="mk-unit-badge">' + escapeHtml(item.unit || '108 課綱核心單元') + '</span>' +
+              '</div>' +
+              '<div class="mk-status-actions" role="group" aria-label="複習掌握狀態">' +
+                '<button type="button" class="mk-status-btn' + (entry.status === 'mastered' ? ' is-selected' : '') + '" data-action="toggle-status" data-mark="mastered" data-id="' + escapeHtml(item.id) + '" aria-pressed="' + (entry.status === 'mastered' ? 'true' : 'false') + '">✓ 已搞懂</button>' +
+                '<button type="button" class="mk-status-btn' + (entry.status === 'review' ? ' is-selected' : '') + '" data-action="toggle-status" data-mark="review" data-id="' + escapeHtml(item.id) + '" aria-pressed="' + (entry.status === 'review' ? 'true' : 'false') + '">🔥 需再練</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="mk-card-body' + (imgUrl ? '' : ' is-no-image') + '">' +
+              (imgUrl
+                ? '<div class="mk-thumb-wrap" data-action="open-lightbox" data-id="' + escapeHtml(item.id) + '" tabindex="0" role="button" aria-label="點擊放大檢視題目圖卡：' + escapeHtml(item.title) + '">' +
+                    '<img class="mk-thumb-img" src="' + imgUrl + '" alt="' + escapeHtml(item.imageAlt || item.title) + '" />' +
+                    '<div class="mk-thumb-caption">' +
+                      '<span>🔍 點擊原圖放大檢視</span>' +
+                      '<span>' + (item.isSample ? 'SVG 題目圖卡' : '自建原圖') + '</span>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
+              '<div class="mk-question-col">' +
+                '<h3 class="mk-q-title">' + escapeHtml(item.title) + '</h3>' +
+                '<p class="mk-q-stem">' + formatMultiline(item.question) + '</p>' +
+                quoteHtml +
+                optionsHtml +
+                basicHtml +
+                standardHtml +
+                extHtml +
+                randomHtml +
+              '</div>' +
+            '</div>' +
+
+            '<div class="mk-hints-section">' +
+              '<div class="mk-hints-bar">' +
+                '<div class="mk-hint-tabs" role="group" aria-label="三段式漸進提示">' +
+                  '<button type="button" class="mk-hint-btn' + (openState[1] ? ' is-open' : '') + '" data-action="toggle-hint" data-id="' + escapeHtml(item.id) + '" data-step="1" aria-expanded="' + (openState[1] ? 'true' : 'false') + '">' +
+                    '<span class="mk-hint-step-num">1</span>提示 1：考點方向' +
+                  '</button>' +
+                  '<button type="button" class="mk-hint-btn' + (openState[2] ? ' is-open' : '') + '" data-action="toggle-hint" data-id="' + escapeHtml(item.id) + '" data-step="2" aria-expanded="' + (openState[2] ? 'true' : 'false') + '">' +
+                    '<span class="mk-hint-step-num">2</span>提示 2：起手式／關鍵算式' +
+                  '</button>' +
+                  '<button type="button" class="mk-hint-btn' + (openState[3] ? ' is-open' : '') + '" data-action="toggle-hint" data-id="' + escapeHtml(item.id) + '" data-step="3" aria-expanded="' + (openState[3] ? 'true' : 'false') + '">' +
+                    '<span class="mk-hint-step-num">3</span>提示 3：完整詳解與易錯原因' +
+                  '</button>' +
+                '</div>' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-action="step-hint" data-id="' + escapeHtml(item.id) + '">' + nextBtnText + '</button>' +
+              '</div>' +
+
+              '<div class="mk-hint-panels">' +
+                '<div class="mk-hint-panel' + (openState[1] ? ' is-open' : '') + '" data-hint-level="1">' +
+                  '<div class="mk-hint-panel-title">🧭 提示 1｜考點方向</div>' +
+                  '<div>' + formatMultiline(item.hint1 || '尚未填寫考點方向，可點「編輯」補充本題核心概念。') + '</div>' +
+                '</div>' +
+                '<div class="mk-hint-panel' + (openState[2] ? ' is-open' : '') + '" data-hint-level="2">' +
+                  '<div class="mk-hint-panel-title">✏️ 提示 2｜起手式與關鍵算式</div>' +
+                  '<div>' + formatMultiline(item.hint2 || '尚未填寫起手式，可先列出已知條件與相關公式。') + '</div>' +
+                '</div>' +
+                '<div class="mk-hint-panel' + (openState[3] ? ' is-open' : '') + '" data-hint-level="3">' +
+                  '<div class="mk-hint-panel-title">' +
+                    '<span>✅ 提示 3｜完整詳解與易錯剖析</span>' +
+                    '<span class="mk-answer-pill">正確答案：' + escapeHtml(item.answer || '未填') + '</span>' +
+                  '</div>' +
+                  '<div>' + formatMultiline(item.hint3 || '尚未填寫完整詳解，可點擊「編輯」補充。') + '</div>' +
+                  (item.trap ? '<div class="mk-trap-box">' + formatMultiline(item.trap) + '</div>' : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="mk-card-foot">' +
+              '<div class="mk-note-wrap">' +
+                '<label class="sr-only" for="note-' + escapeHtml(item.id) + '">個人筆記</label>' +
+                '<input type="text" id="note-' + escapeHtml(item.id) + '" class="mk-note-input" data-action="note-input" data-id="' + escapeHtml(item.id) + '" value="' + escapeHtml(entry.note) + '" placeholder="✏️ 寫下個人錯題筆記（例：這題我忘記把克數換莫耳，自動存本機）" />' +
+                '<span class="mk-note-saved" data-note-saved="' + escapeHtml(item.id) + '">已儲存</span>' +
+              '</div>' +
+              customOpsHtml +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderAll() {
+        renderStatsAndCounts();
+        const items = getFilteredList();
+        if (items.length === 0) {
+          dom.mistakesList.innerHTML =
+            '<div class="mk-empty">' +
+              '<h3>目前篩選條件下沒有符合的錯題</h3>' +
+              '<p>你可以清除關鍵字、切換篩選狀態、顯示範例題，或立即新增一道自己的錯題卡！</p>' +
+              '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+                '<button type="button" class="ds-btn ds-btn-primary" data-action="empty-reset-filter">顯示全部錯題</button>' +
+                '<button type="button" class="ds-btn" data-action="empty-open-creator">＋ 新增我的錯題</button>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+        dom.mistakesList.innerHTML = items.map(buildCardHtml).join('');
+      }
+
+      /* ======================================================================
+         考前衝刺模式與計時器
+         ====================================================================== */
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function updateTimerDisplay() {
+        dom.sprintTimerDisplay.textContent = formatSeconds(state.timer.seconds);
+        dom.btnTimerToggle.textContent = state.timer.running ? '暫停計時' : '開始計時';
+        dom.btnTimerMode.textContent = state.timer.mode === 'countdown' ? '切換正計時' : '切換 15 分倒數';
+      }
+
+      function stopTimer() {
+        if (state.timer.intervalId) {
+          clearInterval(state.timer.intervalId);
+          state.timer.intervalId = null;
+        }
+        state.timer.running = false;
+        updateTimerDisplay();
+      }
+
+      function toggleTimer() {
+        if (state.timer.running) {
+          stopTimer();
+          return;
+        }
+        state.timer.running = true;
+        updateTimerDisplay();
+        state.timer.intervalId = setInterval(function () {
+          if (state.timer.mode === 'countdown') {
+            if (state.timer.seconds > 0) {
+              state.timer.seconds -= 1;
+              updateTimerDisplay();
+            } else {
+              stopTimer();
+              showToast('⏰ 15 分鐘衝刺計時結束！快檢視一下答題成果吧');
+            }
+          } else {
+            state.timer.seconds += 1;
+            updateTimerDisplay();
+          }
+        }, 1000);
+      }
+
+      function setSprintMode(enabled) {
+        state.sprintMode = !!enabled;
+        document.body.classList.toggle('is-sprint-mode', state.sprintMode);
+        dom.btnSprintMode.classList.toggle('is-active', state.sprintMode);
+        dom.btnSprintMode.textContent = state.sprintMode ? '⚡ 衝刺模式開啟中' : '⚡ 考前衝刺模式';
+
+        if (state.sprintMode) {
+          // 強制收合全部提示進入自我測驗
+          state.openHints = {};
+          showToast('⚡ 已進入考前衝刺模式：提示全部收合，專攻待補強題目！');
+        } else {
+          stopTimer();
+          state.sprintOrder = null;
+        }
+        renderAll();
+      }
+
+      function shuffleSprintList() {
+        const pool = getActiveMistakesPool().map(function (it) {
+          return it.id;
+        });
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        state.sprintOrder = pool;
+        state.openHints = {};
+        renderAll();
+        showToast('🔀 已重新隨機洗牌並收合全部提示');
+      }
+
+      /* ======================================================================
+         新增／編輯自建錯題表單邏輯
+         ====================================================================== */
+      function resetCreatorForm() {
+        dom.customForm.reset();
+        dom.editIdInput.value = '';
+        dom.creatorHeading.textContent = '📝 新增我的錯題卡（離線儲存）';
+        dom.btnSubmitCreator.textContent = '💾 儲存至本機錯題庫';
+        setUploadPreview('', '');
+      }
+
+      function openCreatorForNew() {
+        resetCreatorForm();
+        dom.creatorPanel.classList.add('is-open');
+        dom.fTitle.focus();
+      }
+
+      function openCreatorForEdit(id) {
+        const target = state.customMistakes.find(function (it) {
+          return it.id === id;
+        });
+        if (!target) return;
+        resetCreatorForm();
+        dom.editIdInput.value = target.id;
+        dom.creatorHeading.textContent = '✏️ 編輯自建錯題卡';
+        dom.btnSubmitCreator.textContent = '💾 更新這筆錯題';
+        dom.fSubject.value = target.subject || 'math';
+        dom.fUnit.value = target.unit || '';
+        dom.fTitle.value = target.title || '';
+        dom.fQuestion.value = target.question || '';
+        dom.fOptions.value = Array.isArray(target.options) ? target.options.join('\n') : '';
+        dom.fAnswer.value = target.answer || '';
+        dom.fHint1.value = target.hint1 || '';
+        dom.fHint2.value = target.hint2 || '';
+        dom.fHint3.value = target.hint3 || '';
+        dom.fExt.value = target.extNote || '';
+        if (target.imageSrc && !target.isGeneratedThumb) {
+          setUploadPreview(target.imageSrc, '既有錯題圖片');
+        }
+        dom.creatorPanel.classList.add('is-open');
+        dom.creatorPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function closeCreator() {
+        dom.creatorPanel.classList.remove('is-open');
+      }
+
+      async function saveCustomMistake(ev) {
+        ev.preventDefault();
+        if (state.pendingImagePromise) {
+          await state.pendingImagePromise;
+        }
+        const title = dom.fTitle.value.trim();
+        const question = dom.fQuestion.value.trim();
+        const answer = dom.fAnswer.value.trim();
+        if (!title || !question || !answer) {
+          showToast('⚠ 請填寫必填欄位：錯題標題、題幹內容與正確答案');
+          if (!title) dom.fTitle.focus();
+          else if (!question) dom.fQuestion.focus();
+          else dom.fAnswer.focus();
+          return;
+        }
+
+        const subject = SUBJECT_META[dom.fSubject.value] ? dom.fSubject.value : 'math';
+        const unit = dom.fUnit.value.trim() || '個人段考／複習錯題';
+        const options = dom.fOptions.value
+          .split('\n')
+          .map(function (s) {
+            return s.trim();
+          })
+          .filter(Boolean);
+
+        const editId = dom.editIdInput.value.trim();
+        const now = new Date().toISOString();
+        const hasRealImage = Boolean(state.pendingUploadDataUrl);
+        let finalImage = hasRealImage ? state.pendingUploadDataUrl : generateCustomSvgCard(subject, title);
+
+        const newRecord = {
+          id: editId || 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          isSample: false,
+          isStaticFile: false,
+          isGeneratedThumb: !hasRealImage,
+          subject: subject,
+          unit: unit,
+          title: title,
+          imageSrc: finalImage,
+          imageAlt: title + ' 錯題原圖',
+          question: question,
+          options: options,
+          answer: answer,
+          basicNote: '先回到課本確認本題對應的基本定義與公式條件，再一步步對照自己當時卡關的環節。',
+          standardNote: '寫完後請蓋住詳解重算一次，確認能在 2 分鐘內穩定推出「' + answer + '」。',
+          extNote: dom.fExt.value.trim() || '可嘗試調整題目數值或反向設問，檢驗是否真的融會貫通此考點。',
+          hint1: dom.fHint1.value.trim() || '請回想「' + unit + '」的核心定義與解題條件。',
+          hint2: dom.fHint2.value.trim() || '先把題幹給的所有已知條件列出，再思考如何連結到題目所求。',
+          hint3: dom.fHint3.value.trim() || '正確答案為：' + answer + '（可隨時點「編輯」補上完整推導與當初錯誤原因）。',
+          trap: '',
+          createdAt: now,
+          updatedAt: now
+        };
+
+        const nextList = state.customMistakes.slice();
+        if (editId) {
+          const idx = nextList.findIndex(function (it) {
+            return it.id === editId;
+          });
+          if (idx >= 0) {
+            newRecord.createdAt = nextList[idx].createdAt || now;
+            nextList[idx] = newRecord;
+          } else {
+            nextList.unshift(newRecord);
+          }
+        } else {
+          nextList.unshift(newRecord);
+        }
+
+        // 嘗試寫入 localStorage；若空間滿則自動二次壓縮重試
+        let writeRes = writeStorageJson(STORAGE_KEYS.CUSTOM, nextList);
+        if (!writeRes.ok && hasRealImage) {
+          const smallerImg = await recompressDataUrl(finalImage, 840, 0.6);
+          newRecord.imageSrc = smallerImg;
+          writeRes = writeStorageJson(STORAGE_KEYS.CUSTOM, nextList);
+        }
+        if (!writeRes.ok) {
+          showToast('⚠ 本機 localStorage 空間不足！請先匯出 JSON 備份或刪除部分大型舊圖後再存。');
+          return;
+        }
+
+        state.customMistakes = nextList;
+        // 新建錯題預設不強迫覆蓋既有狀態，新題自動標記為「需再練」更貼近錯題本使用情境！
+        if (!editId) {
+          state.statusMap[newRecord.id] = {
+            status: 'review',
+            note: '',
+            updatedAt: now
+          };
+          persistStatusMap();
+        } else {
+          syncProgressSummary();
+        }
+
+        closeCreator();
+        resetCreatorForm();
+        renderAll();
+        showToast(editId ? '✓ 已更新自建錯題卡' : '✓ 已新增錯題卡並預設標記為「需再練」');
+      }
+
+      function deleteCustomMistake(id) {
+        const target = state.customMistakes.find(function (it) {
+          return it.id === id;
+        });
+        if (!target) return;
+        const nextList = state.customMistakes.filter(function (it) {
+          return it.id !== id;
+        });
+        state.customMistakes = nextList;
+        writeStorageJson(STORAGE_KEYS.CUSTOM, nextList);
+        if (state.statusMap[id]) {
+          delete state.statusMap[id];
+          persistStatusMap();
+        } else {
+          syncProgressSummary();
+        }
+        renderAll();
+        showToast('已刪除自建錯題：「' + target.title + '」');
+      }
+
+      /* ======================================================================
+         匯出／匯入 JSON 備份
+         ====================================================================== */
+      function exportBackupJson() {
+        const backup = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          difficulty: state.level,
+          customMistakes: state.customMistakes,
+          statusMap: state.statusMap,
+          prefs: state.prefs
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'tw-hs-mistakes-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+        showToast('✓ 已匯出錯題備份 JSON 檔案');
+      }
+
+      function importBackupJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!data || typeof data !== 'object') throw new Error('JSON 格式無效');
+            if (Array.isArray(data.customMistakes)) {
+              const existingIds = new Set(state.customMistakes.map(function (it) { return it.id; }));
+              const merged = state.customMistakes.slice();
+              data.customMistakes.forEach(function (item) {
+                if (item && item.id && item.title && item.question && !existingIds.has(item.id)) {
+                  merged.unshift(item);
+                  existingIds.add(item.id);
+                }
+              });
+              const res = writeStorageJson(STORAGE_KEYS.CUSTOM, merged);
+              if (!res.ok) {
+                showToast('⚠ 匯入失敗：本機儲存空間不足');
+                return;
+              }
+              state.customMistakes = merged;
+            }
+            if (data.statusMap && typeof data.statusMap === 'object') {
+              state.statusMap = Object.assign({}, state.statusMap, data.statusMap);
+              persistStatusMap();
+            } else {
+              syncProgressSummary();
+            }
+            renderAll();
+            showToast('✓ 已成功匯入並合併備份資料');
+          } catch (_) {
+            showToast('⚠ 匯入失敗：請確認選擇的是本專區匯出的有效 JSON 備份檔');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* ======================================================================
+         Lightbox 與二次確認彈窗
+         ====================================================================== */
+      function openLightbox(item) {
+        if (!item || !item.imageSrc) return;
+        dom.lightboxImg.src = safeImageSrc(item.imageSrc);
+        dom.lightboxImg.alt = item.imageAlt || item.title;
+        dom.lightboxTitle.textContent = (SUBJECT_META[item.subject] ? SUBJECT_META[item.subject].name + '｜' : '') + item.title;
+        dom.lightbox.classList.add('is-open');
+        dom.lightbox.setAttribute('aria-hidden', 'false');
+        dom.btnCloseLightbox.focus();
+      }
+
+      function closeLightbox() {
+        dom.lightbox.classList.remove('is-open');
+        dom.lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      function openResetModal() {
+        dom.resetIncludeNotes.checked = false;
+        dom.resetIncludeCustom.checked = false;
+        dom.resetModal.classList.add('is-open');
+        dom.resetModal.setAttribute('aria-hidden', 'false');
+        dom.btnResetCancel.focus();
+      }
+
+      function closeResetModal() {
+        dom.resetModal.classList.remove('is-open');
+        dom.resetModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function executeReset() {
+        const clearNotes = dom.resetIncludeNotes.checked;
+        const clearCustom = dom.resetIncludeCustom.checked;
+
+        if (clearCustom) {
+          state.customMistakes = [];
+          writeStorageJson(STORAGE_KEYS.CUSTOM, []);
+        }
+
+        if (clearNotes) {
+          state.statusMap = {};
+        } else {
+          const nextMap = {};
+          Object.keys(state.statusMap).forEach(function (id) {
+            const entry = getStatusEntry(id);
+            if (entry.note && (!clearCustom || !id.startsWith('custom-'))) {
+              nextMap[id] = { status: '', note: entry.note, updatedAt: new Date().toISOString() };
+            }
+          });
+          state.statusMap = nextMap;
+        }
+
+        state.openHints = {};
+        persistStatusMap();
+        closeResetModal();
+        renderAll();
+        showToast('✓ 已完成本機狀態重設');
+      }
+
+      /* ======================================================================
+         事件綁定
+         ====================================================================== */
+      function bindEvents() {
+        // 四段難度切換
+        dom.diffBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyDifficulty(btn.dataset.levelBtn, true);
+            showToast('已切換為「' + LEVEL_LABELS[state.level] + '」解析模式');
+          });
+        });
+
+        // 各科 v2 刷題錯題履歷操作
+        if (dom.btnQhistOnlyUnreviewed) {
+          dom.btnQhistOnlyUnreviewed.addEventListener('click', function () {
+            state.qhistOnlyUnreviewed = !state.qhistOnlyUnreviewed;
+            renderQhistSection();
+          });
+        }
+        if (dom.btnQhistRefresh) {
+          dom.btnQhistRefresh.addEventListener('click', function () {
+            renderQhistSection();
+            showToast('已重新掃描本機各科 v2 刷題錯題履歷');
+          });
+        }
+        if (dom.qhistSection) {
+          dom.qhistSection.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-qhist-action]');
+            if (!btn) return;
+            const action = btn.getAttribute('data-qhist-action');
+            const subj = btn.getAttribute('data-subj') || '';
+            const qid = btn.getAttribute('data-qid') || '';
+
+            if (action === 'filter-subj') {
+              state.qhistFilterSubject = state.qhistFilterSubject === subj ? 'all' : subj;
+              renderQhistSection();
+              return;
+            }
+            if (action === 'toggle-reviewed' && subj && qid) {
+              const key = subj + '::' + qid;
+              const targetRec = state.qhistRecords.find(function (r) {
+                return r.subject === subj && r.qid === qid;
+              });
+              if (targetRec && targetRec.reviewed) {
+                delete state.qhistReviewedMap[key];
+                showToast('已取消「' + qid + '」的已複習標記');
+              } else {
+                state.qhistReviewedMap[key] = { reviewedAt: Date.now() };
+                showToast('✓ 已標記「' + qid + '」為已複習');
+              }
+              writeStorageJson(STORAGE_KEYS.QHIST_REVIEWED, state.qhistReviewedMap);
+              renderQhistSection();
+              return;
+            }
+            if (action === 'mark-subj-reviewed' && subj) {
+              const now = Date.now();
+              state.qhistRecords.forEach(function (r) {
+                if (r.subject === subj) {
+                  state.qhistReviewedMap[r.subject + '::' + r.qid] = { reviewedAt: now };
+                }
+              });
+              writeStorageJson(STORAGE_KEYS.QHIST_REVIEWED, state.qhistReviewedMap);
+              renderQhistSection();
+              showToast('✓ 已將「' + getQhistSubjectMeta(subj).name + '」同步錯題全數標記為已複習');
+              return;
+            }
+            if (action === 'reset-subj-view' && subj) {
+              Object.keys(state.qhistReviewedMap).forEach(function (k) {
+                if (k.startsWith(subj + '::')) {
+                  delete state.qhistReviewedMap[k];
+                }
+              });
+              state.qhistOnlyUnreviewed = false;
+              writeStorageJson(STORAGE_KEYS.QHIST_REVIEWED, state.qhistReviewedMap);
+              renderQhistSection();
+              showToast('已重設「' + getQhistSubjectMeta(subj).name + '」錯題檢視與已複習標記');
+              return;
+            }
+            if (action === 'reset-all-view') {
+              state.qhistReviewedMap = {};
+              state.qhistFilterSubject = 'all';
+              state.qhistOnlyUnreviewed = false;
+              writeStorageJson(STORAGE_KEYS.QHIST_REVIEWED, state.qhistReviewedMap);
+              renderQhistSection();
+              showToast('已重設全部同步錯題的已複習標記');
+              return;
+            }
+            if (action === 'reset-filters') {
+              state.qhistFilterSubject = 'all';
+              state.qhistOnlyUnreviewed = false;
+              renderQhistSection();
+            }
+          });
+        }
+
+        window.addEventListener('storage', function () {
+          renderQhistSection();
+        });
+        window.addEventListener('focus', function () {
+          renderQhistSection();
+        });
+        window.addEventListener('pageshow', function () {
+          renderQhistSection();
+        });
+
+        // 狀態篩選膠囊
+        dom.statusFilterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (state.sprintMode) setSprintMode(false);
+            state.filterStatus = btn.dataset.statusFilter;
+            dom.statusFilterBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            renderAll();
+          });
+        });
+
+        // 科目篩選
+        dom.subjectFilter.addEventListener('change', function () {
+          state.filterSubject = dom.subjectFilter.value;
+          renderAll();
+        });
+
+        // 關鍵字搜尋
+        dom.searchInput.addEventListener('input', function () {
+          state.searchQuery = dom.searchInput.value;
+          dom.searchClear.classList.toggle('is-visible', state.searchQuery.length > 0);
+          renderAll();
+        });
+
+        dom.searchClear.addEventListener('click', function () {
+          dom.searchInput.value = '';
+          state.searchQuery = '';
+          dom.searchClear.classList.remove('is-visible');
+          renderAll();
+          dom.searchInput.focus();
+        });
+
+        // 隱藏／顯示範例題
+        dom.btnToggleSamples.addEventListener('click', function () {
+          state.prefs.hideSamples = !state.prefs.hideSamples;
+          writeStorageJson(STORAGE_KEYS.PREFS, state.prefs);
+          syncProgressSummary();
+          renderAll();
+          showToast(state.prefs.hideSamples ? '已隱藏 8 道範例題（僅專注自建錯題）' : '已恢復顯示 8 道 108 課綱範例題');
+        });
+
+        // 全部收合提示
+        dom.btnCollapseAllHints.addEventListener('click', function () {
+          state.openHints = {};
+          renderAll();
+          showToast('已收合所有題目的三段提示');
+        });
+
+        // 考前衝刺模式與計時器
+        dom.btnSprintMode.addEventListener('click', function () {
+          setSprintMode(!state.sprintMode);
+        });
+        dom.btnSprintExit.addEventListener('click', function () {
+          setSprintMode(false);
+          showToast('已退出考前衝刺模式');
+        });
+        dom.btnSprintShuffle.addEventListener('click', shuffleSprintList);
+        dom.btnTimerToggle.addEventListener('click', toggleTimer);
+        dom.btnTimerMode.addEventListener('click', function () {
+          stopTimer();
+          if (state.timer.mode === 'countdown') {
+            state.timer.mode = 'stopwatch';
+            state.timer.seconds = 0;
+          } else {
+            state.timer.mode = 'countdown';
+            state.timer.seconds = 900;
+          }
+          updateTimerDisplay();
+        });
+        dom.btnTimerReset.addEventListener('click', function () {
+          stopTimer();
+          state.timer.seconds = state.timer.mode === 'countdown' ? 900 : 0;
+          updateTimerDisplay();
+        });
+
+        // 新增自建錯題表單開關與送出
+        dom.btnToggleCreator.addEventListener('click', function () {
+          if (dom.creatorPanel.classList.contains('is-open')) {
+            closeCreator();
+          } else {
+            openCreatorForNew();
+          }
+        });
+        dom.btnCloseCreator.addEventListener('click', closeCreator);
+        dom.btnCancelCreator.addEventListener('click', closeCreator);
+        dom.customForm.addEventListener('submit', saveCustomMistake);
+
+        // 圖片點選／拖放／Ctrl+V 貼圖
+        dom.imageDropzone.addEventListener('click', function () {
+          dom.fImageFile.click();
+        });
+        dom.imageDropzone.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            dom.fImageFile.click();
+          }
+        });
+        dom.fImageFile.addEventListener('change', function () {
+          if (dom.fImageFile.files && dom.fImageFile.files[0]) {
+            handleIncomingImageFile(dom.fImageFile.files[0]);
+          }
+        });
+
+        ['dragenter', 'dragover'].forEach(function (evtName) {
+          dom.imageDropzone.addEventListener(evtName, function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            dom.imageDropzone.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach(function (evtName) {
+          dom.imageDropzone.addEventListener(evtName, function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            dom.imageDropzone.classList.remove('is-dragover');
+          });
+        });
+        dom.imageDropzone.addEventListener('drop', function (ev) {
+          const dt = ev.dataTransfer;
+          if (dt && dt.files && dt.files[0]) {
+            handleIncomingImageFile(dt.files[0]);
+          }
+        });
+
+        // 全域 Ctrl+V 貼圖（當表單開啟時直接接收，或未開時自動開啟表單並載入圖片）
+        document.addEventListener('paste', function (ev) {
+          const items = ev.clipboardData && ev.clipboardData.items;
+          if (!items) return;
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].type && items[i].type.startsWith('image/')) {
+              const blob = items[i].getAsFile();
+              if (blob) {
+                ev.preventDefault();
+                if (!dom.creatorPanel.classList.contains('is-open')) {
+                  openCreatorForNew();
+                }
+                handleIncomingImageFile(blob);
+                break;
+              }
+            }
+          }
+        });
+
+        dom.btnClearUploadImg.addEventListener('click', function () {
+          setUploadPreview('', '');
+        });
+
+        // 匯出／匯入 JSON
+        dom.btnExportJson.addEventListener('click', exportBackupJson);
+        dom.btnImportJson.addEventListener('click', function () {
+          dom.importJsonFile.value = '';
+          dom.importJsonFile.click();
+        });
+        dom.importJsonFile.addEventListener('change', function () {
+          if (dom.importJsonFile.files && dom.importJsonFile.files[0]) {
+            importBackupJson(dom.importJsonFile.files[0]);
+          }
+        });
+
+        // 重設彈窗
+        dom.btnResetModal.addEventListener('click', openResetModal);
+        dom.btnResetCancel.addEventListener('click', closeResetModal);
+        dom.btnResetConfirm.addEventListener('click', executeReset);
+        dom.resetModal.addEventListener('click', function (ev) {
+          if (ev.target === dom.resetModal) closeResetModal();
+        });
+
+        // Lightbox 關閉
+        dom.btnCloseLightbox.addEventListener('click', closeLightbox);
+        dom.lightbox.addEventListener('click', function (ev) {
+          if (ev.target === dom.lightbox) closeLightbox();
+        });
+
+        // 鍵盤 Esc 關閉 Lightbox / Modal
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') {
+            if (dom.lightbox.classList.contains('is-open')) closeLightbox();
+            if (dom.resetModal.classList.contains('is-open')) closeResetModal();
+          }
+        });
+
+        // 錯題卡片列表事件委派
+        dom.mistakesList.addEventListener('click', function (ev) {
+          const target = ev.target.closest('[data-action]');
+          if (!target) return;
+          const action = target.dataset.action;
+          const id = target.dataset.id;
+
+          if (action === 'toggle-status') {
+            const mark = target.dataset.mark;
+            const cur = getStatusEntry(id);
+            const nextStatus = cur.status === mark ? '' : mark;
+            state.statusMap[id] = {
+              status: nextStatus,
+              note: cur.note,
+              updatedAt: new Date().toISOString()
+            };
+            persistStatusMap();
+            renderAll();
+            showToast(
+              nextStatus === 'mastered'
+                ? '✓ 已標記為「已搞懂」'
+                : nextStatus === 'review'
+                ? '🔥 已標記為「需再練」'
+                : '已取消標記（回到未標記）'
+            );
+            return;
+          }
+
+          if (action === 'toggle-hint') {
+            const step = Number(target.dataset.step);
+            if (!state.openHints[id]) state.openHints[id] = { 1: false, 2: false, 3: false };
+            state.openHints[id][step] = !state.openHints[id][step];
+            renderAll();
+            return;
+          }
+
+          if (action === 'step-hint') {
+            if (!state.openHints[id]) state.openHints[id] = { 1: false, 2: false, 3: false };
+            const s = state.openHints[id];
+            if (!s[1]) s[1] = true;
+            else if (!s[2]) s[2] = true;
+            else if (!s[3]) s[3] = true;
+            else {
+              s[1] = false;
+              s[2] = false;
+              s[3] = false;
+            }
+            renderAll();
+            return;
+          }
+
+          if (action === 'open-lightbox') {
+            const all = getActiveMistakesPool();
+            const item = all.find(function (it) {
+              return it.id === id;
+            });
+            if (item) openLightbox(item);
+            return;
+          }
+
+          if (action === 'edit-custom') {
+            openCreatorForEdit(id);
+            return;
+          }
+
+          if (action === 'delete-custom') {
+            deleteCustomMistake(id);
+            return;
+          }
+
+          if (action === 'empty-reset-filter') {
+            state.filterStatus = 'all';
+            state.filterSubject = 'all';
+            state.searchQuery = '';
+            if (state.sprintMode) setSprintMode(false);
+            if (state.prefs.hideSamples) {
+              state.prefs.hideSamples = false;
+              writeStorageJson(STORAGE_KEYS.PREFS, state.prefs);
+              syncProgressSummary();
+            }
+            dom.subjectFilter.value = 'all';
+            dom.searchInput.value = '';
+            dom.searchClear.classList.remove('is-visible');
+            dom.statusFilterBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b.dataset.statusFilter === 'all');
+            });
+            renderAll();
+            return;
+          }
+
+          if (action === 'empty-open-creator') {
+            openCreatorForNew();
+          }
+        });
+
+        // 支援鍵盤 Enter / Space 觸發圖片 Lightbox
+        dom.mistakesList.addEventListener('keydown', function (ev) {
+          if (ev.key !== 'Enter' && ev.key !== ' ') return;
+          const thumb = ev.target.closest('[data-action="open-lightbox"]');
+          if (!thumb) return;
+          ev.preventDefault();
+          const id = thumb.dataset.id;
+          const item = getActiveMistakesPool().find(function (it) {
+            return it.id === id;
+          });
+          if (item) openLightbox(item);
+        });
+
+        // 個人筆記即時同步記憶體＋防抖寫入本機（失焦立即寫入）
+        const noteTimers = {};
+        function flushNoteSave(id, val) {
+          if (noteTimers[id]) {
+            clearTimeout(noteTimers[id]);
+            delete noteTimers[id];
+          }
+          const cur = getStatusEntry(id);
+          state.statusMap[id] = {
+            status: cur.status,
+            note: val,
+            updatedAt: new Date().toISOString()
+          };
+          persistStatusMap();
+          const badge = dom.mistakesList.querySelector('[data-note-saved="' + id.replace(/"/g, '\\"') + '"]');
+          if (badge) {
+            badge.classList.add('is-visible');
+            setTimeout(function () {
+              badge.classList.remove('is-visible');
+            }, 1400);
+          }
+        }
+
+        dom.mistakesList.addEventListener('input', function (ev) {
+          const input = ev.target.closest('[data-action="note-input"]');
+          if (!input) return;
+          const id = input.dataset.id;
+          const cur = getStatusEntry(id);
+          state.statusMap[id] = {
+            status: cur.status,
+            note: input.value,
+            updatedAt: new Date().toISOString()
+          };
+          if (noteTimers[id]) clearTimeout(noteTimers[id]);
+          noteTimers[id] = setTimeout(function () {
+            flushNoteSave(id, input.value);
+          }, 260);
+        });
+
+        dom.mistakesList.addEventListener('change', function (ev) {
+          const input = ev.target.closest('[data-action="note-input"]');
+          if (!input) return;
+          flushNoteSave(input.dataset.id, input.value);
+        });
+      }
+
+      /* ======================================================================
+         初始化流程
+         ====================================================================== */
+      function init() {
+        const savedStatus = readStorageJson(STORAGE_KEYS.STATUS, {});
+        state.statusMap = savedStatus && typeof savedStatus === 'object' ? savedStatus : {};
+
+        const savedCustom = readStorageJson(STORAGE_KEYS.CUSTOM, []);
+        state.customMistakes = Array.isArray(savedCustom) ? savedCustom : [];
+
+        const savedPrefs = readStorageJson(STORAGE_KEYS.PREFS, { hideSamples: false });
+        state.prefs = {
+          hideSamples: Boolean(savedPrefs && savedPrefs.hideSamples)
+        };
+
+        const savedQhistReviewed = readStorageJson(STORAGE_KEYS.QHIST_REVIEWED, {});
+        state.qhistReviewedMap =
+          savedQhistReviewed && typeof savedQhistReviewed === 'object' && !Array.isArray(savedQhistReviewed)
+            ? savedQhistReviewed
+            : {};
+
+        const resolved = resolveInitialLevel();
+        applyDifficulty(resolved.level, resolved.fromQuery);
+        updateTimerDisplay();
+        bindEvents();
+        renderAll();
+        renderQhistSection();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

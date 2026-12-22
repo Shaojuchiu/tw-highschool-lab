@@ -1,0 +1,1522 @@
+/* ==========================================================================
+   台灣高中生物全年級互動學習網（高一～高三・108 課綱）
+   生物專屬樣式表（擴展自 ../shared/design-system.css・生命翠綠／細胞青藍主題）
+   ========================================================================== */
+
+:root {
+  /* 生命翠綠／細胞青藍專屬色盤 */
+  --bio-forest: #064e3b;
+  --bio-emerald-dark: #047857;
+  --bio-emerald: #059669;
+  --bio-mint: #10b981;
+  --bio-teal: #0e7490;
+  --bio-cyan: #06b6d4;
+  --bio-emerald-soft: #ecfdf5;
+  --bio-emerald-border: #a7f3d0;
+  --bio-cyan-soft: #ecfeff;
+  --bio-cyan-border: #a5f3fc;
+
+  /* 隨機模式語意色 */
+  --ds-random: #d97706;
+  --ds-random-dark: #b45309;
+  --ds-random-soft: #fffbeb;
+  --ds-random-border: #fde68a;
+
+  /* 分軌徽章色 */
+  --track-req-bg: #ecfdf5;
+  --track-req-border: #a7f3d0;
+  --track-req-ink: #047857;
+
+  --track-elec-bg: #ecfeff;
+  --track-elec-border: #a5f3fc;
+  --track-elec-ink: #0e7490;
+
+  --bio-formula-bg: #f8fafc;
+  --bio-formula-border: #a7f3d0;
+}
+
+html[data-level="random"] {
+  --ds-active: var(--ds-random);
+  --ds-active-dark: var(--ds-random-dark);
+  --ds-active-soft: var(--ds-random-soft);
+  --ds-active-border: var(--ds-random-border);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   頂部導覽列與難度切換器
+   ========================================================================== */
+.bio-topbar-inner {
+  gap: 12px 18px;
+}
+
+.bio-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.bio-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--ds-transition);
+}
+
+.bio-back-link:hover {
+  border-color: var(--bio-emerald);
+  color: var(--bio-forest);
+  background: var(--bio-emerald-soft);
+}
+
+.bio-brand-mark {
+  background: linear-gradient(135deg, #064e3b 0%, #059669 56%, #06b6d4 100%);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+}
+
+.bio-ui-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ds-diff-btn[data-level-btn="basic"] .bio-diff-icon { color: var(--ds-basic); }
+.ds-diff-btn[data-level-btn="standard"] .bio-diff-icon { color: var(--ds-standard); }
+.ds-diff-btn[data-level-btn="advanced"] .bio-diff-icon { color: var(--ds-advanced); }
+.ds-diff-btn[data-level-btn="random"] .bio-diff-icon { color: var(--ds-random); }
+.ds-diff-btn.is-active .bio-diff-icon { color: #ffffff; }
+
+.ds-diff-btn[data-level-btn="random"].is-active {
+  background: var(--ds-random);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+}
+
+/* ==========================================================================
+   主容器與載入狀態提示條
+   ========================================================================== */
+.bio-main {
+  padding-top: 20px;
+  padding-bottom: 56px;
+}
+
+.bio-load-banner {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Hero 總覽區（生命翠綠＋細胞青藍漸層）
+   ========================================================================== */
+.bio-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  background: linear-gradient(135deg, #052e23 0%, #064e3b 48%, #0f5f5c 82%, #134e4a 100%);
+  color: #f8fafc;
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.bio-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.26), transparent 38%),
+    radial-gradient(circle at 14% 88%, rgba(16, 185, 129, 0.24), transparent 44%);
+  pointer-events: none;
+}
+
+.bio-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.bio-hero-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bio-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  color: #d1fae5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bio-hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.36rem, 2.3vw, 1.86rem);
+  line-height: 1.28;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.bio-hero-desc {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #d1fae5;
+}
+
+.bio-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bio-stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--ds-radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  font-size: 0.82rem;
+  color: #ecfdf5;
+}
+
+.bio-stat-chip strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #67e8f9;
+}
+
+.bio-hero-panel {
+  background: rgba(5, 46, 35, 0.6);
+  border: 1px solid rgba(167, 243, 208, 0.26);
+  border-radius: var(--ds-radius-md);
+  padding: 18px;
+  backdrop-filter: blur(8px);
+  min-width: 0;
+}
+
+.bio-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.bio-hero-panel-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.bio-hero-panel-text {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: #d1fae5;
+}
+
+.bio-progress-mini {
+  padding: 10px 12px;
+  border-radius: var(--ds-radius-sm);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(165, 243, 252, 0.22);
+  font-size: 0.82rem;
+  color: #ecfeff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-progress-bar-track {
+  height: 7px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.bio-progress-bar-fill {
+  height: 100%;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(90deg, #34d399, #22d3ee);
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   範圍篩選與自訂總複習面板
+   ========================================================================== */
+.bio-scope-card {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-scope-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.bio-mode-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.bio-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ds-ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.bio-mode-btn.is-active {
+  background: var(--bio-emerald-dark);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25);
+}
+
+.bio-mode-badge {
+  padding: 2px 7px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.74rem;
+}
+
+.bio-mode-btn:not(.is-active) .bio-mode-badge {
+  background: var(--bio-emerald-soft);
+  color: var(--bio-emerald-dark);
+}
+
+.bio-search-box {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.bio-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ds-ink-subtle);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.bio-search-input {
+  width: 100%;
+  padding: 8px 34px 8px 34px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 0.88rem;
+  transition: border-color var(--ds-transition);
+}
+
+.bio-search-input:focus {
+  outline: none;
+  border-color: var(--bio-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.bio-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.bio-filter-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bio-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bio-filter-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ds-ink-muted);
+  min-width: 74px;
+}
+
+.bio-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.bio-pill {
+  padding: 5px 12px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.bio-pill:hover {
+  border-color: var(--bio-emerald);
+  color: var(--bio-forest);
+  background: var(--bio-emerald-soft);
+}
+
+.bio-pill.is-active {
+  background: var(--bio-emerald-dark);
+  border-color: var(--bio-emerald-dark);
+  color: #ffffff;
+}
+
+.bio-custom-box {
+  border-top: 1px solid var(--ds-border);
+  padding-top: 14px;
+}
+
+.bio-custom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.bio-custom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bio-custom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.bio-custom-group {
+  padding: 12px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface-muted);
+  min-width: 0;
+}
+
+.bio-custom-group-title {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--bio-forest);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bio-custom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-custom-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--ds-ink-secondary);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.bio-custom-item input {
+  margin-top: 3px;
+  accent-color: var(--bio-emerald-dark);
+}
+
+/* ==========================================================================
+   主學習工作區（左側目錄 + 右側內容）
+   ========================================================================== */
+.bio-workspace {
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.bio-sidebar {
+  padding: 14px;
+  position: sticky;
+  top: 82px;
+  max-height: calc(100vh - 102px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.bio-sidebar-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--bio-forest);
+}
+
+.bio-unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.bio-unit-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all var(--ds-transition);
+}
+
+.bio-unit-btn:hover {
+  border-color: var(--bio-emerald);
+  background: var(--bio-emerald-soft);
+}
+
+.bio-unit-btn.is-active {
+  border-color: var(--bio-emerald-dark);
+  background: linear-gradient(135deg, #ecfdf5 0%, #ecfeff 100%);
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.14);
+}
+
+.bio-unit-btn-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bio-teal);
+}
+
+.bio-unit-btn-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+  line-height: 1.35;
+}
+
+.bio-unit-btn-sub {
+  font-size: 0.76rem;
+  color: var(--ds-ink-subtle);
+  line-height: 1.35;
+}
+
+.bio-content {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bio-unit-header {
+  padding: 18px 20px;
+  border-left: 4px solid var(--bio-emerald);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-unit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.bio-track-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--track-req-border);
+  background: var(--track-req-bg);
+  color: var(--track-req-ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.bio-track-badge.is-elective {
+  border-color: var(--track-elec-border);
+  background: var(--track-elec-bg);
+  color: var(--track-elec-ink);
+}
+
+.bio-unit-title {
+  margin: 0 0 4px;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--bio-forest);
+  line-height: 1.3;
+}
+
+.bio-unit-subtitle {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--bio-teal);
+}
+
+.bio-unit-summary {
+  margin: 0 0 12px;
+  font-size: 0.91rem;
+  color: var(--ds-ink-secondary);
+  line-height: 1.65;
+}
+
+.bio-exam-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   四大分頁切換列
+   ========================================================================== */
+.bio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bio-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.bio-tab-btn:hover {
+  border-color: var(--bio-emerald);
+  color: var(--bio-forest);
+  background: var(--bio-emerald-soft);
+}
+
+.bio-tab-btn.is-active {
+  background: var(--bio-emerald-dark);
+  border-color: var(--bio-emerald-dark);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(4, 120, 87, 0.24);
+}
+
+.bio-tab-count {
+  padding: 1px 7px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.bio-tab-btn.is-active .bio-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   核心講義卡片、MathML 公式與 SVG 圖解抽考
+   ========================================================================== */
+.bio-lesson-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.bio-kp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.bio-kp-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-kp-card.is-extended {
+  border-color: var(--ds-ext-border);
+  background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42px);
+}
+
+.bio-kp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.bio-kp-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.bio-kp-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--bio-forest);
+}
+
+.bio-kp-body {
+  margin: 0 0 12px;
+  font-size: 0.93rem;
+  color: var(--ds-ink-secondary);
+  line-height: 1.72;
+}
+
+.bio-formula-box {
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--bio-formula-bg);
+  border: 1px solid var(--bio-formula-border);
+  border-left: 3px solid var(--bio-teal);
+  font-size: 0.96rem;
+  color: var(--bio-forest);
+  overflow-x: auto;
+}
+
+.bio-formula-box math {
+  font-size: 1.06rem;
+}
+
+.bio-takeaway {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--bio-emerald-soft);
+  border: 1px solid var(--bio-emerald-border);
+  color: var(--bio-forest);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.bio-quickcheck {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--bio-cyan-soft);
+  border: 1px solid var(--bio-cyan-border);
+  font-size: 0.89rem;
+  color: #164e63;
+}
+
+/* SVG 圖解與一鍵抽考隱藏標註 */
+.bio-svg-figure {
+  margin: 12px 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: #ffffff;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.bio-svg-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--ds-bg-subtle);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.bio-svg-caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--bio-forest);
+}
+
+.bio-svg-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bio-svg-stage {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.bio-svg-stage svg {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+}
+
+.is-hide-anno .svg-anno {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ==========================================================================
+   易混淆觀念與陷阱對比卡
+   ========================================================================== */
+.bio-conf-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.bio-conf-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-conf-title {
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--bio-forest);
+}
+
+.bio-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 12px;
+}
+
+.bio-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.bio-compare-table th,
+.bio-compare-table td {
+  padding: 9px 11px;
+  border: 1px solid var(--ds-border);
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.bio-compare-table th {
+  background: var(--bio-emerald-soft);
+  color: var(--bio-forest);
+  font-weight: 800;
+}
+
+.bio-myth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bio-myth-box,
+.bio-truth-box {
+  padding: 11px 13px;
+  border-radius: var(--ds-radius-sm);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  min-width: 0;
+}
+
+.bio-myth-box {
+  background: var(--ds-danger-soft);
+  border: 1px solid var(--ds-danger-border);
+  color: #7f1d1d;
+}
+
+.bio-truth-box {
+  background: var(--bio-emerald-soft);
+  border: 1px solid var(--bio-emerald-border);
+  color: #064e3b;
+}
+
+.bio-trap-box {
+  padding: 10px 13px;
+  border-radius: var(--ds-radius-sm);
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   四大純 Canvas 互動實驗室
+   ========================================================================== */
+.bio-lab-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.bio-lab-tab {
+  padding: 8px 13px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface-muted);
+  color: var(--ds-ink-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.bio-lab-tab:hover {
+  border-color: var(--bio-teal);
+  color: var(--bio-teal);
+}
+
+.bio-lab-tab.is-active {
+  background: linear-gradient(135deg, #047857 0%, #0e7490 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(14, 116, 144, 0.25);
+}
+
+.bio-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.bio-canvas-wrap {
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border);
+  background: #06281e;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.bio-lab-canvas {
+  width: 100%;
+  height: 370px;
+  display: block;
+}
+
+.bio-lab-note {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--bio-emerald-soft);
+  border: 1px solid var(--bio-emerald-border);
+  color: var(--bio-forest);
+  font-size: 0.86rem;
+  line-height: 1.62;
+}
+
+.bio-lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bio-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bio-ctrl-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.bio-ctrl-val {
+  font-family: var(--ds-font-mono);
+  font-size: 0.82rem;
+  color: var(--bio-emerald-dark);
+  background: var(--bio-emerald-soft);
+  padding: 2px 8px;
+  border-radius: var(--ds-radius-pill);
+}
+
+.bio-range {
+  width: 100%;
+  accent-color: var(--bio-emerald-dark);
+  cursor: pointer;
+}
+
+.bio-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bio-preset-btn {
+  padding: 5px 10px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.bio-preset-btn:hover,
+.bio-preset-btn.is-active {
+  background: var(--bio-teal);
+  border-color: var(--bio-teal);
+  color: #ffffff;
+}
+
+.bio-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bio-metric-card {
+  padding: 9px 11px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface-muted);
+  min-width: 0;
+}
+
+.bio-metric-label {
+  font-size: 0.75rem;
+  color: var(--ds-ink-subtle);
+  margin-bottom: 2px;
+}
+
+.bio-metric-value {
+  font-family: var(--ds-font-mono);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--bio-forest);
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   互動刷題與詳解區
+   ========================================================================== */
+.bio-quiz-toolbar {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-quiz-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bio-quiz-switches {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ds-ink-secondary);
+}
+
+.bio-quiz-switches label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.bio-quiz-switches input {
+  accent-color: var(--bio-emerald-dark);
+}
+
+.bio-quiz-summary {
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--bio-emerald-soft);
+  border: 1px solid var(--bio-emerald-border);
+  color: var(--bio-forest);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bio-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bio-q-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bio-q-card.is-correct {
+  border-color: var(--ds-basic-border);
+}
+
+.bio-q-card.is-wrong {
+  border-color: var(--ds-danger-border);
+}
+
+.bio-q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.bio-q-num {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--bio-forest);
+}
+
+.bio-q-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bio-q-stem {
+  margin: 0 0 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ds-ink);
+  line-height: 1.68;
+}
+
+.bio-q-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bio-opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 0.91rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  transition: all var(--ds-transition);
+}
+
+.bio-opt-btn:hover:not(:disabled) {
+  border-color: var(--bio-emerald);
+  background: var(--bio-emerald-soft);
+}
+
+.bio-opt-btn.is-selected {
+  border-color: var(--bio-emerald-dark);
+  background: var(--bio-emerald-soft);
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
+}
+
+.bio-opt-btn.is-correct-ans {
+  border-color: var(--ds-basic);
+  background: var(--ds-basic-soft);
+}
+
+.bio-opt-btn.is-wrong-ans {
+  border-color: var(--ds-danger);
+  background: var(--ds-danger-soft);
+}
+
+.bio-opt-key {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ds-bg-subtle);
+  color: var(--bio-forest);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bio-opt-btn.is-selected .bio-opt-key {
+  background: var(--bio-emerald-dark);
+  color: #ffffff;
+}
+
+.bio-opt-btn.is-correct-ans .bio-opt-key {
+  background: var(--ds-basic);
+  color: #ffffff;
+}
+
+.bio-opt-btn.is-wrong-ans .bio-opt-key {
+  background: var(--ds-danger);
+  color: #ffffff;
+}
+
+.bio-q-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bio-q-status {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.bio-q-status.ok { color: var(--ds-basic-dark); }
+.bio-q-status.ng { color: var(--ds-danger); }
+
+.bio-exp-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-muted);
+  border: 1px solid var(--ds-border);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+.bio-exp-head {
+  font-weight: 800;
+  color: var(--bio-forest);
+  margin-bottom: 8px;
+}
+
+.bio-exp-steps {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  color: var(--ds-ink-secondary);
+}
+
+.bio-opt-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-opt-analysis-item {
+  padding: 7px 10px;
+  border-radius: var(--ds-radius-xs);
+  background: #ffffff;
+  border: 1px solid var(--ds-border);
+  color: var(--ds-ink-secondary);
+}
+
+.bio-opt-analysis-item.is-ans {
+  border-color: var(--ds-basic-border);
+  background: var(--ds-basic-soft);
+  color: #065f46;
+}
+
+.bio-pagination {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bio-empty {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--ds-ink-muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   SVG Lightbox 燈箱
+   ========================================================================== */
+.bio-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(5, 46, 35, 0.84);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.bio-lightbox-dialog {
+  width: min(1040px, 100%);
+  max-height: 92vh;
+  background: #ffffff;
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bio-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--bio-forest);
+  color: #ffffff;
+}
+
+.bio-lightbox-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.bio-lightbox-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bio-lightbox-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+}
+
+.bio-lightbox-stage {
+  transform-origin: center center;
+  transition: transform 0.16s ease;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.bio-lightbox-stage svg {
+  width: min(860px, 100%);
+  height: auto;
+}
+
+/* ==========================================================================
+   響應式斷點（桌機與 390px 手機 0 水平溢位）
+   ========================================================================== */
+@media (max-width: 980px) {
+  .bio-hero-grid,
+  .bio-workspace,
+  .bio-lab-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bio-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .bio-unit-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ds-container {
+    padding: 0 12px;
+  }
+
+  .ds-diff-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ds-diff-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .bio-hero {
+    padding: 18px 16px;
+  }
+
+  .bio-scope-card,
+  .bio-unit-header,
+  .bio-kp-card,
+  .bio-conf-card,
+  .bio-lab-card,
+  .bio-q-card {
+    padding: 14px;
+  }
+
+  .bio-myth-grid,
+  .bio-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bio-lab-canvas {
+    height: 310px;
+  }
+
+  .bio-unit-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

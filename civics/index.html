@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣高中公民與社會全年級互動學習網（高一～高三・108課綱）</title>
+  <meta name="description" content="台灣高中公民與社會全年級互動學習網（108課綱高一～高二必修、高三加深加廣選修）：四段難度切換、跨冊自訂範圍總複習、原生 MathML 公式與可抽考 SVG 公民圖解、四大純 Canvas 互動實驗室與 5 倍混合題庫逐項解析。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/design-system.css" />
+  <link rel="stylesheet" href="./civics.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner civics-topbar-inner">
+      <div class="civics-nav-left">
+        <a href="../index.html" class="civics-back-link">
+          <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>返回全科總導覽</span>
+        </a>
+        <div class="ds-brand">
+          <span class="ds-brand-mark civics-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="3" x2="12" y2="20"></line>
+              <line x1="5" y1="7" x2="19" y2="7"></line>
+              <path d="M5 7l-2.5 6h5L5 7z"></path>
+              <path d="M19 7l-2.5 6h5L19 7z"></path>
+              <line x1="8" y1="20" x2="16" y2="20"></line>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣高中公民與社會全年級互動學習網</span>
+            <span class="ds-brand-sub">高一～高二必修・高三選修（社會・政治・法律・經濟）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="學習難度切換">
+        <span class="ds-diff-label">難度模式</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="civics-ui-icon civics-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎觀念</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="civics-ui-icon civics-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>標準段考／學測</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="civics-ui-icon civics-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>進階／超綱</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="civics-ui-icon civics-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container civics-main">
+    <!-- 分冊載入降級提示條 -->
+    <div id="loadBanner" class="civics-load-banner" hidden role="status"></div>
+
+    <!-- Hero 總覽與難度學習導引 -->
+    <section class="civics-hero" aria-label="公民與社會科學習總覽">
+      <div class="civics-hero-grid">
+        <div>
+          <div class="civics-hero-eyebrow">
+            <span class="civics-hero-pill">108 課綱必修＋選修（社會・政治・法律・經濟）</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：標準段考／學測</span>
+          </div>
+          <h1 class="civics-hero-title">台灣高中公民與社會全年級互動學習網（高一～高三・108課綱）</h1>
+          <p class="civics-hero-desc">
+            系統整合公民身分與社會規範、憲政體制與選舉制度、民刑行政法與權利救濟、供需均衡與總體經濟貿易；內建原生 MathML 公式、可一鍵抽考 SVG 結構圖解、四大純 Canvas 公民互動實驗室，以及 5 倍參數化混合題庫與逐項解析。
+          </p>
+          <div id="heroStatsRow" class="civics-stats-row"></div>
+        </div>
+
+        <aside class="civics-hero-panel" aria-label="目前難度導引與刷題進度">
+          <div class="civics-hero-panel-head">
+            <h2 id="modeGuideTitle" class="civics-hero-panel-title">標準段考／學測模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="civics-hero-panel-text"></p>
+          <div id="heroProgressMini" class="civics-progress-mini">
+            <span>尚無公民刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選＋自訂範圍總複習 -->
+    <section class="ds-card civics-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="civics-scope-header">
+        <div class="civics-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="civics-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="civics-mode-btn" role="tab" aria-selected="false">
+            <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="civics-mode-badge">跨冊多選</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="civics-search-box">
+          <span class="civics-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="civics-search-input" type="search" placeholder="搜尋單元、憲法、並立制、民法繼承、供需彈性、GDP、吉尼係數…" autocomplete="off" aria-label="搜尋公民單元" />
+          <button type="button" id="unitSearchClear" class="civics-search-clear" hidden aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準篩選列 -->
+      <div id="standardFilterBox" class="civics-filter-rows">
+        <div class="civics-filter-row">
+          <span class="civics-filter-label">年級篩選</span>
+          <div id="gradeFilterGroup" class="civics-pill-group" role="group" aria-label="依年級篩選"></div>
+        </div>
+        <div class="civics-filter-row">
+          <span class="civics-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="civics-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂範圍跨冊總複習面板 -->
+      <div id="customFilterBox" class="civics-custom-box" hidden>
+        <div class="civics-custom-toolbar">
+          <span id="customScopeSummary" class="ds-badge ds-badge-standard">已勾選 0 個單元</span>
+          <div class="civics-custom-actions">
+            <button type="button" id="btnCustomAll" class="ds-btn ds-btn-sm">全選所有單元</button>
+            <button type="button" id="btnCustomG1" class="ds-btn ds-btn-sm">僅選高一必修</button>
+            <button type="button" id="btnCustomClear" class="ds-btn ds-btn-sm">清空勾選</button>
+            <button type="button" id="btnCustomGoQuiz" class="ds-btn ds-btn-primary ds-btn-sm">開始自訂範圍刷題</button>
+          </div>
+        </div>
+        <div id="customUnitGrid" class="civics-custom-grid"></div>
+      </div>
+    </section>
+
+    <!-- 主學習工作區 -->
+    <section class="civics-workspace" aria-label="公民與社會學習工作區">
+      <!-- 左側單元目錄 -->
+      <aside class="ds-card civics-sidebar" aria-label="單元章節目錄">
+        <div class="civics-sidebar-head">
+          <h2 class="civics-sidebar-title">章節單元列表</h2>
+          <span id="unitCountBadge" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="unitList" class="civics-unit-list"></div>
+      </aside>
+
+      <!-- 右側核心學習區 -->
+      <div class="civics-content">
+        <!-- 單元標頭卡 -->
+        <article id="unitHeaderCard" class="ds-card civics-unit-header">
+          <div id="unitBadges" class="civics-unit-badges"></div>
+          <h2 id="unitTitle" class="civics-unit-title">載入中…</h2>
+          <p id="unitSubtitle" class="civics-unit-subtitle"></p>
+          <p id="unitSummary" class="civics-unit-summary"></p>
+          <div id="unitExamTags" class="civics-exam-tags"></div>
+        </article>
+
+        <!-- 四大分頁切換 -->
+        <nav class="civics-tabs" role="tablist" aria-label="單元學習分頁">
+          <button type="button" class="civics-tab-btn is-active" data-tab="lessons" role="tab" aria-selected="true">
+            <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>核心講義與圖解</span>
+            <span id="tabCountLessons" class="civics-tab-count">0</span>
+          </button>
+          <button type="button" class="civics-tab-btn" data-tab="confusions" role="tab" aria-selected="false">
+            <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>易混淆與陷阱</span>
+            <span id="tabCountConfusions" class="civics-tab-count">0</span>
+          </button>
+          <button type="button" class="civics-tab-btn" data-tab="labs" role="tab" aria-selected="false">
+            <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>四大互動實驗室</span>
+            <span class="civics-tab-count">4</span>
+          </button>
+          <button type="button" class="civics-tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+            <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>互動刷題與詳解</span>
+            <span id="tabCountQuiz" class="civics-tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- 分頁 1：核心講義與可抽考 SVG 圖解 -->
+        <section id="panelLessons" role="tabpanel" aria-label="核心講義與圖解">
+          <div class="civics-panel-toolbar">
+            <span id="lessonModeHint" class="ds-badge ds-badge-standard">目前講義難度：標準段考／學測</span>
+            <button type="button" id="btnToggleAllAnno" class="ds-btn ds-btn-sm">
+              <svg class="civics-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>全部隱藏圖解標註（自我抽考）</span>
+            </button>
+          </div>
+          <div id="lessonsContainer"></div>
+        </section>
+
+        <!-- 分頁 2：易混淆觀念與命題陷阱 -->
+        <section id="panelConfusions" role="tabpanel" aria-label="易混淆觀念與陷阱" hidden>
+          <div id="confusionsContainer" class="civics-conf-list"></div>
+        </section>
+
+        <!-- 分頁 3：四大純 Canvas 公民互動實驗室 -->
+        <section id="panelLabs" role="tabpanel" aria-label="四大互動實驗室" hidden>
+          <div class="ds-card civics-lab-card">
+            <div class="civics-lab-tabs" role="tablist" aria-label="切換公民互動實驗室">
+              <button type="button" class="civics-lab-tab is-active" data-lab="market" role="tab" aria-selected="true">1. 供需均衡・價格管制與 DWL</button>
+              <button type="button" class="civics-lab-tab" data-lab="election" role="tab" aria-selected="false">2. 選舉制度（並立制 vs 聯立制）</button>
+              <button type="button" class="civics-lab-tab" data-lab="inheritance" role="tab" aria-selected="false">3. 民法法定繼承與特留分精算</button>
+              <button type="button" class="civics-lab-tab" data-lab="lorenz" role="tab" aria-selected="false">4. 羅倫茲曲線與比較利益</button>
+            </div>
+
+            <div class="civics-lab-layout">
+              <div class="civics-lab-stage-wrap">
+                <canvas id="civicsLabCanvas" class="civics-lab-canvas" aria-label="公民互動實驗室即時演算畫布"></canvas>
+                <div id="labNote" class="civics-lab-note"></div>
+              </div>
+
+              <!-- 實驗 1 控制面板：市場供需均衡、價格管制與無謂損失 -->
+              <div id="ctrlMarket" class="civics-lab-controls">
+                <h3 class="civics-lab-ctrl-title">市場供需均衡・管制與 DWL 模擬</h3>
+                <div class="civics-seg-group" role="group" aria-label="政府干預模式">
+                  <button type="button" class="civics-seg-btn is-active" data-mkt-mode="tax">從量稅（t）</button>
+                  <button type="button" class="civics-seg-btn" data-mkt-mode="ceiling">價格上限</button>
+                  <button type="button" class="civics-seg-btn" data-mkt-mode="floor">價格下限</button>
+                </div>
+
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>需求位移 ΔD（截距 100 + ΔD）</span><span id="mktDVal" class="civics-slider-val">0</span></div>
+                  <input id="mktD" type="range" min="-30" max="30" step="2" value="0" />
+                </div>
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>供給位移 ΔS（截距 10 + ΔS）</span><span id="mktSVal" class="civics-slider-val">0</span></div>
+                  <input id="mktS" type="range" min="-20" max="30" step="2" value="0" />
+                </div>
+                <div id="mktTaxWrap" class="civics-slider-group">
+                  <div class="civics-slider-head"><span>每單位從量稅 t（元）</span><span id="mktTaxVal" class="civics-slider-val">16 元</span></div>
+                  <input id="mktTax" type="range" min="0" max="40" step="2" value="16" />
+                </div>
+                <div id="mktPriceWrap" class="civics-slider-group" hidden>
+                  <div class="civics-slider-head"><span id="mktPriceLabel">管制價格 P（元）</span><span id="mktPriceVal" class="civics-slider-val">40 元</span></div>
+                  <input id="mktPrice" type="range" min="20" max="90" step="2" value="40" />
+                </div>
+
+                <div class="civics-seg-group">
+                  <button type="button" class="ds-btn ds-btn-sm" data-mkt-preset="free">自由市場均衡</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-mkt-preset="tax20">課徵從量稅 t=20</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-mkt-preset="ceil40">有效價格上限 40</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-mkt-preset="floor70">有效價格下限 70</button>
+                </div>
+
+                <div id="mktMetrics" class="civics-metrics-grid"></div>
+              </div>
+
+              <!-- 實驗 2 控制面板：選舉制度席次分配（並立制 vs 聯立制） -->
+              <div id="ctrlElection" class="civics-lab-controls" hidden>
+                <h3 class="civics-lab-ctrl-title">並立制 vs 聯立制席次精算（區域 60＋不分區 40）</h3>
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>政黨票不分區門檻（%）</span><span id="elThreshVal" class="civics-slider-val">5%</span></div>
+                  <input id="elThresh" type="range" min="0" max="10" step="1" value="5" />
+                </div>
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>甲黨：區域得票率 / 政黨票率</span><span id="elAVal" class="civics-slider-val">44% / 40%</span></div>
+                  <input id="elAReg" type="range" min="10" max="65" step="1" value="44" aria-label="甲黨區域得票率" />
+                  <input id="elAPr" type="range" min="2" max="65" step="1" value="40" aria-label="甲黨政黨票率" />
+                </div>
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>乙黨：區域得票率 / 政黨票率</span><span id="elBVal" class="civics-slider-val">36% / 35%</span></div>
+                  <input id="elBReg" type="range" min="10" max="65" step="1" value="36" aria-label="乙黨區域得票率" />
+                  <input id="elBPr" type="range" min="2" max="65" step="1" value="35" aria-label="乙黨政黨票率" />
+                </div>
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>丙黨：區域得票率 / 政黨票率</span><span id="elCVal" class="civics-slider-val">16% / 18%</span></div>
+                  <input id="elCReg" type="range" min="0" max="40" step="1" value="16" aria-label="丙黨區域得票率" />
+                  <input id="elCPr" type="range" min="1" max="35" step="1" value="18" aria-label="丙黨政黨票率" />
+                </div>
+
+                <div class="civics-seg-group">
+                  <button type="button" class="ds-btn ds-btn-sm" data-el-preset="balanced">三黨鼎立</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-el-preset="overhang">大黨超額席次</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-el-preset="cutoff">丙黨未過門檻</button>
+                </div>
+
+                <div id="elMetrics" class="civics-metrics-grid"></div>
+              </div>
+
+              <!-- 實驗 3 控制面板：民法法定繼承與特留分精算 -->
+              <div id="ctrlInheritance" class="civics-lab-controls" hidden>
+                <h3 class="civics-lab-ctrl-title">台灣《民法》§1138・§1144・§1223 繼承精算</h3>
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>遺產總額（萬元）</span><span id="inhTotalVal" class="civics-slider-val">1,200 萬元</span></div>
+                  <input id="inhTotal" type="range" min="100" max="3000" step="100" value="1200" />
+                </div>
+
+                <label class="civics-check-inline">
+                  <input id="inhSpouse" type="checkbox" checked />
+                  <span>被繼承人留有法定配偶（當然繼承人）</span>
+                </label>
+
+                <div class="civics-seg-group" role="group" aria-label="法定血親繼承順位">
+                  <button type="button" class="civics-seg-btn is-active" data-inh-rank="1">① 直系卑親屬</button>
+                  <button type="button" class="civics-seg-btn" data-inh-rank="2">② 父母</button>
+                  <button type="button" class="civics-seg-btn" data-inh-rank="3">③ 兄弟姊妹</button>
+                  <button type="button" class="civics-seg-btn" data-inh-rank="4">④ 祖父母</button>
+                  <button type="button" class="civics-seg-btn" data-inh-rank="0">無血親繼承人</button>
+                </div>
+
+                <div id="inhCountWrap" class="civics-slider-group">
+                  <div class="civics-slider-head"><span id="inhCountLabel">該順位繼承人數</span><span id="inhCountVal" class="civics-slider-val">2 人</span></div>
+                  <input id="inhCount" type="range" min="1" max="5" step="1" value="2" />
+                </div>
+
+                <div id="inhMetrics" class="civics-metrics-grid"></div>
+              </div>
+
+              <!-- 實驗 4 控制面板：羅倫茲曲線（吉尼係數）與比較利益 -->
+              <div id="ctrlLorenz" class="civics-lab-controls" hidden>
+                <h3 class="civics-lab-ctrl-title">羅倫茲曲線（吉尼係數）與比較利益貿易</h3>
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>所得不均度指數 k（1.0 完全均等）</span><span id="lorKVal" class="civics-slider-val">2.10</span></div>
+                  <input id="lorK" type="range" min="1.0" max="4.5" step="0.1" value="2.1" />
+                </div>
+
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>甲國產能：晶片 X / 稻米 Y</span><span id="lorAVal" class="civics-slider-val">12 / 6</span></div>
+                  <input id="lorAx" type="range" min="2" max="20" step="1" value="12" aria-label="甲國晶片產能" />
+                  <input id="lorAy" type="range" min="2" max="20" step="1" value="6" aria-label="甲國稻米產能" />
+                </div>
+
+                <div class="civics-slider-group">
+                  <div class="civics-slider-head"><span>乙國產能：晶片 X / 稻米 Y</span><span id="lorBVal" class="civics-slider-val">4 / 8</span></div>
+                  <input id="lorBx" type="range" min="2" max="20" step="1" value="4" aria-label="乙國晶片產能" />
+                  <input id="lorBy" type="range" min="2" max="20" step="1" value="8" aria-label="乙國稻米產能" />
+                </div>
+
+                <div class="civics-seg-group">
+                  <button type="button" class="ds-btn ds-btn-sm" data-lor-preset="nordic">北歐低不均</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-lor-preset="tw">台灣近似分布</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-lor-preset="absOne">甲國雙重絕對利益</button>
+                </div>
+
+                <div id="lorMetrics" class="civics-metrics-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 分頁 4：互動刷題與逐項解析 -->
+        <section id="panelQuiz" role="tabpanel" aria-label="互動刷題與詳解" hidden>
+          <div class="ds-card civics-quiz-toolbar">
+            <div class="civics-quiz-row">
+              <div class="civics-quiz-group">
+                <span id="quizPoolInfo" class="ds-badge ds-badge-standard">題庫載入中…</span>
+                <div class="civics-seg-group" role="group" aria-label="回合題數與分頁模式">
+                  <button type="button" class="civics-seg-btn is-active" data-round-size="10">10 題回合</button>
+                  <button type="button" class="civics-seg-btn" data-round-size="20">20 題回合</button>
+                  <button type="button" class="civics-seg-btn" data-round-size="30">30 題回合</button>
+                  <button type="button" class="civics-seg-btn" data-round-size="all">分頁瀏覽全部</button>
+                </div>
+              </div>
+              <div class="civics-quiz-group">
+                <button type="button" id="btnNextVariant" class="ds-btn ds-btn-sm">切換數值變體</button>
+                <button type="button" id="btnNewRound" class="ds-btn ds-btn-sm">重新抽題</button>
+                <button type="button" id="btnSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">全部交卷批改</button>
+              </div>
+            </div>
+            <div class="civics-quiz-row">
+              <div class="civics-quiz-group">
+                <label class="civics-check-inline">
+                  <input type="checkbox" id="chkShuffleOpts" checked />
+                  <span>選項隨機洗牌（同步重映詳解字母）</span>
+                </label>
+                <label class="civics-check-inline">
+                  <input type="checkbox" id="chkPriorityUnsolved" checked />
+                  <span>優先抽未做／曾錯題</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="quizSummaryBar" class="civics-quiz-summary" hidden></div>
+          <div id="quizList" class="civics-quiz-list"></div>
+          <div id="quizPagination" class="civics-pagination" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="civics-footer" role="contentinfo">
+    <div class="civics-footer-inner">
+      <div><strong>台灣高中全科互動學習網・公民與社會科</strong>（108 課綱至最新學測／分科素養趨勢・純前端離線可用）</div>
+      <div>非商業開源授權聲明：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>，講義／題庫／詳解／SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與校園公益教學；任何形式之商業使用（含營利補習班、付費課程、廣告變現站點或整合進收費產品）須事先取得原作者書面同意。</div>
+    </div>
+  </footer>
+
+  <!-- SVG Lightbox 放大檢視燈箱 -->
+  <div id="svgLightbox" class="civics-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="civics-lightbox-dialog">
+      <div class="civics-lightbox-head">
+        <h3 id="lightboxTitle" class="civics-lightbox-title">公民結構圖解放大檢視</h3>
+        <div class="civics-lightbox-tools">
+          <button type="button" id="lbZoomOut" class="ds-btn ds-btn-sm">縮小 -</button>
+          <button type="button" id="lbZoomReset" class="ds-btn ds-btn-sm">100%</button>
+          <button type="button" id="lbZoomIn" class="ds-btn ds-btn-sm">放大 +</button>
+          <button type="button" id="lbToggleAnno" class="ds-btn ds-btn-sm">隱藏標註（抽考）</button>
+          <button type="button" id="lbClose" class="ds-btn ds-btn-sm">關閉 ✕</button>
+        </div>
+      </div>
+      <div class="civics-lightbox-body">
+        <div id="lightboxStage" class="civics-lightbox-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分冊講義與 5 倍參數化題庫腳本（離線 file:// 可直接掛載，缺檔自動安全降級） -->
+  <script src="data/grade1.js"></script>
+  <script src="data/grade2.js"></script>
+  <script src="data/grade3.js"></script>
+  <script src="data/qbank_g1.js"></script>
+  <script src="data/qbank_g2.js"></script>
+  <script src="data/qbank_g3.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_LEVEL = 'tw_hs_difficulty';
+      var STORAGE_PROGRESS = 'tw_hs_progress_civics';
+      var STORAGE_QHIST = 'tw_hs_civics_qhist';
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var PAGE_SIZE = 15;
+
+      var LEVEL_META = {
+        basic: {
+          label: '基礎觀念',
+          title: '基礎觀念模式',
+          tag: '核心定義',
+          badgeClass: 'ds-badge-basic',
+          desc: '聚焦 108 課綱基本概念、憲政與民刑法名詞定義、供需與貿易直觀圖解及入門理解題。'
+        },
+        standard: {
+          label: '標準段考／學測',
+          title: '標準段考／學測模式',
+          tag: '預設模式',
+          badgeClass: 'ds-badge-standard',
+          desc: '對應段考與學測社會科素養題：跨法條／制度比較、選舉與繼承計算、市場彈性與政策分析。'
+        },
+        advanced: {
+          label: '進階／超綱',
+          title: '進階／分科與超綱模式',
+          tag: '深度解析',
+          badgeClass: 'ds-badge-advanced',
+          desc: '涵蓋分科測驗高階憲法解釋、無謂損失與總經政策推導、以及 [超綱延伸] 政治經濟量化模型。'
+        },
+        random: {
+          label: '隨機',
+          title: '隨機綜合抽測模式',
+          tag: '跨難度混合',
+          badgeClass: 'ds-badge-neutral',
+          desc: '混合基礎、標準與進階講義與試題，搭配選項洗牌與參數變體，模擬大考臨場綜合檢核。'
+        }
+      };
+
+      var state = {
+        level: document.documentElement.dataset.level || 'standard',
+        browseMode: 'standard',
+        gradeFilter: 'all',
+        semesterFilter: 'all',
+        searchQuery: '',
+        activeUnitId: null,
+        activeTab: 'lessons',
+        hideAllAnno: false,
+        customUnitIds: {},
+        quizMode: 'round',
+        roundSize: 10,
+        shuffleOptions: true,
+        priorityUnsolved: true,
+        variantSeed: 0,
+        page: 1,
+        currentQuestions: [],
+        answers: {},
+        checked: {},
+        activeLab: 'market',
+        mktMode: 'tax',
+        inhRank: 1,
+        lightboxZoom: 1,
+        lightboxHideAnno: false
+      };
+
+      /* ======================================================================
+         安全渲染、前綴去重、儲存工具與亂數核心
+         ====================================================================== */
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* 允許純文字與白名單內嵌 <math> / <sup> / <sub>，防止 rawHtml 外露與 XSS */
+      function renderSafeInline(str) {
+        if (str === null || str === undefined) return '';
+        var s = String(str);
+        if (s.indexOf('<') === -1) return esc(s);
+        var tokens = [];
+        var protectedStr = s
+          .replace(/<math\b[^>]*>[\s\S]*?<\/math>/gi, function (m) {
+            if (/on\w+\s*=|javascript:/i.test(m)) return esc(m);
+            tokens.push(m);
+            return '__SAFE_TOK_' + (tokens.length - 1) + '__';
+          })
+          .replace(/<(sup|sub)>([^<>]{1,24})<\/\1>/gi, function (m, tag, inner) {
+            tokens.push('<' + tag.toLowerCase() + '>' + esc(inner) + '</' + tag.toLowerCase() + '>');
+            return '__SAFE_TOK_' + (tokens.length - 1) + '__';
+          });
+        return esc(protectedStr).replace(/__SAFE_TOK_(\d+)__/g, function (_, idx) {
+          return tokens[Number(idx)] || '';
+        });
+      }
+
+      function stripExtPrefix(text) {
+        return String(text || '').replace(/^\s*\[超綱延伸\]\s*/, '');
+      }
+
+      /* 前綴去重比對前移除「公民／與社會」與空白，避免並排重複徽章觸發重詞稽核 */
+      function normCompareLabel(s) {
+        return String(s || '').replace(/公民與社會|公民|與社會|\s+/g, '').trim();
+      }
+
+      function dedupeUnitCode(semesterLabel, code) {
+        var sem = String(semesterLabel || '').trim();
+        var c = String(code || '').trim();
+        if (!c) return sem;
+        if (!sem) return c;
+        if (c.indexOf(sem) === 0) return c;
+        return sem + '・' + c;
+      }
+
+      function safeReadJson(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function loadQHist() {
+        var data = safeReadJson(STORAGE_QHIST, {});
+        return data && typeof data === 'object' ? data : {};
+      }
+
+      function recordQuestionHistory(qId, isCorrect) {
+        var hist = loadQHist();
+        var rec = hist[qId] || { status: 'unanswered', correctCount: 0, wrongCount: 0, updatedAt: '' };
+        if (isCorrect) {
+          rec.correctCount += 1;
+          rec.status = 'correct';
+        } else {
+          rec.wrongCount += 1;
+          rec.status = 'wrong';
+        }
+        rec.updatedAt = new Date().toISOString();
+        hist[qId] = rec;
+        safeWriteJson(STORAGE_QHIST, hist);
+      }
+
+      /* 進度寫入契約：score 為答對題數、total 為已作答題數 */
+      function saveProgressSnapshot() {
+        var hist = loadQHist();
+        var ids = Object.keys(hist);
+        var answered = ids.length;
+        var correct = 0;
+        for (var i = 0; i < ids.length; i++) {
+          if (hist[ids[i]] && hist[ids[i]].status === 'correct') correct += 1;
+        }
+        safeWriteJson(STORAGE_PROGRESS, {
+          score: correct,
+          total: answered,
+          correct: correct,
+          answered: answered,
+          updatedAt: new Date().toISOString(),
+          level: state.level
+        });
+        renderHeroProgress();
+      }
+
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function hashStr(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      /* ======================================================================
+         資料載入與安全降級整合
+         ====================================================================== */
+      var rawGrades = [
+        { label: '高一必修公民與社會', data: window.CIVICS_DATA_G1, extra: window.CIVICS_EXTRA_G1 },
+        { label: '高二必修公民與社會', data: window.CIVICS_DATA_G2, extra: window.CIVICS_EXTRA_G2 },
+        { label: '高三選修公民與社會', data: window.CIVICS_DATA_G3, extra: window.CIVICS_EXTRA_G3 }
+      ];
+
+      var grades = [];
+      var allUnits = [];
+      var unitMap = {};
+      var extraStaticByUnit = {};
+      var extraGeneratorsByUnit = {};
+      var missingLabels = [];
+
+      rawGrades.forEach(function (entry) {
+        if (!entry.data || !Array.isArray(entry.data.semesters)) {
+          missingLabels.push(entry.label);
+        } else {
+          grades.push(entry.data);
+          entry.data.semesters.forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var unitObj = Object.assign({}, u, {
+                gradeId: u.gradeId || entry.data.gradeId,
+                gradeLabel: u.gradeLabel || entry.data.gradeLabel,
+                semesterId: u.semesterId || sem.semesterId,
+                semesterLabel: u.semesterLabel || sem.semesterLabel,
+                bookLabel: u.bookLabel || sem.bookTitle || '',
+                bookTitle: sem.bookTitle || u.bookLabel || ''
+              });
+              allUnits.push(unitObj);
+              unitMap[unitObj.id] = unitObj;
+            });
+          });
+        }
+
+        if (entry.extra) {
+          var st = entry.extra.staticByUnit || {};
+          Object.keys(st).forEach(function (uid) {
+            if (!extraStaticByUnit[uid]) extraStaticByUnit[uid] = [];
+            if (Array.isArray(st[uid])) {
+              extraStaticByUnit[uid] = extraStaticByUnit[uid].concat(st[uid]);
+            }
+          });
+          var gens = Array.isArray(entry.extra.generators) ? entry.extra.generators : [];
+          gens.forEach(function (g) {
+            if (!g || !g.unitId || typeof g.build !== 'function') return;
+            if (!extraGeneratorsByUnit[g.unitId]) extraGeneratorsByUnit[g.unitId] = [];
+            extraGeneratorsByUnit[g.unitId].push(g);
+          });
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        var banner = document.getElementById('loadBanner');
+        banner.hidden = false;
+        banner.textContent = '部分分冊資料尚未載入（' + missingLabels.join('、') + '），系統已自動安全降級，您仍可操作已就緒分冊與四大公民互動實驗室。';
+      }
+
+      if (allUnits.length > 0) {
+        state.activeUnitId = allUnits[0].id;
+        allUnits.slice(0, 3).forEach(function (u) { state.customUnitIds[u.id] = true; });
+      }
+
+      /* ======================================================================
+         題庫正規化、5 倍混合合成與選項洗牌 + 詳解字母重映
+         ====================================================================== */
+      function normalizeQuestion(raw, unitId) {
+        if (!raw || !raw.stem) return null;
+        var opts = (raw.options || []).map(function (o, idx) {
+          if (typeof o === 'string') return { label: LETTERS[idx] || String(idx + 1), text: o };
+          return { label: o.label || LETTERS[idx] || String(idx + 1), text: o.text || '' };
+        });
+        if (opts.length < 2) return null;
+
+        var expObj = {};
+        if (typeof raw.explanation === 'string') {
+          expObj = {
+            steps: [raw.explanation],
+            conceptBasis: raw.conceptBasis || raw.keyConcept || '',
+            formula: raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.optionAnalysis || {})
+          };
+        } else if (raw.explanation && typeof raw.explanation === 'object') {
+          expObj = {
+            steps: Array.isArray(raw.explanation.steps) ? raw.explanation.steps.slice() : (raw.explanation.text ? [raw.explanation.text] : []),
+            conceptBasis: raw.explanation.conceptBasis || raw.conceptBasis || '',
+            formula: raw.explanation.formula || raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.explanation.optionAnalysis || raw.optionAnalysis || {})
+          };
+        } else {
+          expObj = { steps: [], conceptBasis: '', formula: '', optionAnalysis: Object.assign({}, raw.optionAnalysis || {}) };
+        }
+
+        return {
+          id: raw.id || (unitId + '-q-' + hashStr(raw.stem)),
+          unitId: raw.unitId || unitId,
+          difficulty: raw.difficulty || 'standard',
+          isExtended: Boolean(raw.isExtended),
+          sourceTag: raw.sourceTag || raw.examTag || '',
+          stem: raw.stem,
+          svgDiagram: raw.svgDiagram || '',
+          options: opts,
+          answer: String(raw.answer || 'A').trim().toUpperCase(),
+          explanation: expObj,
+          isGenerated: Boolean(raw.isGenerated)
+        };
+      }
+
+      function buildUnitQuestions(unitId, variantSeed) {
+        var unit = unitMap[unitId];
+        if (!unit) return [];
+        var list = [];
+        var seen = {};
+
+        function pushNorm(raw, isGen) {
+          var q = normalizeQuestion(raw, unitId);
+          if (!q || seen[q.id]) return;
+          if (isGen) q.isGenerated = true;
+          seen[q.id] = true;
+          list.push(q);
+        }
+
+        (unit.questions || []).forEach(function (q) { pushNorm(q, false); });
+        (extraStaticByUnit[unitId] || []).forEach(function (q) { pushNorm(q, false); });
+
+        (extraGeneratorsByUnit[unitId] || []).forEach(function (gen) {
+          var count = Math.max(1, Number(gen.defaultCount) || 3);
+          for (var i = 0; i < count; i++) {
+            try {
+              var idx = variantSeed * count + i;
+              var built = gen.build(idx);
+              if (built) {
+                built.id = built.id || (gen.templateId + '-v' + idx);
+                built.difficulty = built.difficulty || gen.difficulty || 'standard';
+                built.isExtended = built.isExtended !== undefined ? built.isExtended : Boolean(gen.isExtended);
+                built.unitId = unitId;
+                pushNorm(built, true);
+              }
+            } catch (_) {}
+          }
+        });
+
+        return list;
+      }
+
+      function getUnitPoolCount(unitId) {
+        var u = unitMap[unitId];
+        if (!u) return 0;
+        var base = (u.questions || []).length + (extraStaticByUnit[unitId] || []).length;
+        var genCount = (extraGeneratorsByUnit[unitId] || []).reduce(function (acc, g) {
+          return acc + Math.max(1, Number(g.defaultCount) || 3);
+        }, 0);
+        return base + genCount;
+      }
+
+      function remapOptionRefs(text, oldToNew) {
+        if (!text || typeof text !== 'string') return text;
+        var out = text;
+        out = out.replace(/([\(（])([A-D])([\)）])/g, function (_, l, ch, r) {
+          return oldToNew[ch] ? (l + '__OPT_' + oldToNew[ch] + '__' + r) : (l + ch + r);
+        });
+        out = out.replace(/(選項|故選|應選|答案為|答案是|答案[:：]|正解為|正解[:：])\s*([A-D])(?![A-Za-z0-9])/g, function (_, pre, ch) {
+          return oldToNew[ch] ? (pre + ' __OPT_' + oldToNew[ch] + '__') : (pre + ch);
+        });
+        return out.replace(/__OPT_([A-D])__/g, '$1');
+      }
+
+      function prepareQuestionDisplay(q, shuffle, seedOffset) {
+        if (!shuffle || q.options.length !== 4) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.map(function (o, i) { return { label: LETTERS[i], text: o.text }; }),
+            displayAnswer: q.answer,
+            displayExplanation: q.explanation
+          });
+        }
+        var rng = mulberry32(hashStr(q.id + ':' + seedOffset));
+        var indices = [0, 1, 2, 3];
+        for (var i = indices.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        var oldToNew = {};
+        var displayOptions = indices.map(function (oldIdx, newIdx) {
+          var oldLabel = q.options[oldIdx].label || LETTERS[oldIdx];
+          var newLabel = LETTERS[newIdx];
+          oldToNew[oldLabel] = newLabel;
+          return { label: newLabel, text: q.options[oldIdx].text };
+        });
+
+        var newAns = oldToNew[q.answer] || q.answer;
+        var oldOA = (q.explanation && q.explanation.optionAnalysis) || {};
+        var newOA = {};
+        Object.keys(oldOA).forEach(function (k) {
+          var nk = oldToNew[k] || k;
+          newOA[nk] = remapOptionRefs(oldOA[k], oldToNew);
+        });
+
+        var newSteps = ((q.explanation && q.explanation.steps) || []).map(function (s) {
+          return remapOptionRefs(s, oldToNew);
+        });
+
+        return Object.assign({}, q, {
+          displayOptions: displayOptions,
+          displayAnswer: newAns,
+          displayExplanation: {
+            steps: newSteps,
+            conceptBasis: remapOptionRefs((q.explanation && q.explanation.conceptBasis) || '', oldToNew),
+            formula: (q.explanation && q.explanation.formula) || '',
+            optionAnalysis: newOA
+          }
+        });
+      }
+
+      /* ======================================================================
+         Hero 統計、難度切換與導引
+         ====================================================================== */
+      function renderHeroStats() {
+        var totalQ = allUnits.reduce(function (acc, u) { return acc + getUnitPoolCount(u.id); }, 0);
+        var totalSvg = 0;
+        allUnits.forEach(function (u) {
+          ['basic', 'standard', 'advanced'].forEach(function (lv) {
+            var block = u.lessons && u.lessons[lv];
+            var kps = Array.isArray(block) ? block : ((block && block.keyPoints) || []);
+            kps.forEach(function (kp) { if (kp && kp.svgDiagram) totalSvg += 1; });
+          });
+        });
+        document.getElementById('heroStatsRow').innerHTML =
+          '<span class="civics-stat-chip"><strong>' + allUnits.length + '</strong>個核心單元</span>' +
+          '<span class="civics-stat-chip"><strong>' + totalSvg + '</strong>幅可抽考 SVG 圖解</span>' +
+          '<span class="civics-stat-chip"><strong>4</strong>大 Canvas 公民實驗室</span>' +
+          '<span class="civics-stat-chip"><strong>' + totalQ + '+</strong>題 5 倍混合題庫</span>';
+      }
+
+      function renderHeroProgress() {
+        var prog = safeReadJson(STORAGE_PROGRESS, null);
+        var el = document.getElementById('heroProgressMini');
+        if (!prog || !prog.total) {
+          el.innerHTML = '<span>尚無公民刷題紀錄，切換至「互動刷題與詳解」立即挑戰！</span>';
+          return;
+        }
+        var pct = Math.round((prog.score / prog.total) * 100);
+        el.innerHTML =
+          '<span>已累計作答 ' + prog.total + ' 題｜答對 ' + prog.score + ' 題（正確率 ' + pct + '%）</span>' +
+          '<div class="civics-progress-bar-track"><div class="civics-progress-bar-fill" style="width:' + pct + '%"></div></div>';
+      }
+
+      function applyLevel(lv) {
+        if (!LEVEL_META[lv]) lv = 'standard';
+        state.level = lv;
+        document.documentElement.dataset.level = lv;
+        try { window.localStorage.setItem(STORAGE_LEVEL, lv); } catch (_) {}
+
+        var meta = LEVEL_META[lv];
+        document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-level-btn') === lv;
+          btn.classList.toggle('is-active', isAct);
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+
+        var heroBadge = document.getElementById('heroLevelBadge');
+        heroBadge.className = 'ds-badge ' + meta.badgeClass;
+        heroBadge.textContent = '目前模式：' + meta.label;
+        document.getElementById('modeGuideTitle').textContent = meta.title;
+        var guideTag = document.getElementById('modeGuideTag');
+        guideTag.className = 'ds-badge ' + meta.badgeClass;
+        guideTag.textContent = meta.tag;
+        document.getElementById('modeGuideDesc').textContent = meta.desc;
+
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      }
+
+      /* ======================================================================
+         篩選器與側邊單元列表
+         ====================================================================== */
+      function getFilteredUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return allUnits.filter(function (u) {
+          if (state.gradeFilter !== 'all' && u.gradeId !== state.gradeFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (q) {
+            var hay = [u.code, u.title, u.subtitle, u.summary, u.bookLabel, u.track, (u.examTags || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        var gWrap = document.getElementById('gradeFilterGroup');
+        var gradeBtns = [{ id: 'all', label: '全部年級' }].concat(grades.map(function (g) {
+          return { id: g.gradeId, label: g.gradeLabel };
+        }));
+        gWrap.innerHTML = gradeBtns.map(function (item) {
+          return '<button type="button" class="civics-pill' + (state.gradeFilter === item.id ? ' is-active' : '') + '" data-grade="' + esc(item.id) + '">' + esc(item.label) + '</button>';
+        }).join('');
+
+        var sWrap = document.getElementById('semesterFilterGroup');
+        var semList = [{ id: 'all', label: '全部分冊' }];
+        var seenSem = {};
+        grades.forEach(function (g) {
+          if (state.gradeFilter !== 'all' && g.gradeId !== state.gradeFilter) return;
+          (g.semesters || []).forEach(function (s) {
+            if (seenSem[s.semesterId]) return;
+            seenSem[s.semesterId] = true;
+            var label = s.bookTitle && s.bookTitle.indexOf(s.semesterLabel) === -1
+              ? (s.semesterLabel + '・' + s.bookTitle)
+              : (s.bookTitle || s.semesterLabel);
+            semList.push({ id: s.semesterId, label: label });
+          });
+        });
+        if (state.semesterFilter !== 'all' && !seenSem[state.semesterFilter]) {
+          state.semesterFilter = 'all';
+        }
+        sWrap.innerHTML = semList.map(function (item) {
+          return '<button type="button" class="civics-pill' + (state.semesterFilter === item.id ? ' is-active' : '') + '" data-sem="' + esc(item.id) + '">' + esc(item.label) + '</button>';
+        }).join('');
+      }
+
+      function renderCustomScope() {
+        var grid = document.getElementById('customUnitGrid');
+        var selectedCount = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; }).length;
+        document.getElementById('customScopeSummary').textContent = '已勾選 ' + selectedCount + ' 個單元（共 ' + allUnits.length + ' 單元）';
+        document.getElementById('customCountBadge').textContent = selectedCount > 0 ? ('已選 ' + selectedCount) : '跨冊多選';
+
+        grid.innerHTML = grades.map(function (g) {
+          var unitsHtml = [];
+          (g.semesters || []).forEach(function (s) {
+            (s.units || []).forEach(function (u) {
+              var checked = state.customUnitIds[u.id] ? ' checked' : '';
+              unitsHtml.push(
+                '<label class="civics-custom-item">' +
+                  '<input type="checkbox" data-custom-uid="' + esc(u.id) + '"' + checked + ' />' +
+                  '<span>' + esc(dedupeUnitCode(u.semesterLabel || s.semesterLabel, u.code)) + ' ' + esc(u.title) + '</span>' +
+                '</label>'
+              );
+            });
+          });
+          return (
+            '<div class="civics-custom-group">' +
+              '<h3 class="civics-custom-group-title"><span>' + esc(g.gradeLabel) + '</span><span>' + unitsHtml.length + ' 單元</span></h3>' +
+              '<div class="civics-custom-list">' + unitsHtml.join('') + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderUnitList() {
+        var list = getFilteredUnits();
+        document.getElementById('unitCountBadge').textContent = list.length + ' 單元';
+        var wrap = document.getElementById('unitList');
+
+        if (list.length === 0) {
+          wrap.innerHTML = '<div class="civics-empty">找不到符合條件的單元，請清除搜尋或放寬篩選。</div>';
+          return;
+        }
+        if (!state.activeUnitId || !list.some(function (u) { return u.id === state.activeUnitId; })) {
+          state.activeUnitId = list[0].id;
+        }
+
+        wrap.innerHTML = list.map(function (u) {
+          var isAct = u.id === state.activeUnitId;
+          var qCount = getUnitPoolCount(u.id);
+          return (
+            '<button type="button" class="civics-unit-btn' + (isAct ? ' is-active' : '') + '" data-uid="' + esc(u.id) + '">' +
+              '<span class="civics-unit-btn-meta">' +
+                '<span>' + esc(dedupeUnitCode(u.semesterLabel, u.code)) + '</span>' +
+                '<span>' + qCount + ' 題</span>' +
+              '</span>' +
+              '<span class="civics-unit-btn-title">' + esc(u.title) + '</span>' +
+              (u.subtitle ? '<span class="civics-unit-btn-sub">' + esc(u.subtitle) + '</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         單元標頭、講義（含 MathML 與 SVG 抽考）與易混淆渲染
+         ====================================================================== */
+      function renderActiveUnit() {
+        var u = unitMap[state.activeUnitId];
+        var lessonsEl = document.getElementById('lessonsContainer');
+        var confEl = document.getElementById('confusionsContainer');
+
+        if (!u) {
+          document.getElementById('unitBadges').innerHTML = '';
+          document.getElementById('unitTitle').textContent = '尚無已載入之公民單元';
+          document.getElementById('unitSubtitle').textContent = '請確認 civics/data/grade1~3.js 已就緒，或先體驗「四大互動實驗室」。';
+          document.getElementById('unitSummary').textContent = '';
+          document.getElementById('unitExamTags').innerHTML = '';
+          lessonsEl.innerHTML = '<div class="ds-card civics-empty">尚無講義資料。</div>';
+          confEl.innerHTML = '<div class="ds-card civics-empty">尚無易混淆分析資料。</div>';
+          return;
+        }
+
+        /* 單元標頭徽章去重防呆（移除「公民／與社會」與空白再比對，防止並排撞詞） */
+        var badges = [];
+        var codeBadge = dedupeUnitCode(u.semesterLabel, u.code);
+        if (codeBadge) badges.push('<span class="ds-badge ds-badge-standard">' + esc(codeBadge) + '</span>');
+
+        var bookRaw = String(u.bookLabel || '').trim();
+        var trackRaw = String(u.track || '').trim();
+        var bookNorm = normCompareLabel(bookRaw);
+        var trackNorm = normCompareLabel(trackRaw);
+        var isElec = /選修/.test(bookRaw + trackRaw);
+
+        if (bookRaw && trackRaw) {
+          if (bookNorm === trackNorm || (trackNorm && bookNorm.indexOf(trackNorm) !== -1)) {
+            badges.push('<span class="civics-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw) + '</span>');
+          } else if (bookNorm && trackNorm.indexOf(bookNorm) !== -1) {
+            badges.push('<span class="civics-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(trackRaw) + '</span>');
+          } else {
+            badges.push('<span class="civics-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw) + '</span>');
+            badges.push('<span class="civics-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(trackRaw) + '</span>');
+          }
+        } else if (bookRaw || trackRaw) {
+          badges.push('<span class="civics-track-badge' + (isElec ? ' is-elective' : '') + '">' + esc(bookRaw || trackRaw) + '</span>');
+        }
+
+        document.getElementById('unitBadges').innerHTML = badges.join('');
+        document.getElementById('unitTitle').textContent = u.title || '';
+        document.getElementById('unitSubtitle').textContent = u.subtitle || '';
+        document.getElementById('unitSummary').textContent = u.summary || '';
+        document.getElementById('unitExamTags').innerHTML = (u.examTags || []).map(function (t) {
+          return '<span class="ds-badge ds-badge-neutral">' + esc(t) + '</span>';
+        }).join('');
+
+        /* 講義渲染 */
+        var levelsToShow = state.level === 'random' ? ['basic', 'standard', 'advanced'] : [state.level];
+        var kpBlocks = [];
+        var quickChecks = [];
+        levelsToShow.forEach(function (lv) {
+          var block = u.lessons && u.lessons[lv];
+          if (!block) return;
+          var kps = Array.isArray(block) ? block : (block.keyPoints || []);
+          kps.forEach(function (kp) { kpBlocks.push({ lv: lv, kp: kp }); });
+          if (block.quickCheck) quickChecks.push(block.quickCheck);
+        });
+
+        document.getElementById('tabCountLessons').textContent = kpBlocks.length;
+        var hintEl = document.getElementById('lessonModeHint');
+        var curMeta = LEVEL_META[state.level] || LEVEL_META.standard;
+        hintEl.className = 'ds-badge ' + curMeta.badgeClass;
+        hintEl.textContent = '目前講義難度：' + curMeta.label + '（共 ' + kpBlocks.length + ' 項重點）';
+
+        var lessonHtml = '';
+        if (kpBlocks.length === 0) {
+          lessonHtml = '<div class="ds-card civics-empty">此難度尚無專屬講義，請切換其他難度檢視。</div>';
+        } else {
+          lessonHtml += '<div class="civics-kp-grid">';
+          kpBlocks.forEach(function (item, cardIdx) {
+            var kp = item.kp;
+            var isExt = Boolean(kp.isExtended) || String(kp.heading || kp.title || '').indexOf('[超綱延伸]') !== -1;
+            var heading = stripExtPrefix(kp.heading || kp.title || ('核心重點 ' + (cardIdx + 1)));
+            var body = stripExtPrefix(kp.content || kp.body || '');
+            var lvMeta = LEVEL_META[item.lv] || LEVEL_META.standard;
+            var formulaContent = kp.mathml || kp.formula || '';
+            var takeaway = kp.takeaway || kp.tip || '';
+
+            lessonHtml +=
+              '<article class="ds-card civics-kp-card' + (isExt ? ' is-extended' : '') + '">' +
+                '<div class="civics-kp-head">' +
+                  '<div class="civics-kp-title-wrap">' +
+                    (state.level === 'random' ? '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' : '') +
+                    (isExt ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                    '<h3 class="civics-kp-title">' + esc(heading) + '</h3>' +
+                  '</div>' +
+                '</div>' +
+                (body ? '<p class="civics-kp-body">' + renderSafeInline(body) + '</p>' : '') +
+                (formulaContent ? '<div class="civics-formula-box">' + renderSafeInline(formulaContent) + '</div>' : '') +
+                (kp.svgDiagram
+                  ? '<figure class="civics-svg-figure' + (state.hideAllAnno ? ' is-hide-anno' : '') + '">' +
+                      '<div class="civics-svg-bar">' +
+                        '<span class="civics-svg-caption">' + esc(kp.svgCaption || (heading + '・結構圖解')) + '</span>' +
+                        '<div class="civics-svg-tools">' +
+                          '<button type="button" class="ds-btn ds-btn-sm btn-fig-anno">' + (state.hideAllAnno ? '顯示標註' : '隱藏標註') + '</button>' +
+                          '<button type="button" class="ds-btn ds-btn-sm btn-fig-zoom">放大檢視</button>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="civics-svg-stage" title="點擊放大檢視">' + kp.svgDiagram + '</div>' +
+                    '</figure>'
+                  : '') +
+                (takeaway ? '<div class="civics-takeaway"><strong>關鍵重點：</strong>' + renderSafeInline(takeaway) + '</div>' : '') +
+              '</article>';
+          });
+          lessonHtml += '</div>';
+
+          if (quickChecks.length > 0) {
+            lessonHtml += quickChecks.map(function (qc) {
+              if (typeof qc === 'string') {
+                return '<div class="civics-quickcheck"><strong>隨堂快檢：</strong>' + renderSafeInline(qc) + '</div>';
+              }
+              return '<div class="civics-quickcheck"><strong>隨堂快檢：</strong>' + renderSafeInline(qc.question || qc.prompt || '') +
+                (qc.answer ? '<br /><strong>參考解析：</strong>' + renderSafeInline(qc.answer) : '') + '</div>';
+            }).join('');
+          }
+        }
+        lessonsEl.innerHTML = lessonHtml;
+
+        /* 易混淆觀念渲染：支援 c.compareTable || c，外包 .civics-table-wrap 防 390px 溢位 */
+        var confs = Array.isArray(u.confusions) ? u.confusions : [];
+        document.getElementById('tabCountConfusions').textContent = confs.length;
+        if (confs.length === 0) {
+          confEl.innerHTML = '<div class="ds-card civics-empty">本單元尚無易混淆觀念分析。</div>';
+        } else {
+          confEl.innerHTML = confs.map(function (c) {
+            var tableHtml = '';
+            var tbl = c.compareTable || c;
+            if (tbl && Array.isArray(tbl.headers) && Array.isArray(tbl.rows) && tbl.rows.length > 0) {
+              tableHtml =
+                '<div class="civics-table-wrap"><table class="civics-compare-table">' +
+                  '<thead><tr>' + tbl.headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
+                  '<tbody>' + tbl.rows.map(function (r) {
+                    return '<tr>' + (Array.isArray(r) ? r : []).map(function (cell) {
+                      return '<td>' + renderSafeInline(cell) + '</td>';
+                    }).join('') + '</tr>';
+                  }).join('') + '</tbody>' +
+                '</table></div>';
+            }
+            var mythTruthHtml = '';
+            if (c.myth || c.truth) {
+              mythTruthHtml =
+                '<div class="civics-myth-grid">' +
+                  (c.myth ? '<div class="civics-myth-box"><strong>常見迷思：</strong>' + renderSafeInline(c.myth) + '</div>' : '') +
+                  (c.truth ? '<div class="civics-truth-box"><strong>正確辨析：</strong>' + renderSafeInline(c.truth) + '</div>' : '') +
+                '</div>';
+            }
+            var trap = c.trapAlert || c.tip || '';
+            return (
+              '<article class="ds-card civics-conf-card">' +
+                '<h3 class="civics-conf-title">' + esc(c.title || '易混淆觀念辨析') + '</h3>' +
+                tableHtml +
+                mythTruthHtml +
+                (trap ? '<div class="civics-trap-box"><strong>命題陷阱提醒：</strong>' + renderSafeInline(trap) + '</div>' : '') +
+              '</article>'
+            );
+          }).join('');
+        }
+      }
+
+      /* ======================================================================
+         SVG Lightbox 燈箱（defs ID 去重 + 縮放 + 標註抽考 + 關閉清空 DOM）
+         ====================================================================== */
+      var lightboxSeq = 0;
+
+      function rewriteSvgIds(svgEl, prefix) {
+        var idMap = {};
+        svgEl.querySelectorAll('[id]').forEach(function (el) {
+          var oldId = el.getAttribute('id');
+          if (!oldId) return;
+          var newId = prefix + '-' + oldId;
+          idMap[oldId] = newId;
+          el.setAttribute('id', newId);
+        });
+        if (Object.keys(idMap).length === 0) return;
+
+        var allNodes = [svgEl].concat(Array.prototype.slice.call(svgEl.querySelectorAll('*')));
+        allNodes.forEach(function (node) {
+          if (!node.attributes) return;
+          for (var i = 0; i < node.attributes.length; i++) {
+            var attr = node.attributes[i];
+            var val = attr.value;
+            if (!val) continue;
+            if (val.indexOf('url(#') !== -1) {
+              var replaced = val.replace(/url\(#([^)]+)\)/g, function (m, id) {
+                return idMap[id] ? ('url(#' + idMap[id] + ')') : m;
+              });
+              if (replaced !== val) node.setAttribute(attr.name, replaced);
+            } else if ((attr.name === 'href' || attr.name === 'xlink:href') && val.charAt(0) === '#') {
+              var refId = val.slice(1);
+              if (idMap[refId]) node.setAttribute(attr.name, '#' + idMap[refId]);
+            }
+          }
+        });
+      }
+
+      function openLightbox(figEl) {
+        var svg = figEl.querySelector('svg');
+        if (!svg) return;
+        lightboxSeq += 1;
+        var clone = svg.cloneNode(true);
+        rewriteSvgIds(clone, 'clb' + lightboxSeq);
+
+        var caption = (figEl.querySelector('.civics-svg-caption') || {}).textContent || '公民結構圖解放大檢視';
+        document.getElementById('lightboxTitle').textContent = caption;
+
+        state.lightboxZoom = 1;
+        state.lightboxHideAnno = figEl.classList.contains('is-hide-anno');
+        var stage = document.getElementById('lightboxStage');
+        stage.innerHTML = '';
+        stage.appendChild(clone);
+        stage.style.transform = 'scale(1)';
+        stage.classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        document.getElementById('lbToggleAnno').textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+        document.getElementById('svgLightbox').hidden = false;
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('svgLightbox');
+        if (lb.hidden) return;
+        lb.hidden = true;
+        document.getElementById('lightboxStage').innerHTML = '';
+      }
+
+      /* ======================================================================
+         互動刷題引擎（5 倍混合題庫・回合制・分頁・防重複累加 qhist）
+         ====================================================================== */
+      function getQuizTargetUnitIds() {
+        if (state.browseMode === 'custom') {
+          var selected = Object.keys(state.customUnitIds).filter(function (k) { return state.customUnitIds[k] && unitMap[k]; });
+          if (selected.length > 0) return selected;
+        }
+        return state.activeUnitId ? [state.activeUnitId] : [];
+      }
+
+      function rebuildQuizPool(forceNewShuffle) {
+        var targetIds = getQuizTargetUnitIds();
+        var rawPool = [];
+        targetIds.forEach(function (uid) {
+          rawPool = rawPool.concat(buildUnitQuestions(uid, state.variantSeed));
+        });
+
+        var filtered = state.level === 'random'
+          ? rawPool.slice()
+          : rawPool.filter(function (q) { return q.difficulty === state.level; });
+        if (filtered.length === 0) filtered = rawPool.slice();
+
+        document.getElementById('tabCountQuiz').textContent = filtered.length;
+        var scopeLabel = state.browseMode === 'custom'
+          ? ('自訂範圍 ' + targetIds.length + ' 單元')
+          : (unitMap[state.activeUnitId] ? dedupeUnitCode(unitMap[state.activeUnitId].semesterLabel, unitMap[state.activeUnitId].code) : '單一單元');
+        document.getElementById('quizPoolInfo').textContent = scopeLabel + '・共 ' + filtered.length + ' 題可用（變體 #' + (state.variantSeed + 1) + '）';
+
+        var hist = loadQHist();
+        var rng = mulberry32(hashStr('civics-pool:' + state.level + ':' + state.variantSeed + ':' + (forceNewShuffle ? Date.now() : 0)));
+
+        var ordered = filtered.slice();
+        for (var i = ordered.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = ordered[i];
+          ordered[i] = ordered[j];
+          ordered[j] = tmp;
+        }
+        if (state.priorityUnsolved) {
+          ordered.sort(function (a, b) {
+            var ra = hist[a.id];
+            var rb = hist[b.id];
+            var pa = !ra ? 0 : (ra.status === 'wrong' ? 1 : 2);
+            var pb = !rb ? 0 : (rb.status === 'wrong' ? 1 : 2);
+            return pa - pb;
+          });
+        }
+
+        var chosen = state.quizMode === 'round' ? ordered.slice(0, state.roundSize) : ordered;
+        var seedOff = state.variantSeed + (forceNewShuffle ? 97 : 0);
+        state.currentQuestions = chosen.map(function (q) {
+          return prepareQuestionDisplay(q, state.shuffleOptions, seedOff);
+        });
+        state.answers = {};
+        state.checked = {};
+        state.page = 1;
+        renderQuizList();
+      }
+
+      function renderQuizList() {
+        var listEl = document.getElementById('quizList');
+        var pagEl = document.getElementById('quizPagination');
+        var sumEl = document.getElementById('quizSummaryBar');
+        var qs = state.currentQuestions;
+
+        if (qs.length === 0) {
+          listEl.innerHTML = '<div class="ds-card civics-empty">目前範圍尚無題目，請切換單元或先在自訂範圍勾選單元。</div>';
+          pagEl.hidden = true;
+          sumEl.hidden = true;
+          return;
+        }
+
+        var checkedCount = 0;
+        var correctCount = 0;
+        qs.forEach(function (q) {
+          if (state.checked[q.id]) {
+            checkedCount += 1;
+            if (state.answers[q.id] === q.displayAnswer) correctCount += 1;
+          }
+        });
+        if (checkedCount > 0) {
+          sumEl.hidden = false;
+          var pct = Math.round((correctCount / checkedCount) * 100);
+          sumEl.innerHTML =
+            '<span>本回已批改 ' + checkedCount + ' / ' + qs.length + ' 題｜答對 ' + correctCount + ' 題（正確率 ' + pct + '%）</span>' +
+            '<span>紀錄已自動同步至首頁儀表板</span>';
+        } else {
+          sumEl.hidden = true;
+        }
+
+        var start = 0;
+        var end = qs.length;
+        if (state.quizMode === 'all' && qs.length > PAGE_SIZE) {
+          var totalPages = Math.ceil(qs.length / PAGE_SIZE);
+          if (state.page > totalPages) state.page = totalPages;
+          start = (state.page - 1) * PAGE_SIZE;
+          end = Math.min(qs.length, start + PAGE_SIZE);
+          pagEl.hidden = false;
+          pagEl.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnPrevPage"' + (state.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span class="ds-badge ds-badge-neutral">第 ' + state.page + ' / ' + totalPages + ' 頁（共 ' + qs.length + ' 題）</span>' +
+            '<button type="button" class="ds-btn ds-btn-sm" id="btnNextPage"' + (state.page >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        } else {
+          pagEl.hidden = true;
+        }
+
+        var slice = qs.slice(start, end);
+        listEl.innerHTML = slice.map(function (q, idx) {
+          var num = start + idx + 1;
+          var chosen = state.answers[q.id] || '';
+          var isChecked = Boolean(state.checked[q.id]);
+          var isCorrect = isChecked && chosen === q.displayAnswer;
+          var cardCls = 'ds-card civics-q-card' + (isChecked ? (isCorrect ? ' is-correct' : ' is-wrong') : '');
+          var lvMeta = LEVEL_META[q.difficulty] || LEVEL_META.standard;
+
+          var optsHtml = q.displayOptions.map(function (o) {
+            var cls = 'civics-opt-btn';
+            if (isChecked) {
+              if (o.label === q.displayAnswer) cls += ' is-correct-ans';
+              else if (o.label === chosen) cls += ' is-wrong-ans';
+            } else if (o.label === chosen) {
+              cls += ' is-selected';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qid="' + esc(q.id) + '" data-opt="' + esc(o.label) + '"' + (isChecked ? ' disabled' : '') + '>' +
+                '<span class="civics-opt-key">' + esc(o.label) + '</span>' +
+                '<span>' + renderSafeInline(o.text) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          var expHtml = '';
+          if (isChecked) {
+            var exp = q.displayExplanation || {};
+            var stepsHtml = (exp.steps || []).map(function (s) { return '<li>' + renderSafeInline(s) + '</li>'; }).join('');
+            var oa = exp.optionAnalysis || {};
+            var oaHtml = LETTERS.filter(function (k) { return oa[k]; }).map(function (k) {
+              var ansCls = k === q.displayAnswer ? ' is-ans' : '';
+              return '<div class="civics-opt-analysis-item' + ansCls + '"><strong>(' + k + ')</strong> ' + renderSafeInline(oa[k]) + '</div>';
+            }).join('');
+
+            expHtml =
+              '<div class="civics-exp-box">' +
+                '<div class="civics-exp-head">正確答案：(' + esc(q.displayAnswer) + ')' + (exp.conceptBasis ? '｜觀念依據：' + renderSafeInline(exp.conceptBasis) : '') + '</div>' +
+                (exp.formula ? '<div class="civics-formula-box">' + renderSafeInline(exp.formula) + '</div>' : '') +
+                (stepsHtml ? '<ol class="civics-exp-steps">' + stepsHtml + '</ol>' : '') +
+                (oaHtml ? '<div class="civics-opt-analysis">' + oaHtml + '</div>' : '') +
+              '</div>';
+          }
+
+          return (
+            '<article class="' + cardCls + '" data-qcard="' + esc(q.id) + '">' +
+              '<div class="civics-q-meta">' +
+                '<span class="civics-q-num">第 ' + num + ' 題</span>' +
+                '<div class="civics-q-tags">' +
+                  '<span class="ds-badge ' + lvMeta.badgeClass + '">' + esc(lvMeta.label) + '</span>' +
+                  (q.isExtended ? '<span class="ds-ext-tag">[超綱延伸]</span>' : '') +
+                  (q.isGenerated ? '<span class="ds-badge ds-badge-neutral">參數變體</span>' : '') +
+                  (q.sourceTag ? '<span class="ds-badge ds-badge-neutral">' + esc(q.sourceTag) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<p class="civics-q-stem">' + renderSafeInline(q.stem) + '</p>' +
+              (q.svgDiagram ? '<div class="civics-svg-stage">' + q.svgDiagram + '</div>' : '') +
+              '<div class="civics-q-options">' + optsHtml + '</div>' +
+              '<div class="civics-q-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm btn-check-one" data-qid="' + esc(q.id) + '"' + (isChecked ? ' disabled' : '') + '>' + (isChecked ? '已檢視解析' : '核對本題答案') + '</button>' +
+                (isChecked ? '<span class="civics-q-status ' + (isCorrect ? 'ok' : 'ng') + '">' + (isCorrect ? '✓ 答對了！' : '✕ 答錯，正解為 (' + esc(q.displayAnswer) + ')') + '</span>' : '') +
+              '</div>' +
+              expHtml +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         四大純 Canvas 公民互動實驗室
+         ====================================================================== */
+      var canvasEl = document.getElementById('civicsLabCanvas');
+
+      function setupCanvas() {
+        var rect = canvasEl.getBoundingClientRect();
+        var w = Math.max(300, Math.round(rect.width || 620));
+        var h = Math.max(290, Math.round(rect.height || 380));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasEl.width = w * dpr;
+        canvasEl.height = h * dpr;
+        var ctx = canvasEl.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      function metricHtml(items) {
+        return items.map(function (it) {
+          return '<div class="civics-metric-card"><div class="civics-metric-label">' + esc(it.label) + '</div><div class="civics-metric-value">' + esc(it.val) + '</div></div>';
+        }).join('');
+      }
+
+      function fmtNum(v, digits) {
+        if (!isFinite(v)) return '0';
+        var d = digits === undefined ? 1 : digits;
+        return Number(v.toFixed(d)).toLocaleString('zh-TW');
+      }
+
+      /* --- 實驗 1：市場供需均衡、價格管制與無謂損失（DWL） --- */
+      function drawMarketLab() {
+        var dShift = Number(document.getElementById('mktD').value);
+        var sShift = Number(document.getElementById('mktS').value);
+        var tax = Number(document.getElementById('mktTax').value);
+        var pCtrl = Number(document.getElementById('mktPrice').value);
+
+        document.getElementById('mktDVal').textContent = (dShift >= 0 ? '+' : '') + dShift;
+        document.getElementById('mktSVal').textContent = (sShift >= 0 ? '+' : '') + sShift;
+        document.getElementById('mktTaxVal').textContent = tax + ' 元';
+        document.getElementById('mktPriceVal').textContent = pCtrl + ' 元';
+
+        var a = 100 + dShift; // Demand: P = a - Q
+        var b = 10 + sShift;  // Supply: P = b + Q
+        var qStar = Math.max(0, (a - b) / 2);
+        var pStar = a - qStar;
+
+        var mode = state.mktMode;
+        var qTrade = qStar;
+        var pBuyer = pStar;
+        var pSeller = pStar;
+        var cs = 0.5 * (a - pStar) * qStar;
+        var ps = 0.5 * (pStar - b) * qStar;
+        var taxRev = 0;
+        var dwl = 0;
+        var policyNote = '';
+        var extraLabel = '政府稅收';
+        var extraVal = '0';
+
+        if (mode === 'tax') {
+          qTrade = Math.max(0, (a - b - tax) / 2);
+          pBuyer = a - qTrade;
+          pSeller = Math.max(b, pBuyer - tax);
+          cs = 0.5 * Math.max(0, a - pBuyer) * qTrade;
+          ps = 0.5 * Math.max(0, pSeller - b) * qTrade;
+          taxRev = tax * qTrade;
+          dwl = 0.5 * tax * Math.max(0, qStar - qTrade);
+          extraLabel = '政府稅收（t×Q）';
+          extraVal = fmtNum(taxRev, 1);
+          policyNote = tax === 0
+            ? '<strong>自由市場均衡：</strong>無稅賦干預時，市場在 E*（Q*=' + fmtNum(qStar) + ', P*=' + fmtNum(pStar) + '）達成總剩餘極大化，無謂損失 DWL = 0。'
+            : '<strong>從量稅分析：</strong>每單位課稅 ' + tax + ' 元使供給線上移，均衡量由 ' + fmtNum(qStar) + ' 縮減為 ' + fmtNum(qTrade) + '；買方付 ' + fmtNum(pBuyer) + ' 元、賣方實收 ' + fmtNum(pSeller) + ' 元，形成紅色三角形無謂損失 DWL = ' + fmtNum(dwl) + '。';
+        } else if (mode === 'ceiling') {
+          if (pCtrl < pStar) {
+            qTrade = Math.max(0, pCtrl - b);
+            var qDem = Math.max(0, a - pCtrl);
+            var shortage = Math.max(0, qDem - qTrade);
+            var pTop = a - qTrade;
+            pBuyer = pCtrl;
+            pSeller = pCtrl;
+            cs = 0.5 * ((a - pCtrl) + (pTop - pCtrl)) * qTrade;
+            ps = 0.5 * Math.max(0, pCtrl - b) * qTrade;
+            dwl = 0.5 * Math.max(0, pTop - pCtrl) * Math.max(0, qStar - qTrade);
+            extraLabel = '超額需求（短缺）';
+            extraVal = fmtNum(shortage, 1) + ' 單位';
+            policyNote = '<strong>有效價格上限（Pmax &lt; P*）：</strong>法定上限 ' + pCtrl + ' 元低於均衡價 ' + fmtNum(pStar) + ' 元，交易量受供給限制降為 ' + fmtNum(qTrade) + '，市場出現短缺 ' + fmtNum(shortage) + ' 單位與無謂損失 DWL = ' + fmtNum(dwl) + '。';
+          } else {
+            extraLabel = '管制狀態';
+            extraVal = '無效上限（維持均衡）';
+            policyNote = '<strong>無效價格上限（Pmax ≥ P*）：</strong>法定上限 ' + pCtrl + ' 元高於或等於市場均衡價 ' + fmtNum(pStar) + ' 元，市場仍以均衡價交易，DWL = 0。';
+          }
+        } else {
+          if (pCtrl > pStar) {
+            qTrade = Math.max(0, a - pCtrl);
+            var qSup = Math.max(0, pCtrl - b);
+            var surplus = Math.max(0, qSup - qTrade);
+            var pBot = b + qTrade;
+            pBuyer = pCtrl;
+            pSeller = pCtrl;
+            cs = 0.5 * Math.max(0, a - pCtrl) * qTrade;
+            ps = 0.5 * ((pCtrl - b) + (pCtrl - pBot)) * qTrade;
+            dwl = 0.5 * Math.max(0, pCtrl - pBot) * Math.max(0, qStar - qTrade);
+            extraLabel = '超額供給（過剩）';
+            extraVal = fmtNum(surplus, 1) + ' 單位';
+            policyNote = '<strong>有效價格下限（Pmin &gt; P*）：</strong>法定下限 ' + pCtrl + ' 元高於均衡價 ' + fmtNum(pStar) + ' 元，交易量受需求限制降為 ' + fmtNum(qTrade) + '，市場出現過剩 ' + fmtNum(surplus) + ' 單位與無謂損失 DWL = ' + fmtNum(dwl) + '。';
+          } else {
+            extraLabel = '管制狀態';
+            extraVal = '無效下限（維持均衡）';
+            policyNote = '<strong>無效價格下限（Pmin ≤ P*）：</strong>法定下限 ' + pCtrl + ' 元低於或等於市場均衡價 ' + fmtNum(pStar) + ' 元，市場仍以均衡價交易，DWL = 0。';
+          }
+        }
+
+        document.getElementById('mktMetrics').innerHTML = metricHtml([
+          { label: mode === 'tax' && tax > 0 ? '均衡 P* ｜ 買價 / 賣價' : '市場均衡 P* / Q*', val: mode === 'tax' && tax > 0 ? (fmtNum(pStar) + ' ｜ ' + fmtNum(pBuyer) + ' / ' + fmtNum(pSeller)) : (fmtNum(pStar) + ' 元 / ' + fmtNum(qStar)) },
+          { label: '實際交易量 Q', val: fmtNum(qTrade, 1) + ' 單位' },
+          { label: 'CS / PS 剩餘', val: fmtNum(cs, 0) + ' / ' + fmtNum(ps, 0) },
+          { label: extraLabel + ' ｜ DWL', val: extraVal + ' ｜ ' + fmtNum(dwl, 1) }
+        ]);
+        document.getElementById('labNote').innerHTML = policyNote;
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        ctx.fillStyle = '#240b17';
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 50, padR = 26, padT = 34, padB = 42;
+        var pw = w - padL - padR;
+        var ph = h - padT - padB;
+        var maxQ = 110;
+        var maxP = 135;
+
+        function xOf(q) { return padL + (q / maxQ) * pw; }
+        function yOf(p) { return padT + (1 - p / maxP) * ph; }
+
+        /* 網格與座標軸 */
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.14)';
+        ctx.lineWidth = 1;
+        for (var gi = 0; gi <= 5; gi++) {
+          var yy = padT + (ph * gi) / 5;
+          ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + pw, yy); ctx.stroke();
+          var xx = padL + (pw * gi) / 5;
+          ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, padT + ph); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        /* 填滿 CS, PS, Tax, DWL 多邊形 */
+        function fillPoly(pts, color) {
+          if (pts.length < 3) return;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(xOf(pts[0][0]), yOf(pts[0][1]));
+          for (var i = 1; i < pts.length; i++) ctx.lineTo(xOf(pts[i][0]), yOf(pts[i][1]));
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        if (mode === 'tax') {
+          fillPoly([[0, a], [qTrade, pBuyer], [0, pBuyer]], 'rgba(16, 185, 129, 0.34)');
+          fillPoly([[0, b], [qTrade, pSeller], [0, pSeller]], 'rgba(56, 189, 248, 0.32)');
+          if (tax > 0 && qTrade > 0) {
+            fillPoly([[0, pBuyer], [qTrade, pBuyer], [qTrade, pSeller], [0, pSeller]], 'rgba(245, 158, 11, 0.36)');
+            fillPoly([[qTrade, pBuyer], [qStar, pStar], [qTrade, pSeller]], 'rgba(244, 63, 94, 0.58)');
+          }
+        } else if (mode === 'ceiling' && pCtrl < pStar) {
+          var pTopC = a - qTrade;
+          fillPoly([[0, a], [qTrade, pTopC], [qTrade, pCtrl], [0, pCtrl]], 'rgba(16, 185, 129, 0.34)');
+          fillPoly([[0, b], [qTrade, pCtrl], [0, pCtrl]], 'rgba(56, 189, 248, 0.32)');
+          fillPoly([[qTrade, pTopC], [qStar, pStar], [qTrade, pCtrl]], 'rgba(244, 63, 94, 0.58)');
+        } else if (mode === 'floor' && pCtrl > pStar) {
+          var pBotF = b + qTrade;
+          fillPoly([[0, a], [qTrade, pCtrl], [0, pCtrl]], 'rgba(16, 185, 129, 0.34)');
+          fillPoly([[0, b], [qTrade, pBotF], [qTrade, pCtrl], [0, pCtrl]], 'rgba(56, 189, 248, 0.32)');
+          fillPoly([[qTrade, pCtrl], [qStar, pStar], [qTrade, pBotF]], 'rgba(244, 63, 94, 0.58)');
+        } else {
+          fillPoly([[0, a], [qStar, pStar], [0, pStar]], 'rgba(16, 185, 129, 0.34)');
+          fillPoly([[0, b], [qStar, pStar], [0, pStar]], 'rgba(56, 189, 248, 0.32)');
+        }
+
+        /* 畫需求線 D 與供給線 S */
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(xOf(0), yOf(Math.min(maxP, a)));
+        ctx.lineTo(xOf(Math.min(maxQ, a)), yOf(Math.max(0, a - maxQ)));
+        ctx.stroke();
+
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(xOf(0), yOf(Math.max(0, b)));
+        var qSmax = Math.min(maxQ, maxP - b);
+        ctx.lineTo(xOf(qSmax), yOf(b + qSmax));
+        ctx.stroke();
+
+        /* 畫從量稅 S+t 或價格管制水平線 */
+        if (mode === 'tax' && tax > 0) {
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = '#fb7185';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(xOf(0), yOf(Math.min(maxP, b + tax)));
+          var qStMax = Math.min(maxQ, maxP - (b + tax));
+          ctx.lineTo(xOf(qStMax), yOf(b + tax + qStMax));
+          ctx.stroke();
+          ctx.restore();
+        } else if (mode === 'ceiling' || mode === 'floor') {
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = '#fb7185';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(padL, yOf(pCtrl));
+          ctx.lineTo(padL + pw, yOf(pCtrl));
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = '#fda4af';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText((mode === 'ceiling' ? '上限 P=' : '下限 P=') + pCtrl, padL + pw - 78, yOf(pCtrl) - 6);
+        }
+
+        /* 均衡點標示 */
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(xOf(qStar), yOf(pStar), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('E*(' + fmtNum(qStar, 0) + ',' + fmtNum(pStar, 0) + ')', xOf(qStar) + 7, yOf(pStar) - 6);
+
+        /* 軸標籤與圖例 */
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('價格 P', 8, padT - 10);
+        ctx.fillText('數量 Q', padL + pw - 36, h - 10);
+
+        ctx.font = '11px sans-serif';
+        var legend = [
+          { c: '#10b981', t: 'CS 消費者剩餘' },
+          { c: '#38bdf8', t: 'PS 生產者剩餘' },
+          { c: '#f59e0b', t: 'Tax 稅收' },
+          { c: '#f43f5e', t: 'DWL 無謂損失' }
+        ];
+        var lx = padL + 6;
+        legend.forEach(function (it) {
+          ctx.fillStyle = it.c;
+          ctx.fillRect(lx, 10, 10, 10);
+          ctx.fillStyle = '#ffe4e6';
+          ctx.fillText(it.t, lx + 14, 19);
+          lx += ctx.measureText(it.t).width + 26;
+        });
+      }
+
+      /* --- 實驗 2：選舉制度席次分配（並立制 vs 聯立制） --- */
+      function allocateLargestRemainder(shares, totalSeats) {
+        var sum = shares.reduce(function (acc, v) { return acc + v; }, 0);
+        if (sum <= 0 || totalSeats <= 0) return shares.map(function () { return 0; });
+        var exact = shares.map(function (v) { return (v / sum) * totalSeats; });
+        var floors = exact.map(function (v) { return Math.floor(v); });
+        var rem = totalSeats - floors.reduce(function (a, b) { return a + b; }, 0);
+        var order = exact.map(function (v, idx) { return { idx: idx, frac: v - floors[idx] }; })
+          .sort(function (a, b) { return b.frac - a.frac; });
+        for (var i = 0; i < rem; i++) {
+          floors[order[i % order.length].idx] += 1;
+        }
+        return floors;
+      }
+
+      function drawElectionLab() {
+        var thresh = Number(document.getElementById('elThresh').value);
+        var aReg = Number(document.getElementById('elAReg').value);
+        var aPr = Number(document.getElementById('elAPr').value);
+        var bReg = Number(document.getElementById('elBReg').value);
+        var bPr = Number(document.getElementById('elBPr').value);
+        var cReg = Number(document.getElementById('elCReg').value);
+        var cPr = Number(document.getElementById('elCPr').value);
+
+        /* 正規化三黨與其他小黨之得票率至 100% */
+        function normVotes(a, b, c) {
+          var s = a + b + c;
+          if (s <= 100) return [a, b, c, 100 - s];
+          return [(a / s) * 100, (b / s) * 100, (c / s) * 100, 0];
+        }
+        var regV = normVotes(aReg, bReg, cReg);
+        var prV = normVotes(aPr, bPr, cPr);
+
+        document.getElementById('elThreshVal').textContent = thresh + '%';
+        document.getElementById('elAVal').textContent = regV[0].toFixed(0) + '% / ' + prV[0].toFixed(0) + '%';
+        document.getElementById('elBVal').textContent = regV[1].toFixed(0) + '% / ' + prV[1].toFixed(0) + '%';
+        document.getElementById('elCVal').textContent = regV[2].toFixed(0) + '% / ' + prV[2].toFixed(0) + '%';
+
+        /* 區域 60 席：單一選區相對多數決具立方律（杜弗傑大黨溢領效應） */
+        var regPowers = [Math.pow(regV[0], 3), Math.pow(regV[1], 3), Math.pow(regV[2], 3)];
+        var distSeats = allocateLargestRemainder(regPowers, 60);
+
+        /* 政黨票過門檻篩選（其他小黨視為分散未達門檻） */
+        var pass = [prV[0] >= thresh, prV[1] >= thresh, prV[2] >= thresh];
+        var passVotes = [pass[0] ? prV[0] : 0, pass[1] ? prV[1] : 0, pass[2] ? prV[2] : 0];
+
+        /* 並立制（MMM）：區域 60 席 + 不分區 40 席分開計 */
+        var mmmPr = allocateLargestRemainder(passVotes, 40);
+        var mmmTot = [distSeats[0] + mmmPr[0], distSeats[1] + mmmPr[1], distSeats[2] + mmmPr[2]];
+
+        /* 聯立制（MMP）：先以政黨票決定總席次 100 席，再扣除區域席次；區域 > 應得則產生超額席次 */
+        var mmpTarget = allocateLargestRemainder(passVotes, 100);
+        var mmpPr = [0, 0, 0];
+        var mmpTot = [0, 0, 0];
+        var overhang = [0, 0, 0];
+        for (var i = 0; i < 3; i++) {
+          if (!pass[i]) {
+            mmpPr[i] = 0;
+            mmpTot[i] = distSeats[i];
+            overhang[i] = 0;
+          } else if (distSeats[i] > mmpTarget[i]) {
+            mmpPr[i] = 0;
+            mmpTot[i] = distSeats[i];
+            overhang[i] = distSeats[i] - mmpTarget[i];
+          } else {
+            mmpPr[i] = mmpTarget[i] - distSeats[i];
+            mmpTot[i] = mmpTarget[i];
+            overhang[i] = 0;
+          }
+        }
+        var mmpGrandTotal = mmpTot[0] + mmpTot[1] + mmpTot[2];
+        var totalOverhang = overhang[0] + overhang[1] + overhang[2];
+        var cutoffNames = ['甲黨', '乙黨', '丙黨'].filter(function (_, idx) { return !pass[idx]; });
+
+        var diffMmmA = (mmmTot[0] - prV[0]).toFixed(1);
+        var diffMmpA = ((mmpTot[0] / Math.max(1, mmpGrandTotal)) * 100 - prV[0]).toFixed(1);
+
+        document.getElementById('elMetrics').innerHTML = metricHtml([
+          { label: '並立制總席次（甲/乙/丙）', val: mmmTot[0] + ' / ' + mmmTot[1] + ' / ' + mmmTot[2] + '（共100）' },
+          { label: '聯立制總席次（甲/乙/丙）', val: mmpTot[0] + ' / ' + mmpTot[1] + ' / ' + mmpTot[2] + '（共' + mmpGrandTotal + '）' },
+          { label: '超額席次 / 門檻淘汰', val: (totalOverhang > 0 ? ('超額 +' + totalOverhang + ' 席') : '無超額') + ' / ' + (cutoffNames.length ? cutoffNames.join('、') + '淘汰' : '全數過關') },
+          { label: '甲黨席次率−政黨票率', val: '並立 ' + (Number(diffMmmA) >= 0 ? '+' : '') + diffMmmA + '%｜聯立 ' + (Number(diffMmpA) >= 0 ? '+' : '') + diffMmpA + '%' }
+        ]);
+
+        document.getElementById('labNote').innerHTML =
+          '<strong>選制判讀：</strong>並立制（台灣現行）將區域與不分區分開計算，大黨容易憑單一選區優勢獲得遠高於政黨票率的席次；聯立制（德國制）以政黨票比例決定總席次，較有利小黨，但若大黨區域席次超過政黨票應得總額，即會產生<strong>超額席次（目前 ' + totalOverhang + ' 席）</strong>。';
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        ctx.fillStyle = '#240b17';
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 44, padR = 20, padT = 42, padB = 46;
+        var pw = w - padL - padR;
+        var ph = h - padT - padB;
+        var maxSeat = Math.max(65, mmmTot[0], mmmTot[1], mmpTot[0], mmpTot[1]) + 10;
+
+        /* 格線 */
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.14)';
+        ctx.lineWidth = 1;
+        for (var gi = 0; gi <= 4; gi++) {
+          var yy = padT + (ph * gi) / 4;
+          ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + pw, yy); ctx.stroke();
+          var seatTick = Math.round(maxSeat * (1 - gi / 4));
+          ctx.fillStyle = '#fda4af';
+          ctx.font = '11px sans-serif';
+          ctx.fillText(String(seatTick), 12, yy + 4);
+        }
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.6)';
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        var names = ['甲黨', '乙黨', '丙黨'];
+        var colorsDist = ['#e11d48', '#2563eb', '#059669'];
+        var colorsPr = ['#fda4af', '#93c5fd', '#6ee7b7'];
+        var groupW = pw / 3;
+        var barW = Math.min(40, groupW * 0.28);
+
+        for (var idx = 0; idx < 3; idx++) {
+          var cx = padL + groupW * idx + groupW / 2;
+          var x1 = cx - barW - 5; // 並立制
+          var x2 = cx + 5;        // 聯立制
+
+          /* 並立制堆疊條 */
+          var hDist1 = (distSeats[idx] / maxSeat) * ph;
+          var hPr1 = (mmmPr[idx] / maxSeat) * ph;
+          ctx.fillStyle = colorsDist[idx];
+          ctx.fillRect(x1, padT + ph - hDist1, barW, hDist1);
+          ctx.fillStyle = colorsPr[idx];
+          ctx.fillRect(x1, padT + ph - hDist1 - hPr1, barW, hPr1);
+
+          /* 聯立制堆疊條 */
+          var hDist2 = (distSeats[idx] / maxSeat) * ph;
+          var hPr2 = (mmpPr[idx] / maxSeat) * ph;
+          ctx.fillStyle = colorsDist[idx];
+          ctx.fillRect(x2, padT + ph - hDist2, barW, hDist2);
+          ctx.fillStyle = colorsPr[idx];
+          ctx.fillRect(x2, padT + ph - hDist2 - hPr2, barW, hPr2);
+
+          /* 標示總席次數字 */
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(mmmTot[idx]), x1 + barW / 2, padT + ph - hDist1 - hPr1 - 5);
+          ctx.fillText(String(mmpTot[idx]) + (overhang[idx] > 0 ? '*' : ''), x2 + barW / 2, padT + ph - hDist2 - hPr2 - 5);
+
+          /* 政黨票應得參考虛線 */
+          var yRef = padT + ph - (prV[idx] / maxSeat) * ph;
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(x1 - 4, yRef); ctx.lineTo(x2 + barW + 4, yRef); ctx.stroke();
+          ctx.restore();
+
+          /* 下方標籤 */
+          ctx.fillStyle = '#ffe4e6';
+          ctx.font = '10px sans-serif';
+          ctx.fillText('並立', x1 + barW / 2, padT + ph + 14);
+          ctx.fillText('聯立', x2 + barW / 2, padT + ph + 14);
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillStyle = pass[idx] ? '#ffffff' : '#fb7185';
+          ctx.fillText(names[idx] + (pass[idx] ? '' : '（未達門檻）'), cx, padT + ph + 32);
+        }
+        ctx.textAlign = 'left';
+
+        /* 頂部圖例 */
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = '11px sans-serif';
+        ctx.fillText('深色＝區域席次｜淺色＝不分區席次｜黃虛線＝政黨票率基準｜*＝含超額席次', padL, 20);
+      }
+
+      /* --- 實驗 3：民法法定繼承與特留分精算（§1138・§1144・§1223） --- */
+      function drawInheritanceLab() {
+        var total = Number(document.getElementById('inhTotal').value);
+        var hasSpouse = document.getElementById('inhSpouse').checked;
+        var rank = state.inhRank;
+        var count = Number(document.getElementById('inhCount').value);
+
+        document.getElementById('inhTotalVal').textContent = total.toLocaleString('zh-TW') + ' 萬元';
+        document.getElementById('inhCountWrap').hidden = rank === 0;
+        var rankNames = { 0: '無血親繼承人', 1: '直系血親卑親屬（子女）', 2: '父母', 3: '兄弟姊妹', 4: '祖父母' };
+        var maxByRank = { 1: 5, 2: 2, 3: 4, 4: 4 };
+        if (rank > 0) {
+          var inp = document.getElementById('inhCount');
+          inp.max = maxByRank[rank] || 4;
+          if (count > Number(inp.max)) {
+            count = Number(inp.max);
+            inp.value = count;
+          }
+          document.getElementById('inhCountLabel').textContent = rankNames[rank] + '人數';
+          document.getElementById('inhCountVal').textContent = count + ' 人';
+        }
+
+        /* 依台灣《民法》§1144 計算應繼分比例與 §1223 計算特留分比例 */
+        var spouseShare = 0;
+        var bloodTotalShare = 0;
+        var spouseCompRatio = 0.5;
+        var bloodCompRatio = (rank === 1 || rank === 2) ? 0.5 : (1 / 3);
+
+        if (hasSpouse && rank === 0) {
+          spouseShare = 1;
+          bloodTotalShare = 0;
+        } else if (hasSpouse && rank === 1) {
+          spouseShare = 1 / (count + 1);
+          bloodTotalShare = count / (count + 1);
+        } else if (hasSpouse && (rank === 2 || rank === 3)) {
+          spouseShare = 0.5;
+          bloodTotalShare = 0.5;
+        } else if (hasSpouse && rank === 4) {
+          spouseShare = 2 / 3;
+          bloodTotalShare = 1 / 3;
+        } else if (!hasSpouse && rank > 0) {
+          spouseShare = 0;
+          bloodTotalShare = 1;
+        }
+
+        var eachBloodShare = (rank > 0 && count > 0) ? (bloodTotalShare / count) : 0;
+        var spouseAmt = total * spouseShare;
+        var spouseComp = spouseAmt * spouseCompRatio;
+        var eachBloodAmt = total * eachBloodShare;
+        var eachBloodComp = eachBloodAmt * bloodCompRatio;
+        var totalComp = spouseComp + (rank > 0 ? eachBloodComp * count : 0);
+        var freeWill = (!hasSpouse && rank === 0) ? 0 : Math.max(0, total - totalComp);
+
+        document.getElementById('inhMetrics').innerHTML = metricHtml([
+          { label: '配偶應繼分 / 特留分', val: hasSpouse ? (fmtNum(spouseAmt) + ' / ' + fmtNum(spouseComp) + ' 萬') : '無配偶' },
+          { label: rank > 0 ? (rankNames[rank].slice(0, 4) + '每人應繼 / 特留') : '血親繼承人', val: rank > 0 ? (fmtNum(eachBloodAmt) + ' / ' + fmtNum(eachBloodComp) + ' 萬') : '無血親繼承人' },
+          { label: '全體特留分總保障', val: (!hasSpouse && rank === 0) ? '歸屬國庫（§1185）' : (fmtNum(totalComp) + ' 萬元') },
+          { label: '遺囑可自由處分上限', val: (!hasSpouse && rank === 0) ? '無繼承人' : (fmtNum(freeWill) + ' 萬元') }
+        ]);
+
+        var legalNote = '';
+        if (!hasSpouse && rank === 0) {
+          legalNote = '<strong>《民法》§1185 無人承認繼承：</strong>無配偶亦無四順位法定血親繼承人時，清償債權並交付遺贈後之剩餘遺產歸屬國庫。';
+        } else {
+          var ratioDesc = rank === 1 ? '與配偶按人數均分（特留分為應繼分 1/2）'
+            : rank === 2 ? '配偶 1/2、父母均分 1/2（特留分均為應繼分 1/2）'
+            : rank === 3 ? '配偶 1/2、兄弟姊妹均分 1/2（配偶特留分 1/2、兄弟姊妹 1/3）'
+            : rank === 4 ? '配偶 2/3、祖父母均分 1/3（配偶特留分 1/2、祖父母 1/3）'
+            : '配偶單獨繼承 100%（特留分 1/2）';
+          legalNote = '<strong>法條依據（§1138・§1144・§1223）：</strong>' + ratioDesc + '。被繼承人立遺囑時不得侵害特留分，最高可自由處分 <strong>' + fmtNum(freeWill) + ' 萬元</strong>。';
+        }
+        document.getElementById('labNote').innerHTML = legalNote;
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        ctx.fillStyle = '#240b17';
+        ctx.fillRect(0, 0, w, h);
+
+        /* 左側：應繼分圓餅圖 */
+        var cx = Math.min(w * 0.27, 165);
+        var cy = h * 0.54;
+        var r = Math.min(cx - 28, h * 0.34);
+
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('應繼分比例圖', cx - 38, 26);
+
+        var slices = [];
+        if (hasSpouse) slices.push({ label: '配偶', val: spouseShare, amt: spouseAmt, comp: spouseComp, color: '#f59e0b' });
+        var bloodPalette = ['#fb7185', '#38bdf8', '#34d399', '#a78bfa', '#f472b6'];
+        if (rank > 0) {
+          for (var i = 0; i < count; i++) {
+            slices.push({
+              label: (rank === 1 ? '子女' : rank === 2 ? '父母' : rank === 3 ? '兄姊' : '祖父') + (i + 1),
+              val: eachBloodShare,
+              amt: eachBloodAmt,
+              comp: eachBloodComp,
+              color: bloodPalette[i % bloodPalette.length]
+            });
+          }
+        }
+
+        if (slices.length === 0) {
+          ctx.fillStyle = '#64748b';
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText('歸屬國庫', cx, cy + 4);
+          ctx.textAlign = 'left';
+        } else {
+          var startAng = -Math.PI / 2;
+          slices.forEach(function (sl) {
+            var sweep = sl.val * Math.PI * 2;
+            ctx.fillStyle = sl.color;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, startAng, startAng + sweep);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#240b17';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            if (sl.val >= 0.08) {
+              var mid = startAng + sweep / 2;
+              var tx = cx + Math.cos(mid) * (r * 0.64);
+              var ty = cy + Math.sin(mid) * (r * 0.64);
+              ctx.fillStyle = '#1e0812';
+              ctx.font = 'bold 11px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(Math.round(sl.val * 100) + '%', tx, ty + 4);
+            }
+            startAng += sweep;
+          });
+          ctx.fillStyle = '#240b17';
+          ctx.beginPath(); ctx.arc(cx, cy, r * 0.36, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fde68a';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(total + '萬', cx, cy + 4);
+          ctx.textAlign = 'left';
+        }
+
+        /* 右側：各繼承人應繼分 vs 特留分長條圖 */
+        var rx = Math.max(cx + r + 34, w * 0.5);
+        var rw = Math.max(100, w - rx - 22);
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('應繼分（淺）vs 特留分最低保障（深）', rx, 26);
+
+        var maxBarAmt = Math.max(total * 0.5, spouseAmt, eachBloodAmt, 1);
+        var barH = Math.min(26, (h - 90) / Math.max(1, slices.length + 1) - 10);
+        var yPos = 48;
+
+        slices.forEach(function (sl) {
+          var wFull = (sl.amt / maxBarAmt) * rw;
+          var wComp = (sl.comp / maxBarAmt) * rw;
+          ctx.fillStyle = '#fde68a';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText(sl.label + '：應繼 ' + fmtNum(sl.amt) + '萬 ／ 特留 ' + fmtNum(sl.comp) + '萬', rx, yPos);
+          ctx.fillStyle = 'rgba(255,255,255,0.16)';
+          ctx.fillRect(rx, yPos + 5, rw, barH * 0.65);
+          ctx.fillStyle = sl.color;
+          ctx.globalAlpha = 0.45;
+          ctx.fillRect(rx, yPos + 5, wFull, barH * 0.65);
+          ctx.globalAlpha = 1;
+          ctx.fillRect(rx, yPos + 5, wComp, barH * 0.65);
+          yPos += barH + 22;
+        });
+
+        /* 遺囑自由處分空間條 */
+        if (slices.length > 0) {
+          var wFree = (freeWill / total) * rw;
+          ctx.fillStyle = '#6ee7b7';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('遺囑自由處分上限：' + fmtNum(freeWill) + '萬（' + Math.round((freeWill / total) * 100) + '%）', rx, Math.min(h - 28, yPos + 4));
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+          ctx.fillRect(rx, Math.min(h - 22, yPos + 9), rw, 12);
+          ctx.fillStyle = '#10b981';
+          ctx.fillRect(rx, Math.min(h - 22, yPos + 9), wFree, 12);
+        }
+      }
+
+      /* --- 實驗 4：羅倫茲曲線（吉尼係數）與比較利益 --- */
+      function drawLorenzLab() {
+        var k = Number(document.getElementById('lorK').value);
+        var ax = Number(document.getElementById('lorAx').value);
+        var ay = Number(document.getElementById('lorAy').value);
+        var bx = Number(document.getElementById('lorBx').value);
+        var by = Number(document.getElementById('lorBy').value);
+
+        document.getElementById('lorKVal').textContent = k.toFixed(2);
+        document.getElementById('lorAVal').textContent = ax + ' / ' + ay;
+        document.getElementById('lorBVal').textContent = bx + ' / ' + by;
+
+        /* 5 等分位羅倫茲曲線 L(p) = p^k */
+        var pts = [0, 0.2, 0.4, 0.6, 0.8, 1.0].map(function (p) { return Math.pow(p, k); });
+        var areaB = 0;
+        for (var i = 1; i < pts.length; i++) {
+          areaB += ((pts[i - 1] + pts[i]) / 2) * 0.2;
+        }
+        var gini = Math.max(0, Math.min(1, 1 - 2 * areaB));
+        var q1 = pts[1];
+        var q5 = 1 - pts[4];
+        var quintileRatio = q1 > 1e-6 ? (q5 / q1) : 99;
+
+        /* 比較利益與機會成本 */
+        var ocAx = ay / ax; // 甲國 1 X 的機會成本（Y）
+        var ocBx = by / bx; // 乙國 1 X 的機會成本（Y）
+        var absX = ax > bx ? '甲國' : (bx > ax ? '乙國' : '平手');
+        var absY = ay > by ? '甲國' : (by > ay ? '乙國' : '平手');
+        var compText = '';
+        var tradeRange = '';
+        if (Math.abs(ocAx - ocBx) < 1e-6) {
+          compText = '兩國機會成本相同（無比較利益）';
+          tradeRange = '無雙贏貿易空間';
+        } else if (ocAx < ocBx) {
+          compText = '甲專攻晶片 X、乙專攻稻米 Y';
+          tradeRange = '1 X 換 ' + ocAx.toFixed(2) + ' ～ ' + ocBx.toFixed(2) + ' Y';
+        } else {
+          compText = '乙專攻晶片 X、甲專攻稻米 Y';
+          tradeRange = '1 X 換 ' + ocBx.toFixed(2) + ' ～ ' + ocAx.toFixed(2) + ' Y';
+        }
+
+        document.getElementById('lorMetrics').innerHTML = metricHtml([
+          { label: '吉尼係數 G（0~1）', val: gini.toFixed(3) + (gini >= 0.4 ? '（警戒值≥0.4）' : '（相對均等）') },
+          { label: '五等分位所得倍數 Q5/Q1', val: quintileRatio.toFixed(2) + ' 倍' },
+          { label: '絕對利益（X / Y）', val: absX + ' / ' + absY },
+          { label: '比較利益與貿易條件', val: compText + '｜' + tradeRange }
+        ]);
+
+        document.getElementById('labNote').innerHTML =
+          '<strong>所得分配與貿易判讀：</strong>吉尼係數 G = A/(A+B) = <strong>' + gini.toFixed(3) + '</strong>（國際警戒線 0.40）。比較利益取決於<strong>機會成本</strong>而非絕對產量：甲國 1 單位晶片機會成本 = ' + ocAx.toFixed(2) + ' 稻米，乙國 = ' + ocBx.toFixed(2) + ' 稻米，故 ' + compText + '。';
+
+        var g = setupCanvas();
+        var ctx = g.ctx, w = g.w, h = g.h;
+        ctx.fillStyle = '#240b17';
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 42, padR = 20, padT = 38, padB = 42, gap = 34;
+        var halfW = Math.max(110, (w - padL - padR - gap) / 2);
+        var ph = h - padT - padB;
+
+        /* 左圖：羅倫茲曲線 */
+        var lx0 = padL, lx1 = padL + halfW;
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.16)';
+        ctx.lineWidth = 1;
+        for (var j = 0; j <= 5; j++) {
+          var yy = padT + (ph * j) / 5;
+          var xx = lx0 + (halfW * j) / 5;
+          ctx.beginPath(); ctx.moveTo(lx0, yy); ctx.lineTo(lx1, yy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, padT + ph); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.65)';
+        ctx.beginPath(); ctx.moveTo(lx0, padT); ctx.lineTo(lx0, padT + ph); ctx.lineTo(lx1, padT + ph); ctx.stroke();
+
+        /* 面積 A（均等線與羅倫茲曲線間） */
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.36)';
+        ctx.beginPath();
+        ctx.moveTo(lx0, padT + ph);
+        for (var pi = 0; pi < pts.length; pi++) {
+          ctx.lineTo(lx0 + (pi / 5) * halfW, padT + (1 - pts[pi]) * ph);
+        }
+        ctx.lineTo(lx0, padT + ph);
+        ctx.closePath();
+        ctx.fill();
+
+        /* 45度完全均等線 */
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = '#6ee7b7';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(lx0, padT + ph); ctx.lineTo(lx1, padT); ctx.stroke();
+        ctx.restore();
+
+        /* 羅倫茲曲線 */
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (var pk = 0; pk < pts.length; pk++) {
+          var px = lx0 + (pk / 5) * halfW;
+          var py = padT + (1 - pts[pk]) * ph;
+          if (pk === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('羅倫茲曲線（G = ' + gini.toFixed(3) + '）', lx0, 22);
+        ctx.font = '10px sans-serif';
+        ctx.fillText('戶數累積百分比', lx0 + halfW / 2 - 34, h - 10);
+
+        /* 右圖：甲乙兩國 PPF */
+        var rx0 = lx1 + gap, rx1 = rx0 + halfW;
+        var maxProd = Math.max(ax, ay, bx, by, 10) + 2;
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.16)';
+        ctx.lineWidth = 1;
+        for (var m = 0; m <= 4; m++) {
+          var ry = padT + (ph * m) / 4;
+          ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(rx1, ry); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(254, 205, 211, 0.65)';
+        ctx.beginPath(); ctx.moveTo(rx0, padT); ctx.lineTo(rx0, padT + ph); ctx.lineTo(rx1, padT + ph); ctx.stroke();
+
+        /* 甲國 PPF */
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rx0, padT + (1 - ay / maxProd) * ph);
+        ctx.lineTo(rx0 + (ax / maxProd) * halfW, padT + ph);
+        ctx.stroke();
+
+        /* 乙國 PPF */
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rx0, padT + (1 - by / maxProd) * ph);
+        ctx.lineTo(rx0 + (bx / maxProd) * halfW, padT + ph);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('甲乙兩國 PPF（藍甲 / 紅乙）', rx0, 22);
+        ctx.font = '10px sans-serif';
+        ctx.fillText('晶片 X 產量', rx0 + halfW / 2 - 26, h - 10);
+        ctx.fillStyle = '#93c5fd';
+        ctx.fillText('甲 OC(X)=' + ocAx.toFixed(2) + 'Y', rx0 + 6, padT + 14);
+        ctx.fillStyle = '#fda4af';
+        ctx.fillText('乙 OC(X)=' + ocBx.toFixed(2) + 'Y', rx0 + 6, padT + 28);
+      }
+
+      function renderActiveLab() {
+        if (state.activeLab === 'market') drawMarketLab();
+        else if (state.activeLab === 'election') drawElectionLab();
+        else if (state.activeLab === 'inheritance') drawInheritanceLab();
+        else drawLorenzLab();
+      }
+
+      function switchLab(labId) {
+        state.activeLab = labId;
+        document.querySelectorAll('.civics-lab-tab').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-lab') === labId;
+          btn.classList.toggle('is-active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        document.getElementById('ctrlMarket').hidden = labId !== 'market';
+        document.getElementById('ctrlElection').hidden = labId !== 'election';
+        document.getElementById('ctrlInheritance').hidden = labId !== 'inheritance';
+        document.getElementById('ctrlLorenz').hidden = labId !== 'lorenz';
+        renderActiveLab();
+      }
+
+      /* ======================================================================
+         事件綁定
+         ====================================================================== */
+      /* 難度切換 */
+      document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLevel(btn.getAttribute('data-level-btn'));
+        });
+      });
+
+      /* 瀏覽模式切換（標準 vs 自訂範圍總複習） */
+      function setBrowseMode(mode) {
+        state.browseMode = mode;
+        var isCustom = mode === 'custom';
+        document.getElementById('btnModeStandard').classList.toggle('is-active', !isCustom);
+        document.getElementById('btnModeStandard').setAttribute('aria-selected', !isCustom ? 'true' : 'false');
+        document.getElementById('btnModeCustom').classList.toggle('is-active', isCustom);
+        document.getElementById('btnModeCustom').setAttribute('aria-selected', isCustom ? 'true' : 'false');
+        document.getElementById('standardFilterBox').hidden = isCustom;
+        document.getElementById('standardSearchWrap').hidden = isCustom;
+        document.getElementById('customFilterBox').hidden = !isCustom;
+        if (isCustom) renderCustomScope();
+        rebuildQuizPool(false);
+      }
+
+      document.getElementById('btnModeStandard').addEventListener('click', function () { setBrowseMode('standard'); });
+      document.getElementById('btnModeCustom').addEventListener('click', function () { setBrowseMode('custom'); });
+
+      /* 搜尋框 */
+      var searchInput = document.getElementById('unitSearchInput');
+      var searchClear = document.getElementById('unitSearchClear');
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = this.value;
+        searchClear.hidden = !this.value;
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClear.hidden = true;
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      /* 年級與分冊篩選 */
+      document.getElementById('gradeFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-grade]');
+        if (!btn) return;
+        state.gradeFilter = btn.getAttribute('data-grade');
+        state.semesterFilter = 'all';
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('semesterFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sem]');
+        if (!btn) return;
+        state.semesterFilter = btn.getAttribute('data-sem');
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      /* 自訂範圍多選 */
+      document.getElementById('customUnitGrid').addEventListener('change', function (e) {
+        var chk = e.target.closest('[data-custom-uid]');
+        if (!chk) return;
+        state.customUnitIds[chk.getAttribute('data-custom-uid')] = chk.checked;
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomAll').addEventListener('click', function () {
+        allUnits.forEach(function (u) { state.customUnitIds[u.id] = true; });
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomG1').addEventListener('click', function () {
+        state.customUnitIds = {};
+        allUnits.forEach(function (u) { if (u.gradeId === 'c1') state.customUnitIds[u.id] = true; });
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomClear').addEventListener('click', function () {
+        state.customUnitIds = {};
+        renderCustomScope();
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        switchTab('quiz');
+      });
+
+      /* 左側單元點選 */
+      document.getElementById('unitList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-uid]');
+        if (!btn) return;
+        state.activeUnitId = btn.getAttribute('data-uid');
+        renderUnitList();
+        renderActiveUnit();
+        rebuildQuizPool(false);
+      });
+
+      /* 四大分頁切換 */
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.civics-tab-btn').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-tab') === tabId;
+          btn.classList.toggle('is-active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        document.getElementById('panelLessons').hidden = tabId !== 'lessons';
+        document.getElementById('panelConfusions').hidden = tabId !== 'confusions';
+        document.getElementById('panelLabs').hidden = tabId !== 'labs';
+        document.getElementById('panelQuiz').hidden = tabId !== 'quiz';
+        if (tabId === 'labs') {
+          window.requestAnimationFrame(renderActiveLab);
+        }
+      }
+
+      document.querySelectorAll('.civics-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* 全局與單圖 SVG 標註抽考 + Lightbox 觸發 */
+      document.getElementById('btnToggleAllAnno').addEventListener('click', function () {
+        state.hideAllAnno = !state.hideAllAnno;
+        this.querySelector('span').textContent = state.hideAllAnno ? '全部顯示圖解標註' : '全部隱藏圖解標註（自我抽考）';
+        document.querySelectorAll('.civics-svg-figure').forEach(function (fig) {
+          fig.classList.toggle('is-hide-anno', state.hideAllAnno);
+          var b = fig.querySelector('.btn-fig-anno');
+          if (b) b.textContent = state.hideAllAnno ? '顯示標註' : '隱藏標註';
+        });
+      });
+
+      document.getElementById('lessonsContainer').addEventListener('click', function (e) {
+        var annoBtn = e.target.closest('.btn-fig-anno');
+        if (annoBtn) {
+          var fig = annoBtn.closest('.civics-svg-figure');
+          if (!fig) return;
+          var hiddenNow = fig.classList.toggle('is-hide-anno');
+          annoBtn.textContent = hiddenNow ? '顯示標註' : '隱藏標註';
+          return;
+        }
+        var zoomBtn = e.target.closest('.btn-fig-zoom');
+        if (zoomBtn) {
+          var figZ = zoomBtn.closest('.civics-svg-figure');
+          if (figZ) openLightbox(figZ);
+          return;
+        }
+        var stage = e.target.closest('.civics-svg-stage');
+        if (stage) {
+          var figS = stage.closest('.civics-svg-figure');
+          if (figS) openLightbox(figS);
+        }
+      });
+
+      /* Lightbox 控制 */
+      document.getElementById('lbZoomIn').addEventListener('click', function () {
+        state.lightboxZoom = Math.min(2.4, +(state.lightboxZoom + 0.25).toFixed(2));
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomOut').addEventListener('click', function () {
+        state.lightboxZoom = Math.max(0.6, +(state.lightboxZoom - 0.25).toFixed(2));
+        document.getElementById('lightboxStage').style.transform = 'scale(' + state.lightboxZoom + ')';
+      });
+      document.getElementById('lbZoomReset').addEventListener('click', function () {
+        state.lightboxZoom = 1;
+        document.getElementById('lightboxStage').style.transform = 'scale(1)';
+      });
+      document.getElementById('lbToggleAnno').addEventListener('click', function () {
+        state.lightboxHideAnno = !state.lightboxHideAnno;
+        document.getElementById('lightboxStage').classList.toggle('is-hide-anno', state.lightboxHideAnno);
+        this.textContent = state.lightboxHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('svgLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* 實驗室事件 */
+      document.querySelectorAll('.civics-lab-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchLab(btn.getAttribute('data-lab'));
+        });
+      });
+
+      /* Lab 1: 供需與 DWL */
+      document.querySelectorAll('[data-mkt-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.mktMode = btn.getAttribute('data-mkt-mode');
+          document.querySelectorAll('[data-mkt-mode]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          document.getElementById('mktTaxWrap').hidden = state.mktMode !== 'tax';
+          document.getElementById('mktPriceWrap').hidden = state.mktMode === 'tax';
+          if (state.mktMode === 'ceiling') {
+            document.getElementById('mktPriceLabel').textContent = '法定價格上限 Pmax（元）';
+          } else if (state.mktMode === 'floor') {
+            document.getElementById('mktPriceLabel').textContent = '法定價格下限 Pmin（元）';
+          }
+          drawMarketLab();
+        });
+      });
+      ['mktD', 'mktS', 'mktTax', 'mktPrice'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawMarketLab);
+      });
+      document.querySelectorAll('[data-mkt-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-mkt-preset');
+          document.getElementById('mktD').value = 0;
+          document.getElementById('mktS').value = 0;
+          if (p === 'free') {
+            state.mktMode = 'tax';
+            document.getElementById('mktTax').value = 0;
+          } else if (p === 'tax20') {
+            state.mktMode = 'tax';
+            document.getElementById('mktTax').value = 20;
+          } else if (p === 'ceil40') {
+            state.mktMode = 'ceiling';
+            document.getElementById('mktPrice').value = 40;
+            document.getElementById('mktPriceLabel').textContent = '法定價格上限 Pmax（元）';
+          } else if (p === 'floor70') {
+            state.mktMode = 'floor';
+            document.getElementById('mktPrice').value = 70;
+            document.getElementById('mktPriceLabel').textContent = '法定價格下限 Pmin（元）';
+          }
+          document.querySelectorAll('[data-mkt-mode]').forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-mkt-mode') === state.mktMode);
+          });
+          document.getElementById('mktTaxWrap').hidden = state.mktMode !== 'tax';
+          document.getElementById('mktPriceWrap').hidden = state.mktMode === 'tax';
+          drawMarketLab();
+        });
+      });
+
+      /* Lab 2: 選舉制度 */
+      ['elThresh', 'elAReg', 'elAPr', 'elBReg', 'elBPr', 'elCReg', 'elCPr'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawElectionLab);
+      });
+      document.querySelectorAll('[data-el-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-el-preset');
+          var map = {
+            balanced: [5, 44, 40, 36, 35, 16, 18],
+            overhang: [5, 58, 36, 28, 36, 10, 22],
+            cutoff: [5, 48, 45, 40, 42, 8, 4]
+          };
+          if (map[p]) {
+            var v = map[p];
+            document.getElementById('elThresh').value = v[0];
+            document.getElementById('elAReg').value = v[1];
+            document.getElementById('elAPr').value = v[2];
+            document.getElementById('elBReg').value = v[3];
+            document.getElementById('elBPr').value = v[4];
+            document.getElementById('elCReg').value = v[5];
+            document.getElementById('elCPr').value = v[6];
+            drawElectionLab();
+          }
+        });
+      });
+
+      /* Lab 3: 民法繼承 */
+      ['inhTotal', 'inhCount'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawInheritanceLab);
+      });
+      document.getElementById('inhSpouse').addEventListener('change', drawInheritanceLab);
+      document.querySelectorAll('[data-inh-rank]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.inhRank = Number(btn.getAttribute('data-inh-rank'));
+          document.querySelectorAll('[data-inh-rank]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          drawInheritanceLab();
+        });
+      });
+
+      /* Lab 4: 羅倫茲曲線與比較利益 */
+      ['lorK', 'lorAx', 'lorAy', 'lorBx', 'lorBy'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', drawLorenzLab);
+      });
+      document.querySelectorAll('[data-lor-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-lor-preset');
+          if (p === 'nordic') {
+            document.getElementById('lorK').value = 1.6;
+          } else if (p === 'tw') {
+            document.getElementById('lorK').value = 2.1;
+          } else if (p === 'absOne') {
+            document.getElementById('lorAx').value = 18;
+            document.getElementById('lorAy').value = 12;
+            document.getElementById('lorBx').value = 4;
+            document.getElementById('lorBy').value = 8;
+          }
+          drawLorenzLab();
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeTab === 'labs') renderActiveLab();
+      });
+
+      /* 刷題控制事件 */
+      document.querySelectorAll('[data-round-size]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = btn.getAttribute('data-round-size');
+          document.querySelectorAll('[data-round-size]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          if (v === 'all') {
+            state.quizMode = 'all';
+          } else {
+            state.quizMode = 'round';
+            state.roundSize = Number(v) || 10;
+          }
+          rebuildQuizPool(false);
+        });
+      });
+
+      document.getElementById('chkShuffleOpts').addEventListener('change', function () {
+        state.shuffleOptions = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('chkPriorityUnsolved').addEventListener('change', function () {
+        state.priorityUnsolved = this.checked;
+        rebuildQuizPool(false);
+      });
+      document.getElementById('btnNextVariant').addEventListener('click', function () {
+        state.variantSeed += 1;
+        rebuildQuizPool(true);
+      });
+      document.getElementById('btnNewRound').addEventListener('click', function () {
+        rebuildQuizPool(true);
+      });
+
+      /* 全部交卷批改：嚴格跳過未作答題與已批改題，不重複累加 qhist */
+      document.getElementById('btnSubmitAll').addEventListener('click', function () {
+        var changed = false;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) return;
+          if (!state.answers[q.id]) return;
+          state.checked[q.id] = true;
+          recordQuestionHistory(q.id, state.answers[q.id] === q.displayAnswer);
+          changed = true;
+        });
+        if (changed) {
+          saveProgressSnapshot();
+          renderQuizList();
+        }
+      });
+
+      document.getElementById('quizList').addEventListener('click', function (e) {
+        var optBtn = e.target.closest('.civics-opt-btn');
+        if (optBtn) {
+          var qid = optBtn.getAttribute('data-qid');
+          if (state.checked[qid]) return;
+          state.answers[qid] = optBtn.getAttribute('data-opt');
+          renderQuizList();
+          return;
+        }
+        var chkBtn = e.target.closest('.btn-check-one');
+        if (chkBtn) {
+          var qid2 = chkBtn.getAttribute('data-qid');
+          if (state.checked[qid2]) return;
+          var qObj = state.currentQuestions.find(function (x) { return x.id === qid2; });
+          if (!qObj) return;
+          state.checked[qid2] = true;
+          if (state.answers[qid2]) {
+            recordQuestionHistory(qid2, state.answers[qid2] === qObj.displayAnswer);
+            saveProgressSnapshot();
+          }
+          renderQuizList();
+        }
+      });
+
+      document.getElementById('quizPagination').addEventListener('click', function (e) {
+        if (e.target.id === 'btnPrevPage' && state.page > 1) {
+          state.page -= 1;
+          renderQuizList();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (e.target.id === 'btnNextPage') {
+          state.page += 1;
+          renderQuizList();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      /* ======================================================================
+         初始化啟動
+         ====================================================================== */
+      renderHeroStats();
+      renderHeroProgress();
+      renderFilters();
+      renderUnitList();
+      applyLevel(state.level);
+    })();
+  </script>
+</body>
+</html>
