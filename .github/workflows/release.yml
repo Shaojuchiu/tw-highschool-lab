@@ -28,7 +28,7 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           STAGE="tw-highschool-lab-${TAG}-offline"
           mkdir -p "${STAGE}"
-          cp -r index.html shared mistakes junior chinese english math physics chem bio earth history geo civics assets README.md README.zh-CN.md LICENSE LICENSE-CONTENT.md "${STAGE}/"
+          cp -r index.html shared mistakes junior chinese english math physics chem bio earth history geo civics assets README.md README.zh-CN.md README.en.md LICENSE LICENSE-CONTENT.md LICENSE-CONTENT.en.md "${STAGE}/"
           zip -r "${STAGE}.zip" "${STAGE}"
 
       - name: Create GitHub Release with offline ZIP

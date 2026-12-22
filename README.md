@@ -5,11 +5,11 @@
 **免費、純前端、100% 離線可用、無廣告的國高中全科互動視覺化學習與刷題平台**
 
 <p>
-  <strong>繁體中文</strong> ｜ <a href="./README.zh-CN.md">简体中文（大陆初高中／中高考对照版）</a> ｜ <a href="https://shaojuchiu.github.io/tw-highschool-lab/">線上立即體驗（GitHub Pages）</a>
+  <strong>繁體中文</strong> ｜ <a href="./README.zh-CN.md">简体中文（大陆初高中／中高考对照版）</a> ｜ <a href="./README.en.md">English (Global OER Blueprint)</a> ｜ <a href="https://shaojuchiu.github.io/tw-highschool-lab/">線上立即體驗（GitHub Pages）</a>
 </p>
 
 <p>
-  <code>7–12 年級雙學部</code> · <code>HTML5 / CSS3 / Vanilla JS</code> · <code>零外部 CDN</code> · <code>file:// 離線直開</code> · <code>198+ 單元</code> · <code>7,850+ 預設題池</code> · <code>1,241 互動 SVG</code> · <code>UN SDG 4 &amp; SDG 10</code>
+  <code>7–12 年級雙學部</code> · <code>100% 離線（file://）</code> · <code>手機直覺可用（390px）</code> · <code>零外部 CDN</code> · <code>198+ 單元</code> · <code>7,850+ 預設題池</code> · <code>1,241 互動 SVG</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
 </div>
@@ -17,6 +17,8 @@
 ---
 
 > 🌏 **給中國大陸與全球華文學習者**：本專案以台灣 108 課綱「**高中部（10–12 年級・學測／分科）**＋**國中部（7–9 年級・會考與 A++ 高中先修）**」雙學部架構打造，數理化生、自然地理、英文閱讀文法與經典文言文底層知識高度相通；我們特別準備了完整的 **[简体中文版说明与大陆初高中／中高考对照表（README.zh-CN.md）](./README.zh-CN.md)**，歡迎兩岸三地與海外師生免費自學與教學使用！
+
+> 🌍 **給國際與跨語系貢獻者**：本專案已提供完整英文技術與治理藍圖（[**README.en.md**](./README.en.md) · [**AGENTS.en.md**](./AGENTS.en.md) · [**SKILL.en.md**](./SKILL.en.md) · [**CONTRIBUTING.en.md**](./CONTRIBUTING.en.md)），**100% 離線可用且專為手機（390px）優化**——歡迎世界各國教育者與開發者以非商業授權改作本地化版本，把這套零成本互動學習架構帶回去造福各國學子！
 
 ---
 

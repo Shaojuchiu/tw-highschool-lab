@@ -1,5 +1,7 @@
 # 教學內容授權說明（CC BY-NC-SA 4.0）
 
+> **語言切換**：**繁體中文** ｜ [English](./LICENSE-CONTENT.en.md)
+
 本倉庫之所有原創教學內容——包含各科高一至高三講義（`*/data/grade1~3.js`）、題庫與參數化題目模板（`*/data/qbank_g1~3.js`）、原創中文與英文長篇／雙文本閱讀文章、逐項詳解、易混淆對照表及內嵌 SVG 教學圖解——均採用 **創用 CC 姓名標示—非商業性—相同方式分享 4.0 國際授權條款（CC BY-NC-SA 4.0）**。
 
 - 完整授權條款全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-Hant

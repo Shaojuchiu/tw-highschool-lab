@@ -5,11 +5,11 @@
 **免费、纯前端、100% 离线可用、无广告的初高中全科互动可视化学习与刷题平台**
 
 <p>
-  <a href="./README.md">繁體中文（台灣原版）</a> ｜ <strong>简体中文（大陆初高中／中高考对照版）</strong> ｜ <a href="https://shaojuchiu.github.io/tw-highschool-lab/">在线立即体验（GitHub Pages）</a>
+  <a href="./README.md">繁體中文（台灣原版）</a> ｜ <strong>简体中文（大陆初高中／中高考对照版）</strong> ｜ <a href="./README.en.md">English (Global OER Blueprint)</a> ｜ <a href="https://shaojuchiu.github.io/tw-highschool-lab/">在线立即体验（GitHub Pages）</a>
 </p>
 
 <p>
-  <code>7–12 年级双学部</code> · <code>HTML5 / CSS3 / Vanilla JS</code> · <code>零外部 CDN</code> · <code>file:// 离线直开</code> · <code>198+ 单元</code> · <code>7,850+ 默认题池</code> · <code>1,241 互动 SVG</code> · <code>UN SDG 4 &amp; SDG 10</code>
+  <code>7–12 年级双学部</code> · <code>100% 离线（file://）</code> · <code>手机完美适配（390px）</code> · <code>零外部 CDN</code> · <code>198+ 单元</code> · <code>7,850+ 默认题池</code> · <code>1,241 互动 SVG</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
 </div>
@@ -17,6 +17,8 @@
 ---
 
 > 🌏 **致中国大陆与海外华文学习者**：本开源项目采用“**高中部（10–12 年级・学测／分科，对应高考）**＋**国中部（7–9 年级・会考与 A++ 高中先修，对应中考与初高中衔接）**”双学部架构，**数理化生、地球科学（自然地理）、英语长篇阅读与语法、文言文经典名篇** 等底层知识高度相通。全站纯前端零依赖、免注册无广告，欢迎两岸三地与海外初高中师生免费使用！
+
+> 🌍 **致国际与跨语系贡献者**：本项目同步提供完整英文技术与治理蓝图（[**README.en.md**](./README.en.md) · [**AGENTS.en.md**](./AGENTS.en.md) · [**SKILL.en.md**](./SKILL.en.md) · [**CONTRIBUTING.en.md**](./CONTRIBUTING.en.md)），**100% 离线可用且专为手机端（390px）优化**，欢迎世界各国教育者与开发者在非商业协议下本地化改作，造福更多地区学生！
 
 ---
 
