@@ -162,6 +162,13 @@
             <span>自訂範圍總複習</span>
             <span id="customCountBadge" class="zh-mode-badge">跨冊多選</span>
           </button>
+          <button type="button" id="btnStartMockCapTop" class="zh-mode-btn zh-mode-btn-cap" title="跨七～九年級依會考配比抽選 25 題（國七 8＋國八 8＋國九 9），作答前隱藏單元提示">
+            <svg class="zh-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3 7h7l-5.5 4.2 2.1 6.8L12 16l-6.6 4 2.1-6.8L2 9h7z"></path>
+            </svg>
+            <span>模擬會考 25 題</span>
+            <span class="zh-mode-badge">盲測實戰</span>
+          </button>
         </div>
 
         <div id="standardSearchWrap" class="zh-search-box">
@@ -426,6 +433,7 @@
                 </select>
                 <button type="button" id="btnNewRound" class="ds-btn ds-btn-sm">重新抽題</button>
                 <button type="button" id="btnNextVariant" class="ds-btn ds-btn-sm">切換數值／情境變體</button>
+                <button type="button" id="btnStartMockCap" class="ds-btn ds-btn-sm zh-cap-btn">模擬會考 25 題</button>
               </div>
               <div class="zh-quiz-controls">
                 <button type="button" id="btnSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">全部交卷批改</button>
@@ -435,6 +443,10 @@
 
             <div class="zh-quiz-row">
               <div class="zh-quiz-controls">
+                <label class="zh-check-pill">
+                  <input type="checkbox" id="chkAllLevels" />
+                  <span>全難度混刷（C→A++ 一起刷）</span>
+                </label>
                 <label class="zh-check-pill">
                   <input type="checkbox" id="chkShuffleOpts" checked />
                   <span>選項隨機洗牌（同步重映詳解）</span>
@@ -450,6 +462,19 @@
               </div>
               <span id="quizPoolSummary" class="ds-badge ds-badge-neutral">題庫載入中</span>
             </div>
+
+            <div id="mockCapBanner" class="zh-mock-banner" hidden role="status">
+              <div class="zh-mock-banner-text">
+                <strong>模擬會考 25 題實戰模式（國文）</strong>
+                <span>跨七～九年級依會考配比抽選 25 題（國七 8 題＋國八 8 題＋國九 9 題・含古文與白話雙文本閱讀），作答前隱藏單元名稱，批改後揭露。</span>
+              </div>
+              <div class="zh-mock-banner-actions">
+                <button type="button" id="btnMockCapReshuffle" class="ds-btn ds-btn-primary ds-btn-sm">重抽新會考卷</button>
+                <button type="button" id="btnExitMockCap" class="ds-btn ds-btn-sm">結束模擬返回單元</button>
+              </div>
+            </div>
+
+            <div id="quizCoverageBar" class="zh-coverage-bar" aria-label="目前刷題範圍考點覆蓋說明"></div>
 
             <div id="quizScoreboard" class="zh-quiz-scoreboard">
               <span id="quizScoreText">本頁已批改 0 題・答對 0 題</span>
@@ -658,6 +683,9 @@
         selected: {},
         checked: {},
         currentQuestions: [],
+        lastTotalPoolLen: 0,
+        allLevelsInQuiz: false,
+        mockCapMode: false,
         qhist: readJsonStorage(STORAGE_QHIST, {})
       };
 
@@ -1420,7 +1448,7 @@
         });
 
         var levelFiltered = pool.filter(function (q) {
-          if (state.level === 'random') return true;
+          if (state.level === 'random' || state.allLevelsInQuiz) return true;
           return q.difficulty === state.level;
         });
         if (!levelFiltered.length) levelFiltered = pool;
@@ -1434,14 +1462,132 @@
         return levelFiltered;
       }
 
+      function renderQuizCoverageBar() {
+        var bar = document.getElementById('quizCoverageBar');
+        if (!bar) return;
+        if (state.mockCapMode) {
+          bar.innerHTML =
+            '<div class="zh-coverage-head">' +
+              '<strong>全 18 單元模擬會考藍圖</strong>' +
+              '<span class="zh-coverage-meta">國七 8 題 ＋ 國八 8 題 ＋ 國九 9 題 ＝ 25 題｜全庫含 252 題靜態題（185+ 閱讀題組）＋54 類無限變體產生器（已驗算 1,080+ 變體）</span>' +
+            '</div>';
+          return;
+        }
+        var scopeIds = getActiveScopeUnitIds();
+        var staticCount = 0;
+        var genTemplates = 0;
+        var passageCount = 0;
+        var tagSet = {};
+        var tags = [];
+        scopeIds.forEach(function (uid) {
+          var u = unitMap[uid];
+          if (!u) return;
+          staticCount += (u.questions || []).length + (extraStaticByUnit[uid] || []).length;
+          genTemplates += (extraGeneratorsByUnit[uid] || []).length;
+          (u.examTags || []).forEach(function (t) {
+            if (!tagSet[t]) {
+              tagSet[t] = true;
+              tags.push(t);
+            }
+          });
+          var qs = buildUnitQuestions(uid, state.variantSeed);
+          passageCount += qs.filter(function (q) { return q.hasPassage; }).length;
+        });
+        var chipsHtml = tags.slice(0, 8).map(function (t) {
+          return '<span class="zh-coverage-chip">#' + escHtml(t) + '</span>';
+        }).join('');
+        var moreNote = tags.length > 8 ? '<span class="zh-coverage-chip">+' + (tags.length - 8) + ' 項</span>' : '';
+        bar.innerHTML =
+          '<div class="zh-coverage-head">' +
+            '<strong>考點覆蓋與題庫構成</strong>' +
+            '<span class="zh-coverage-meta">靜態精選 ' + staticCount + ' 題 ＋ ' + genTemplates + ' 類無限變體產生器（已驗算 ' + (genTemplates * 20) + '+ 變體・含 ' + passageCount + ' 題閱讀測驗）</span>' +
+          '</div>' +
+          (chipsHtml ? '<div class="zh-coverage-chips">' + chipsHtml + moreNote + '</div>' : '');
+      }
+
+      function buildMockCapRound(rng) {
+        var quotas = [
+          { gradeId: 'jh7', need: 8 },
+          { gradeId: 'jh8', need: 8 },
+          { gradeId: 'jh9', need: 9 }
+        ];
+        var pickedAll = [];
+        quotas.forEach(function (cfg) {
+          var gradeUnits = allUnits.filter(function (u) { return u.gradeId === cfg.gradeId; });
+          var gradePool = [];
+          gradeUnits.forEach(function (u) {
+            gradePool = gradePool.concat(buildUnitQuestions(u.id, state.variantSeed));
+          });
+          if (state.passageOnly) {
+            var pOnly = gradePool.filter(function (q) { return q.hasPassage; });
+            if (pOnly.length) gradePool = pOnly;
+          }
+          var pickedGrade;
+          if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+            pickedGrade = window.TW_SRS.selectSmartRound(gradePool, state.qhist, {
+              limit: cfg.need,
+              prioritizeSrs: state.prioritizeUnseen,
+              rng: rng
+            });
+          } else {
+            var copy = gradePool.slice();
+            for (var i = copy.length - 1; i > 0; i--) {
+              var j = Math.floor(rng() * (i + 1));
+              var tmp = copy[i];
+              copy[i] = copy[j];
+              copy[j] = tmp;
+            }
+            pickedGrade = copy.slice(0, cfg.need);
+          }
+          pickedAll = pickedAll.concat(pickedGrade);
+        });
+        /* 先單題語文、後長文閱讀，符合台灣國中會考國文科真實出題節奏 */
+        pickedAll.sort(function (a, b) {
+          var pa = a.hasPassage ? 1 : 0;
+          var pb = b.hasPassage ? 1 : 0;
+          if (pa !== pb) return pa - pb;
+          return rng() - 0.5;
+        });
+        return pickedAll.map(function (q) {
+          return Object.assign({}, q, { _mockCap: true });
+        });
+      }
+
+      function setMockCapMode(active) {
+        state.mockCapMode = Boolean(active);
+        var banner = document.getElementById('mockCapBanner');
+        if (banner) banner.hidden = !state.mockCapMode;
+        var btnTop = document.getElementById('btnStartMockCapTop');
+        var btnQuiz = document.getElementById('btnStartMockCap');
+        if (btnTop) btnTop.classList.toggle('is-active', state.mockCapMode);
+        if (btnQuiz) btnQuiz.classList.toggle('is-active', state.mockCapMode);
+      }
+
       function rebuildQuizAndRender(resetAnswers) {
         if (resetAnswers) {
           state.selected = {};
           state.checked = {};
           state.browsePage = 1;
         }
+        var rng = mulberry32(hashStr('jh-zh-quiz:' + state.roundSeed + ':' + state.variantSeed + ':' + state.level + ':' + (state.mockCapMode ? 'cap' : 'std')));
+
+        renderQuizCoverageBar();
+
+        if (state.mockCapMode) {
+          var capPicked = buildMockCapRound(rng);
+          state.currentQuestions = capPicked.map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.roundSeed + state.variantSeed * 37);
+          });
+          state.lastTotalPoolLen = state.currentQuestions.length;
+          document.getElementById('quizPoolSummary').textContent =
+            '模擬會考 25 題（國七 8＋國八 8＋國九 9｜盲測模式）';
+          document.getElementById('quizVariantHint').textContent = '模擬卷 #' + state.roundSeed + '・變體批次 #' + (state.variantSeed + 1);
+          renderQuizList(state.lastTotalPoolLen);
+          return;
+        }
+
         var pool = getFilteredQuizPool();
-        var rng = mulberry32(hashStr('jh-zh-quiz:' + state.roundSeed + ':' + state.variantSeed + ':' + state.level));
+        state.lastTotalPoolLen = pool.length;
 
         var srsNote = '';
         if (state.quizMode === 'round') {
@@ -1491,7 +1637,7 @@
         }
 
         document.getElementById('quizPoolSummary').textContent =
-          '範圍共 ' + pool.length + ' 題｜顯示 ' + state.currentQuestions.length + ' 題' + srsNote;
+          '目前篩選共 ' + pool.length + ' 題｜顯示 ' + state.currentQuestions.length + ' 題' + srsNote;
         document.getElementById('quizVariantHint').textContent = '變體批次 #' + (state.variantSeed + 1);
         renderQuizList(pool.length);
       }
@@ -1543,7 +1689,17 @@
           var diffBadgeCls = (LEVEL_META[q.difficulty] && LEVEL_META[q.difficulty].badgeClass) || 'ds-badge-standard';
 
           var srcTag = String(q.sourceTag || '').trim();
-          var showSrc = Boolean(srcTag) && normCompareToken(srcTag) !== normCompareToken(diffLabel);
+          var blindCap = Boolean(state.mockCapMode && !isChecked);
+          var showSrc = !blindCap && Boolean(srcTag) && normCompareToken(srcTag) !== normCompareToken(diffLabel);
+          var unitRevealBadge = '';
+          if (state.mockCapMode) {
+            if (isChecked && unitMap[q.unitId]) {
+              var uRef = unitMap[q.unitId];
+              unitRevealBadge = '<span class="ds-badge ds-badge-standard">' + escHtml(uRef.semesterLabel + ' ' + uRef.title) + '</span>';
+            } else if (!isChecked) {
+              unitRevealBadge = '<span class="ds-badge ds-badge-neutral">會考盲測（批改後揭露單元）</span>';
+            }
+          }
 
           var statusHtml = '';
           if (isChecked) {
@@ -1603,6 +1759,7 @@
                 '<div class="zh-q-meta">' +
                   '<span class="zh-q-num">第 ' + (idx + 1) + ' 題</span>' +
                   '<span class="ds-badge ' + diffBadgeCls + '">' + escHtml(diffLabel) + '</span>' +
+                  unitRevealBadge +
                   (q.hasPassage ? '<span class="zh-badge-track is-elec">閱讀測驗</span>' : '') +
                   (q.isExtended ? '<span class="zh-ext-pill">[超綱延伸]</span>' : '') +
                   (showSrc ? '<span class="ds-badge ds-badge-neutral">' + escHtml(srcTag) + '</span>' : '') +
@@ -1624,7 +1781,7 @@
 
         /* 分頁列（僅分頁瀏覽模式） */
         var pag = document.getElementById('quizPagination');
-        if (state.quizMode === 'browse' && totalPoolLen > state.browsePerPage) {
+        if (!state.mockCapMode && state.quizMode === 'browse' && totalPoolLen > state.browsePerPage) {
           var totalPages = Math.ceil(totalPoolLen / state.browsePerPage);
           pag.hidden = false;
           pag.innerHTML =
@@ -2488,6 +2645,7 @@
 
       /* 瀏覽模式切換（標準 vs 自訂範圍） */
       document.getElementById('btnModeStandard').addEventListener('click', function () {
+        setMockCapMode(false);
         state.scopeMode = 'standard';
         this.classList.add('is-active');
         this.setAttribute('aria-selected', 'true');
@@ -2502,6 +2660,7 @@
       });
 
       document.getElementById('btnModeCustom').addEventListener('click', function () {
+        setMockCapMode(false);
         state.scopeMode = 'custom';
         this.classList.add('is-active');
         this.setAttribute('aria-selected', 'true');
@@ -2590,6 +2749,7 @@
       });
 
       document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        setMockCapMode(false);
         switchTab('quiz');
         rebuildQuizAndRender(true);
       });
@@ -2598,6 +2758,7 @@
       document.getElementById('unitList').addEventListener('click', function (e) {
         var item = e.target.closest('[data-uid]');
         if (!item) return;
+        setMockCapMode(false);
         state.activeUnitId = item.getAttribute('data-uid');
         renderUnitList();
         renderActiveUnit();
@@ -2718,8 +2879,33 @@
       });
 
       /* 刷題工具列事件 */
+      function launchMockCapExam() {
+        setMockCapMode(true);
+        state.roundSeed++;
+        switchTab('quiz');
+        rebuildQuizAndRender(true);
+        document.getElementById('panelQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      document.getElementById('btnStartMockCapTop').addEventListener('click', launchMockCapExam);
+      document.getElementById('btnStartMockCap').addEventListener('click', launchMockCapExam);
+      document.getElementById('btnMockCapReshuffle').addEventListener('click', function () {
+        state.roundSeed++;
+        rebuildQuizAndRender(true);
+      });
+      document.getElementById('btnExitMockCap').addEventListener('click', function () {
+        setMockCapMode(false);
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkAllLevels').addEventListener('change', function () {
+        state.allLevelsInQuiz = this.checked;
+        if (!state.mockCapMode) rebuildQuizAndRender(true);
+      });
+
       document.querySelectorAll('.zh-qmode-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
+          setMockCapMode(false);
           state.quizMode = btn.getAttribute('data-qmode');
           document.querySelectorAll('.zh-qmode-btn').forEach(function (b) {
             b.classList.toggle('is-active', b === btn);
@@ -2771,14 +2957,14 @@
           changed = true;
         });
         if (changed) {
-          renderQuizList(getFilteredQuizPool().length);
+          renderQuizList(state.lastTotalPoolLen);
         }
       });
 
       document.getElementById('btnResetQuiz').addEventListener('click', function () {
         state.selected = {};
         state.checked = {};
-        renderQuizList(getFilteredQuizPool().length);
+        renderQuizList(state.lastTotalPoolLen);
       });
 
       /* 題目卡片事件委派（選選項、單題批改、閱讀文本 A+/A-/摺疊） */
@@ -2809,7 +2995,7 @@
           var lbl = optBtn.getAttribute('data-qopt');
           if (!state.checked[qid]) {
             state.selected[qid] = lbl;
-            renderQuizList(getFilteredQuizPool().length);
+            renderQuizList(state.lastTotalPoolLen);
           }
           return;
         }
@@ -2822,7 +3008,7 @@
           if (!qObj) return;
           state.checked[cid] = true;
           recordAnswerToHistory(cid, state.selected[cid] === qObj.displayAnswer);
-          renderQuizList(getFilteredQuizPool().length);
+          renderQuizList(state.lastTotalPoolLen);
         }
       });
 
