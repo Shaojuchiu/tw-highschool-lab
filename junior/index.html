@@ -845,7 +845,8 @@
           </div>
           <div class="ext-overview-chips">
             <span class="ext-overview-chip">國中國文：陌生文言斷句還原、甲乙雙文本立場思辨、對接高中核心古文十五篇</span>
-            <span class="ext-overview-chip">後續擴充：國中數學、理化、英文、生物地科與社會將陸續上線並對接高中部</span>
+            <span class="ext-overview-chip">國中數學：二次不等式、圓冪與三心、三垂線空間距離，對接高中數學核心必修</span>
+            <span class="ext-overview-chip">後續擴充：國中理化、英文、生物地科與社會將陸續上線並對接高中部</span>
           </div>
         </div>
       </section>
@@ -876,11 +877,11 @@
           <div class="metrics-grid">
             <div class="metric-tile">
               <span class="metric-label">已挑戰科目（已上線）</span>
-              <span class="metric-value" id="metricChallenged">0 / 1 科</span>
+              <span class="metric-value" id="metricChallenged">0 / 2 科</span>
               <div class="ds-progress-track" aria-hidden="true">
                 <div class="ds-progress-fill" id="metricChallengedBar" style="width: 0%;"></div>
               </div>
-              <span class="metric-note" id="metricChallengedNote">目前國中國文已上線，其餘 5 科建置中</span>
+              <span class="metric-note" id="metricChallengedNote">目前國中國文、國中數學已上線，其餘 4 科建置中</span>
             </div>
 
             <div class="metric-tile">
@@ -921,7 +922,7 @@
             </svg>
             國中教育會考 6 大模組
           </h2>
-          <span class="subjects-section-sub">單科深耕推進中：1 科正式上線・5 科建置中</span>
+          <span class="subjects-section-sub">單科深耕推進中：2 科正式上線・4 科建置中</span>
         </div>
 
         <div class="ds-card-grid" id="subjectsGrid"></div>
@@ -1054,20 +1055,21 @@
           id: 'math',
           name: '國中數學',
           en: 'Junior Mathematics · Grade 7–9 CAP',
-          ready: false,
+          ready: true,
+          href: './math/index.html',
           progressKey: 'tw_jh_progress_math',
           qhistKey: 'tw_jh_math_qhist',
           accentVar: 'var(--jh-math)',
           accentSoftVar: 'var(--jh-math-soft)',
-          summary: '規劃涵蓋數與量、一元／二元聯立方程式、函數圖形、幾何全等相似、圓形性質與機率統計，結合動態幾何互動圖解與參數化無限變體題庫。',
-          tags: ['代數與函數', '平面幾何與圓', '機率統計素養', '參數化無限變體'],
+          summary: '完整涵蓋七～九年級 18 單元（整數與一元／二元聯立、函數圖形、畢氏定理、三角形全等與相似、圓形性質、三心證明與統計機率）、108 張可抽考 SVG 圖解、4 座互動 Canvas 實驗室、多變因讀圖參數題庫與 A++ 高中數學銜接。',
+          tags: ['七～九年級 18 單元', '108 張互動 SVG 抽考', '4 座幾何函數實驗室', '多變因圖表題庫', '對接高中數學'],
           modeFocus: {
             basic: '建立四則運算、因式分解、畢氏定理與基本幾何作圖直觀觀念。',
             standard: '強化會考生活情境數學建模、相似形比例推導與非選題解題脈絡。',
-            advanced: '挑戰綜合幾何輔助線與二次函數極值，銜接高中多項式與三角函數。',
-            random: '跨年級隨機混合代數、幾何與統計題組進行會考模擬抽測。'
+            advanced: '挑戰綜合幾何輔助線、二次函數極值與三垂線定理，銜接高中多項式與三角函數。',
+            random: '跨年級隨機混合代數、幾何與統計題組進行會考模擬抽測（含 SM-2 記憶曲線推題）。'
           },
-          bridgePreview: '規劃對接高中數學數與式、直線與圓、向量與機率統計核心單元。',
+          bridgePreview: '每單元附 seniorBridge 銜接卡，直通高中數學數與式、直線與圓、向量與機率統計核心單元。',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c2-8 4-12 6-12s4 12 6 12 4-8 6-12"/><path d="M3 12h18"/></svg>'
         },
         {
@@ -1558,7 +1560,7 @@
         metricChallengedBar.style.width = challengedPct + '%';
         metricChallengedNote.textContent =
           challengedCount === 0
-            ? '目前國中國文已上線，其餘 5 科建置中'
+            ? '目前國中國文、國中數學已上線，其餘 4 科建置中'
             : '已開始演練目前已上線之國中部科目！';
 
         metricCorrectTotal.textContent = sumScore + ' / ' + sumTotal + ' 題';

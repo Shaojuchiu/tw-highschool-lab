@@ -32,6 +32,7 @@ const SUBJECTS = [
 
 const JUNIOR_SUBJECTS = [
   { id: 'chinese', dir: 'junior/chinese', globalPrefix: 'JH_CHINESE', name: '國中國文', grades: [7, 8, 9] },
+  { id: 'math', dir: 'junior/math', globalPrefix: 'JH_MATH', name: '國中數學', grades: [7, 8, 9] },
 ];
 
 const errors = [];

@@ -100,7 +100,8 @@ In many underserved communities worldwide, students do not have stable broadband
 ### Junior High Division (Grades 7–9 — Exam Prep & A++ Senior-High Bridge)
 Entry portal: **[`junior/index.html`](./junior/index.html)**
 - ✅ **Junior Chinese** ([`junior/chinese/`](./junior/chinese/index.html)): Grades 7–9, 18 units, 108 SVGs, 4 interactive labs, 684 Q (185+ reading passages), SM-2 SRS, and A++ Senior-High bridge.
-- 🚧 **Upcoming**: Junior Math, Junior Physics & Chemistry, Junior English, Junior Biology & Earth Science, Junior Social Studies (marked as disabled cards with zero 404s until verified).
+- ✅ **Junior Mathematics** ([`junior/math/`](./junior/math/index.html)): Grades 7–9, 18 units, 108 SVGs + native MathML, 4 interactive geometry/function/statistics Canvas labs, 216 static Q + 54 deterministic parametric generators (incl. 18 dynamic `TW_STEM_SVG` chart-reading templates), one-click **25-Question Blind CAP Mock Exam**, SM-2 SRS, and A++ Senior-High Math bridge.
+- 🚧 **Upcoming**: Junior Physics & Chemistry, Junior English, Junior Biology & Earth Science, Junior Social Studies (marked as disabled cards with zero 404s until verified).
 
 ---
 
@@ -140,7 +141,8 @@ We warmly encourage teachers, students, NGOs, and open-source builders in **any 
 ├── index.html                  # Senior High portal (Grades 10–12), division switcher & JSON backup
 ├── junior/                     # Junior High division (Grades 7–9 + A++ Senior-High bridge)
 │   ├── index.html              # Junior High portal & progress dashboard
-│   └── chinese/                # Junior Chinese (18 units, 108 SVGs, 4 labs, SRS)
+│   ├── chinese/                # Junior Chinese (18 units, 108 SVGs, 4 labs, SRS)
+│   └── math/                   # Junior Math (18 units, 108 SVGs, 4 Canvas labs, Mock CAP 25Q, SRS)
 ├── shared/
 │   ├── design-system.css       # Shared design tokens, typography & accessible RWD styles
 │   ├── srs-engine.js           # Shared SM-2 spaced repetition + anti-template-streak round selector
