@@ -70,7 +70,8 @@
       var xv = xTicks[xi];
       var px = sx(xv);
       parts.push('<line x1="' + px + '" y1="' + padT + '" x2="' + px + '" y2="' + (H - padB) + '" stroke="#f1f5f9" stroke-width="1"/>');
-      parts.push('<text x="' + px + '" y="' + (H - padB + 16) + '" text-anchor="middle" font-size="10.5" fill="#475569">' + esc(r1(xv)) + '</text>');
+      var xAnchor = (xi === 0 && Math.abs(px - padL) < 2) ? 'start' : (xi === xTicks.length - 1 && Math.abs(px - (W - padR)) < 2 ? 'end' : 'middle');
+      parts.push('<text x="' + px + '" y="' + (H - padB + 17) + '" text-anchor="' + xAnchor + '" font-size="10.5" fill="#475569">' + esc(r1(xv)) + '</text>');
     }
 
     /* 主座標軸與軸標籤 */

@@ -847,7 +847,8 @@
             <span class="ext-overview-chip">國中國文：陌生文言斷句還原、甲乙雙文本立場思辨、對接高中核心古文十五篇</span>
             <span class="ext-overview-chip">國中數學：二次不等式、圓冪與三心、三垂線空間距離，對接高中數學核心必修</span>
             <span class="ext-overview-chip">國中理化：薄透鏡成像公式、限量試劑與 pH、勞倫茲力與冷次定律，雙向對接高中物理與化學</span>
-            <span class="ext-overview-chip">後續擴充：國中英文、生物地科與社會將陸續上線並對接高中部</span>
+            <span class="ext-overview-chip">國中社會：史料時序、柯本氣候與 GIS、18 歲民法成年與供需無謂損失，三向對接高中史地公</span>
+            <span class="ext-overview-chip">後續擴充：國中英文、生物地科將陸續上線並對接高中部</span>
           </div>
         </div>
       </section>
@@ -878,11 +879,11 @@
           <div class="metrics-grid">
             <div class="metric-tile">
               <span class="metric-label">已挑戰科目（已上線）</span>
-              <span class="metric-value" id="metricChallenged">0 / 3 科</span>
+              <span class="metric-value" id="metricChallenged">0 / 4 科</span>
               <div class="ds-progress-track" aria-hidden="true">
                 <div class="ds-progress-fill" id="metricChallengedBar" style="width: 0%;"></div>
               </div>
-              <span class="metric-note" id="metricChallengedNote">目前國中國文、國中數學、國中理化已上線，其餘 3 科建置中</span>
+              <span class="metric-note" id="metricChallengedNote">目前國中國文、國中數學、國中理化、國中社會已上線，其餘 2 科建置中</span>
             </div>
 
             <div class="metric-tile">
@@ -923,7 +924,7 @@
             </svg>
             國中教育會考 6 大模組
           </h2>
-          <span class="subjects-section-sub">單科深耕推進中：3 科正式上線・3 科建置中</span>
+          <span class="subjects-section-sub">單科深耕推進中：4 科正式上線・2 科建置中</span>
         </div>
 
         <div class="ds-card-grid" id="subjectsGrid"></div>
@@ -1138,20 +1139,21 @@
           id: 'social',
           name: '國中社會',
           en: 'Junior History, Geography & Civics',
-          ready: false,
+          ready: true,
+          href: './social/index.html',
           progressKey: 'tw_jh_progress_social',
           qhistKey: 'tw_jh_social_qhist',
           accentVar: 'var(--jh-social)',
           accentSoftVar: 'var(--jh-social-soft)',
-          summary: '規劃整合國中歷史（台灣、中國與世界史脈絡）、地理（地形氣候、區域地理與地圖判讀）與公民（民主政治、民刑法責與基礎經濟）。',
-          tags: ['台灣／東亞／世界史', '地圖與區域地理', '憲政法責與經濟', '跨科整合素養題'],
+          summary: '完整涵蓋七～九年級 18 單元（台灣史／東亞史／世界史、台灣至全球地理、民主憲政與 18 歲成年民刑法及市場經濟）、108 張可抽考 SVG、4 座史地公實驗室（時區／氣候圖／供需均衡／跨時空年表）、模擬會考 25 題與三向 A++ 高中銜接。',
+          tags: ['史地公三領域 18 單元', '108 張互動 SVG 抽考', '4 座人文社會實驗室', '模擬會考 25 題', '三向對接高中史地公'],
           modeFocus: {
             basic: '掌握重要歷史時期分期、經緯度與氣候類型及基本法律權利義務。',
             standard: '強化會考跨史地公整合情境題、史料判讀與經濟供需圖表分析。',
-            advanced: '深化跨區域比較視野與法治原則推論，銜接高中歷史、地理與公民。',
-            random: '跨歷史、地理與公民三科隨機綜合抽測。'
+            advanced: '深化跨區域比較視野、法治憲政與無謂損失推論，三向銜接高中歷史、地理與公民。',
+            random: '跨歷史、地理與公民三科隨機綜合抽測（含 SM-2 記憶曲線與 25 題模擬會考）。'
           },
-          bridgePreview: '規劃對接高中歷史、地理與公民與社會三科獨立深化模組。',
+          bridgePreview: '每單元附 seniorBridge 銜接卡，依領域三向直通高中部歷史、地理與公民與社會模組。',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M6 7l-3 7h6l-3-7z"/><path d="M18 7l-3 7h6l-3-7z"/><path d="M8 21h8"/></svg>'
         }
       ];
@@ -1562,7 +1564,7 @@
         metricChallengedBar.style.width = challengedPct + '%';
         metricChallengedNote.textContent =
           challengedCount === 0
-            ? '目前國中國文、國中數學、國中理化已上線，其餘 3 科建置中'
+            ? '目前國中國文、國中數學、國中理化、國中社會已上線，其餘 2 科建置中'
             : '已開始演練目前已上線之國中部科目！';
 
         metricCorrectTotal.textContent = sumScore + ' / ' + sumTotal + ' 題';
