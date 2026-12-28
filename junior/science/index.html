@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣國中理化全年級互動學習網（國八～國九・108課綱會考）</title>
+  <meta name="description" content="台灣國中理化全年級互動學習網（108課綱八、九年級・國中教育會考）：四段會考難度切換、跨冊自訂總複習、模擬會考 25 題盲測、原生 MathML 公式、可抽考 SVG 實驗圖解、A++ 高中物理／化學先修銜接、四大純 Canvas 理化實驗室與 SRS 記憶曲線智慧刷題。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../shared/design-system.css" />
+  <link rel="stylesheet" href="./science.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與會考四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner jhs-topbar-inner">
+      <div class="jhs-nav-left">
+        <div class="jhs-nav-links">
+          <a href="../index.html" class="jhs-back-link">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>返回國中部總覽</span>
+          </a>
+          <a href="../../physics/index.html" class="jhs-senior-link" title="前往高中部物理互動學習網">
+            <span>高中部物理</span>
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+          <a href="../../chem/index.html" class="jhs-senior-link is-chem" title="前往高中部化學互動學習網">
+            <span>高中部化學</span>
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="ds-brand">
+          <span class="ds-brand-mark jhs-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v6.2L4.8 18.5A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.5L14 9.2V3"></path>
+              <line x1="7.5" y1="15" x2="16.5" y2="15"></line>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣國中理化全年級互動學習網</span>
+            <span class="ds-brand-sub">國八～國九會考・光熱波動、力學電學與化學反應</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="會考學習難度切換">
+        <span class="ds-diff-label">會考難度</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種會考難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="jhs-ui-icon jhs-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎打底 C→B</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="jhs-ui-icon jhs-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>會考精熟 B+→A</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="jhs-ui-icon jhs-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>拔尖銜接 A++</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="jhs-ui-icon jhs-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機抽測</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container jhs-main">
+    <!-- 分冊載入降級提示條 -->
+    <div id="loadBanner" class="jhs-load-banner" hidden role="status"></div>
+
+    <!-- Hero 總覽與會考難度導引 -->
+    <section class="jhs-hero" aria-label="國中理化學習總覽">
+      <div class="jhs-hero-grid">
+        <div>
+          <div class="jhs-hero-eyebrow">
+            <span class="jhs-hero-pill">108 課綱國中教育會考・實驗室青綠 × 科學探究</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：會考精熟 B+→A</span>
+          </div>
+          <h1 class="jhs-hero-title">台灣國中理化全年級互動學習網（國八～國九・會考導向）</h1>
+          <p class="jhs-hero-desc">
+            完整涵蓋八上至九下物質密度、光學波動、熱與比熱、化學計量與酸鹼鹽、牛頓力學、功與能、浮力液壓與電磁學，搭配原生 HTML5 MathML 公式、可抽考 SVG 實驗圖解、A++ 高中物理／化學先修直通車、四大純 Canvas 實驗室與 SRS 記憶曲線智慧刷題。
+          </p>
+          <div id="heroStatsRow" class="jhs-stats-row"></div>
+        </div>
+
+        <aside class="jhs-hero-panel" aria-label="目前難度導引與刷題進度">
+          <div class="jhs-hero-panel-head">
+            <h2 id="modeGuideTitle" class="jhs-hero-panel-title">會考精熟 B+→A 模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="jhs-hero-panel-text"></p>
+          <div id="heroProgressMini" class="jhs-progress-mini">
+            <span>尚無國中理化刷題紀錄，切換至「智慧刷題與詳解」立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選＋自訂範圍總複習＋模擬會考 25 題 -->
+    <section class="ds-card jhs-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="jhs-scope-header">
+        <div class="jhs-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="jhs-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="jhs-mode-btn" role="tab" aria-selected="false">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="jhs-mode-badge">跨冊多選</span>
+          </button>
+          <button type="button" id="btnStartMockCapTop" class="jhs-mode-btn jhs-mode-btn-cap" title="跨八～九年級依會考配比抽選 25 題（國八 12 題＋國九 13 題），作答前隱藏章節提示">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3 7h7l-5.5 4.2 2.1 6.8L12 16l-6.6 4 2.1-6.8L2 9h7z"></path>
+            </svg>
+            <span>模擬會考 25 題</span>
+            <span class="jhs-mode-badge">盲測實戰</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="jhs-search-box">
+          <span class="jhs-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="jhs-search-input" type="search" placeholder="搜尋單元、密度、凸透鏡、比熱、莫耳、酸鹼滴定、浮力、牛頓定律、歐姆定律、電磁感應…" autocomplete="off" aria-label="搜尋國中理化單元" />
+          <button type="button" id="unitSearchClear" class="jhs-search-clear" hidden aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準篩選列 -->
+      <div id="standardFilterBox" class="jhs-filter-rows">
+        <div class="jhs-filter-row">
+          <span class="jhs-filter-label">年級篩選</span>
+          <div id="gradeFilterGroup" class="jhs-pill-group" role="group" aria-label="依年級篩選"></div>
+        </div>
+        <div class="jhs-filter-row">
+          <span class="jhs-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="jhs-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂範圍跨冊總複習面板 -->
+      <div id="customFilterBox" class="jhs-custom-box" hidden>
+        <div class="jhs-custom-toolbar">
+          <span id="customScopeSummary" class="ds-badge ds-badge-standard">已勾選 0 個單元</span>
+          <div class="jhs-custom-actions">
+            <button type="button" id="btnCustomAll" class="ds-btn ds-btn-sm">全選所有單元</button>
+            <button type="button" id="btnCustomG8" class="ds-btn ds-btn-sm">僅選國八</button>
+            <button type="button" id="btnCustomG9" class="ds-btn ds-btn-sm">僅選國九</button>
+            <button type="button" id="btnCustomClear" class="ds-btn ds-btn-sm">清空勾選</button>
+            <button type="button" id="btnCustomGoQuiz" class="ds-btn ds-btn-primary ds-btn-sm">開始自訂範圍刷題</button>
+          </div>
+        </div>
+        <div id="customUnitGrid" class="jhs-custom-grid"></div>
+      </div>
+    </section>
+
+    <!-- 主學習工作區 -->
+    <section class="jhs-workspace" aria-label="國中理化學習工作區">
+      <!-- 左側單元目錄 -->
+      <aside class="ds-card jhs-sidebar" aria-label="單元章節目錄">
+        <div class="jhs-sidebar-head">
+          <h2 class="jhs-sidebar-title">章節單元列表</h2>
+          <span id="unitCountBadge" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="unitList" class="jhs-unit-list"></div>
+      </aside>
+
+      <!-- 右側核心學習區 -->
+      <div class="jhs-content">
+        <!-- 單元標頭卡 -->
+        <article id="unitHeaderCard" class="ds-card jhs-unit-header">
+          <div id="unitBadges" class="jhs-unit-badges"></div>
+          <h2 id="unitTitle" class="jhs-unit-title">載入中…</h2>
+          <p id="unitSubtitle" class="jhs-unit-subtitle"></p>
+          <p id="unitSummary" class="jhs-unit-summary"></p>
+          <div id="unitExamTags" class="jhs-exam-tags"></div>
+        </article>
+
+        <!-- 四大分頁切換 -->
+        <nav class="jhs-tabs" role="tablist" aria-label="單元學習分頁">
+          <button type="button" class="jhs-tab-btn is-active" data-tab="lessons" role="tab" aria-selected="true">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>核心講義與圖解</span>
+            <span id="tabCountLessons" class="jhs-tab-count">0</span>
+          </button>
+          <button type="button" class="jhs-tab-btn" data-tab="confusions" role="tab" aria-selected="false">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>易混淆與陷阱</span>
+            <span id="tabCountConfusions" class="jhs-tab-count">0</span>
+          </button>
+          <button type="button" class="jhs-tab-btn" data-tab="labs" role="tab" aria-selected="false">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v6.2L4.8 18.5A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.5L14 9.2V3"></path>
+            </svg>
+            <span>四大互動實驗室</span>
+            <span class="jhs-tab-count">4</span>
+          </button>
+          <button type="button" class="jhs-tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+            <svg class="jhs-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>智慧刷題與詳解</span>
+            <span id="tabCountQuiz" class="jhs-tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- 分頁 1：核心講義與可抽考 SVG 圖解 + A++ 高中先修銜接直通卡 -->
+        <section id="panelLessons" role="tabpanel" aria-label="核心講義與圖解">
+          <div class="jhs-panel-toolbar">
+            <span id="lessonModeHint" class="ds-badge ds-badge-standard">目前講義難度：會考精熟 B+→A</span>
+            <button type="button" id="btnToggleAllAnno" class="ds-btn ds-btn-sm">全局隱藏標註（抽考模式）</button>
+          </div>
+          <div id="lessonList" class="jhs-lesson-list"></div>
+          <div id="seniorBridgeSlot"></div>
+        </section>
+
+        <!-- 分頁 2：易混淆與陷阱分析 -->
+        <section id="panelConfusions" role="tabpanel" aria-label="易混淆與陷阱分析" hidden>
+          <div id="confusionList" class="jhs-confusion-list"></div>
+        </section>
+
+        <!-- 分頁 3：四大國中理化純 Canvas 互動實驗室 -->
+        <section id="panelLabs" role="tabpanel" aria-label="四大國中理化互動實驗室" hidden>
+          <div class="jhs-lab-selector" role="tablist" aria-label="切換國中理化互動實驗室">
+            <button type="button" class="jhs-lab-tab is-active" data-lab="optics" role="tab" aria-selected="true">
+              <span class="jhs-lab-tab-num">實驗室 01</span>
+              <span class="jhs-lab-tab-name">凸透鏡成像光路實驗室</span>
+            </button>
+            <button type="button" class="jhs-lab-tab" data-lab="buoyancy" role="tab" aria-selected="false">
+              <span class="jhs-lab-tab-num">實驗室 02</span>
+              <span class="jhs-lab-tab-name">阿基米德浮力與液壓室</span>
+            </button>
+            <button type="button" class="jhs-lab-tab" data-lab="circuit" role="tab" aria-selected="false">
+              <span class="jhs-lab-tab-num">實驗室 03</span>
+              <span class="jhs-lab-tab-name">串並聯歐姆定律與電功率</span>
+            </button>
+            <button type="button" class="jhs-lab-tab" data-lab="titration" role="tab" aria-selected="false">
+              <span class="jhs-lab-tab-num">實驗室 04</span>
+              <span class="jhs-lab-tab-name">酸鹼滴定 pH 曲線與指示劑</span>
+            </button>
+          </div>
+
+          <div class="jhs-lab-card">
+            <div class="jhs-lab-head">
+              <h3 id="labTitle" class="jhs-lab-title">凸透鏡成像光路實驗室</h3>
+              <p id="labDesc" class="jhs-lab-desc">調整焦距 f 與物距 p，動態觀察三條主光線折射路徑、實像與虛像位置、放大率與成像性質。</p>
+            </div>
+
+            <!-- 實驗 1 控制列：凸透鏡成像光路 -->
+            <div id="ctrlOptics" class="jhs-lab-controls">
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labOptF">
+                  <span>凸透鏡焦距 f</span>
+                  <span id="labOptFVal" class="jhs-ctrl-val">8.0 cm</span>
+                </label>
+                <input id="labOptF" class="jhs-range" type="range" min="4" max="12" step="0.5" value="8" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labOptP">
+                  <span>物距 p</span>
+                  <span id="labOptPVal" class="jhs-ctrl-val">16.0 cm</span>
+                </label>
+                <input id="labOptP" class="jhs-range" type="range" min="2" max="30" step="0.5" value="16" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <span class="jhs-ctrl-label">經典物距快速定位</span>
+                <div class="jhs-ctrl-btn-row">
+                  <button type="button" class="ds-btn ds-btn-sm" data-opt-preset="gt2f">&gt; 2f</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-opt-preset="eq2f">= 2f</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-opt-preset="f2f">f ~ 2f</button>
+                  <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-opt-preset="ltf">&lt; f（放大鏡）</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 實驗 2 控制列：阿基米德浮力與液壓 -->
+            <div id="ctrlBuoyancy" class="jhs-lab-controls" hidden>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labBuoyDobj">
+                  <span>物體密度 d物</span>
+                  <span id="labBuoyDobjVal" class="jhs-ctrl-val">0.8 g/cm³</span>
+                </label>
+                <input id="labBuoyDobj" class="jhs-range" type="range" min="0.2" max="4.0" step="0.1" value="0.8" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labBuoyDliq">
+                  <span>液體密度 d液</span>
+                  <span id="labBuoyDliqVal" class="jhs-ctrl-val">1.0 g/cm³</span>
+                </label>
+                <input id="labBuoyDliq" class="jhs-range" type="range" min="0.8" max="2.0" step="0.1" value="1.0" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labBuoyV">
+                  <span>物體體積 V</span>
+                  <span id="labBuoyVVal" class="jhs-ctrl-val">100 cm³</span>
+                </label>
+                <input id="labBuoyV" class="jhs-range" type="range" min="20" max="200" step="10" value="100" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <span class="jhs-ctrl-label">常見液體快捷切換</span>
+                <div class="jhs-ctrl-btn-row">
+                  <button type="button" class="ds-btn ds-btn-sm" data-liq-preset="0.8">酒精 0.8</button>
+                  <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-liq-preset="1.0">純水 1.0</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-liq-preset="1.2">食鹽水 1.2</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 實驗 3 控制列：串並聯歐姆定律與電功率 -->
+            <div id="ctrlCircuit" class="jhs-lab-controls" hidden>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labCircMode">電路連接方式</label>
+                <select id="labCircMode" class="jhs-select">
+                  <option value="series" selected>串聯電路（電流相同、分壓、R 愈大愈亮）</option>
+                  <option value="parallel">並聯電路（電壓相同、分流、R 愈小愈亮）</option>
+                </select>
+              </div>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labCircV">
+                  <span>電源電壓 V</span>
+                  <span id="labCircVVal" class="jhs-ctrl-val">12 V</span>
+                </label>
+                <input id="labCircV" class="jhs-range" type="range" min="3" max="24" step="1" value="12" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labCircR1">
+                  <span>燈泡電阻 R₁</span>
+                  <span id="labCircR1Val" class="jhs-ctrl-val">4 Ω</span>
+                </label>
+                <input id="labCircR1" class="jhs-range" type="range" min="2" max="20" step="1" value="4" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labCircR2">
+                  <span>燈泡電阻 R₂</span>
+                  <span id="labCircR2Val" class="jhs-ctrl-val">6 Ω</span>
+                </label>
+                <input id="labCircR2" class="jhs-range" type="range" min="2" max="20" step="1" value="6" />
+              </div>
+            </div>
+
+            <!-- 實驗 4 控制列：酸鹼滴定 pH 曲線與指示劑 -->
+            <div id="ctrlTitration" class="jhs-lab-controls" hidden>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labTitrV">
+                  <span>滴入 0.1 M NaOH 體積</span>
+                  <span id="labTitrVVal" class="jhs-ctrl-val">0.0 mL</span>
+                </label>
+                <input id="labTitrV" class="jhs-range" type="range" min="0" max="50" step="0.5" value="0" />
+              </div>
+              <div class="jhs-ctrl-group">
+                <label class="jhs-ctrl-label" for="labTitrInd">酸鹼指示劑</label>
+                <select id="labTitrInd" class="jhs-select">
+                  <option value="phenolphthalein" selected>酚酞（無色 → 淡粉 → 桃紅，pH 8.2~10）</option>
+                  <option value="litmus">石蕊（紅 → 紫 → 藍，pH 5.0~8.0）</option>
+                  <option value="btb">溴瑞香草酚藍 BTB（黃 → 綠 → 藍，pH 6.0~7.6）</option>
+                </select>
+              </div>
+              <div class="jhs-ctrl-group">
+                <span class="jhs-ctrl-label">滴定階段快速跳轉（25 mL 0.1 M HCl）</span>
+                <div class="jhs-ctrl-btn-row">
+                  <button type="button" class="ds-btn ds-btn-sm" data-titr-preset="0">0 mL 強酸</button>
+                  <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-titr-preset="25">25 mL 當量點</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-titr-preset="40">40 mL 鹼過量</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="jhs-canvas-wrap">
+              <canvas id="jhsLabCanvas" aria-label="國中理化互動實驗室視覺畫布"></canvas>
+            </div>
+            <div id="labReadout" class="jhs-lab-readout"></div>
+          </div>
+        </section>
+
+        <!-- 分頁 4：智慧刷題與詳解（SRS 間隔重複＋動態圖表題） -->
+        <section id="panelQuiz" role="tabpanel" aria-label="智慧刷題與詳解" hidden>
+          <div class="jhs-quiz-toolbar">
+            <div class="jhs-quiz-row">
+              <div class="jhs-quiz-controls">
+                <button type="button" class="ds-btn ds-btn-sm jhs-qmode-btn is-active" data-qmode="round">回合抽題</button>
+                <button type="button" class="ds-btn ds-btn-sm jhs-qmode-btn" data-qmode="browse">分頁瀏覽全部</button>
+                <select id="roundSizeSelect" class="jhs-select" style="width:auto;" aria-label="每回合題數">
+                  <option value="10">每回合 10 題</option>
+                  <option value="20">每回合 20 題</option>
+                  <option value="30">每回合 30 題</option>
+                </select>
+                <button type="button" id="btnNewRound" class="ds-btn ds-btn-sm">重新抽題</button>
+                <button type="button" id="btnNextVariant" class="ds-btn ds-btn-sm">切換數值變體</button>
+                <button type="button" id="btnStartMockCap" class="ds-btn ds-btn-sm jhs-cap-btn">模擬會考 25 題</button>
+              </div>
+              <div class="jhs-quiz-controls">
+                <button type="button" id="btnSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">全部交卷批改</button>
+                <button type="button" id="btnResetQuiz" class="ds-btn ds-btn-sm">重置本頁作答</button>
+              </div>
+            </div>
+
+            <div class="jhs-quiz-row">
+              <div class="jhs-quiz-controls">
+                <label class="jhs-check-pill">
+                  <input type="checkbox" id="chkAllLevels" />
+                  <span>全難度混刷（C→A++ 一起刷）</span>
+                </label>
+                <label class="jhs-check-pill">
+                  <input type="checkbox" id="chkShuffleOpts" checked />
+                  <span>選項隨機洗牌（同步重映詳解）</span>
+                </label>
+                <label class="jhs-check-pill">
+                  <input type="checkbox" id="chkPrioritize" checked />
+                  <span>優先複習到期／曾錯／未做題（SRS）</span>
+                </label>
+                <label class="jhs-check-pill is-diagram-filter">
+                  <input type="checkbox" id="chkDiagramOnly" />
+                  <span id="diagramOnlyLabel">僅篩選圖表題</span>
+                </label>
+              </div>
+              <span id="quizPoolSummary" class="ds-badge ds-badge-neutral">題庫載入中</span>
+            </div>
+
+            <div id="mockCapBanner" class="jhs-mock-banner" hidden role="status">
+              <div class="jhs-mock-banner-text">
+                <strong>模擬會考 25 題實戰模式</strong>
+                <span>依台灣國中教育會考自然理化配比跨冊盲測（國八 12 題＋國九 13 題・混合 C→A++），作答前自動隱藏章節與單元名稱，批改後完整揭露。</span>
+              </div>
+              <div class="jhs-mock-banner-actions">
+                <button type="button" id="btnMockCapReshuffle" class="ds-btn ds-btn-primary ds-btn-sm">重抽新會考卷</button>
+                <button type="button" id="btnExitMockCap" class="ds-btn ds-btn-sm">結束模擬返回單元</button>
+              </div>
+            </div>
+
+            <div id="quizCoverageBar" class="jhs-coverage-bar" aria-label="目前刷題範圍考點覆蓋說明"></div>
+
+            <div id="quizScoreboard" class="jhs-quiz-scoreboard">
+              <span id="quizScoreText">本頁已批改 0 題・答對 0 題</span>
+              <span id="quizVariantHint">變體批次 #1</span>
+            </div>
+          </div>
+
+          <div id="quizList" class="jhs-quiz-list"></div>
+          <div id="quizPagination" class="jhs-pagination" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- SVG Lightbox 燈箱（開啟時對 defs/id 加 jhs_lb_ 前綴去重，關閉時清空 DOM） -->
+  <div id="svgLightbox" class="jhs-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="jhs-lightbox-dialog">
+      <div class="jhs-lightbox-bar">
+        <span id="lightboxTitle" class="jhs-lightbox-title">SVG 理化實驗圖解放大檢視</span>
+        <div class="jhs-lightbox-tools">
+          <button type="button" id="lbZoomIn" class="jhs-lightbox-btn">放大 ＋</button>
+          <button type="button" id="lbZoomOut" class="jhs-lightbox-btn">縮小 －</button>
+          <button type="button" id="lbZoomReset" class="jhs-lightbox-btn">重設 100%</button>
+          <button type="button" id="lbToggleAnno" class="jhs-lightbox-btn">隱藏標註（抽考）</button>
+          <button type="button" id="lbClose" class="jhs-lightbox-btn">關閉 Esc</button>
+        </div>
+      </div>
+      <div id="lightboxStage" class="jhs-lightbox-stage">
+        <div id="lightboxInner" class="jhs-lightbox-inner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾非商業開源版權聲明 -->
+  <footer class="jhs-footer" role="contentinfo">
+    <div>
+      <strong>台灣國中部全科互動學習網・國中理化</strong>｜108 課綱會考純前端離線開源教學資源（零外部依賴、無廣告・實踐聯合國 UN SDG 4 優質教育 &amp; SDG 10 減少不平等）
+    </div>
+    <div>
+      雙軌非商業授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與校園公益教學；任何形式之商業使用均須事先取得原作者書面同意。
+    </div>
+  </footer>
+
+  <!-- 共用引擎（務必於分冊資料檔之前載入） -->
+  <script src="../../shared/srs-engine.js"></script>
+  <script src="../../shared/stem-diagram.js"></script>
+
+  <!-- 分冊講義與 5 倍混合題庫腳本（國八～國九，離線 file:// 友善，缺檔安全降級） -->
+  <script src="data/grade8.js"></script>
+  <script src="data/grade9.js"></script>
+  <script src="data/qbank_g8.js"></script>
+  <script src="data/qbank_g9.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.title = '台灣國中理化全年級互動學習網（國八～國九・108課綱會考）';
+
+      /* ======================================================================
+         常數、工具與國中部狀態契約
+         ====================================================================== */
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var VALID_LEVELS = { basic: true, standard: true, advanced: true, random: true };
+      var LEVEL_META = {
+        basic: {
+          label: '基礎打底 C→B',
+          badgeClass: 'ds-badge-basic',
+          tag: '扶弱補底',
+          desc: '紮穩密度、比熱、光線反射折射、酸鹼指示劑、基本力學與串並聯公式，建立直覺實驗觀念，協助從待加強（C）穩健邁向基礎（B）。'
+        },
+        standard: {
+          label: '會考精熟 B+→A',
+          badgeClass: 'ds-badge-standard',
+          tag: '預設模式',
+          desc: '精準對齊國中教育會考自然科探究命題趨勢，整合實驗變因控制、圖表判讀、浮力液壓、化學計量與歐姆定律電功率計算。'
+        },
+        advanced: {
+          label: '拔尖銜接 A++',
+          badgeClass: 'ds-badge-advanced',
+          tag: '拔尖與高中先修',
+          desc: '攻克會考壓軸跨章節實驗分析與 [超綱延伸] 推導，直達 A++ 並透過直通卡無縫銜接高中部物理與化學核心觀念。'
+        },
+        random: {
+          label: '隨機抽測',
+          badgeClass: 'ds-badge-warning',
+          tag: '綜合檢核',
+          desc: '混合基礎、精熟與拔尖三階講義與題型，搭配 SRS 記憶曲線與防同模板連抽，模擬真實會考自然科臨場節奏。'
+        }
+      };
+
+      var STORAGE_DIFF = 'tw_hs_difficulty';
+      var STORAGE_PROGRESS = 'tw_jh_progress_science';
+      var STORAGE_QHIST = 'tw_jh_science_qhist';
+
+      function escHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* 原生 HTML5 MathML 安全呈現：含 <math 則保留 MathML 標籤，純文字則 escHtml */
+      function renderFormulaHtml(raw) {
+        if (raw === null || raw === undefined) return '';
+        var s = String(raw);
+        if (/<math[\s>]/i.test(s)) {
+          return s
+            .replace(/<script[\s\S]*?<\/script>/gi, '')
+            .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+        }
+        return escHtml(s);
+      }
+
+      function hashStr(s) {
+        var h = 2166136261 >>> 0;
+        var str = String(s || '');
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function normCompareToken(s) {
+        return String(s || '').replace(/理化/g, '').replace(/\s+/g, '').trim();
+      }
+
+      function stripPrefix(str, prefix) {
+        var a = String(str || '').trim();
+        var b = String(prefix || '').trim();
+        if (!a || !b) return a;
+        if (a.indexOf(b) === 0) {
+          return a.slice(b.length).replace(/^[\s・·\-—:：]+/, '').trim();
+        }
+        return a;
+      }
+
+      function readJsonStorage(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJsonStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      /* SVG ID 去重重寫（Lightbox 開啟時一律加 jhs_lb_ 前綴） */
+      function rewriteSvgIds(svgMarkup, prefix) {
+        if (!svgMarkup || typeof svgMarkup !== 'string') return '';
+        var idMap = {};
+        var idx = 0;
+        var out = svgMarkup.replace(/\bid=(["'])([^"']+)\1/g, function (_, q, oldId) {
+          if (!idMap[oldId]) {
+            idMap[oldId] = prefix + '_' + (idx++) + '_' + oldId.replace(/[^A-Za-z0-9_-]/g, '');
+          }
+          return 'id=' + q + idMap[oldId] + q;
+        });
+        out = out.replace(/url\(#([^)\s'"]+)\)/g, function (m, oldId) {
+          return idMap[oldId] ? ('url(#' + idMap[oldId] + ')') : m;
+        });
+        out = out.replace(/(\b(?:xlink:)?href=)(["'])#([^"']+)\2/g, function (m, attr, q, oldId) {
+          return idMap[oldId] ? (attr + q + '#' + idMap[oldId] + q) : m;
+        });
+        return out;
+      }
+
+      /* ======================================================================
+         應用程式狀態
+         ====================================================================== */
+      var initialLevel = document.documentElement.dataset.level;
+      if (!VALID_LEVELS[initialLevel]) initialLevel = 'standard';
+
+      var state = {
+        level: initialLevel,
+        scopeMode: 'standard', // 'standard' | 'custom'
+        gradeFilter: 'all',
+        semesterFilter: 'all',
+        searchQuery: '',
+        activeUnitId: null,
+        customUnitIds: {},
+        activeTab: 'lessons',  // 'lessons' | 'confusions' | 'labs' | 'quiz'
+        activeLab: 'optics',   // 'optics' | 'buoyancy' | 'circuit' | 'titration'
+        hideAllAnno: false,
+        quizMode: 'round',     // 'round' | 'browse'
+        roundSize: 10,
+        browsePage: 1,
+        browsePerPage: 15,
+        variantSeed: 0,
+        roundSeed: 1,
+        shuffleOptions: true,
+        prioritizeUnseen: true,
+        diagramOnly: false,
+        selected: {},
+        checked: {},
+        currentQuestions: [],
+        lastTotalPoolLen: 0,
+        allLevelsInQuiz: false,
+        mockCapMode: false,
+        qhist: readJsonStorage(STORAGE_QHIST, {})
+      };
+
+      /* ======================================================================
+         載入分冊資料（JH_SCIENCE_DATA_G8~G9 與 JH_SCIENCE_EXTRA_G8~G9）與安全降級
+         ====================================================================== */
+      var DATA_SLOTS = [
+        { data: 'JH_SCIENCE_DATA_G8', extra: 'JH_SCIENCE_EXTRA_G8', label: '國八理化', gradeKey: 'jh8' },
+        { data: 'JH_SCIENCE_DATA_G9', extra: 'JH_SCIENCE_EXTRA_G9', label: '國九理化', gradeKey: 'jh9' }
+      ];
+
+      var grades = [];
+      var allUnits = [];
+      var unitMap = {};
+      var extraStaticByUnit = {};
+      var extraGeneratorsByUnit = {};
+      var missingLabels = [];
+
+      DATA_SLOTS.forEach(function (slot) {
+        var gData = window[slot.data];
+        if (!gData || !Array.isArray(gData.semesters)) {
+          missingLabels.push(slot.label);
+        } else {
+          grades.push(gData);
+          gData.semesters.forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var unitObj = Object.assign({}, u, {
+                gradeId: u.gradeId || gData.gradeId || slot.gradeKey,
+                gradeLabel: u.gradeLabel || gData.gradeLabel || slot.label,
+                semesterId: u.semesterId || sem.semesterId,
+                semesterLabel: u.semesterLabel || sem.semesterLabel,
+                bookTitle: sem.bookTitle || u.bookLabel || '',
+                _gradeBucket: slot.gradeKey
+              });
+              allUnits.push(unitObj);
+              unitMap[unitObj.id] = unitObj;
+            });
+          });
+        }
+
+        var ex = window[slot.extra];
+        if (ex && ex.staticByUnit) {
+          Object.keys(ex.staticByUnit).forEach(function (uid) {
+            if (!extraStaticByUnit[uid]) extraStaticByUnit[uid] = [];
+            extraStaticByUnit[uid] = extraStaticByUnit[uid].concat(ex.staticByUnit[uid] || []);
+          });
+        }
+        if (ex && Array.isArray(ex.generators)) {
+          ex.generators.forEach(function (g) {
+            if (!g || !g.unitId) return;
+            if (typeof g.build !== 'function' && typeof g.generate !== 'function') return;
+            if (!extraGeneratorsByUnit[g.unitId]) extraGeneratorsByUnit[g.unitId] = [];
+            extraGeneratorsByUnit[g.unitId].push(g);
+          });
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        var loadBanner = document.getElementById('loadBanner');
+        loadBanner.hidden = false;
+        loadBanner.textContent = '部分國中部理化分冊資料尚未載入（' + missingLabels.join('、') + '），系統已自動安全降級，您仍可瀏覽已就緒分冊並操作四大國中理化互動實驗室。';
+      }
+
+      if (allUnits.length > 0) {
+        state.activeUnitId = allUnits[0].id;
+        allUnits.slice(0, 3).forEach(function (u) { state.customUnitIds[u.id] = true; });
+      }
+
+      /* ======================================================================
+         題庫正規化（保留 templateId 與 svgDiagram）、5 倍混合合成與選項洗牌重映
+         ====================================================================== */
+      function normalizeQuestion(raw, unitId) {
+        if (!raw || !raw.stem) return null;
+        var opts = (raw.options || []).map(function (o, idx) {
+          if (typeof o === 'string') return { label: LETTERS[idx] || String(idx + 1), text: o };
+          return { label: o.label || LETTERS[idx] || String(idx + 1), text: o.text || '' };
+        });
+        if (opts.length < 2) return null;
+
+        var expObj = {};
+        if (typeof raw.explanation === 'string') {
+          expObj = {
+            steps: [raw.explanation],
+            conceptBasis: raw.conceptBasis || raw.keyConcept || '',
+            formula: raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.optionAnalysis || {})
+          };
+        } else if (raw.explanation && typeof raw.explanation === 'object') {
+          expObj = {
+            steps: Array.isArray(raw.explanation.steps) ? raw.explanation.steps.slice() : (raw.explanation.text ? [raw.explanation.text] : []),
+            conceptBasis: raw.explanation.conceptBasis || raw.conceptBasis || '',
+            formula: raw.explanation.formula || raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.explanation.optionAnalysis || raw.optionAnalysis || {})
+          };
+        } else {
+          expObj = { steps: [], conceptBasis: '', formula: '', optionAnalysis: Object.assign({}, raw.optionAnalysis || {}) };
+        }
+
+        var svgStr = raw.svgDiagram || '';
+        var hasDiag = Boolean(svgStr && String(svgStr).indexOf('<svg') !== -1);
+
+        return {
+          id: raw.id || (unitId + '-q-' + hashStr(raw.stem)),
+          templateId: raw.templateId || '',
+          unitId: raw.unitId || unitId,
+          difficulty: raw.difficulty || 'standard',
+          isExtended: Boolean(raw.isExtended),
+          sourceTag: raw.sourceTag || raw.examTag || '',
+          stem: raw.stem,
+          svgDiagram: svgStr,
+          svgCaption: raw.svgCaption || '',
+          hasDiagram: hasDiag,
+          options: opts,
+          answer: String(raw.answer || 'A').trim().toUpperCase(),
+          explanation: expObj,
+          isGenerated: Boolean(raw.isGenerated)
+        };
+      }
+
+      function buildUnitQuestions(unitId, variantSeed) {
+        var unit = unitMap[unitId];
+        if (!unit) return [];
+        var list = [];
+        var seen = {};
+
+        function pushNorm(raw, isGen) {
+          var q = normalizeQuestion(raw, unitId);
+          if (!q || seen[q.id]) return;
+          if (isGen) q.isGenerated = true;
+          seen[q.id] = true;
+          list.push(q);
+        }
+
+        (unit.questions || []).forEach(function (q) { pushNorm(q, false); });
+        (extraStaticByUnit[unitId] || []).forEach(function (q) { pushNorm(q, false); });
+
+        (extraGeneratorsByUnit[unitId] || []).forEach(function (gen) {
+          var fn = typeof gen.build === 'function' ? gen.build : gen.generate;
+          if (typeof fn !== 'function') return;
+          var count = Math.max(1, Number(gen.defaultCount) || 3);
+          var tplId = gen.templateId || gen.id || (unitId + '-gen');
+          for (var i = 0; i < count; i++) {
+            try {
+              var idx = variantSeed * count + i;
+              var built = fn.call(gen, idx);
+              if (built) {
+                built.id = built.id || (tplId + '-v' + idx);
+                built.templateId = built.templateId || tplId;
+                built.difficulty = built.difficulty || gen.difficulty || 'standard';
+                built.isExtended = built.isExtended !== undefined ? built.isExtended : Boolean(gen.isExtended);
+                built.unitId = unitId;
+                pushNorm(built, true);
+              }
+            } catch (_) {}
+          }
+        });
+
+        return list;
+      }
+
+      function getUnitPoolCount(unitId) {
+        var u = unitMap[unitId];
+        if (!u) return 0;
+        var base = (u.questions || []).length + (extraStaticByUnit[unitId] || []).length;
+        var genCount = (extraGeneratorsByUnit[unitId] || []).reduce(function (acc, g) {
+          return acc + Math.max(1, Number(g.defaultCount) || 3);
+        }, 0);
+        return base + genCount;
+      }
+
+      function remapOptionRefs(text, oldToNew) {
+        if (!text || typeof text !== 'string') return text;
+        var out = text;
+        out = out.replace(/([\(（])([A-D])([\)）])/g, function (_, l, ch, r) {
+          return oldToNew[ch] ? (l + '__OPT_' + oldToNew[ch] + '__' + r) : (l + ch + r);
+        });
+        out = out.replace(/(選項|故選|應選|答案為|答案是|答案[:：]|正解為|正解[:：])\s*([A-D])(?![A-Za-z0-9])/g, function (_, pre, ch) {
+          return oldToNew[ch] ? (pre + ' __OPT_' + oldToNew[ch] + '__') : (pre + ch);
+        });
+        return out.replace(/__OPT_([A-D])__/g, '$1');
+      }
+
+      function prepareQuestionDisplay(q, shuffle, seedOffset) {
+        if (!shuffle || q.options.length !== 4) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.map(function (o, i) { return { label: LETTERS[i], text: o.text }; }),
+            displayAnswer: q.answer,
+            displayExplanation: q.explanation
+          });
+        }
+        var rng = mulberry32(hashStr(q.id + ':' + seedOffset));
+        var indices = [0, 1, 2, 3];
+        for (var i = indices.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        var oldToNew = {};
+        var displayOptions = indices.map(function (oldIdx, newIdx) {
+          var oldLabel = q.options[oldIdx].label || LETTERS[oldIdx];
+          var newLabel = LETTERS[newIdx];
+          oldToNew[oldLabel] = newLabel;
+          return { label: newLabel, text: q.options[oldIdx].text };
+        });
+
+        var newAns = oldToNew[q.answer] || q.answer;
+        var oldOA = (q.explanation && q.explanation.optionAnalysis) || {};
+        var newOA = {};
+        Object.keys(oldOA).forEach(function (k) {
+          var nk = oldToNew[k] || k;
+          newOA[nk] = remapOptionRefs(oldOA[k], oldToNew);
+        });
+
+        var newSteps = ((q.explanation && q.explanation.steps) || []).map(function (s) {
+          return remapOptionRefs(s, oldToNew);
+        });
+
+        return Object.assign({}, q, {
+          displayOptions: displayOptions,
+          displayAnswer: newAns,
+          displayExplanation: {
+            steps: newSteps,
+            conceptBasis: remapOptionRefs((q.explanation && q.explanation.conceptBasis) || '', oldToNew),
+            formula: (q.explanation && q.explanation.formula) || '',
+            optionAnalysis: newOA
+          }
+        });
+      }
+
+      /* ======================================================================
+         進度寫入契約（tw_jh_progress_science & tw_jh_science_qhist + TW_SRS）
+         ====================================================================== */
+      function recordAnswerToHistory(qId, isCorrect) {
+        if (window.TW_SRS && typeof window.TW_SRS.recordAnswer === 'function') {
+          state.qhist[qId] = window.TW_SRS.recordAnswer(state.qhist[qId], isCorrect);
+        } else {
+          var prev = state.qhist[qId] || { status: 'unseen', correctCount: 0, wrongCount: 0 };
+          state.qhist[qId] = {
+            status: isCorrect ? 'correct' : 'wrong',
+            correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
+            wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
+            updatedAt: Date.now()
+          };
+        }
+        writeJsonStorage(STORAGE_QHIST, state.qhist);
+
+        var keys = Object.keys(state.qhist);
+        var answered = keys.length;
+        var correct = keys.filter(function (k) { return state.qhist[k] && state.qhist[k].status === 'correct'; }).length;
+        writeJsonStorage(STORAGE_PROGRESS, {
+          score: correct,
+          total: answered,
+          correct: correct,
+          answered: answered,
+          updatedAt: Date.now(),
+          level: state.level
+        });
+        renderHeroProgress();
+      }
+
+      /* ======================================================================
+         Hero 統計、難度切換與導引
+         ====================================================================== */
+      function extractLevelKeyPoints(lessonNode, lvlKey) {
+        if (!lessonNode) return [];
+        var arr = Array.isArray(lessonNode)
+          ? lessonNode
+          : (Array.isArray(lessonNode.keyPoints) ? lessonNode.keyPoints : []);
+        return arr.map(function (kp) {
+          return Object.assign({}, kp, { _level: lvlKey || '' });
+        });
+      }
+
+      function renderHeroStats() {
+        var totalUnits = allUnits.length;
+        var totalLessons = 0;
+        var totalPool = 0;
+        var totalDiagrams = 0;
+        allUnits.forEach(function (u) {
+          var ls = u.lessons || {};
+          totalLessons +=
+            extractLevelKeyPoints(ls.basic, 'basic').length +
+            extractLevelKeyPoints(ls.standard, 'standard').length +
+            extractLevelKeyPoints(ls.advanced, 'advanced').length;
+          var qs = buildUnitQuestions(u.id, 0);
+          totalPool += qs.length;
+          totalDiagrams += qs.filter(function (q) { return q.hasDiagram; }).length;
+        });
+
+        var row = document.getElementById('heroStatsRow');
+        row.innerHTML =
+          '<span class="jhs-stat-chip"><strong>' + totalUnits + '</strong> 個會考單元</span>' +
+          '<span class="jhs-stat-chip"><strong>' + totalLessons + '</strong> 則分級講義</span>' +
+          '<span class="jhs-stat-chip"><strong>' + totalPool + '+</strong> 題混合題庫</span>' +
+          '<span class="jhs-stat-chip"><strong>' + totalDiagrams + '+</strong> 題實驗讀圖題</span>' +
+          '<span class="jhs-stat-chip"><strong>4</strong> 座理化實驗室</span>';
+      }
+
+      function renderHeroProgress() {
+        var box = document.getElementById('heroProgressMini');
+        var keys = Object.keys(state.qhist);
+        var answered = keys.length;
+        if (!answered) {
+          box.innerHTML = '<span>尚無國中理化刷題紀錄，切換至「智慧刷題與詳解」立即挑戰！</span>';
+          return;
+        }
+        var correct = keys.filter(function (k) { return state.qhist[k] && state.qhist[k].status === 'correct'; }).length;
+        var rate = Math.round((correct / answered) * 100);
+        box.innerHTML =
+          '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+            '<span>累積作答：<strong>' + answered + '</strong> 題（答對 ' + correct + ' 題）</span>' +
+            '<span>正確率 <strong>' + rate + '%</strong></span>' +
+          '</div>' +
+          '<div class="jhs-progress-bar-track"><div class="jhs-progress-bar-fill" style="width:' + rate + '%"></div></div>';
+      }
+
+      function applyDifficulty(lvl, save) {
+        if (!VALID_LEVELS[lvl]) lvl = 'standard';
+        state.level = lvl;
+        document.documentElement.dataset.level = lvl;
+        if (save) {
+          try { window.localStorage.setItem(STORAGE_DIFF, lvl); } catch (_) {}
+        }
+
+        document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+          var active = btn.getAttribute('data-level-btn') === lvl;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        var meta = LEVEL_META[lvl];
+        var heroBadge = document.getElementById('heroLevelBadge');
+        heroBadge.className = 'ds-badge ' + meta.badgeClass;
+        heroBadge.textContent = '目前模式：' + meta.label;
+
+        document.getElementById('modeGuideTitle').textContent = meta.label + '模式';
+        var guideTag = document.getElementById('modeGuideTag');
+        guideTag.className = 'ds-badge ' + meta.badgeClass;
+        guideTag.textContent = meta.tag;
+        document.getElementById('modeGuideDesc').textContent = meta.desc;
+
+        var lessonHint = document.getElementById('lessonModeHint');
+        lessonHint.className = 'ds-badge ' + meta.badgeClass;
+        lessonHint.textContent = '目前講義難度：' + meta.label;
+
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') {
+          rebuildQuizAndRender(true);
+        } else {
+          updateTabCounts();
+        }
+      }
+
+      /* ======================================================================
+         範圍篩選、單元目錄與自訂總複習
+         ====================================================================== */
+      function getFilteredUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return allUnits.filter(function (u) {
+          if (state.gradeFilter !== 'all' && u.gradeId !== state.gradeFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (q) {
+            var hay = [u.title, u.subtitle, u.summary, u.code, u.bookLabel, u.track, (u.examTags || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        var gWrap = document.getElementById('gradeFilterGroup');
+        var gHtml = '<button type="button" class="jhs-filter-pill' + (state.gradeFilter === 'all' ? ' is-active' : '') + '" data-grade="all">全年級（八～九）</button>';
+        grades.forEach(function (g) {
+          gHtml += '<button type="button" class="jhs-filter-pill' + (state.gradeFilter === g.gradeId ? ' is-active' : '') + '" data-grade="' + escHtml(g.gradeId) + '">' + escHtml(g.gradeLabel) + '</button>';
+        });
+        gWrap.innerHTML = gHtml;
+
+        var sWrap = document.getElementById('semesterFilterGroup');
+        var sHtml = '<button type="button" class="jhs-filter-pill' + (state.semesterFilter === 'all' ? ' is-active' : '') + '" data-sem="all">全部冊次</button>';
+        grades.forEach(function (g) {
+          if (state.gradeFilter !== 'all' && g.gradeId !== state.gradeFilter) return;
+          (g.semesters || []).forEach(function (sem) {
+            var label = sem.semesterLabel || sem.bookTitle || sem.semesterId;
+            sHtml += '<button type="button" class="jhs-filter-pill' + (state.semesterFilter === sem.semesterId ? ' is-active' : '') + '" data-sem="' + escHtml(sem.semesterId) + '">' + escHtml(label) + '</button>';
+          });
+        });
+        sWrap.innerHTML = sHtml;
+      }
+
+      function renderUnitList() {
+        var list = getFilteredUnits();
+        document.getElementById('unitCountBadge').textContent = list.length + ' 單元';
+        var wrap = document.getElementById('unitList');
+        if (!list.length) {
+          wrap.innerHTML = '<div style="padding:14px;font-size:0.85rem;color:#64748b;">找不到符合條件的國中理化單元，請調整篩選或搜尋條件。</div>';
+          return;
+        }
+        if (!list.some(function (u) { return u.id === state.activeUnitId; })) {
+          state.activeUnitId = list[0].id;
+        }
+        wrap.innerHTML = list.map(function (u) {
+          var active = u.id === state.activeUnitId;
+          var cleanCode = stripPrefix(u.code, u.semesterLabel);
+          var metaLeft = [u.semesterLabel, cleanCode].filter(Boolean).join('・');
+          return (
+            '<button type="button" class="jhs-unit-item' + (active ? ' is-active' : '') + '" data-uid="' + escHtml(u.id) + '">' +
+              '<span class="jhs-unit-item-meta"><span>' + escHtml(metaLeft) + '</span><span>' + getUnitPoolCount(u.id) + ' 題</span></span>' +
+              '<span class="jhs-unit-item-title">' + escHtml(u.title) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderCustomGrid() {
+        var grid = document.getElementById('customUnitGrid');
+        grid.innerHTML = grades.map(function (g) {
+          var unitsInGrade = [];
+          (g.semesters || []).forEach(function (sem) {
+            (sem.units || []).forEach(function (u) { unitsInGrade.push(u); });
+          });
+          var items = unitsInGrade.map(function (u) {
+            var checked = Boolean(state.customUnitIds[u.id]);
+            var cleanCode = stripPrefix(u.code, u.semesterLabel);
+            return (
+              '<label class="jhs-custom-check-item">' +
+                '<input type="checkbox" data-custom-uid="' + escHtml(u.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                '<span>' + escHtml((u.semesterLabel ? u.semesterLabel + ' ' : '') + (cleanCode ? cleanCode + ' ' : '') + u.title) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+          return (
+            '<div class="jhs-custom-grade-col">' +
+              '<h3 class="jhs-custom-grade-title"><span>' + escHtml(g.gradeLabel) + '</span><span>' + unitsInGrade.length + ' 單元</span></h3>' +
+              '<div class="jhs-custom-check-list">' + items + '</div>' +
+            '</div>'
+          );
+        }).join('');
+        updateCustomSummary();
+      }
+
+      function getSelectedCustomIds() {
+        return Object.keys(state.customUnitIds).filter(function (id) { return state.customUnitIds[id] && unitMap[id]; });
+      }
+
+      function updateCustomSummary() {
+        var ids = getSelectedCustomIds();
+        document.getElementById('customScopeSummary').textContent = '已勾選 ' + ids.length + ' 個單元';
+        document.getElementById('customCountBadge').textContent = ids.length ? ('已選 ' + ids.length) : '跨冊多選';
+      }
+
+      /* ======================================================================
+         單元標頭、核心講義（含 MathML）、A++ 高中物理/化學先修銜接、易混淆比較表
+         ====================================================================== */
+      function getLessonsForUnit(unit, lvl) {
+        if (!unit || !unit.lessons) return [];
+        var ls = unit.lessons;
+        if (lvl === 'basic') return extractLevelKeyPoints(ls.basic, 'basic');
+        if (lvl === 'standard') return extractLevelKeyPoints(ls.standard, 'standard');
+        if (lvl === 'advanced') return extractLevelKeyPoints(ls.advanced, 'advanced');
+        return [].concat(
+          extractLevelKeyPoints(ls.basic, 'basic'),
+          extractLevelKeyPoints(ls.standard, 'standard'),
+          extractLevelKeyPoints(ls.advanced, 'advanced')
+        );
+      }
+
+      function getLessonMetaBlocks(unit, lvl) {
+        var focusList = [];
+        var quickCheckList = [];
+        if (!unit || !unit.lessons) return { focusList: focusList, quickCheckList: quickCheckList };
+        var ls = unit.lessons;
+        var keys = lvl === 'random' ? ['basic', 'standard', 'advanced'] : [lvl];
+        keys.forEach(function (k) {
+          var node = ls[k];
+          if (!node || Array.isArray(node)) return;
+          var tag = (LEVEL_META[k] && LEVEL_META[k].label) || k;
+          if (node.focus) focusList.push({ level: k, label: tag, text: node.focus });
+          if (node.quickCheck) quickCheckList.push({ level: k, label: tag, text: node.quickCheck });
+        });
+        return { focusList: focusList, quickCheckList: quickCheckList };
+      }
+
+      function getActiveScopeUnitIds() {
+        if (state.scopeMode === 'custom') {
+          var ids = getSelectedCustomIds();
+          return ids.length ? ids : (state.activeUnitId ? [state.activeUnitId] : []);
+        }
+        return state.activeUnitId ? [state.activeUnitId] : [];
+      }
+
+      function updateTabCounts() {
+        var u = unitMap[state.activeUnitId];
+        var lessons = u ? getLessonsForUnit(u, state.level) : [];
+        var confusions = u && Array.isArray(u.confusions) ? u.confusions : [];
+        var scopeIds = getActiveScopeUnitIds();
+        var poolCount = scopeIds.reduce(function (acc, uid) { return acc + getUnitPoolCount(uid); }, 0);
+
+        document.getElementById('tabCountLessons').textContent = String(lessons.length);
+        document.getElementById('tabCountConfusions').textContent = String(confusions.length);
+        document.getElementById('tabCountQuiz').textContent = String(poolCount);
+      }
+
+      function renderSeniorBridge(unit) {
+        var slot = document.getElementById('seniorBridgeSlot');
+        if (!unit || !unit.seniorBridge) {
+          slot.innerHTML = '';
+          return;
+        }
+        var b = unit.seniorBridge;
+        var rawHref = b.href || '../../physics/index.html';
+        var baseHref = String(rawHref).split('?')[0];
+        var isChemTarget = /chem/i.test(baseHref);
+        var targetSubj = isChemTarget ? '高中部化學' : '高中部物理';
+        var isAPlusPlus = state.level === 'advanced';
+        var seniorHref = baseHref + '?level=basic';
+        var eyebrowText = isAPlusPlus
+          ? 'A++ 拔尖模式專屬｜' + targetSubj + '先修與銜接直通車（7–12 年級六年一貫）'
+          : targetSubj + '先修與銜接預告（切至 A++ 拔尖模式可解鎖完整先修觀念）';
+        var ctaText = isAPlusPlus ? ('以基礎模式先修' + targetSubj) : ('預覽' + targetSubj);
+        var extraHint = isAPlusPlus
+          ? '<div style="margin-top:8px;font-size:0.82rem;color:var(--ds-ink-muted);">已開啟 A++ 高中先修模式：上方「拔尖銜接」重點已同步納入 [超綱延伸] 與高中預備觀念，點擊右側即可直通' + targetSubj + '對應教材（預設由高中基礎觀念切入）。</div>'
+          : '';
+        slot.innerHTML =
+          '<aside class="jhs-senior-bridge' + (isAPlusPlus ? ' is-aplus-active' : '') + '" aria-label="A++ 高中先修與銜接">' +
+            '<div class="jhs-senior-bridge-body">' +
+              '<div class="jhs-senior-bridge-eyebrow">' +
+                '<svg class="jhs-ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<path d="M5 12h14"></path>' +
+                  '<polyline points="12 5 19 12 12 19"></polyline>' +
+                '</svg>' +
+                '<span>' + escHtml(eyebrowText) + '</span>' +
+              '</div>' +
+              '<h3 class="jhs-senior-bridge-title">' + escHtml(b.title || ('銜接' + targetSubj + '核心定理與實驗探究')) + '</h3>' +
+              '<p class="jhs-senior-bridge-desc">' + escHtml(b.desc || ('完成本單元會考精熟後，可提前探索' + targetSubj + '對應核心理論與進階推導。')) + '</p>' +
+              extraHint +
+            '</div>' +
+            '<a class="jhs-senior-bridge-cta" href="' + escHtml(seniorHref) + '">' +
+              '<span>' + escHtml(ctaText) + '</span>' +
+              '<svg class="jhs-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<polyline points="9 18 15 12 9 6"></polyline>' +
+              '</svg>' +
+            '</a>' +
+          '</aside>';
+      }
+
+      function renderActiveUnit() {
+        var u = unitMap[state.activeUnitId];
+        if (!u) {
+          document.getElementById('unitTitle').textContent = '尚無已載入之國中理化單元';
+          document.getElementById('unitSubtitle').textContent = '您可先切換至「四大互動實驗室」操作凸透鏡光路、阿基米德浮力、串並聯歐姆定律與酸鹼滴定 pH 曲線。';
+          document.getElementById('unitSummary').textContent = '';
+          document.getElementById('unitBadges').innerHTML = '';
+          document.getElementById('unitExamTags').innerHTML = '';
+          document.getElementById('lessonList').innerHTML = '<div class="jhs-lesson-card">目前尚無分冊講義資料。</div>';
+          document.getElementById('seniorBridgeSlot').innerHTML = '';
+          document.getElementById('confusionList').innerHTML = '<div class="jhs-confusion-card">目前尚無易混淆分析資料。</div>';
+          updateTabCounts();
+          return;
+        }
+
+        /* 單元標頭徽章：前綴去重防呆 */
+        var badges = [];
+        var seenNorm = {};
+        function pushBadge(text, cls) {
+          var t = String(text || '').trim();
+          if (!t) return;
+          var key = normCompareToken(t);
+          if (!key || seenNorm[key]) return;
+          seenNorm[key] = true;
+          badges.push('<span class="' + cls + '">' + escHtml(t) + '</span>');
+        }
+
+        var isChem = /化學|物質|反應|酸鹼|氧化|有機|莫耳|原子/.test(String(u.track || '') + ' ' + String(u.title || ''));
+        pushBadge(u.bookLabel || u.semesterLabel, 'ds-badge ds-badge-neutral');
+        pushBadge(u.track, 'jhs-badge-track' + (isChem ? ' is-chem' : ''));
+        var cleanCode = stripPrefix(u.code, u.semesterLabel);
+        if (cleanCode && normCompareToken(cleanCode) !== normCompareToken(u.bookLabel || '')) {
+          pushBadge(cleanCode, 'ds-badge ds-badge-standard');
+        }
+
+        document.getElementById('unitBadges').innerHTML = badges.join('');
+        document.getElementById('unitTitle').textContent = u.title || '';
+        document.getElementById('unitSubtitle').textContent = u.subtitle || '';
+        document.getElementById('unitSummary').textContent = u.summary || '';
+        document.getElementById('unitExamTags').innerHTML = (u.examTags || []).map(function (t) {
+          return '<span class="jhs-exam-tag">#' + escHtml(t) + '</span>';
+        }).join('');
+
+        renderLessons(u);
+        renderSeniorBridge(u);
+        renderConfusions(u);
+        updateTabCounts();
+      }
+
+      function renderLessons(unit) {
+        var lessons = getLessonsForUnit(unit, state.level);
+        var metaBlocks = getLessonMetaBlocks(unit, state.level);
+        var wrap = document.getElementById('lessonList');
+        if (!lessons.length) {
+          wrap.innerHTML = '<div class="jhs-lesson-card">此單元於目前難度下尚無講義卡片，請切換難度檢視。</div>';
+          return;
+        }
+
+        var focusHtml = '';
+        if (metaBlocks.focusList.length) {
+          focusHtml =
+            '<div class="jhs-lesson-focus">' +
+              metaBlocks.focusList.map(function (f) {
+                var prefix = metaBlocks.focusList.length > 1 ? ('【' + escHtml(f.label) + '】') : '本級學習焦點：';
+                return '<div class="jhs-lesson-focus-line"><strong>' + prefix + '</strong>' + escHtml(f.text) + '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        var cardsHtml = lessons.map(function (kp, idx) {
+          var heading = kp.heading || kp.title || ('核心重點 ' + (idx + 1));
+          var content = kp.content || kp.summary || kp.desc || '';
+          var formula = kp.formula || '';
+          var isExt = Boolean(kp.isExtended) ||
+            String(heading).indexOf('[超綱延伸]') !== -1 ||
+            String(content).indexOf('[超綱延伸]') !== -1 ||
+            String(formula).indexOf('[超綱延伸]') !== -1;
+
+          var badgeHtml = '';
+          if (isExt) badgeHtml += '<span class="jhs-ext-pill">[超綱延伸]</span>';
+          if (state.level === 'random' && kp._level && LEVEL_META[kp._level]) {
+            badgeHtml += '<span class="ds-badge ' + LEVEL_META[kp._level].badgeClass + '">' + escHtml(LEVEL_META[kp._level].label) + '</span>';
+          }
+          if (kp.tag) badgeHtml += '<span class="ds-badge ds-badge-neutral">' + escHtml(kp.tag) + '</span>';
+
+          var bodyHtml = '';
+          if (content) {
+            bodyHtml += '<div class="jhs-lesson-body">' + escHtml(content) + '</div>';
+          }
+          if (formula) {
+            bodyHtml +=
+              '<div class="jhs-lesson-formula">' +
+                '<span class="jhs-lesson-formula-label">核心公式</span>' +
+                '<span class="jhs-formula-expr">' + renderFormulaHtml(formula) + '</span>' +
+              '</div>';
+          }
+          if (Array.isArray(kp.points) && kp.points.length) {
+            bodyHtml += '<ul class="jhs-lesson-points">' + kp.points.map(function (p) {
+              return '<li>' + escHtml(p) + '</li>';
+            }).join('') + '</ul>';
+          }
+          if (kp.examTip || kp.tip) {
+            bodyHtml += '<div class="jhs-key-tip"><strong>會考實驗與解題心法：</strong>' + escHtml(kp.examTip || kp.tip) + '</div>';
+          }
+
+          var svgHtml = '';
+          if (kp.svgDiagram && String(kp.svgDiagram).indexOf('<svg') !== -1) {
+            var caption = kp.svgCaption || (heading + '・理化圖解');
+            svgHtml =
+              '<div class="jhs-svg-box" data-svg-card="' + idx + '">' +
+                '<div class="jhs-svg-bar">' +
+                  '<span class="jhs-svg-caption">' + escHtml(caption) + '</span>' +
+                  '<div class="jhs-svg-actions">' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="toggle-anno">' + (state.hideAllAnno ? '顯示標註' : '隱藏標註抽考') + '</button>' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="open-lb" data-lb-title="' + escHtml(caption) + '">放大檢視</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="jhs-svg-stage' + (state.hideAllAnno ? ' is-hide-anno' : '') + '">' + kp.svgDiagram + '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<article class="jhs-lesson-card' + (isExt ? ' is-extended' : '') + '">' +
+              '<div class="jhs-lesson-head">' +
+                '<h3 class="jhs-lesson-title">' + escHtml(heading) + '</h3>' +
+                '<div class="jhs-lesson-badges">' + badgeHtml + '</div>' +
+              '</div>' +
+              bodyHtml +
+              svgHtml +
+            '</article>'
+          );
+        }).join('');
+
+        var quickCheckHtml = '';
+        if (metaBlocks.quickCheckList.length) {
+          quickCheckHtml =
+            '<div class="jhs-lesson-quickcheck">' +
+              '<div class="jhs-lesson-qc-title">即時自我檢核（Quick Check）</div>' +
+              metaBlocks.quickCheckList.map(function (qc) {
+                var prefix = metaBlocks.quickCheckList.length > 1 ? ('【' + escHtml(qc.label) + '】') : '';
+                return '<div class="jhs-lesson-qc-line">' + prefix + escHtml(qc.text) + '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        wrap.innerHTML = focusHtml + cardsHtml + quickCheckHtml;
+      }
+
+      function renderConfusions(unit) {
+        var list = Array.isArray(unit.confusions) ? unit.confusions : [];
+        var wrap = document.getElementById('confusionList');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="jhs-confusion-card">此單元尚無易混淆觀念卡片。</div>';
+          return;
+        }
+
+        wrap.innerHTML = list.map(function (c, idx) {
+          var tbl = c.compareTable || c;
+          var tableHtml = '';
+          if (tbl && Array.isArray(tbl.headers) && tbl.headers.length && Array.isArray(tbl.rows) && tbl.rows.length) {
+            var thead = '<thead><tr>' + tbl.headers.map(function (h) { return '<th>' + escHtml(h) + '</th>'; }).join('') + '</tr></thead>';
+            var tbody = '<tbody>' + tbl.rows.map(function (row) {
+              return '<tr>' + (Array.isArray(row) ? row : [row]).map(function (cell) {
+                return '<td>' + escHtml(cell) + '</td>';
+              }).join('') + '</tr>';
+            }).join('') + '</tbody>';
+            tableHtml = '<div class="jhs-table-wrap"><table class="jhs-compare-table">' + thead + tbody + '</table></div>';
+          }
+
+          var subtitleText = c.subtitle || '';
+          var trapText = c.trap || c.misconception || c.description || '';
+          var alertText = c.tip || c.correct || c.correction || c.clarification || c.trapAlert || c.takeaway || '';
+          return (
+            '<article class="jhs-confusion-card">' +
+              '<h3 class="jhs-confusion-title">' + escHtml(c.title || ('易混淆陷阱 ' + (idx + 1))) + '</h3>' +
+              (subtitleText ? '<p class="jhs-confusion-subtitle">' + escHtml(subtitleText) + '</p>' : '') +
+              (trapText ? '<p class="jhs-confusion-trap">' + escHtml(trapText) + '</p>' : '') +
+              tableHtml +
+              (alertText ? '<div class="jhs-confusion-fix"><strong>會考避雷與正確觀念：</strong>' + escHtml(alertText) + '</div>' : '') +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         智慧刷題引擎（TW_SRS 間隔重複、模擬會考 25 題盲測、svgDiagram 讀圖題）
+         ====================================================================== */
+      function getFilteredQuizPool() {
+        var scopeIds = getActiveScopeUnitIds();
+        var pool = [];
+        scopeIds.forEach(function (uid) {
+          pool = pool.concat(buildUnitQuestions(uid, state.variantSeed));
+        });
+
+        var levelFiltered = pool.filter(function (q) {
+          if (state.level === 'random' || state.allLevelsInQuiz) return true;
+          return q.difficulty === state.level;
+        });
+        if (!levelFiltered.length) levelFiltered = pool;
+
+        var totalDiagramInLevel = levelFiltered.filter(function (q) { return q.hasDiagram; }).length;
+        document.getElementById('diagramOnlyLabel').textContent = '僅篩選圖表題（' + totalDiagramInLevel + '）';
+
+        if (state.diagramOnly) {
+          levelFiltered = levelFiltered.filter(function (q) { return q.hasDiagram; });
+        }
+        return levelFiltered;
+      }
+
+      function renderQuizCoverageBar() {
+        var bar = document.getElementById('quizCoverageBar');
+        if (!bar) return;
+        if (state.mockCapMode) {
+          var allStatic = 0;
+          var allGenTpl = 0;
+          allUnits.forEach(function (u) {
+            allStatic += (u.questions || []).length + (extraStaticByUnit[u.id] || []).length;
+            allGenTpl += (extraGeneratorsByUnit[u.id] || []).length;
+          });
+          bar.innerHTML =
+            '<div class="jhs-coverage-head">' +
+              '<strong>全 ' + allUnits.length + ' 單元模擬會考藍圖</strong>' +
+              '<span class="jhs-coverage-meta">國八 12 題 ＋ 國九 13 題 ＝ 25 題｜全庫含 ' + allStatic + ' 題靜態素養題＋' + allGenTpl + ' 類無限變體產生器（已驗算 ' + (allGenTpl * 20) + '+ 變體）</span>' +
+            '</div>';
+          return;
+        }
+        var scopeIds = getActiveScopeUnitIds();
+        var staticCount = 0;
+        var genTemplates = 0;
+        var diagramCount = 0;
+        var tagSet = {};
+        var tags = [];
+        scopeIds.forEach(function (uid) {
+          var u = unitMap[uid];
+          if (!u) return;
+          staticCount += (u.questions || []).length + (extraStaticByUnit[uid] || []).length;
+          genTemplates += (extraGeneratorsByUnit[uid] || []).length;
+          (u.examTags || []).forEach(function (t) {
+            if (!tagSet[t]) {
+              tagSet[t] = true;
+              tags.push(t);
+            }
+          });
+          var qs = buildUnitQuestions(uid, state.variantSeed);
+          diagramCount += qs.filter(function (q) { return q.hasDiagram; }).length;
+        });
+        var chipsHtml = tags.slice(0, 8).map(function (t) {
+          return '<span class="jhs-coverage-chip">#' + escHtml(t) + '</span>';
+        }).join('');
+        var moreNote = tags.length > 8 ? '<span class="jhs-coverage-chip">+' + (tags.length - 8) + ' 項</span>' : '';
+        bar.innerHTML =
+          '<div class="jhs-coverage-head">' +
+            '<strong>考點覆蓋與題庫構成</strong>' +
+            '<span class="jhs-coverage-meta">靜態精選 ' + staticCount + ' 題 ＋ ' + genTemplates + ' 類無限變體產生器（已驗算 ' + (genTemplates * 20) + '+ 變體・含 ' + diagramCount + ' 題實驗讀圖題）</span>' +
+          '</div>' +
+          (chipsHtml ? '<div class="jhs-coverage-chips">' + chipsHtml + moreNote + '</div>' : '');
+      }
+
+      function buildMockCapRound(nowMs, rng) {
+        var quotas = [
+          { bucket: 'jh8', need: 12 },
+          { bucket: 'jh9', need: 13 }
+        ];
+        var pickedAll = [];
+        quotas.forEach(function (cfg) {
+          var gradeUnits = allUnits.filter(function (u) {
+            return u._gradeBucket === cfg.bucket || u.gradeId === cfg.bucket;
+          });
+          var gradePool = [];
+          gradeUnits.forEach(function (u) {
+            gradePool = gradePool.concat(buildUnitQuestions(u.id, state.variantSeed));
+          });
+          if (state.diagramOnly) {
+            var diagOnly = gradePool.filter(function (q) { return q.hasDiagram; });
+            if (diagOnly.length) gradePool = diagOnly;
+          }
+          var pickedGrade;
+          if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+            pickedGrade = window.TW_SRS.selectSmartRound(gradePool, state.qhist, {
+              limit: cfg.need,
+              prioritizeSrs: state.prioritizeUnseen,
+              rng: rng,
+              nowMs: nowMs
+            });
+          } else {
+            var copy = gradePool.slice();
+            for (var i = copy.length - 1; i > 0; i--) {
+              var j = Math.floor(rng() * (i + 1));
+              var tmp = copy[i];
+              copy[i] = copy[j];
+              copy[j] = tmp;
+            }
+            pickedGrade = copy.slice(0, cfg.need);
+          }
+          pickedAll = pickedAll.concat(pickedGrade);
+        });
+        /* 依難度由淺入深微調（對齊真實會考先易後難節奏，但隱藏單元名稱盲測） */
+        var diffRank = { basic: 0, standard: 1, advanced: 2 };
+        pickedAll.sort(function (a, b) {
+          var da = diffRank[a.difficulty] !== undefined ? diffRank[a.difficulty] : 1;
+          var db = diffRank[b.difficulty] !== undefined ? diffRank[b.difficulty] : 1;
+          if (da !== db) return da - db;
+          return rng() - 0.5;
+        });
+        return pickedAll.map(function (q) {
+          return Object.assign({}, q, { _mockCap: true });
+        });
+      }
+
+      function setMockCapMode(active) {
+        state.mockCapMode = Boolean(active);
+        var banner = document.getElementById('mockCapBanner');
+        if (banner) banner.hidden = !state.mockCapMode;
+        var btnTop = document.getElementById('btnStartMockCapTop');
+        var btnQuiz = document.getElementById('btnStartMockCap');
+        if (btnTop) btnTop.classList.toggle('is-active', state.mockCapMode);
+        if (btnQuiz) btnQuiz.classList.toggle('is-active', state.mockCapMode);
+      }
+
+      function rebuildQuizAndRender(resetAnswers) {
+        if (resetAnswers) {
+          state.selected = {};
+          state.checked = {};
+          state.browsePage = 1;
+        }
+        var nowMs = Date.now();
+        var rng = mulberry32(hashStr('jh-science-quiz:' + state.roundSeed + ':' + state.variantSeed + ':' + state.level + ':' + (state.mockCapMode ? 'cap' : 'std')));
+
+        renderQuizCoverageBar();
+
+        if (state.mockCapMode) {
+          var capPicked = buildMockCapRound(nowMs, rng);
+          state.currentQuestions = capPicked.map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.roundSeed + state.variantSeed * 37);
+          });
+          state.lastTotalPoolLen = state.currentQuestions.length;
+          document.getElementById('quizPoolSummary').textContent =
+            '模擬會考 25 題（國八 12＋國九 13｜盲測模式）';
+          document.getElementById('quizVariantHint').textContent = '模擬卷 #' + state.roundSeed + '・變體批次 #' + (state.variantSeed + 1);
+          renderQuizList(state.lastTotalPoolLen);
+          return;
+        }
+
+        var pool = getFilteredQuizPool();
+        state.lastTotalPoolLen = pool.length;
+
+        var srsNote = '';
+        if (state.quizMode === 'round') {
+          var pickedRound;
+          if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+            var srsStat = window.TW_SRS.summarizePool(pool, state.qhist, nowMs);
+            srsNote = '｜SRS 到期 ' + (srsStat.dueWrong + srsStat.dueReview) + ' 題（防同模板連抽）';
+            pickedRound = window.TW_SRS.selectSmartRound(pool, state.qhist, {
+              limit: state.roundSize,
+              prioritizeSrs: state.prioritizeUnseen,
+              rng: rng,
+              nowMs: nowMs
+            });
+          } else {
+            var ordered = pool.slice();
+            if (state.prioritizeUnseen) {
+              ordered.sort(function (a, b) {
+                function rank(q) {
+                  var h = state.qhist[q.id];
+                  if (!h) return 0;
+                  if (h.status === 'wrong') return 1;
+                  return 2;
+                }
+                var diff = rank(a) - rank(b);
+                if (diff !== 0) return diff;
+                return rng() - 0.5;
+              });
+            } else {
+              for (var i = ordered.length - 1; i > 0; i--) {
+                var j = Math.floor(rng() * (i + 1));
+                var tmp = ordered[i];
+                ordered[i] = ordered[j];
+                ordered[j] = tmp;
+              }
+            }
+            pickedRound = ordered.slice(0, state.roundSize);
+          }
+          state.currentQuestions = pickedRound.map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.roundSeed + state.variantSeed * 31);
+          });
+        } else {
+          var totalPages = Math.max(1, Math.ceil(pool.length / state.browsePerPage));
+          if (state.browsePage > totalPages) state.browsePage = totalPages;
+          var start = (state.browsePage - 1) * state.browsePerPage;
+          state.currentQuestions = pool.slice(start, start + state.browsePerPage).map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.variantSeed * 17);
+          });
+        }
+
+        document.getElementById('quizPoolSummary').textContent =
+          '目前篩選共 ' + pool.length + ' 題｜顯示 ' + state.currentQuestions.length + ' 題' + srsNote;
+        document.getElementById('quizVariantHint').textContent = '變體批次 #' + (state.variantSeed + 1);
+        renderQuizList(pool.length);
+      }
+
+      function renderQuizList(totalPoolLen) {
+        var wrap = document.getElementById('quizList');
+        if (!state.currentQuestions.length) {
+          wrap.innerHTML = '<div class="jhs-q-card">此篩選條件下尚無題目（可關閉「僅篩選圖表題」或擴大選取單元）。</div>';
+          document.getElementById('quizPagination').hidden = true;
+          updateQuizScoreboard();
+          return;
+        }
+
+        var nowMs = Date.now();
+        wrap.innerHTML = state.currentQuestions.map(function (q, idx) {
+          var sel = state.selected[q.id];
+          var isChecked = Boolean(state.checked[q.id]);
+          var isCorrect = isChecked && sel === q.displayAnswer;
+          var diffLabel = (LEVEL_META[q.difficulty] && LEVEL_META[q.difficulty].label) || '會考精熟 B+→A';
+          var diffBadgeCls = (LEVEL_META[q.difficulty] && LEVEL_META[q.difficulty].badgeClass) || 'ds-badge-standard';
+
+          var srcTag = String(q.sourceTag || '').trim();
+          var blindCap = Boolean(state.mockCapMode && !isChecked);
+          var showSrc = !blindCap && Boolean(srcTag) && normCompareToken(srcTag) !== normCompareToken(diffLabel);
+          var unitRevealBadge = '';
+          if (state.mockCapMode) {
+            if (isChecked && unitMap[q.unitId]) {
+              var uRef = unitMap[q.unitId];
+              unitRevealBadge = '<span class="ds-badge ds-badge-standard">' + escHtml(uRef.semesterLabel + ' ' + uRef.title) + '</span>';
+            } else if (!isChecked) {
+              unitRevealBadge = '<span class="ds-badge ds-badge-neutral">會考盲測（批改後揭露章節）</span>';
+            }
+          }
+
+          var srsBadgeHtml = '';
+          if (window.TW_SRS && typeof window.TW_SRS.formatDueBadge === 'function') {
+            var srsInfo = window.TW_SRS.formatDueBadge(state.qhist[q.id], nowMs);
+            if (srsInfo && srsInfo.text) {
+              srsBadgeHtml = '<span class="jhs-srs-badge is-' + escHtml(srsInfo.tone || 'neutral') + '">' + escHtml(srsInfo.text) + '</span>';
+            }
+          }
+
+          var statusHtml = '';
+          if (isChecked) {
+            statusHtml = isCorrect
+              ? '<span class="jhs-q-status-badge is-correct">答對</span>'
+              : '<span class="jhs-q-status-badge is-wrong">答錯（正解 ' + escHtml(q.displayAnswer) + '）</span>';
+          }
+
+          var optsHtml = q.displayOptions.map(function (opt) {
+            var cls = 'jhs-opt-btn';
+            if (isChecked) {
+              if (opt.label === q.displayAnswer) cls += ' is-correct';
+              else if (opt.label === sel) cls += ' is-wrong';
+            } else if (opt.label === sel) {
+              cls += ' is-selected';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qopt="' + escHtml(opt.label) + '" data-qid="' + escHtml(q.id) + '"' + (isChecked ? ' disabled' : '') + '>' +
+                '<span class="jhs-opt-label">' + escHtml(opt.label) + '</span>' +
+                '<span>' + escHtml(opt.text) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          var explainHtml = '';
+          if (isChecked) {
+            var exp = q.displayExplanation || {};
+            var formulaHtml = exp.formula
+              ? '<div class="jhs-lesson-formula" style="margin-top:8px;margin-bottom:8px;"><span class="jhs-lesson-formula-label">關鍵公式</span><span class="jhs-formula-expr">' + renderFormulaHtml(exp.formula) + '</span></div>'
+              : '';
+            var stepsHtml = (exp.steps || []).length
+              ? '<ol class="jhs-q-steps">' + exp.steps.map(function (s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol>'
+              : '';
+            var oaKeys = LETTERS.filter(function (k) { return exp.optionAnalysis && exp.optionAnalysis[k]; });
+            var oaHtml = oaKeys.length
+              ? '<div class="jhs-q-oa-list">' + oaKeys.map(function (k) {
+                  return '<div class="jhs-q-oa-item' + (k === q.displayAnswer ? ' is-ans' : '') + '"><strong>(' + k + ')</strong> ' + escHtml(exp.optionAnalysis[k]) + '</div>';
+                }).join('') + '</div>'
+              : '';
+
+            explainHtml =
+              '<div class="jhs-q-explain">' +
+                '<div class="jhs-q-explain-head">' +
+                  '<span>正確答案：' + escHtml(q.displayAnswer) + '</span>' +
+                  (exp.conceptBasis ? '<span class="ds-badge ds-badge-neutral">' + escHtml(exp.conceptBasis) + '</span>' : '') +
+                '</div>' +
+                formulaHtml +
+                stepsHtml +
+                oaHtml +
+              '</div>';
+          }
+
+          var svgBlock = '';
+          if (q.hasDiagram) {
+            var diagCaption = q.svgCaption || ('第 ' + (idx + 1) + ' 題・理化實驗與圖表讀圖');
+            svgBlock =
+              '<div class="jhs-svg-box" style="margin-top:0;margin-bottom:12px;">' +
+                '<div class="jhs-svg-bar">' +
+                  '<span class="jhs-svg-caption">' + escHtml(diagCaption) + '</span>' +
+                  '<div class="jhs-svg-actions">' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="open-lb" data-lb-title="' + escHtml(diagCaption) + '">放大檢視</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="jhs-svg-stage">' + q.svgDiagram + '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<article class="jhs-q-card" data-qcard="' + escHtml(q.id) + '">' +
+              '<div class="jhs-q-head">' +
+                '<div class="jhs-q-meta">' +
+                  '<span class="jhs-q-num">第 ' + (idx + 1) + ' 題</span>' +
+                  '<span class="ds-badge ' + diffBadgeCls + '">' + escHtml(diffLabel) + '</span>' +
+                  unitRevealBadge +
+                  (q.hasDiagram ? '<span class="jhs-badge-track is-chem">圖表題</span>' : '') +
+                  (q.isExtended ? '<span class="jhs-ext-pill">[超綱延伸]</span>' : '') +
+                  srsBadgeHtml +
+                  (showSrc ? '<span class="ds-badge ds-badge-neutral">' + escHtml(srcTag) + '</span>' : '') +
+                '</div>' +
+                statusHtml +
+              '</div>' +
+              svgBlock +
+              '<p class="jhs-q-stem">' + escHtml(q.stem) + '</p>' +
+              '<div class="jhs-options">' + optsHtml + '</div>' +
+              '<div class="jhs-q-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-qcheck="' + escHtml(q.id) + '"' + (isChecked || !sel ? ' disabled' : '') + '>批改此題並看解析</button>' +
+                (q.isGenerated ? '<span style="font-size:0.75rem;color:#64748b;">參數化會考變體題</span>' : '') +
+              '</div>' +
+              explainHtml +
+            '</article>'
+          );
+        }).join('');
+
+        /* 分頁列（僅分頁瀏覽模式） */
+        var pag = document.getElementById('quizPagination');
+        if (!state.mockCapMode && state.quizMode === 'browse' && totalPoolLen > state.browsePerPage) {
+          var totalPages = Math.ceil(totalPoolLen / state.browsePerPage);
+          pag.hidden = false;
+          pag.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm" data-page="' + (state.browsePage - 1) + '"' + (state.browsePage <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span class="ds-badge ds-badge-neutral">第 ' + state.browsePage + ' / ' + totalPages + ' 頁</span>' +
+            '<button type="button" class="ds-btn ds-btn-sm" data-page="' + (state.browsePage + 1) + '"' + (state.browsePage >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        } else {
+          pag.hidden = true;
+          pag.innerHTML = '';
+        }
+
+        updateQuizScoreboard();
+      }
+
+      function updateQuizScoreboard() {
+        var checkedCount = 0;
+        var correctCount = 0;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) {
+            checkedCount++;
+            if (state.selected[q.id] === q.displayAnswer) correctCount++;
+          }
+        });
+        document.getElementById('quizScoreText').textContent =
+          '本頁已批改 ' + checkedCount + ' / ' + state.currentQuestions.length + ' 題・答對 ' + correctCount + ' 題';
+      }
+
+      /* ======================================================================
+         SVG Lightbox 燈箱（rewriteSvgIds 加 jhs_lb_ 前綴去重、關閉清空 DOM）
+         ====================================================================== */
+      var lbScale = 1;
+      var lbHideAnno = false;
+
+      function openLightbox(svgMarkup, title) {
+        var lb = document.getElementById('svgLightbox');
+        var inner = document.getElementById('lightboxInner');
+        lbScale = 1;
+        lbHideAnno = state.hideAllAnno;
+        document.getElementById('lightboxTitle').textContent = title || 'SVG 理化實驗圖解放大檢視';
+        inner.innerHTML = rewriteSvgIds(svgMarkup, 'jhs_lb_' + Date.now());
+        inner.style.transform = 'scale(1)';
+        inner.classList.toggle('is-hide-anno', lbHideAnno);
+        document.getElementById('lbToggleAnno').textContent = lbHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+        lb.hidden = false;
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('svgLightbox');
+        var inner = document.getElementById('lightboxInner');
+        lb.hidden = true;
+        inner.innerHTML = '';
+      }
+
+      /* ======================================================================
+         四大國中理化純 Canvas 互動實驗室（HiDPI DPR 清晰繪圖、390px 防溢出）
+         ====================================================================== */
+      var LAB_META = {
+        optics: {
+          title: '凸透鏡成像光路實驗室',
+          desc: '拖曳焦距 f 與物距 p 滑桿或點擊經典位置（>2f / =2f / f~2f / <f），即時追蹤三條主光線、實像與虛像（虛線延長）及放大率 |M|。'
+        },
+        buoyancy: {
+          title: '阿基米德浮力與液壓實驗室',
+          desc: '調整物體密度 d物、液體密度 d液 與體積 V，即時觀察燒杯液面上升、吃水深度、重力 W（向下紅箭）與浮力 B（向上藍箭）及彈簧秤視重。'
+        },
+        circuit: {
+          title: '串並聯歐姆定律與電功率實驗室',
+          desc: '切換串聯／並聯並調整電源電壓 V 與電阻 R₁、R₂，觀察燈泡發光亮度差異，即時驗算總電阻 R總、總電流 I總、分壓／分流與電功率 P。'
+        },
+        titration: {
+          title: '酸鹼滴定 pH 曲線與指示劑實驗室',
+          desc: '以 0.1 M NaOH 滴定 25 mL 0.1 M HCl，同步觀察左側燒杯指示劑變色與微觀離子（H⁺/OH⁻/Na⁺/Cl⁻）消長，以及右側 S 型 pH 曲線與當量點。'
+        }
+      };
+
+      function setupCanvas() {
+        var canvas = document.getElementById('jhsLabCanvas');
+        var rect = canvas.getBoundingClientRect();
+        var w = Math.max(280, Math.floor(rect.width || 680));
+        var h = Math.max(280, Math.floor(rect.height || 375));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      function fmtNum(n, digits) {
+        var d = typeof digits === 'number' ? digits : 2;
+        if (!isFinite(n)) return '0';
+        var v = Math.abs(n) < 1e-9 ? 0 : n;
+        var s = v.toFixed(d);
+        return s.replace(/\.?0+$/, '') || '0';
+      }
+
+      function drawArrowHead(ctx, x1, y1, x2, y2, size, color) {
+        var ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - size * Math.cos(ang - Math.PI / 6), y2 - size * Math.sin(ang - Math.PI / 6));
+        ctx.lineTo(x2 - size * Math.cos(ang + Math.PI / 6), y2 - size * Math.sin(ang + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      /* ---------- 實驗 1：凸透鏡成像光路實驗室 ---------- */
+      function drawOpticsLab() {
+        var f = Number(document.getElementById('labOptF').value) || 8;
+        var p = Number(document.getElementById('labOptP').value) || 16;
+
+        document.getElementById('labOptFVal').textContent = fmtNum(f, 1) + ' cm';
+        document.getElementById('labOptPVal').textContent = fmtNum(p, 1) + ' cm';
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 480;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        var cx = Math.floor(w / 2);
+        var cy = Math.floor(h / 2) + 8;
+        var axisPad = 18;
+        var halfSpanW = cx - axisPad;
+
+        /* 計算成像參數（薄透鏡公式 1/p + 1/q = 1/f） */
+        var atFocus = Math.abs(p - f) < 0.08;
+        var q = atFocus ? Infinity : (p * f) / (p - f);
+        var mag = atFocus ? Infinity : (-q / p); // 負表倒立實像，正表正立虛像
+        var absM = Math.abs(mag);
+
+        /* 動態座標比例（cm -> px），兼顧 2F 與物/像位置不裁切 */
+        var maxCm = Math.max(32, p + 4, 2.2 * f + 2);
+        if (!atFocus && isFinite(q)) {
+          maxCm = Math.min(56, Math.max(maxCm, Math.abs(q) + 4));
+        }
+        var pxPerCm = halfSpanW / maxCm;
+        var objH = Math.min(52, Math.max(26, h * 0.16));
+
+        function toX(cm) { return cx + cm * pxPerCm; }
+
+        /* 標題 */
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('凸透鏡成像光路圖（1/p + 1/q = 1/f）', w / 2, 22);
+
+        /* 裁切在畫布可視區內繪製光線與透鏡 */
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(8, 30, w - 16, h - 40);
+        ctx.clip();
+
+        /* 主軸 */
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(axisPad, cy);
+        ctx.lineTo(w - axisPad, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        /* 凸透鏡本體 */
+        var lensH = Math.min(126, h * 0.36);
+        var bulge = Math.max(10, Math.min(18, pxPerCm * 1.1));
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - lensH);
+        ctx.quadraticCurveTo(cx + bulge, cy, cx, cy + lensH);
+        ctx.quadraticCurveTo(cx - bulge, cy, cx, cy - lensH);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        /* 透鏡中心軸線 */
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - lensH - 6);
+        ctx.lineTo(cx, cy + lensH + 6);
+        ctx.stroke();
+
+        /* 標示 2F, F, O, F', 2F' */
+        var marks = [
+          { cm: -2 * f, lbl: '2F' },
+          { cm: -f, lbl: 'F' },
+          { cm: 0, lbl: 'O' },
+          { cm: f, lbl: "F'" },
+          { cm: 2 * f, lbl: "2F'" }
+        ];
+        marks.forEach(function (m) {
+          var mx = toX(m.cm);
+          if (mx < 16 || mx > w - 16) return;
+          ctx.beginPath();
+          ctx.arc(mx, cy, m.cm === 0 ? 3.2 : 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = m.cm === 0 ? '#0284c7' : '#0f766e';
+          ctx.fill();
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 10.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(m.lbl, mx, cy + 16);
+        });
+
+        /* 物體箭頭（位於左側 -p） */
+        var objX = toX(-p);
+        var objTopY = cy - objH;
+        ctx.strokeStyle = '#0d9488';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(objX, cy);
+        ctx.lineTo(objX, objTopY);
+        ctx.stroke();
+        drawArrowHead(ctx, objX, cy, objX, objTopY, 9, '#0d9488');
+        ctx.fillStyle = '#0f766e';
+        ctx.font = '800 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('物體', objX, objTopY - 7);
+
+        /* 三條主光線 */
+        var rightEdge = w - 12;
+        var leftEdge = 12;
+        var fRightX = toX(f);
+        var fLeftX = toX(-f);
+
+        /* 光線 1：平行主軸入射 -> 過右側焦點 F' 折射 */
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(objX, objTopY);
+        ctx.lineTo(cx, objTopY);
+        var slope1 = (cy - objTopY) / (fRightX - cx);
+        var y1Right = objTopY + slope1 * (rightEdge - cx);
+        ctx.lineTo(rightEdge, y1Right);
+        ctx.stroke();
+
+        /* 光線 2：過鏡心 O 直線前進 */
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 1.9;
+        var slope2 = (cy - objTopY) / (cx - objX);
+        var y2Right = cy + slope2 * (rightEdge - cx);
+        ctx.beginPath();
+        ctx.moveTo(objX, objTopY);
+        ctx.lineTo(rightEdge, y2Right);
+        ctx.stroke();
+
+        /* 光線 3：過左側焦點 F（或對準 F）-> 折射後平行主軸 */
+        if (!atFocus) {
+          var slope3 = (cy - objTopY) / (fLeftX - objX);
+          var yAtLens3 = objTopY + slope3 * (cx - objX);
+          if (Math.abs(yAtLens3 - cy) <= lensH + 60) {
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(objX, objTopY);
+            ctx.lineTo(cx, yAtLens3);
+            ctx.lineTo(rightEdge, yAtLens3);
+            ctx.stroke();
+          }
+        }
+
+        /* 成像繪製：實像（p > f）或虛像（p < f，附虛線反向延長） */
+        if (!atFocus && isFinite(q)) {
+          var imgX = toX(q);
+          var imgH = objH * mag; // 正立為正，倒立為負（畫面 y 為 cy - imgH）
+          var imgTopY = cy - imgH;
+          var isVirtual = q < 0;
+
+          if (isVirtual) {
+            /* 虛線反向延長光線 1、2 至虛像頂點 */
+            ctx.save();
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.78)';
+            ctx.beginPath();
+            ctx.moveTo(cx, objTopY);
+            ctx.lineTo(imgX, imgTopY);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.78)';
+            ctx.beginPath();
+            ctx.moveTo(objX, objTopY);
+            ctx.lineTo(imgX, imgTopY);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          /* 若像在畫布內則繪製像箭頭 */
+          if (imgX >= leftEdge && imgX <= rightEdge) {
+            var clampedTopY = Math.max(36, Math.min(h - 20, imgTopY));
+            ctx.save();
+            if (isVirtual) ctx.setLineDash([5, 3]);
+            ctx.strokeStyle = isVirtual ? '#7c3aed' : '#dc2626';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(imgX, cy);
+            ctx.lineTo(imgX, clampedTopY);
+            ctx.stroke();
+            ctx.restore();
+            drawArrowHead(ctx, imgX, cy, imgX, clampedTopY, 9, isVirtual ? '#7c3aed' : '#dc2626');
+
+            ctx.fillStyle = isVirtual ? '#6d28d9' : '#b91c1c';
+            ctx.font = '800 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(isVirtual ? '正立虛像' : '倒立實像', imgX, clampedTopY + (isVirtual ? -7 : 15));
+          }
+        } else {
+          ctx.fillStyle = '#b45309';
+          ctx.font = '800 12px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('折射光平行 → 不成像（無窮遠）', w - 20, cy - 16);
+        }
+
+        ctx.restore();
+
+        /* 底部圖例 */
+        ctx.font = '700 10.5px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#d97706';
+        ctx.fillText('— 平行入射過F\'', 14, h - 10);
+        ctx.fillStyle = '#2563eb';
+        ctx.fillText('— 過鏡心O', 118, h - 10);
+        ctx.fillStyle = '#059669';
+        ctx.fillText('— 過F平行射出', 194, h - 10);
+
+        /* 數值與性質摘要 */
+        var zone = '', nature = '', app = '';
+        if (atFocus) {
+          zone = 'p = f（焦點上）';
+          nature = '折射光互相平行，不成像（像在無窮遠處）';
+          app = '探照燈、手電筒聚光燈源';
+        } else if (p > 2 * f + 0.08) {
+          zone = 'p > 2f';
+          nature = '倒立縮小實像（異側 f < q < 2f）';
+          app = '照相機、人眼水晶體';
+        } else if (Math.abs(p - 2 * f) <= 0.08) {
+          zone = 'p = 2f';
+          nature = '倒立等大實像（異側 q = 2f）';
+          app = '1:1 影印機、測焦距實驗';
+        } else if (p > f) {
+          zone = 'f < p < 2f';
+          nature = '倒立放大實像（異側 q > 2f）';
+          app = '單槍投影機、顯微鏡物鏡';
+        } else {
+          zone = 'p < f（焦點內）';
+          nature = '正立放大虛像（同側 |q| > p，無法成像於紙屏）';
+          app = '放大鏡、顯微鏡目鏡';
+        }
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>區間定位：</strong>' + zone + '｜<strong>像距 q：</strong>' + (atFocus ? '∞（無窮遠）' : (fmtNum(q, 2) + ' cm' + (q < 0 ? '（負號表同側虛像）' : '（異側實像）'))) +
+          '｜<strong>放大率 |M| = |q/p|：</strong>' + (atFocus ? '∞' : (fmtNum(absM, 2) + '×')) + '</div>' +
+          '<div style="margin-top:4px;"><strong>成像性質：</strong>' + nature + '｜<strong>生活應用：</strong>' + app + '</div>';
+      }
+
+      /* ---------- 實驗 2：阿基米德浮力與液壓實驗室 ---------- */
+      function drawBuoyancyLab() {
+        var dObj = Number(document.getElementById('labBuoyDobj').value) || 0.8;
+        var dLiq = Number(document.getElementById('labBuoyDliq').value) || 1.0;
+        var vol = Number(document.getElementById('labBuoyV').value) || 100;
+
+        document.getElementById('labBuoyDobjVal').textContent = fmtNum(dObj, 1) + ' g/cm³';
+        document.getElementById('labBuoyDliqVal').textContent = fmtNum(dLiq, 1) + ' g/cm³';
+        document.getElementById('labBuoyVVal').textContent = fmtNum(vol, 0) + ' cm³';
+
+        var W = dObj * vol; // gw
+        var isFloating = dObj < dLiq - 1e-6;
+        var isSuspended = Math.abs(dObj - dLiq) <= 1e-6;
+        var isSinking = dObj > dLiq + 1e-6;
+
+        var vSub = isSinking ? vol : vol * (dObj / dLiq);
+        var subFrac = vSub / vol;
+        var B = vSub * dLiq; // gw
+        var Wapp = Math.max(0, W - B); // 彈簧秤視重
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 480;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('阿基米德浮力原理：B = V排 × d液（與物重 W 向量對比）', w / 2, 22);
+
+        /* 燒杯幾何配置 */
+        var beakerW = Math.min(220, w * 0.52);
+        var beakerH = h - 108;
+        var beakerX = Math.floor(w * 0.44 - beakerW / 2);
+        var beakerY = 74;
+        var beakerBot = beakerY + beakerH;
+
+        /* 原液面與排開上升後液面 */
+        var baseLiqH = beakerH * 0.56;
+        var risePx = (vSub / 200) * (beakerH * 0.24);
+        var baseSurfaceY = beakerBot - baseLiqH;
+        var curSurfaceY = beakerBot - baseLiqH - risePx;
+
+        /* 液體顏色依液體密度微調 */
+        var liqFill = dLiq >= 1.15 ? 'rgba(13, 148, 136, 0.26)' : (dLiq <= 0.85 ? 'rgba(245, 158, 11, 0.22)' : 'rgba(14, 165, 233, 0.24)');
+        var liqStroke = dLiq >= 1.15 ? '#0d9488' : (dLiq <= 0.85 ? '#d97706' : '#0284c7');
+
+        ctx.fillStyle = liqFill;
+        ctx.fillRect(beakerX + 2, curSurfaceY, beakerW - 4, beakerBot - curSurfaceY - 2);
+
+        /* 原液面虛線 */
+        ctx.save();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(beakerX + 2, baseSurfaceY);
+        ctx.lineTo(beakerX + beakerW - 2, baseSurfaceY);
+        ctx.stroke();
+        ctx.restore();
+
+        /* 現液面實線 */
+        ctx.strokeStyle = liqStroke;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(beakerX + 2, curSurfaceY);
+        ctx.lineTo(beakerX + beakerW - 2, curSurfaceY);
+        ctx.stroke();
+
+        /* 燒杯外框與刻度 */
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(beakerX, beakerY);
+        ctx.lineTo(beakerX, beakerBot);
+        ctx.lineTo(beakerX + beakerW, beakerBot);
+        ctx.lineTo(beakerX + beakerW, beakerY);
+        ctx.stroke();
+
+        for (var tk = 1; tk <= 5; tk++) {
+          var ty = beakerBot - (beakerH * tk) / 6;
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(beakerX, ty);
+          ctx.lineTo(beakerX + 10, ty);
+          ctx.stroke();
+        }
+
+        /* 物體方塊尺寸依體積縮放 */
+        var boxSide = Math.round(42 + (vol / 200) * 34);
+        var boxX = Math.floor(beakerX + (beakerW - boxSide) / 2);
+        var boxY;
+        if (isFloating) {
+          boxY = Math.round(curSurfaceY - boxSide * (1 - subFrac));
+        } else if (isSuspended) {
+          boxY = Math.round(curSurfaceY + (beakerBot - curSurfaceY - boxSide) * 0.45);
+        } else {
+          boxY = beakerBot - boxSide - 4;
+        }
+        var boxCx = boxX + boxSide / 2;
+        var boxCy = boxY + boxSide / 2;
+
+        /* 若沉體，繪製上方彈簧秤細線與讀數（呈現視重） */
+        if (isSinking) {
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(boxCx, 36);
+          ctx.lineTo(boxCx, boxY);
+          ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(boxCx - 38, 30, 76, 18);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('視重 ' + fmtNum(Wapp, 0) + ' gw', boxCx, 43);
+        }
+
+        /* 繪製物體本體 */
+        ctx.fillStyle = isSinking ? '#cbd5e1' : '#fde68a';
+        ctx.strokeStyle = isSinking ? '#334155' : '#b45309';
+        ctx.lineWidth = 2.2;
+        ctx.fillRect(boxX, boxY, boxSide, boxSide);
+        ctx.strokeRect(boxX, boxY, boxSide, boxSide);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 10.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('d=' + fmtNum(dObj, 1), boxCx, boxCy + 4);
+
+        /* 力向量：重力 W（向下紅箭）與浮力 B（向上藍箭） */
+        var maxForce = Math.max(W, B, 100);
+        var maxArrowLen = Math.min(72, beakerH * 0.36);
+        var wLen = Math.max(22, (W / maxForce) * maxArrowLen);
+        var bLen = Math.max(22, (B / maxForce) * maxArrowLen);
+
+        /* 重力 W（偏左一點避免與 B 完全重疊） */
+        var wx = boxCx - 12;
+        var wyEnd = Math.min(h - 16, boxCy + wLen);
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(wx, boxCy);
+        ctx.lineTo(wx, wyEnd);
+        ctx.stroke();
+        drawArrowHead(ctx, wx, boxCy, wx, wyEnd, 8, '#dc2626');
+
+        /* 浮力 B（偏右一點） */
+        var bx = boxCx + 12;
+        var byEnd = Math.max(36, boxCy - bLen);
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(bx, boxCy);
+        ctx.lineTo(bx, byEnd);
+        ctx.stroke();
+        drawArrowHead(ctx, bx, boxCy, bx, byEnd, 8, '#0284c7');
+
+        /* 右側數據與液壓深度標牌 */
+        var infoX = beakerX + beakerW + (isNarrow ? 12 : 24);
+        var canFitRight = infoX + 95 <= w;
+        if (canFitRight) {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#dc2626';
+          ctx.font = '800 11.5px sans-serif';
+          ctx.fillText('↓ 重力 W = ' + fmtNum(W, 1) + ' gw', infoX, beakerY + 26);
+          ctx.fillStyle = '#0284c7';
+          ctx.fillText('↑ 浮力 B = ' + fmtNum(B, 1) + ' gw', infoX, beakerY + 48);
+          ctx.fillStyle = '#0f766e';
+          ctx.fillText('沒入 V排 = ' + fmtNum(vSub, 1) + ' cm³', infoX, beakerY + 72);
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 11px sans-serif';
+          ctx.fillText('吃水比例：' + fmtNum(subFrac * 100, 0) + '%', infoX, beakerY + 94);
+          ctx.fillText('液面上升 ∝ V排', infoX, beakerY + 116);
+
+          /* 底部液壓說明 */
+          var depthCm = 12;
+          var pBot = depthCm * dLiq;
+          ctx.fillStyle = '#075985';
+          ctx.fillText('杯底液壓 P = h·d液', infoX, beakerBot - 22);
+          ctx.fillText('(設 h=12cm → ' + fmtNum(pBot, 1) + ' gw/cm²)', infoX, beakerBot - 6);
+        }
+
+        /* 液面標記 */
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 10px sans-serif';
+        ctx.textAlign = 'right';
+        if (beakerX > 46) {
+          ctx.fillText('原液面', beakerX - 5, baseSurfaceY + 3);
+          ctx.fillStyle = liqStroke;
+          ctx.fillText('上升後', beakerX - 5, curSurfaceY + 3);
+        }
+        ctx.textAlign = 'left';
+
+        var stateText = isFloating
+          ? '浮體（d物 < d液，浮力 B = 物重 W）'
+          : (isSuspended ? '懸浮體（d物 = d液，完全沒入且 B = W）' : '沉體（d物 > d液，完全沒入但 B < W）');
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>浮沉狀態：</strong>' + stateText + '｜<strong>物重 W：</strong>' + fmtNum(W, 1) + ' gw｜<strong>浮力 B：</strong><strong>' + fmtNum(B, 1) + ' gw</strong></div>' +
+          '<div style="margin-top:4px;"><strong>排開液體體積 V排：</strong>' + fmtNum(vSub, 1) + ' cm³（沒入 ' + fmtNum(subFrac * 100, 1) + '%）｜<strong>彈簧秤視重 W視 = W − B：</strong><strong>' + fmtNum(Wapp, 1) + ' gw</strong></div>';
+      }
+
+      /* ---------- 實驗 3：串並聯歐姆定律與電功率實驗室 ---------- */
+      function drawCircuitLab() {
+        var mode = document.getElementById('labCircMode').value;
+        var V = Number(document.getElementById('labCircV').value) || 12;
+        var R1 = Number(document.getElementById('labCircR1').value) || 4;
+        var R2 = Number(document.getElementById('labCircR2').value) || 6;
+
+        document.getElementById('labCircVVal').textContent = V + ' V';
+        document.getElementById('labCircR1Val').textContent = R1 + ' Ω';
+        document.getElementById('labCircR2Val').textContent = R2 + ' Ω';
+
+        var isSeries = mode === 'series';
+        var Rtot, Itot, V1, V2, I1, I2, P1, P2, Ptot;
+        if (isSeries) {
+          Rtot = R1 + R2;
+          Itot = V / Rtot;
+          I1 = Itot;
+          I2 = Itot;
+          V1 = Itot * R1;
+          V2 = Itot * R2;
+          P1 = V1 * I1;
+          P2 = V2 * I2;
+          Ptot = P1 + P2;
+        } else {
+          Rtot = (R1 * R2) / (R1 + R2);
+          V1 = V;
+          V2 = V;
+          I1 = V / R1;
+          I2 = V / R2;
+          Itot = I1 + I2;
+          P1 = V1 * I1;
+          P2 = V2 * I2;
+          Ptot = P1 + P2;
+        }
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 480;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText((isSeries ? '串聯電路' : '並聯電路') + '歐姆定律（V = I × R）與電功率（P = I × V）', w / 2, 22);
+
+        function drawBulb(bx, by, label, R, P, subInfo) {
+          /* 發光暈圈半徑與透明度依電功率縮放 */
+          var glowFactor = Math.min(1, Math.sqrt(P / 45));
+          var glowR = 20 + glowFactor * 34;
+          var grad = ctx.createRadialGradient(bx, by, 6, bx, by, glowR);
+          grad.addColorStop(0, 'rgba(250, 204, 21, ' + (0.28 + glowFactor * 0.58).toFixed(2) + ')');
+          grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(bx, by, glowR, 0, Math.PI * 2);
+          ctx.fill();
+
+          /* 燈泡圓框與燈絲 */
+          ctx.fillStyle = '#fffbeb';
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(bx, by, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(bx - 8, by + 6);
+          ctx.lineTo(bx - 4, by - 4);
+          ctx.lineTo(bx, by + 3);
+          ctx.lineTo(bx + 4, by - 4);
+          ctx.lineTo(bx + 8, by + 6);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 11.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label + ' = ' + R + 'Ω', bx, by - 25);
+          ctx.fillStyle = '#0f766e';
+          ctx.font = '700 10.5px sans-serif';
+          ctx.fillText(subInfo, bx, by + 32);
+          ctx.fillStyle = '#b45309';
+          ctx.fillText('P = ' + fmtNum(P, 1) + ' W', bx, by + 46);
+        }
+
+        function drawBattery(bx, by) {
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 3;
+          /* 正極長線 */
+          ctx.beginPath();
+          ctx.moveTo(bx - 6, by - 18);
+          ctx.lineTo(bx - 6, by + 18);
+          ctx.stroke();
+          /* 負極短粗線 */
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(bx + 6, by - 10);
+          ctx.lineTo(bx + 6, by + 10);
+          ctx.stroke();
+
+          ctx.fillStyle = '#dc2626';
+          ctx.font = '800 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('+', bx - 14, by - 12);
+          ctx.fillStyle = '#0284c7';
+          ctx.fillText('−', bx + 15, by - 12);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 11.5px sans-serif';
+          ctx.fillText('電源 ' + V + ' V', bx, by + 34);
+        }
+
+        var leftX = Math.max(48, Math.floor(w * 0.16));
+        var rightX = Math.min(w - 48, Math.floor(w * 0.84));
+        var topY = 92;
+        var botY = h - 66;
+        var midX = Math.floor((leftX + rightX) / 2);
+
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2.6;
+
+        if (isSeries) {
+          var b1x = Math.floor(leftX + (rightX - leftX) * 0.34);
+          var b2x = Math.floor(leftX + (rightX - leftX) * 0.68);
+          /* 外框導線 */
+          ctx.beginPath();
+          ctx.moveTo(midX - 6, botY);
+          ctx.lineTo(leftX, botY);
+          ctx.lineTo(leftX, topY);
+          ctx.lineTo(b1x - 18, topY);
+          ctx.moveTo(b1x + 18, topY);
+          ctx.lineTo(b2x - 18, topY);
+          ctx.moveTo(b2x + 18, topY);
+          ctx.lineTo(rightX, topY);
+          ctx.lineTo(rightX, botY);
+          ctx.lineTo(midX + 6, botY);
+          ctx.stroke();
+
+          /* 電流方向箭頭 */
+          drawArrowHead(ctx, leftX, botY - 20, leftX, topY + 34, 9, '#0284c7');
+          ctx.fillStyle = '#0284c7';
+          ctx.font = '800 11px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('I總 = ' + fmtNum(Itot, 2) + ' A', leftX + 8, (topY + botY) / 2);
+
+          drawBulb(b1x, topY, 'R₁', R1, P1, 'V₁=' + fmtNum(V1, 1) + 'V');
+          drawBulb(b2x, topY, 'R₂', R2, P2, 'V₂=' + fmtNum(V2, 1) + 'V');
+          drawBattery(midX, botY);
+        } else {
+          /* 並聯雙支路 */
+          var branch1Y = 82;
+          var branch2Y = 186;
+          var batY = h - 54;
+          var nodeL = Math.floor(leftX + (rightX - leftX) * 0.16);
+          var nodeR = Math.floor(leftX + (rightX - leftX) * 0.84);
+
+          ctx.beginPath();
+          /* 主幹與電源 */
+          ctx.moveTo(midX - 6, batY);
+          ctx.lineTo(leftX, batY);
+          ctx.lineTo(leftX, branch2Y);
+          ctx.lineTo(nodeL, branch2Y);
+          ctx.moveTo(nodeL, branch2Y);
+          ctx.lineTo(nodeL, branch1Y);
+          ctx.lineTo(midX - 18, branch1Y);
+          ctx.moveTo(midX + 18, branch1Y);
+          ctx.lineTo(nodeR, branch1Y);
+          ctx.lineTo(nodeR, branch2Y);
+          ctx.lineTo(rightX, branch2Y);
+          ctx.lineTo(rightX, batY);
+          ctx.lineTo(midX + 6, batY);
+          /* 下支路 */
+          ctx.moveTo(nodeL, branch2Y);
+          ctx.lineTo(midX - 18, branch2Y);
+          ctx.moveTo(midX + 18, branch2Y);
+          ctx.lineTo(nodeR, branch2Y);
+          ctx.stroke();
+
+          /* 節點黑點 */
+          [nodeL, nodeR].forEach(function (nx) {
+            ctx.beginPath();
+            ctx.arc(nx, branch2Y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+          });
+
+          drawArrowHead(ctx, leftX, batY - 12, leftX, branch2Y + 18, 9, '#0284c7');
+          ctx.fillStyle = '#0284c7';
+          ctx.font = '800 11px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('I總=' + fmtNum(Itot, 2) + 'A', leftX + 6, batY - 14);
+
+          drawBulb(midX, branch1Y, 'R₁', R1, P1, 'I₁=' + fmtNum(I1, 2) + 'A');
+          drawBulb(midX, branch2Y, 'R₂', R2, P2, 'I₂=' + fmtNum(I2, 2) + 'A');
+          drawBattery(midX, batY);
+        }
+
+        var brighter = Math.abs(P1 - P2) < 0.05
+          ? '兩燈泡電功率相同，一樣亮'
+          : (P1 > P2 ? 'R₁ 燈泡電功率較大（較亮）' : 'R₂ 燈泡電功率較大（較亮）');
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>總電阻 R總：</strong><strong>' + fmtNum(Rtot, 2) + ' Ω</strong>｜<strong>總電流 I總：</strong><strong>' + fmtNum(Itot, 2) + ' A</strong>｜<strong>總電功率 P總：</strong><strong>' + fmtNum(Ptot, 1) + ' W</strong></div>' +
+          '<div style="margin-top:4px;"><strong>分壓／分流與功率：</strong>R₁（' + fmtNum(V1, 1) + 'V, ' + fmtNum(I1, 2) + 'A, ' + fmtNum(P1, 1) + 'W）｜R₂（' + fmtNum(V2, 1) + 'V, ' + fmtNum(I2, 2) + 'A, ' + fmtNum(P2, 1) + 'W）→ <strong>' + brighter + '</strong></div>';
+      }
+
+      /* ---------- 實驗 4：酸鹼滴定 pH 曲線與指示劑實驗室 ---------- */
+      function calcTitrationPH(vb) {
+        var va = 25;
+        var c = 0.1;
+        var vTot = va + vb;
+        if (Math.abs(vb - va) < 1e-6) return 7.0;
+        if (vb < va) {
+          var hConc = (c * (va - vb)) / vTot;
+          return Math.max(0, -Math.log(hConc) / Math.LN10);
+        }
+        var ohConc = (c * (vb - va)) / vTot;
+        var pOH = -Math.log(ohConc) / Math.LN10;
+        return Math.min(14, 14 - pOH);
+      }
+
+      function getIndicatorVisual(ind, ph) {
+        if (ind === 'phenolphthalein') {
+          if (ph < 8.2) return { color: 'rgba(226, 232, 240, 0.35)', stroke: '#94a3b8', name: '無色', range: [8.2, 10.0], bandColor: 'rgba(236, 72, 153, 0.14)' };
+          if (ph < 10.0) return { color: 'rgba(244, 114, 182, 0.42)', stroke: '#ec4899', name: '淡粉紅色', range: [8.2, 10.0], bandColor: 'rgba(236, 72, 153, 0.14)' };
+          return { color: 'rgba(219, 39, 119, 0.65)', stroke: '#be185d', name: '桃紅色', range: [8.2, 10.0], bandColor: 'rgba(236, 72, 153, 0.14)' };
+        }
+        if (ind === 'litmus') {
+          if (ph < 5.0) return { color: 'rgba(239, 68, 68, 0.45)', stroke: '#dc2626', name: '紅色', range: [5.0, 8.0], bandColor: 'rgba(139, 92, 246, 0.14)' };
+          if (ph <= 8.0) return { color: 'rgba(139, 92, 246, 0.42)', stroke: '#7c3aed', name: '紫色', range: [5.0, 8.0], bandColor: 'rgba(139, 92, 246, 0.14)' };
+          return { color: 'rgba(59, 130, 246, 0.48)', stroke: '#2563eb', name: '藍色', range: [5.0, 8.0], bandColor: 'rgba(139, 92, 246, 0.14)' };
+        }
+        /* btb 溴瑞香草酚藍 */
+        if (ph < 6.0) return { color: 'rgba(250, 204, 21, 0.5)', stroke: '#ca8a04', name: '黃色', range: [6.0, 7.6], bandColor: 'rgba(16, 185, 129, 0.16)' };
+        if (ph <= 7.6) return { color: 'rgba(16, 185, 129, 0.48)', stroke: '#059669', name: '綠色', range: [6.0, 7.6], bandColor: 'rgba(16, 185, 129, 0.16)' };
+        return { color: 'rgba(14, 165, 233, 0.52)', stroke: '#0284c7', name: '藍色', range: [6.0, 7.6], bandColor: 'rgba(16, 185, 129, 0.16)' };
+      }
+
+      function drawTitrationLab() {
+        var vb = Number(document.getElementById('labTitrV').value) || 0;
+        var ind = document.getElementById('labTitrInd').value;
+        var ph = calcTitrationPH(vb);
+        var vis = getIndicatorVisual(ind, ph);
+
+        document.getElementById('labTitrVVal').textContent = fmtNum(vb, 1) + ' mL';
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 480;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 11 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('酸鹼中和滴定（25 mL 0.1 M HCl ＋ 0.1 M NaOH）', w / 2, 20);
+
+        /* 左側：滴定燒杯與微觀離子示意 */
+        var splitX = Math.floor(w * (isNarrow ? 0.42 : 0.38));
+        var bkW = Math.min(148, splitX - 28);
+        var bkH = h - 132;
+        var bkX = Math.floor((splitX - bkW) / 2);
+        var bkY = 78;
+        var bkBot = bkY + bkH;
+
+        /* 滴定管尖端 */
+        var tipX = bkX + bkW / 2;
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tipX - 7, 34);
+        ctx.lineTo(tipX - 3, 56);
+        ctx.lineTo(tipX + 3, 56);
+        ctx.lineTo(tipX + 7, 34);
+        ctx.stroke();
+
+        if (vb > 0) {
+          ctx.fillStyle = '#0284c7';
+          ctx.beginPath();
+          ctx.arc(tipX, 66, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        /* 燒杯內液面（隨 25 + vb 升高） */
+        var liqFrac = 0.36 + (vb / 50) * 0.42;
+        var liqH = bkH * liqFrac;
+        var liqTop = bkBot - liqH;
+
+        ctx.fillStyle = vis.color;
+        ctx.fillRect(bkX + 2, liqTop, bkW - 4, liqH - 2);
+        ctx.strokeStyle = vis.stroke;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bkX + 2, liqTop);
+        ctx.lineTo(bkX + bkW - 2, liqTop);
+        ctx.stroke();
+
+        /* 燒杯外框 */
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(bkX, bkY);
+        ctx.lineTo(bkX, bkBot);
+        ctx.lineTo(bkX + bkW, bkBot);
+        ctx.lineTo(bkX + bkW, bkY);
+        ctx.stroke();
+
+        /* 微觀離子泡泡（Cl⁻ 恆 4 顆，H⁺ 由 4→0，Na⁺ 由 0→8，OH⁻ 在 >25mL 時 0→4） */
+        var ions = [];
+        var nCl = 4;
+        var nH = vb < 25 ? Math.max(1, Math.round(4 * (1 - vb / 25))) : 0;
+        var nNa = vb > 0 ? Math.min(8, Math.max(1, Math.round(8 * (vb / 50)))) : 0;
+        var nOH = vb > 25 ? Math.max(1, Math.round(4 * ((vb - 25) / 25))) : 0;
+
+        for (var i = 0; i < nCl; i++) ions.push({ lbl: 'Cl⁻', bg: '#0d9488' });
+        for (var i2 = 0; i2 < nH; i2++) ions.push({ lbl: 'H⁺', bg: '#dc2626' });
+        for (var i3 = 0; i3 < nNa; i3++) ions.push({ lbl: 'Na⁺', bg: '#d97706' });
+        for (var i4 = 0; i4 < nOH; i4++) ions.push({ lbl: 'OH⁻', bg: '#2563eb' });
+
+        var cols = Math.max(3, Math.floor((bkW - 14) / 28));
+        ions.forEach(function (ion, idx) {
+          var col = idx % cols;
+          var row = Math.floor(idx / cols);
+          var ix = bkX + 18 + col * ((bkW - 36) / Math.max(1, cols - 1));
+          var iy = bkBot - 16 - row * 24;
+          if (iy < liqTop + 11) return;
+          ctx.beginPath();
+          ctx.arc(ix, iy, 10.5, 0, Math.PI * 2);
+          ctx.fillStyle = ion.bg;
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 8.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(ion.lbl, ix, iy + 3);
+        });
+
+        /* 左側底部指示劑標籤 */
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('呈色：' + vis.name, bkX + bkW / 2, bkBot + 20);
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 10.5px sans-serif';
+        ctx.fillText('pH = ' + fmtNum(ph, 2), bkX + bkW / 2, bkBot + 36);
+
+        /* 右側：S 型 pH 滴定曲線 */
+        var gL = splitX + (isNarrow ? 26 : 36);
+        var gR = w - 16;
+        var gT = 46;
+        var gB = h - 42;
+        var gW = Math.max(90, gR - gL);
+        var gH = gB - gT;
+
+        function gx(v) { return gL + (v / 50) * gW; }
+        function gy(pVal) { return gB - (pVal / 14) * gH; }
+
+        /* 指示劑變色帶 */
+        var bandTop = gy(vis.range[1]);
+        var bandBot = gy(vis.range[0]);
+        ctx.fillStyle = vis.bandColor;
+        ctx.fillRect(gL, bandTop, gW, bandBot - bandTop);
+
+        /* 格線與刻度 */
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        [0, 7, 14].forEach(function (pv) {
+          var py = gy(pv);
+          ctx.beginPath();
+          ctx.moveTo(gL, py);
+          ctx.lineTo(gR, py);
+          ctx.stroke();
+        });
+        [0, 10, 25, 40, 50].forEach(function (vv) {
+          var vx = gx(vv);
+          ctx.beginPath();
+          ctx.moveTo(vx, gT);
+          ctx.lineTo(vx, gB);
+          ctx.stroke();
+        });
+
+        /* 坐標軸 */
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(gL, gT);
+        ctx.lineTo(gL, gB);
+        ctx.lineTo(gR, gB);
+        ctx.stroke();
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 10px sans-serif';
+        ctx.textAlign = 'right';
+        [0, 7, 14].forEach(function (pv) {
+          ctx.fillText(String(pv), gL - 5, gy(pv) + 3);
+        });
+        ctx.textAlign = 'center';
+        [0, 25, 50].forEach(function (vv) {
+          ctx.fillText(String(vv), gx(vv), gB + 14);
+        });
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText('NaOH 體積 (mL)', gL + gW / 2, gB + 30);
+
+        /* 當量點參考十字虛線 (25 mL, pH 7) */
+        ctx.save();
+        ctx.strokeStyle = '#0d9488';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(gx(25), gT);
+        ctx.lineTo(gx(25), gB);
+        ctx.moveTo(gL, gy(7));
+        ctx.lineTo(gR, gy(7));
+        ctx.stroke();
+        ctx.restore();
+
+        /* 繪製完整 S 型 pH 曲線 */
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        var steps = 200;
+        for (var k = 0; k <= steps; k++) {
+          var vStep = (50 * k) / steps;
+          var pStep = calcTitrationPH(vStep);
+          var px = gx(vStep), py = gy(pStep);
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        /* 當量點空心圓標註 */
+        ctx.beginPath();
+        ctx.arc(gx(25), gy(7), 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#0d9488';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        /* 當前狀態紅點 */
+        var curX = gx(vb), curY = gy(ph);
+        ctx.beginPath();
+        ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#dc2626';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#b91c1c';
+        ctx.font = '800 10.5px sans-serif';
+        ctx.textAlign = curX > gR - 64 ? 'right' : 'left';
+        ctx.fillText('(' + fmtNum(vb, 1) + 'mL, pH ' + fmtNum(ph, 1) + ')', curX + (curX > gR - 64 ? -8 : 8), Math.max(gT + 12, curY - 8));
+        ctx.textAlign = 'left';
+
+        var acidity = Math.abs(vb - 25) < 1e-6
+          ? '中性（恰達當量點，H⁺ 與 OH⁻ 完全中和為 H₂O）'
+          : (vb < 25 ? '酸性（H⁺ 尚未中和完畢，[H⁺] > [OH⁻]）' : '鹼性（NaOH 過量，[OH⁻] > [H⁺]）');
+        var ionDesc = Math.abs(vb - 25) < 1e-6
+          ? 'Na⁺、Cl⁻（食鹽水，另含極微量水自解離離子）'
+          : (vb < 25 ? 'H⁺、Cl⁻' + (vb > 0 ? '、Na⁺' : '') : 'Na⁺、Cl⁻、OH⁻');
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>滴定進度：</strong>滴入 0.1 M NaOH <strong>' + fmtNum(vb, 1) + ' mL</strong>｜<strong>目前 pH：</strong><strong>' + fmtNum(ph, 2) + '</strong>｜<strong>指示劑呈色：</strong>' + vis.name + '</div>' +
+          '<div style="margin-top:4px;"><strong>溶液性質：</strong>' + acidity + '｜<strong>主要離子：</strong>' + ionDesc + '（淨離子式 H⁺ + OH⁻ → H₂O）</div>';
+      }
+
+      function renderActiveLab() {
+        var meta = LAB_META[state.activeLab] || LAB_META.optics;
+        document.getElementById('labTitle').textContent = meta.title;
+        document.getElementById('labDesc').textContent = meta.desc;
+
+        document.getElementById('ctrlOptics').hidden = state.activeLab !== 'optics';
+        document.getElementById('ctrlBuoyancy').hidden = state.activeLab !== 'buoyancy';
+        document.getElementById('ctrlCircuit').hidden = state.activeLab !== 'circuit';
+        document.getElementById('ctrlTitration').hidden = state.activeLab !== 'titration';
+
+        document.querySelectorAll('.jhs-lab-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-lab') === state.activeLab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (state.activeLab === 'optics') drawOpticsLab();
+        else if (state.activeLab === 'buoyancy') drawBuoyancyLab();
+        else if (state.activeLab === 'circuit') drawCircuitLab();
+        else if (state.activeLab === 'titration') drawTitrationLab();
+      }
+
+      /* ======================================================================
+         事件委派與互動綁定
+         ====================================================================== */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.jhs-tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.getElementById('panelLessons').hidden = tabName !== 'lessons';
+        document.getElementById('panelConfusions').hidden = tabName !== 'confusions';
+        document.getElementById('panelLabs').hidden = tabName !== 'labs';
+        document.getElementById('panelQuiz').hidden = tabName !== 'quiz';
+
+        if (tabName === 'labs') {
+          window.requestAnimationFrame(renderActiveLab);
+        } else if (tabName === 'quiz') {
+          rebuildQuizAndRender(false);
+        }
+      }
+
+      /* 難度切換器 */
+      document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyDifficulty(btn.getAttribute('data-level-btn'), true);
+        });
+      });
+
+      /* 瀏覽模式切換（標準 vs 自訂範圍） */
+      document.getElementById('btnModeStandard').addEventListener('click', function () {
+        setMockCapMode(false);
+        state.scopeMode = 'standard';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        var btnC = document.getElementById('btnModeCustom');
+        btnC.classList.remove('is-active');
+        btnC.setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = false;
+        document.getElementById('standardSearchWrap').hidden = false;
+        document.getElementById('customFilterBox').hidden = true;
+        updateTabCounts();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnModeCustom').addEventListener('click', function () {
+        setMockCapMode(false);
+        state.scopeMode = 'custom';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        var btnS = document.getElementById('btnModeStandard');
+        btnS.classList.remove('is-active');
+        btnS.setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = true;
+        document.getElementById('standardSearchWrap').hidden = true;
+        document.getElementById('customFilterBox').hidden = false;
+        renderCustomGrid();
+        updateTabCounts();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      /* 搜尋框 */
+      var searchInput = document.getElementById('unitSearchInput');
+      var searchClear = document.getElementById('unitSearchClear');
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = this.value;
+        searchClear.hidden = !this.value;
+        renderUnitList();
+        renderActiveUnit();
+      });
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClear.hidden = true;
+        renderUnitList();
+        renderActiveUnit();
+      });
+
+      /* 年級與學期篩選 */
+      document.getElementById('gradeFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-grade]');
+        if (!btn) return;
+        state.gradeFilter = btn.getAttribute('data-grade');
+        state.semesterFilter = 'all';
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('semesterFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sem]');
+        if (!btn) return;
+        state.semesterFilter = btn.getAttribute('data-sem');
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      /* 自訂範圍多選 */
+      document.getElementById('customUnitGrid').addEventListener('change', function (e) {
+        var cb = e.target.closest('[data-custom-uid]');
+        if (!cb) return;
+        state.customUnitIds[cb.getAttribute('data-custom-uid')] = cb.checked;
+        updateCustomSummary();
+        updateTabCounts();
+      });
+
+      document.getElementById('btnCustomAll').addEventListener('click', function () {
+        allUnits.forEach(function (u) { state.customUnitIds[u.id] = true; });
+        renderCustomGrid();
+        updateTabCounts();
+      });
+
+      function selectCustomByBucket(targetBucket) {
+        state.customUnitIds = {};
+        allUnits.forEach(function (u) {
+          if (u._gradeBucket === targetBucket || u.gradeId === targetBucket) state.customUnitIds[u.id] = true;
+        });
+        renderCustomGrid();
+        updateTabCounts();
+      }
+
+      document.getElementById('btnCustomG8').addEventListener('click', function () { selectCustomByBucket('jh8'); });
+      document.getElementById('btnCustomG9').addEventListener('click', function () { selectCustomByBucket('jh9'); });
+
+      document.getElementById('btnCustomClear').addEventListener('click', function () {
+        state.customUnitIds = {};
+        renderCustomGrid();
+        updateTabCounts();
+      });
+
+      document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        setMockCapMode(false);
+        switchTab('quiz');
+        rebuildQuizAndRender(true);
+      });
+
+      /* 左側單元點選 */
+      document.getElementById('unitList').addEventListener('click', function (e) {
+        var item = e.target.closest('[data-uid]');
+        if (!item) return;
+        setMockCapMode(false);
+        state.activeUnitId = item.getAttribute('data-uid');
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz' && state.scopeMode === 'standard') {
+          rebuildQuizAndRender(true);
+        }
+      });
+
+      /* 四大分頁切換 */
+      document.querySelectorAll('.jhs-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* 全局抽考標註切換 */
+      document.getElementById('btnToggleAllAnno').addEventListener('click', function () {
+        state.hideAllAnno = !state.hideAllAnno;
+        this.textContent = state.hideAllAnno ? '全局顯示標註' : '全局隱藏標註（抽考模式）';
+        document.querySelectorAll('#lessonList .jhs-svg-stage').forEach(function (st) {
+          st.classList.toggle('is-hide-anno', state.hideAllAnno);
+        });
+        document.querySelectorAll('#lessonList [data-act="toggle-anno"]').forEach(function (b) {
+          b.textContent = state.hideAllAnno ? '顯示標註' : '隱藏標註抽考';
+        });
+      });
+
+      /* 單圖抽考與 Lightbox 開啟（講義區） */
+      document.getElementById('lessonList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var box = btn.closest('.jhs-svg-box');
+        if (!box) return;
+        var stage = box.querySelector('.jhs-svg-stage');
+        var act = btn.getAttribute('data-act');
+        if (act === 'toggle-anno' && stage) {
+          var hiddenNow = stage.classList.toggle('is-hide-anno');
+          btn.textContent = hiddenNow ? '顯示標註' : '隱藏標註抽考';
+        } else if (act === 'open-lb' && stage) {
+          openLightbox(stage.innerHTML, btn.getAttribute('data-lb-title'));
+        }
+      });
+
+      /* Lightbox 控制 */
+      document.getElementById('lbZoomIn').addEventListener('click', function () {
+        lbScale = Math.min(2.4, +(lbScale + 0.2).toFixed(2));
+        document.getElementById('lightboxInner').style.transform = 'scale(' + lbScale + ')';
+      });
+      document.getElementById('lbZoomOut').addEventListener('click', function () {
+        lbScale = Math.max(0.6, +(lbScale - 0.2).toFixed(2));
+        document.getElementById('lightboxInner').style.transform = 'scale(' + lbScale + ')';
+      });
+      document.getElementById('lbZoomReset').addEventListener('click', function () {
+        lbScale = 1;
+        document.getElementById('lightboxInner').style.transform = 'scale(1)';
+      });
+      document.getElementById('lbToggleAnno').addEventListener('click', function () {
+        lbHideAnno = !lbHideAnno;
+        document.getElementById('lightboxInner').classList.toggle('is-hide-anno', lbHideAnno);
+        this.textContent = lbHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('svgLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !document.getElementById('svgLightbox').hidden) {
+          closeLightbox();
+        }
+      });
+
+      /* 四大實驗室切換與事件綁定 */
+      document.querySelectorAll('.jhs-lab-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeLab = btn.getAttribute('data-lab');
+          renderActiveLab();
+        });
+      });
+
+      [
+        'labOptF', 'labOptP',
+        'labBuoyDobj', 'labBuoyDliq', 'labBuoyV',
+        'labCircMode', 'labCircV', 'labCircR1', 'labCircR2',
+        'labTitrV', 'labTitrInd'
+      ].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', renderActiveLab);
+          el.addEventListener('change', renderActiveLab);
+        }
+      });
+
+      /* 實驗 1：凸透鏡快速定位鈕 */
+      document.querySelectorAll('[data-opt-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = Number(document.getElementById('labOptF').value) || 8;
+          var preset = btn.getAttribute('data-opt-preset');
+          var nextP = 2 * f;
+          if (preset === 'gt2f') nextP = Math.min(30, Math.round(f * 2.6 * 2) / 2);
+          else if (preset === 'eq2f') nextP = Math.min(30, f * 2);
+          else if (preset === 'f2f') nextP = Math.min(30, Math.max(f + 1, Math.round(f * 1.45 * 2) / 2));
+          else if (preset === 'ltf') nextP = Math.max(2, Math.round(f * 0.6 * 2) / 2);
+          document.getElementById('labOptP').value = String(nextP);
+          drawOpticsLab();
+        });
+      });
+
+      /* 實驗 2：液體密度快捷鈕 */
+      document.querySelectorAll('[data-liq-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('labBuoyDliq').value = btn.getAttribute('data-liq-preset');
+          drawBuoyancyLab();
+        });
+      });
+
+      /* 實驗 4：滴定體積快捷鈕 */
+      document.querySelectorAll('[data-titr-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('labTitrV').value = btn.getAttribute('data-titr-preset');
+          drawTitrationLab();
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeTab === 'labs') renderActiveLab();
+      });
+
+      /* 智慧刷題工具列事件 */
+      function launchMockCapExam() {
+        setMockCapMode(true);
+        state.roundSeed++;
+        switchTab('quiz');
+        rebuildQuizAndRender(true);
+        document.getElementById('panelQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      document.getElementById('btnStartMockCapTop').addEventListener('click', launchMockCapExam);
+      document.getElementById('btnStartMockCap').addEventListener('click', launchMockCapExam);
+      document.getElementById('btnMockCapReshuffle').addEventListener('click', function () {
+        state.roundSeed++;
+        rebuildQuizAndRender(true);
+      });
+      document.getElementById('btnExitMockCap').addEventListener('click', function () {
+        setMockCapMode(false);
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkAllLevels').addEventListener('change', function () {
+        state.allLevelsInQuiz = this.checked;
+        if (!state.mockCapMode) rebuildQuizAndRender(true);
+      });
+
+      document.querySelectorAll('.jhs-qmode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMockCapMode(false);
+          state.quizMode = btn.getAttribute('data-qmode');
+          document.querySelectorAll('.jhs-qmode-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          document.getElementById('roundSizeSelect').hidden = state.quizMode !== 'round';
+          rebuildQuizAndRender(true);
+        });
+      });
+
+      document.getElementById('roundSizeSelect').addEventListener('change', function () {
+        state.roundSize = Number(this.value) || 10;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnNewRound').addEventListener('click', function () {
+        state.roundSeed++;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnNextVariant').addEventListener('click', function () {
+        state.variantSeed++;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkShuffleOpts').addEventListener('change', function () {
+        state.shuffleOptions = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkPrioritize').addEventListener('change', function () {
+        state.prioritizeUnseen = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkDiagramOnly').addEventListener('change', function () {
+        state.diagramOnly = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      /* 全部交卷批改：嚴格跳過未作答或已批改題 */
+      document.getElementById('btnSubmitAll').addEventListener('click', function () {
+        var changed = false;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) return;
+          var sel = state.selected[q.id];
+          if (!sel) return;
+          state.checked[q.id] = true;
+          recordAnswerToHistory(q.id, sel === q.displayAnswer);
+          changed = true;
+        });
+        if (changed) {
+          renderQuizList(state.lastTotalPoolLen);
+        }
+      });
+
+      document.getElementById('btnResetQuiz').addEventListener('click', function () {
+        state.selected = {};
+        state.checked = {};
+        renderQuizList(state.lastTotalPoolLen);
+      });
+
+      /* 題目卡片事件委派（選選項、單題批改、題目圖表 Lightbox 放大檢視） */
+      document.getElementById('quizList').addEventListener('click', function (e) {
+        var lbBtn = e.target.closest('[data-act="open-lb"]');
+        if (lbBtn) {
+          var box = lbBtn.closest('.jhs-svg-box');
+          var stage = box && box.querySelector('.jhs-svg-stage');
+          if (stage) openLightbox(stage.innerHTML, lbBtn.getAttribute('data-lb-title'));
+          return;
+        }
+
+        var optBtn = e.target.closest('[data-qopt]');
+        if (optBtn && !optBtn.disabled) {
+          var qid = optBtn.getAttribute('data-qid');
+          var lbl = optBtn.getAttribute('data-qopt');
+          if (!state.checked[qid]) {
+            state.selected[qid] = lbl;
+            renderQuizList(state.lastTotalPoolLen);
+          }
+          return;
+        }
+
+        var chkBtn = e.target.closest('[data-qcheck]');
+        if (chkBtn && !chkBtn.disabled) {
+          var cid = chkBtn.getAttribute('data-qcheck');
+          if (state.checked[cid] || !state.selected[cid]) return;
+          var qObj = state.currentQuestions.find(function (item) { return item.id === cid; });
+          if (!qObj) return;
+          state.checked[cid] = true;
+          recordAnswerToHistory(cid, state.selected[cid] === qObj.displayAnswer);
+          renderQuizList(state.lastTotalPoolLen);
+        }
+      });
+
+      document.getElementById('quizPagination').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        state.browsePage = Math.max(1, Number(btn.getAttribute('data-page')) || 1);
+        rebuildQuizAndRender(false);
+        document.getElementById('panelQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      /* ======================================================================
+         初始啟動
+         ====================================================================== */
+      renderHeroStats();
+      renderHeroProgress();
+      renderFilters();
+      renderUnitList();
+      applyDifficulty(state.level, false);
+    })();
+  </script>
+</body>
+</html>
