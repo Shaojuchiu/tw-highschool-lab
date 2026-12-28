@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <code>Grades 7–12 Dual-Division</code> · <code>100% Offline (file://)</code> · <code>Smartphone-Ready (390px)</code> · <code>Zero External CDN</code> · <code>198+ Units</code> · <code>7,850+ Questions</code> · <code>1,241 Interactive SVGs</code> · <code>39+ Canvas Labs</code> · <code>UN SDG 4 &amp; SDG 10</code>
+  <code>Grades 7–12 All 16 Subjects</code> · <code>100% Offline (file://)</code> · <code>Smartphone-Ready (390px)</code> · <code>Zero External CDN</code> · <code>276 Units</code> · <code>3,822 Static Q + 828 Generators</code> · <code>1,709 Interactive SVGs</code> · <code>60+ Canvas Labs</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
 </div>
@@ -43,7 +43,7 @@ This project is an Open Educational Resource (OER) purpose-built to advance **UN
 
 | UN SDG | Targets Addressed | Concrete Implementation |
 | :--- | :--- | :--- |
-| **SDG 4: Quality Education** | **Target 4.1 & 4.5** (Free, equitable quality secondary education; closing rural-urban learning gaps) | Delivers 198+ structured units, 1,241 interactive diagrams, 39+ interactive Canvas labs, and 7,850+ fully explained questions (plus tens of thousands of parametric variants). Runs **100% offline via `file://` and on mobile phones** with zero ads, zero login, and zero CDN dependencies. |
+| **SDG 4: Quality Education** | **Target 4.1 & 4.5** (Free, equitable quality secondary education; closing rural-urban learning gaps) | Delivers **16 complete subjects (Grades 7–12), 276 structured units, 1,709 interactive diagrams, 60+ interactive Canvas labs, and 3,822 curated questions + 828 deterministic parametric generators (16,560 verified variants)** with SM-2 spaced repetition. Runs **100% offline via `file://` and on 390px mobile phones** with zero ads, zero login, and zero CDN dependencies. |
 | **SDG 10: Reduced Inequalities** | **Target 10.2 & 10.3** (Eliminating socioeconomic barriers to equal opportunity) | Reduces dependence on expensive private tutoring and commercial test-prep books. Provides free cross-device JSON progress backup and a personal mistake notebook. Protected under a **Dual Noncommercial License** (`PolyForm Noncommercial 1.0.0` + `CC BY-NC-SA 4.0`) so commercial companies cannot enclose free community work. |
 
 ---
@@ -52,7 +52,7 @@ This project is an Open Educational Resource (OER) purpose-built to advance **UN
 
 In many underserved communities worldwide, students do not have stable broadband internet—or they only have a budget Android smartphone rather than a laptop. Every engineering decision in this repository is built around that reality:
 
-- **100% Offline (`file://` Ready)**: Download the ~4 MB offline ZIP once (or distribute it via USB drive, SD card, or school LAN), unzip, and double-click `index.html` in any browser. Zero external fonts, zero external icon libraries, zero KaTeX/MathJax CDNs, zero API keys, and zero ES Module CORS failures under `file://`.
+- **100% Offline (`file://` Ready)**: Download the compact offline ZIP once from GitHub Releases (or distribute it via USB drive, SD card, or school LAN), unzip, and double-click `index.html` in any browser. Zero external fonts, zero external icon libraries, zero KaTeX/MathJax CDNs, zero API keys, and zero ES Module CORS failures under `file://`.
 - **Smartphone-Friendly (390px Verified)**: Every single page—portals, lessons, interactive SVGs, Canvas labs, dual-text reading passages, and mistake notebooks—is automatically verified in headless Chromium/Edge at **390×844px mobile viewport with 0 horizontal overflow** and touch-friendly controls.
 - **Zero Backend, Total Privacy**: Learning progress, mistake history, and spaced-repetition schedules stay 100% local in the browser's `localStorage`, with one-click JSON export/import for transferring records between phone and computer.
 
@@ -69,9 +69,9 @@ In many underserved communities worldwide, students do not have stable broadband
    - `Advanced`: High-level derivations, `[Extended]` enrichment & Junior `A++` Senior-High bridge.
    - `Random`: Mixed-difficulty blind review across units.
 3. **Visual-First Learning (Zero Walls of Text)**
-   - **1,241 Inline `<svg>` Teaching Diagrams**: Every diagram supports one-click **hide-labels self-testing (`.svg-anno`)** and a zoomable **Lightbox** (with unique `<defs>` ID prefixing), verified via browser `getBBox()` for zero text overlap and zero clipping.
+   - **1,709 Inline `<svg>` Teaching Diagrams**: Every diagram supports one-click **hide-labels self-testing (`.svg-anno`)** and a zoomable **Lightbox** (with unique `<defs>` ID prefixing), verified via browser `getBBox()` for zero text overlap and zero clipping.
    - **Native HTML5 MathML (`<math>`)**: Complex equations, fractions, integrals, matrices, and vectors render offline with zero external math CDN.
-   - **39+ Interactive Canvas Labs**: Drag sliders to manipulate physics waves, chemical titrations, action potentials, H-R diagrams, economic deadweight loss (DWL), English syntax trees, and classical poetry prosody.
+   - **60+ Interactive Canvas Labs**: Drag sliders to manipulate physics waves, chemical titrations, action potentials, H-R diagrams, economic deadweight loss (DWL), English syntax trees, and classical poetry prosody.
 4. **5× Hybrid Question Bank + SM-2 Spaced Repetition (SRS) + Multi-Variable Experiment Charts**
    - Combines curated original literacy/reading questions with **deterministic parametric generators** (`0 NaN`, 4 strictly distinct options, balanced A/B/C/D).
    - **[`shared/srs-engine.js`](./shared/srs-engine.js)**: Built-in **SM-2 Spaced Repetition** (`1 → 3 → 6 → round(interval × ease)` days) plus **Round-Robin Template De-clustering** so consecutive questions never repeat the same generator template.
@@ -97,14 +97,14 @@ In many underserved communities worldwide, students do not have stable broadband
 | Humanities | **Civics & Society** | [`civics/`](./civics/index.html) | Law, Politics & Economics, 108 SVGs + MathML, 4 labs (Supply/Demand DWL, Election Seats, Inheritance, Lorenz/Comparative Advantage), 684 Q |
 | Hub | **Mistake Notebook** | [`mistakes/`](./mistakes/index.html) | Auto-syncs wrong answers across all 10 subjects with SM-2 SRS due badges + drag/paste image cards |
 
-### Junior High Division (Grades 7–9 — Exam Prep & A++ Senior-High Bridge)
+### Junior High Division (Grades 7–9 — All 6 Subjects Complete · Exam Prep & A++ Senior-High Bridge)
 Entry portal: **[`junior/index.html`](./junior/index.html)**
-- ✅ **Junior Chinese** ([`junior/chinese/`](./junior/chinese/index.html)): Grades 7–9, 18 units, 108 SVGs, 4 interactive labs, 684 Q (185+ reading passages), SM-2 SRS, and A++ Senior-High bridge.
-- ✅ **Junior Mathematics** ([`junior/math/`](./junior/math/index.html)): Grades 7–9, 18 units, 108 SVGs + native MathML, 4 interactive geometry/function/statistics Canvas labs, 216 static Q + 54 deterministic parametric generators (incl. 18 dynamic `TW_STEM_SVG` chart-reading templates), one-click **25-Question Blind CAP Mock Exam**, SM-2 SRS, and A++ Senior-High Math bridge.
+- ✅ **Junior Chinese** ([`junior/chinese/`](./junior/chinese/index.html)): Grades 7–9, 18 units, 108 SVGs, 4 interactive labs, 252 static Q (185+ reading passages) + 54 generators, **25-Question Blind CAP Mock Exam**, SM-2 SRS, and A++ Senior-High bridge.
+- ✅ **Junior English** ([`junior/english/`](./junior/english/index.html)): Grades 7–9, 18 units, 108 syntax SVGs, 4 interactive Canvas labs (12-Tense Timeline, Clause Builder, Active↔Passive & Emotion Participles, Dual-Text/Chart 30s Skimming), 216 static Q (**182 original English reading passages** + Text A/B dual-texts) + 54 deterministic grammar generators, **25-Question Blind CAP Mock Exam**, SM-2 SRS, and A++ Senior-High English bridge.
+- ✅ **Junior Mathematics** ([`junior/math/`](./junior/math/index.html)): Grades 7–9, 18 units, 108 SVGs + native MathML, 4 interactive geometry/function/statistics Canvas labs, 216 static Q + 54 deterministic parametric generators (incl. 18 dynamic `TW_STEM_SVG` chart-reading templates), **25-Question Blind CAP Mock Exam**, SM-2 SRS, and A++ Senior-High Math bridge.
 - ✅ **Junior Physics & Chemistry** ([`junior/science/`](./junior/science/index.html)): Grades 8–9, 12 units, 72 SVGs + native MathML, 4 interactive labs (Convex Lens Optics, Archimedes Buoyancy, Series/Parallel Ohm's Law Circuits, Acid-Base Titration pH Curve), 144 static Q + 36 generators (incl. 23 dynamic `TW_STEM_SVG` experiment charts), **25-Question Blind CAP Mock Exam**, SM-2 SRS, and dual A++ bridges to Senior Physics & Chemistry.
 - ✅ **Junior Social Studies** ([`junior/social/`](./junior/social/index.html)): Grades 7–9, 18 units (6 History + 6 Geography + 6 Civics with domain quick-filter), 108 SVGs, 4 interactive labs (Global Timezones, Climate Climograph, Supply/Demand Price Controls, Sync Timeline), 216 static Q + 54 generators (incl. 26 dynamic `TW_STEM_SVG` charts), **25-Question Blind CAP Mock Exam**, SM-2 SRS, and tri-directional A++ bridges to Senior History, Geography & Civics.
 - ✅ **Junior Biology & Earth Science** ([`junior/bio-earth/`](./junior/bio-earth/index.html)): Grade 7 Biology + Grade 9 Earth Science (12 units with domain filter), 72 SVGs + native MathML, 4 interactive labs (Punnett/ABO Genetics, Enzyme/Blood-Glucose Homeostasis, Moon Phases/Eclipses/Tides, Pressure Winds & Seasons), 144 static Q + 36 generators (incl. 23 dynamic `TW_STEM_SVG` charts), **25-Question Blind CAP Mock Exam**, SM-2 SRS, and dual A++ bridges to Senior Biology & Earth Science.
-- 🚧 **Upcoming (Final Subject)**: Junior English (marked as disabled card with zero 404s until verified).
 
 ---
 
@@ -142,9 +142,10 @@ We warmly encourage teachers, students, NGOs, and open-source builders in **any 
 ```text
 .
 ├── index.html                  # Senior High portal (Grades 10–12), division switcher & JSON backup
-├── junior/                     # Junior High division (Grades 7–9 + A++ Senior-High bridge)
+├── junior/                     # Junior High division (Grades 7–9 · All 6 Subjects + A++ Bridge)
 │   ├── index.html              # Junior High portal & progress dashboard
 │   ├── chinese/                # Junior Chinese (18 units, 108 SVGs, 4 labs, Mock CAP 25Q, SRS)
+│   ├── english/                # Junior English (18 units, 108 SVGs, 4 labs, 182 reading Qs, SRS)
 │   ├── math/                   # Junior Math (18 units, 108 SVGs, 4 Canvas labs, Mock CAP 25Q, SRS)
 │   ├── science/                # Junior Physics & Chem (12 units, 72 SVGs, 4 labs, 23 chart gens, SRS)
 │   ├── social/                 # Junior Social Studies (18 units H/G/C, 108 SVGs, 4 labs, 26 chart gens, SRS)

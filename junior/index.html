@@ -845,11 +845,11 @@
           </div>
           <div class="ext-overview-chips">
             <span class="ext-overview-chip">國中國文：陌生文言斷句還原、甲乙雙文本立場思辨、對接高中核心古文十五篇</span>
+            <span class="ext-overview-chip">國中英文：180+ 原創長文／Text A &amp; B 雙文本、非限定關代與分詞構句，對接高中英文閱讀</span>
             <span class="ext-overview-chip">國中數學：二次不等式、圓冪與三心、三垂線空間距離，對接高中數學核心必修</span>
             <span class="ext-overview-chip">國中理化：薄透鏡成像公式、限量試劑與 pH、勞倫茲力與冷次定律，雙向對接高中物理與化學</span>
-            <span class="ext-overview-chip">國中社會：史料時序、柯本氣候與 GIS、18 歲民法成年與供需無謂損失，三向對接高中史地公</span>
             <span class="ext-overview-chip">國中生物地科：主動運輸、哈溫遺傳、同位素定年與 P/S 波定位，雙向對接高中生物與地科</span>
-            <span class="ext-overview-chip">最終拼圖：國中英文即將上線（完成 7–12 年級全科制霸）</span>
+            <span class="ext-overview-chip">國中社會：史料時序、柯本氣候與 GIS、18 歲民法成年與供需無謂損失，三向對接高中史地公</span>
           </div>
         </div>
       </section>
@@ -879,12 +879,12 @@
 
           <div class="metrics-grid">
             <div class="metric-tile">
-              <span class="metric-label">已挑戰科目（已上線）</span>
-              <span class="metric-value" id="metricChallenged">0 / 5 科</span>
+              <span class="metric-label">已挑戰科目（全 6 科上線）</span>
+              <span class="metric-value" id="metricChallenged">0 / 6 科</span>
               <div class="ds-progress-track" aria-hidden="true">
                 <div class="ds-progress-fill" id="metricChallengedBar" style="width: 0%;"></div>
               </div>
-              <span class="metric-note" id="metricChallengedNote">目前國文、數學、理化、社會、生物地科 5 科已上線，僅剩國中英文建置中</span>
+              <span class="metric-note" id="metricChallengedNote">國中部全 6 大會考模組已全數正式上線，自由任選開練！</span>
             </div>
 
             <div class="metric-tile">
@@ -925,7 +925,7 @@
             </svg>
             國中教育會考 6 大模組
           </h2>
-          <span class="subjects-section-sub">單科深耕推進中：5 科正式上線・1 科建置中</span>
+          <span class="subjects-section-sub">7–9 年級會考全 6 科已 100% 正式上線（直通高中部 10 科）</span>
         </div>
 
         <div class="ds-card-grid" id="subjectsGrid"></div>
@@ -1100,20 +1100,21 @@
           id: 'english',
           name: '國中英文',
           en: 'Junior English · Grade 7–9 CAP',
-          ready: false,
+          ready: true,
+          href: './english/index.html',
           progressKey: 'tw_jh_progress_english',
           qhistKey: 'tw_jh_english_qhist',
           accentVar: 'var(--jh-english)',
           accentSoftVar: 'var(--jh-english-soft)',
-          summary: '規劃涵蓋會考 1,200 核心字彙、基礎至進階時態與三大子句句構 SVG 拆解、原創生活素養長篇閱讀與克漏字題組。',
-          tags: ['會考核心字彙', '時態與三大子句 SVG', '原創素養長篇閱讀', '克漏字解析'],
+          summary: '完整涵蓋七～九年級 18 單元（核心時態、不定詞動名詞、比較級、被動語態與三大子句）、108 張句構拆解 SVG、4 座英語互動實驗室、180+ 題原創英文長文／Text A & B 雙文本閱讀與模擬會考 25 題。',
+          tags: ['七～九年級 18 單元', '108 張句構 SVG 抽考', '180+ 題原創閱讀雙文本', '4 座英語互動實驗室', '對接高中英文'],
           modeFocus: {
             basic: '建立基本句型、時態變化、頻率副詞與核心字彙用法。',
             standard: '精熟關係子句、被動語態、比較級與會考圖表廣告閱讀推論。',
-            advanced: '挑戰長難句拆解與跨段落主旨推論，銜接高中英文五大句型與長篇閱讀。',
-            random: '跨冊隨機抽測文法句構與原創閱讀理解題組。'
+            advanced: '挑戰長難句拆解、分詞構句與跨段落雙文本推論，銜接高中英文五大句型與長篇閱讀。',
+            random: '跨冊隨機抽測文法句構與原創閱讀理解題組（含 SM-2 記憶曲線與 25 題模擬會考）。'
           },
-          bridgePreview: '規劃對接高中英文十二時態、關係子句與 C1 學術長篇雙文本。',
+          bridgePreview: '每單元附 seniorBridge 銜接卡，直通高中部英文十二時態、關係子句與高階長篇雙文本。',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>'
         },
         {
@@ -1566,8 +1567,10 @@
         metricChallengedBar.style.width = challengedPct + '%';
         metricChallengedNote.textContent =
           challengedCount === 0
-            ? '目前國文、數學、理化、社會、生物地科 5 科已上線，僅剩國中英文建置中'
-            : '已開始演練目前已上線之國中部科目！';
+            ? '國中部全 6 大會考模組已全數正式上線，自由任選開練！'
+            : challengedCount === readyTotal
+            ? '太棒了！國中部全 6 科皆已有作答紀錄，繼續衝刺會考 A++！'
+            : '已開始演練國中部科目，繼續解鎖其餘科目！';
 
         metricCorrectTotal.textContent = sumScore + ' / ' + sumTotal + ' 題';
         metricCorrectNote.textContent =
