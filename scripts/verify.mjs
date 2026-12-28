@@ -35,6 +35,7 @@ const JUNIOR_SUBJECTS = [
   { id: 'math', dir: 'junior/math', globalPrefix: 'JH_MATH', name: '國中數學', grades: [7, 8, 9] },
   { id: 'science', dir: 'junior/science', globalPrefix: 'JH_SCIENCE', name: '國中理化', grades: [8, 9] },
   { id: 'social', dir: 'junior/social', globalPrefix: 'JH_SOCIAL', name: '國中社會', grades: [7, 8, 9] },
+  { id: 'bio-earth', dir: 'junior/bio-earth', globalPrefix: 'JH_BIO_EARTH', name: '國中生物地科', grades: [7, 9] },
 ];
 
 const errors = [];

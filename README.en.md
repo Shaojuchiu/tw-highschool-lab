@@ -103,7 +103,8 @@ Entry portal: **[`junior/index.html`](./junior/index.html)**
 - ✅ **Junior Mathematics** ([`junior/math/`](./junior/math/index.html)): Grades 7–9, 18 units, 108 SVGs + native MathML, 4 interactive geometry/function/statistics Canvas labs, 216 static Q + 54 deterministic parametric generators (incl. 18 dynamic `TW_STEM_SVG` chart-reading templates), one-click **25-Question Blind CAP Mock Exam**, SM-2 SRS, and A++ Senior-High Math bridge.
 - ✅ **Junior Physics & Chemistry** ([`junior/science/`](./junior/science/index.html)): Grades 8–9, 12 units, 72 SVGs + native MathML, 4 interactive labs (Convex Lens Optics, Archimedes Buoyancy, Series/Parallel Ohm's Law Circuits, Acid-Base Titration pH Curve), 144 static Q + 36 generators (incl. 23 dynamic `TW_STEM_SVG` experiment charts), **25-Question Blind CAP Mock Exam**, SM-2 SRS, and dual A++ bridges to Senior Physics & Chemistry.
 - ✅ **Junior Social Studies** ([`junior/social/`](./junior/social/index.html)): Grades 7–9, 18 units (6 History + 6 Geography + 6 Civics with domain quick-filter), 108 SVGs, 4 interactive labs (Global Timezones, Climate Climograph, Supply/Demand Price Controls, Sync Timeline), 216 static Q + 54 generators (incl. 26 dynamic `TW_STEM_SVG` charts), **25-Question Blind CAP Mock Exam**, SM-2 SRS, and tri-directional A++ bridges to Senior History, Geography & Civics.
-- 🚧 **Upcoming**: Junior English, Junior Biology & Earth Science (marked as disabled cards with zero 404s until verified).
+- ✅ **Junior Biology & Earth Science** ([`junior/bio-earth/`](./junior/bio-earth/index.html)): Grade 7 Biology + Grade 9 Earth Science (12 units with domain filter), 72 SVGs + native MathML, 4 interactive labs (Punnett/ABO Genetics, Enzyme/Blood-Glucose Homeostasis, Moon Phases/Eclipses/Tides, Pressure Winds & Seasons), 144 static Q + 36 generators (incl. 23 dynamic `TW_STEM_SVG` charts), **25-Question Blind CAP Mock Exam**, SM-2 SRS, and dual A++ bridges to Senior Biology & Earth Science.
+- 🚧 **Upcoming (Final Subject)**: Junior English (marked as disabled card with zero 404s until verified).
 
 ---
 
@@ -146,7 +147,8 @@ We warmly encourage teachers, students, NGOs, and open-source builders in **any 
 │   ├── chinese/                # Junior Chinese (18 units, 108 SVGs, 4 labs, Mock CAP 25Q, SRS)
 │   ├── math/                   # Junior Math (18 units, 108 SVGs, 4 Canvas labs, Mock CAP 25Q, SRS)
 │   ├── science/                # Junior Physics & Chem (12 units, 72 SVGs, 4 labs, 23 chart gens, SRS)
-│   └── social/                 # Junior Social Studies (18 units H/G/C, 108 SVGs, 4 labs, 26 chart gens, SRS)
+│   ├── social/                 # Junior Social Studies (18 units H/G/C, 108 SVGs, 4 labs, 26 chart gens, SRS)
+│   └── bio-earth/              # Junior Bio & Earth Sci (12 units, 72 SVGs, 4 labs, 23 chart gens, SRS)
 ├── shared/
 │   ├── design-system.css       # Shared design tokens, typography & accessible RWD styles
 │   ├── srs-engine.js           # Shared SM-2 spaced repetition + anti-template-streak round selector

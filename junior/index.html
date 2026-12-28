@@ -848,7 +848,8 @@
             <span class="ext-overview-chip">國中數學：二次不等式、圓冪與三心、三垂線空間距離，對接高中數學核心必修</span>
             <span class="ext-overview-chip">國中理化：薄透鏡成像公式、限量試劑與 pH、勞倫茲力與冷次定律，雙向對接高中物理與化學</span>
             <span class="ext-overview-chip">國中社會：史料時序、柯本氣候與 GIS、18 歲民法成年與供需無謂損失，三向對接高中史地公</span>
-            <span class="ext-overview-chip">後續擴充：國中英文、生物地科將陸續上線並對接高中部</span>
+            <span class="ext-overview-chip">國中生物地科：主動運輸、哈溫遺傳、同位素定年與 P/S 波定位，雙向對接高中生物與地科</span>
+            <span class="ext-overview-chip">最終拼圖：國中英文即將上線（完成 7–12 年級全科制霸）</span>
           </div>
         </div>
       </section>
@@ -879,11 +880,11 @@
           <div class="metrics-grid">
             <div class="metric-tile">
               <span class="metric-label">已挑戰科目（已上線）</span>
-              <span class="metric-value" id="metricChallenged">0 / 4 科</span>
+              <span class="metric-value" id="metricChallenged">0 / 5 科</span>
               <div class="ds-progress-track" aria-hidden="true">
                 <div class="ds-progress-fill" id="metricChallengedBar" style="width: 0%;"></div>
               </div>
-              <span class="metric-note" id="metricChallengedNote">目前國中國文、國中數學、國中理化、國中社會已上線，其餘 2 科建置中</span>
+              <span class="metric-note" id="metricChallengedNote">目前國文、數學、理化、社會、生物地科 5 科已上線，僅剩國中英文建置中</span>
             </div>
 
             <div class="metric-tile">
@@ -924,7 +925,7 @@
             </svg>
             國中教育會考 6 大模組
           </h2>
-          <span class="subjects-section-sub">單科深耕推進中：4 科正式上線・2 科建置中</span>
+          <span class="subjects-section-sub">單科深耕推進中：5 科正式上線・1 科建置中</span>
         </div>
 
         <div class="ds-card-grid" id="subjectsGrid"></div>
@@ -1119,20 +1120,21 @@
           id: 'bio-earth',
           name: '國中生物地科',
           en: 'Junior Biology & Earth Science',
-          ready: false,
+          ready: true,
+          href: './bio-earth/index.html',
           progressKey: 'tw_jh_progress_bio_earth',
           qhistKey: 'tw_jh_bio_earth_qhist',
           accentVar: 'var(--jh-bio-earth)',
           accentSoftVar: 'var(--jh-bio-earth-soft)',
-          summary: '規劃整合七年級生物（細胞、消化循環、神經內分泌、遺傳演化、生態系）與九年級地球科學（地質板塊、天氣系統、天文日月食與潮汐）。',
-          tags: ['細胞與人體恆定', '遺傳演化與生態', '板塊與天氣系統', '天文日月食潮汐'],
+          summary: '完整整合七年級生物（細胞滲透、酵素運輸、神經內分泌恆定、遺傳演化、生態系）與九年級地科（水循環地貌、三大岩類、板塊地震、大氣天氣與天文日月食潮汐），含 72 張可抽考 SVG、4 座生科地探實驗室與模擬會考 25 題。',
+          tags: ['生物＋地科 12 單元', '72 張互動 SVG 抽考', '4 座生科地探實驗室', '模擬會考 25 題', '雙向對接高中生／地'],
           modeFocus: {
             basic: '建立動植物細胞構造、孟德爾遺傳與地球分層板塊基礎圖解。',
             standard: '整合神經內分泌回饋、天氣圖判讀與日月食相位變化素養題。',
-            advanced: '深化減數分裂比較與地質事件先後順序判讀，銜接高中生物與地科。',
-            random: '跨生物與地科圖表題隨機混抽檢核。'
+            advanced: '深化減數分裂、哈溫遺傳、同位素定年與 P/S 波定位，雙向銜接高中生物與地科。',
+            random: '跨生物與地科圖表題隨機混抽檢核（含 SM-2 記憶曲線與 25 題模擬會考）。'
           },
-          bridgePreview: '規劃對接高中生物遺傳生理與高中地科板塊、大氣及天文單元。',
+          bridgePreview: '每單元附 seniorBridge 銜接卡，依主題雙向直通高中部生物與地球科學核心單元。',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>'
         },
         {
@@ -1564,7 +1566,7 @@
         metricChallengedBar.style.width = challengedPct + '%';
         metricChallengedNote.textContent =
           challengedCount === 0
-            ? '目前國中國文、國中數學、國中理化、國中社會已上線，其餘 2 科建置中'
+            ? '目前國文、數學、理化、社會、生物地科 5 科已上線，僅剩國中英文建置中'
             : '已開始演練目前已上線之國中部科目！';
 
         metricCorrectTotal.textContent = sumScore + ' / ' + sumTotal + ' 題';

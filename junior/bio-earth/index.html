@@ -1,0 +1,3689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-level="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣國中生物地科全年級互動學習網（七年級生物＋九年級地科會考）</title>
+  <meta name="description" content="台灣國中生物地科全年級互動學習網（108課綱七年級生物＋九年級地球科學會考）：四段會考難度切換、生物／地科雙領域快篩、跨冊自訂總複習、模擬會考 25 題盲測、原生 MathML 公式、可抽考 SVG 圖解、雙向 A++ 高中生物／地科先修直通車、四大純 Canvas 實驗室與 SRS 記憶曲線智慧刷題。" />
+  <script>
+    /* 預渲染難度同步：URL ?level= → localStorage('tw_hs_difficulty') → 預設 'standard' */
+    (function () {
+      var VALID = { basic: true, standard: true, advanced: true, random: true };
+      var resolved = 'standard';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = params.get('level');
+        if (fromQuery && VALID[fromQuery]) {
+          resolved = fromQuery;
+        } else {
+          var fromStorage = window.localStorage.getItem('tw_hs_difficulty');
+          if (fromStorage && VALID[fromStorage]) {
+            resolved = fromStorage;
+          }
+        }
+      } catch (_) {
+        resolved = 'standard';
+      }
+      document.documentElement.dataset.level = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../shared/design-system.css" />
+  <link rel="stylesheet" href="./bio-earth.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至主要學習內容</a>
+
+  <!-- 頂部黏性導覽列與會考四段難度切換器 -->
+  <header class="ds-topbar" role="banner">
+    <div class="ds-topbar-inner jhbe-topbar-inner">
+      <div class="jhbe-nav-left">
+        <div class="jhbe-nav-links">
+          <a href="../index.html" class="jhbe-back-link">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>返回國中部總覽</span>
+          </a>
+          <a href="../../bio/index.html" class="jhbe-senior-link" title="前往高中部生物互動學習網">
+            <span>高中生物</span>
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+          <a href="../../earth/index.html" class="jhbe-senior-link is-earth" title="前往高中部地球科學互動學習網">
+            <span>高中地科</span>
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="ds-brand">
+          <span class="ds-brand-mark jhbe-brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <div class="ds-brand-text">
+            <span class="ds-brand-title">台灣國中生物地科全年級互動學習網</span>
+            <span class="ds-brand-sub">國七生物＋國九地科會考・生機翠綠 × 生科地探</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-diff-wrap" aria-label="會考學習難度切換">
+        <span class="ds-diff-label">會考難度</span>
+        <div class="ds-diff-switcher" role="group" aria-label="四種會考難度切換器">
+          <button type="button" class="ds-diff-btn" data-level-btn="basic" aria-pressed="false">
+            <svg class="jhbe-ui-icon jhbe-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20h10"></path>
+              <path d="M12 20V10"></path>
+              <path d="M12 10c0-4.4 3.2-7 7-7 0 3.8-2.6 7-7 7z"></path>
+              <path d="M12 13c0-3.5-2.6-6-6-6 0 3.4 2.5 6 6 6z"></path>
+            </svg>
+            <span>基礎打底 C→B</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="standard" aria-pressed="true">
+            <svg class="jhbe-ui-icon jhbe-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5"></circle>
+            </svg>
+            <span>會考精熟 B+→A</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="advanced" aria-pressed="false">
+            <svg class="jhbe-ui-icon jhbe-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>拔尖銜接 A++</span>
+          </button>
+          <button type="button" class="ds-diff-btn" data-level-btn="random" aria-pressed="false">
+            <svg class="jhbe-ui-icon jhbe-diff-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>隨機抽測</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="ds-container jhbe-main">
+    <!-- 分冊載入降級提示條 -->
+    <div id="loadBanner" class="jhbe-load-banner" hidden role="status"></div>
+
+    <!-- Hero 總覽與會考難度導引 -->
+    <section class="jhbe-hero" aria-label="國中生物地科學習總覽">
+      <div class="jhbe-hero-grid">
+        <div>
+          <div class="jhbe-hero-eyebrow">
+            <span class="jhbe-hero-pill">108 課綱國中教育會考・生機翠綠 × 生科地探</span>
+            <span id="heroLevelBadge" class="ds-badge ds-badge-standard">目前模式：會考精熟 B+→A</span>
+          </div>
+          <h1 class="jhbe-hero-title">台灣國中生物地科全年級互動學習網（七年級生物＋九年級地科）</h1>
+          <p class="jhbe-hero-desc">
+            完整涵蓋國七細胞酵素、營養循環、神經內分泌恆定、遺傳演化與生態系，以及國九地球水圈、板塊地質、天文日地月與天氣氣團變遷；支援生物／地科雙領域快篩、可抽考 SVG 科學圖解、雙向 A++ 高中生物／地科先修直通車、四大純 Canvas 實驗室與 SRS 記憶曲線智慧刷題。
+          </p>
+          <div id="heroStatsRow" class="jhbe-stats-row"></div>
+        </div>
+
+        <aside class="jhbe-hero-panel" aria-label="目前難度導引與刷題進度">
+          <div class="jhbe-hero-panel-head">
+            <h2 id="modeGuideTitle" class="jhbe-hero-panel-title">會考精熟 B+→A 模式</h2>
+            <span id="modeGuideTag" class="ds-badge ds-badge-standard">預設模式</span>
+          </div>
+          <p id="modeGuideDesc" class="jhbe-hero-panel-text"></p>
+          <div id="heroProgressMini" class="jhbe-progress-mini">
+            <span>尚無國中生物地科刷題紀錄，切換至「智慧刷題與詳解」立即挑戰！</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 多維度範圍篩選（雙領域＋冊次）＋自訂總複習＋模擬會考 25 題 -->
+    <section class="ds-card jhbe-scope-card" aria-label="範圍篩選與自訂總複習">
+      <div class="jhbe-scope-header">
+        <div class="jhbe-mode-toggle" role="tablist" aria-label="瀏覽與複習模式切換">
+          <button type="button" id="btnModeStandard" class="jhbe-mode-btn is-active" role="tab" aria-selected="true">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>標準瀏覽模式</span>
+          </button>
+          <button type="button" id="btnModeCustom" class="jhbe-mode-btn" role="tab" aria-selected="false">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>自訂範圍總複習</span>
+            <span id="customCountBadge" class="jhbe-mode-badge">跨冊多選</span>
+          </button>
+          <button type="button" id="btnStartMockCapTop" class="jhbe-mode-btn jhbe-mode-btn-cap" title="跨國七生物 13 題＋國九地科 12 題＝25 題盲測實戰，作答前隱藏學科與單元名稱">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3 7h7l-5.5 4.2 2.1 6.8L12 16l-6.6 4 2.1-6.8L2 9h7z"></path>
+            </svg>
+            <span>模擬會考 25 題</span>
+            <span class="jhbe-mode-badge">盲測實戰</span>
+          </button>
+        </div>
+
+        <div id="standardSearchWrap" class="jhbe-search-box">
+          <span class="jhbe-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="unitSearchInput" class="jhbe-search-input" type="search" placeholder="搜尋單元、酵素、光合作用、遺傳血型、板塊地震、月相潮汐、氣壓鋒面…" autocomplete="off" aria-label="搜尋國中生物地科單元" />
+          <button type="button" id="unitSearchClear" class="jhbe-search-clear" hidden aria-label="清除搜尋關鍵字">×</button>
+        </div>
+      </div>
+
+      <!-- 標準篩選列（雙領域篩選＋學期／分冊篩選） -->
+      <div id="standardFilterBox" class="jhbe-filter-rows">
+        <div class="jhbe-filter-row">
+          <span class="jhbe-filter-label">領域篩選</span>
+          <div id="domainFilterGroup" class="jhbe-pill-group" role="group" aria-label="依生物（國七）與地科（國九）篩選"></div>
+        </div>
+        <div class="jhbe-filter-row">
+          <span class="jhbe-filter-label">學期／分冊</span>
+          <div id="semesterFilterGroup" class="jhbe-pill-group" role="group" aria-label="依學期與分冊篩選"></div>
+        </div>
+      </div>
+
+      <!-- 自訂範圍跨冊總複習面板 -->
+      <div id="customFilterBox" class="jhbe-custom-box" hidden>
+        <div class="jhbe-custom-toolbar">
+          <span id="customScopeSummary" class="ds-badge ds-badge-standard">已勾選 0 個單元</span>
+          <div class="jhbe-custom-actions">
+            <button type="button" id="btnCustomAll" class="ds-btn ds-btn-sm">全選所有單元</button>
+            <button type="button" id="btnCustomBio" class="ds-btn ds-btn-sm">僅選國七生物</button>
+            <button type="button" id="btnCustomEarth" class="ds-btn ds-btn-sm">僅選國九地科</button>
+            <button type="button" id="btnCustomClear" class="ds-btn ds-btn-sm">清空勾選</button>
+            <button type="button" id="btnCustomGoQuiz" class="ds-btn ds-btn-primary ds-btn-sm">開始自訂範圍刷題</button>
+          </div>
+        </div>
+        <div id="customUnitGrid" class="jhbe-custom-grid"></div>
+      </div>
+    </section>
+
+    <!-- 主學習工作區 -->
+    <section class="jhbe-workspace" aria-label="國中生物地科學習工作區">
+      <!-- 左側單元目錄 -->
+      <aside class="ds-card jhbe-sidebar" aria-label="單元章節目錄">
+        <div class="jhbe-sidebar-head">
+          <h2 class="jhbe-sidebar-title">章節單元列表</h2>
+          <span id="unitCountBadge" class="ds-badge ds-badge-neutral">0 單元</span>
+        </div>
+        <div id="unitList" class="jhbe-unit-list"></div>
+      </aside>
+
+      <!-- 右側核心學習區 -->
+      <div class="jhbe-content">
+        <!-- 單元標頭卡 -->
+        <article id="unitHeaderCard" class="ds-card jhbe-unit-header">
+          <div id="unitBadges" class="jhbe-unit-badges"></div>
+          <h2 id="unitTitle" class="jhbe-unit-title">載入中…</h2>
+          <p id="unitSubtitle" class="jhbe-unit-subtitle"></p>
+          <p id="unitSummary" class="jhbe-unit-summary"></p>
+          <div id="unitExamTags" class="jhbe-exam-tags"></div>
+        </article>
+
+        <!-- 四大分頁切換 -->
+        <nav class="jhbe-tabs" role="tablist" aria-label="單元學習分頁">
+          <button type="button" class="jhbe-tab-btn is-active" data-tab="lessons" role="tab" aria-selected="true">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>核心講義與圖解</span>
+            <span id="tabCountLessons" class="jhbe-tab-count">0</span>
+          </button>
+          <button type="button" class="jhbe-tab-btn" data-tab="confusions" role="tab" aria-selected="false">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>易混淆與陷阱</span>
+            <span id="tabCountConfusions" class="jhbe-tab-count">0</span>
+          </button>
+          <button type="button" class="jhbe-tab-btn" data-tab="labs" role="tab" aria-selected="false">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"></path>
+            </svg>
+            <span>四大互動實驗室</span>
+            <span class="jhbe-tab-count">4</span>
+          </button>
+          <button type="button" class="jhbe-tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+            <svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>智慧刷題與詳解</span>
+            <span id="tabCountQuiz" class="jhbe-tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- 分頁 1：核心講義與可抽考 SVG 圖解 + 雙向 A++ 高中先修銜接直通卡 -->
+        <section id="panelLessons" role="tabpanel" aria-label="核心講義與圖解">
+          <div class="jhbe-panel-toolbar">
+            <span id="lessonModeHint" class="ds-badge ds-badge-standard">目前講義難度：會考精熟 B+→A</span>
+            <button type="button" id="btnToggleAllAnno" class="ds-btn ds-btn-sm">全局隱藏標註（抽考模式）</button>
+          </div>
+          <div id="lessonList" class="jhbe-lesson-list"></div>
+          <div id="seniorBridgeSlot"></div>
+        </section>
+
+        <!-- 分頁 2：易混淆與陷阱分析 -->
+        <section id="panelConfusions" role="tabpanel" aria-label="易混淆與陷阱分析" hidden>
+          <div id="confusionList" class="jhbe-confusion-list"></div>
+        </section>
+
+        <!-- 分頁 3：四大國中生物地科純 Canvas 互動實驗室 -->
+        <section id="panelLabs" role="tabpanel" aria-label="四大國中生物地科互動實驗室" hidden>
+          <div class="jhbe-lab-selector" role="tablist" aria-label="切換國中生物地科互動實驗室">
+            <button type="button" class="jhbe-lab-tab is-active" data-lab="punnett" role="tab" aria-selected="true">
+              <span class="jhbe-lab-tab-num">實驗室 01・生物</span>
+              <span class="jhbe-lab-tab-name">孟德爾遺傳與 ABO 血型</span>
+            </button>
+            <button type="button" class="jhbe-lab-tab" data-lab="enzyme" role="tab" aria-selected="false">
+              <span class="jhbe-lab-tab-num">實驗室 02・生物</span>
+              <span class="jhbe-lab-tab-name">酵素活性與血糖恆定動態</span>
+            </button>
+            <button type="button" class="jhbe-lab-tab" data-lab="moon" role="tab" aria-selected="false">
+              <span class="jhbe-lab-tab-num">實驗室 03・地科</span>
+              <span class="jhbe-lab-tab-name">日地月月相、日月食與潮汐</span>
+            </button>
+            <button type="button" class="jhbe-lab-tab" data-lab="weather" role="tab" aria-selected="false">
+              <span class="jhbe-lab-tab-num">實驗室 04・地科</span>
+              <span class="jhbe-lab-tab-name">北半球氣壓風向與四季仰角</span>
+            </button>
+          </div>
+
+          <div class="jhbe-lab-card">
+            <div class="jhbe-lab-head">
+              <h3 id="labTitle" class="jhbe-lab-title">孟德爾遺傳與 ABO 血型棋盤方格實驗室</h3>
+              <p id="labDesc" class="jhbe-lab-desc">切換單性狀顯隱性（Aa）或 ABO 血型（Iᴬ/Iᴮ/i），選擇親代基因型，繪製 2×2 棋盤方格與子代表現型理論比例，並可模擬生 100 胎觀察實測頻率逼近理論值。</p>
+            </div>
+
+            <!-- 實驗 1 控制列：孟德爾遺傳與 ABO 血型棋盤方格 -->
+            <div id="ctrlPunnett" class="jhbe-lab-controls">
+              <div class="jhbe-ctrl-group">
+                <label class="jhbe-ctrl-label" for="labPunMode">遺傳模式切換</label>
+                <select id="labPunMode" class="jhbe-select">
+                  <option value="mono" selected>單性狀顯隱性遺傳（A 顯性／a 隱性）</option>
+                  <option value="abo">人類 ABO 血型遺傳（Iᴬ、Iᴮ 顯性／i 隱性）</option>
+                </select>
+              </div>
+              <div class="jhbe-ctrl-group">
+                <label class="jhbe-ctrl-label" for="labPunP1">親代一（父本基因型）</label>
+                <select id="labPunP1" class="jhbe-select"></select>
+              </div>
+              <div class="jhbe-ctrl-group">
+                <label class="jhbe-ctrl-label" for="labPunP2">親代二（母本基因型）</label>
+                <select id="labPunP2" class="jhbe-select"></select>
+              </div>
+              <div class="jhbe-ctrl-group">
+                <span class="jhbe-ctrl-label">
+                  <span>機率抽樣模擬</span>
+                  <span id="labPunTrialsVal" class="jhbe-ctrl-val">累積 0 胎</span>
+                </span>
+                <div class="jhbe-ctrl-btn-row">
+                  <button type="button" id="btnPunSim100" class="ds-btn ds-btn-primary ds-btn-sm">模擬生 100 胎</button>
+                  <button type="button" id="btnPunReset" class="ds-btn ds-btn-sm">清空實測</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 實驗 2 控制列：酵素活性與血糖恆定動態 -->
+            <div id="ctrlEnzyme" class="jhbe-lab-controls" hidden>
+              <div class="jhbe-ctrl-group">
+                <label class="jhbe-ctrl-label" for="labEnzMode">模擬主題切換</label>
+                <select id="labEnzMode" class="jhbe-select">
+                  <option value="enzyme" selected>酵素活性（溫度 0–80°C × pH 1–13）</option>
+                  <option value="glucose">人體血糖恆定曲線（進食／運動動態回饋）</option>
+                </select>
+              </div>
+              <div class="jhbe-ctrl-group" id="grpEnzType">
+                <label class="jhbe-ctrl-label" for="labEnzType">選擇人體消化酵素</label>
+                <select id="labEnzType" class="jhbe-select">
+                  <option value="pepsin">胃蛋白酶（最適 pH≈2、胃液酸性環境）</option>
+                  <option value="amylase" selected>唾液澱粉酶（最適 pH≈7、口腔中性環境）</option>
+                  <option value="trypsin">胰蛋白酶（最適 pH≈8.5、小腸微鹼環境）</option>
+                </select>
+              </div>
+              <div class="jhbe-ctrl-group" id="grpEnzTemp">
+                <label class="jhbe-ctrl-label" for="labEnzTemp">
+                  <span>環境溫度（°C）</span>
+                  <span id="labEnzTempVal" class="jhbe-ctrl-val">37 °C</span>
+                </label>
+                <input id="labEnzTemp" class="jhbe-range" type="range" min="0" max="80" step="1" value="37" />
+              </div>
+              <div class="jhbe-ctrl-group" id="grpEnzPh">
+                <label class="jhbe-ctrl-label" for="labEnzPh">
+                  <span>環境酸鹼值（pH）</span>
+                  <span id="labEnzPhVal" class="jhbe-ctrl-val">pH 7.0</span>
+                </label>
+                <input id="labEnzPh" class="jhbe-range" type="range" min="1" max="13" step="0.5" value="7" />
+              </div>
+              <div class="jhbe-ctrl-group" id="grpGluScene" hidden>
+                <label class="jhbe-ctrl-label" for="labGluScene">生理情境選擇</label>
+                <select id="labGluScene" class="jhbe-select">
+                  <option value="meal" selected>進食後（血糖上升 → 胰島素分泌增加）</option>
+                  <option value="exercise">劇烈運動／空腹（血糖下降 → 升糖素分泌增加）</option>
+                </select>
+              </div>
+              <div class="jhbe-ctrl-group" id="grpGluTime" hidden>
+                <label class="jhbe-ctrl-label" for="labGluTime">
+                  <span>觀察時間點（分鐘）</span>
+                  <span id="labGluTimeVal" class="jhbe-ctrl-val">60 分鐘</span>
+                </label>
+                <input id="labGluTime" class="jhbe-range" type="range" min="0" max="180" step="5" value="60" />
+              </div>
+            </div>
+
+            <!-- 實驗 3 控制列：日地月月相、日月食與潮汐 -->
+            <div id="ctrlMoon" class="jhbe-lab-controls" hidden>
+              <div class="jhbe-ctrl-group">
+                <label class="jhbe-ctrl-label" for="labMoonDay">
+                  <span>農曆日期（1～30）</span>
+                  <span id="labMoonDayVal" class="jhbe-ctrl-val">農曆十五（望／滿月）</span>
+                </label>
+                <input id="labMoonDay" class="jhbe-range" type="range" min="1" max="30" step="1" value="15" />
+              </div>
+              <div class="jhbe-ctrl-group">
+                <span class="jhbe-ctrl-label">四大月相快捷定位</span>
+                <div class="jhbe-ctrl-btn-row">
+                  <button type="button" class="ds-btn ds-btn-sm" data-moon-day="1">初一朔</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-moon-day="8">初七八上弦</button>
+                  <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-moon-day="15">十五望</button>
+                  <button type="button" class="ds-btn ds-btn-sm" data-moon-day="23">廿二三下弦</button>
+                </div>
+              </div>
+              <div class="jhbe-ctrl-group">
+                <span class="jhbe-ctrl-label">軌道交點條件（觸發日月食）</span>
+                <label class="jhbe-check-pill" style="width:fit-content;">
+                  <input type="checkbox" id="labMoonEclipse" />
+                  <span>對齊白道交點（初一觸發日食／十五觸發月食）</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 實驗 4 控制列：北半球氣壓風向與四季太陽仰角 -->
+            <div id="ctrlWeather" class="jhbe-lab-controls" hidden>
+              <div class="jhbe-ctrl-group">
+                <label class="jhbe-ctrl-label" for="labWeaMode">模擬主題切換</label>
+                <select id="labWeaMode" class="jhbe-select">
+                  <option value="pressure" selected>北半球高低氣壓模擬（等壓線、螺旋風向與天氣）</option>
+                  <option value="season">四季晝夜與台灣 23.5°N 正午太陽仰角模擬</option>
+                </select>
+              </div>
+              <div class="jhbe-ctrl-group" id="grpWeaPres">
+                <label class="jhbe-ctrl-label" for="labWeaPresType">選擇氣壓中心系統</label>
+                <select id="labWeaPresType" class="jhbe-select">
+                  <option value="high" selected>高氣壓中心（H・順時針外流・下沉氣流晴朗）</option>
+                  <option value="low">低氣壓中心（L・逆時針內旋・上升氣流陰雨）</option>
+                </select>
+              </div>
+              <div class="jhbe-ctrl-group" id="grpWeaSeason" hidden>
+                <label class="jhbe-ctrl-label" for="labWeaSeason">選擇二十四節氣（太陽直射點）</label>
+                <select id="labWeaSeason" class="jhbe-select">
+                  <option value="spring">春分（3/21・直射赤道 0°・晝夜等長）</option>
+                  <option value="summer" selected>夏至（6/22・直射北回歸線 23.5°N・晝最長）</option>
+                  <option value="autumn">秋分（9/23・直射赤道 0°・晝夜等長）</option>
+                  <option value="winter">冬至（12/22・直射南回歸線 23.5°S・夜最長）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="jhbe-canvas-wrap">
+              <canvas id="jhbeLabCanvas" aria-label="國中生物地科互動實驗室視覺畫布"></canvas>
+            </div>
+            <div id="labReadout" class="jhbe-lab-readout"></div>
+          </div>
+        </section>
+
+        <!-- 分頁 4：智慧刷題與詳解（SRS 間隔重複＋動態圖表題） -->
+        <section id="panelQuiz" role="tabpanel" aria-label="智慧刷題與詳解" hidden>
+          <div class="jhbe-quiz-toolbar">
+            <div class="jhbe-quiz-row">
+              <div class="jhbe-quiz-controls">
+                <button type="button" class="ds-btn ds-btn-sm jhbe-qmode-btn is-active" data-qmode="round">回合抽題</button>
+                <button type="button" class="ds-btn ds-btn-sm jhbe-qmode-btn" data-qmode="browse">分頁瀏覽全部</button>
+                <select id="roundSizeSelect" class="jhbe-select" style="width:auto;" aria-label="每回合題數">
+                  <option value="10">每回合 10 題</option>
+                  <option value="20">每回合 20 題</option>
+                  <option value="30">每回合 30 題</option>
+                </select>
+                <button type="button" id="btnNewRound" class="ds-btn ds-btn-sm">重新抽題</button>
+                <button type="button" id="btnNextVariant" class="ds-btn ds-btn-sm">切換數值變體</button>
+                <button type="button" id="btnStartMockCap" class="ds-btn ds-btn-sm jhbe-cap-btn">模擬會考 25 題</button>
+              </div>
+              <div class="jhbe-quiz-controls">
+                <button type="button" id="btnSubmitAll" class="ds-btn ds-btn-primary ds-btn-sm">全部交卷批改</button>
+                <button type="button" id="btnResetQuiz" class="ds-btn ds-btn-sm">重置本頁作答</button>
+              </div>
+            </div>
+
+            <div class="jhbe-quiz-row">
+              <div class="jhbe-quiz-controls">
+                <label class="jhbe-check-pill">
+                  <input type="checkbox" id="chkAllLevels" />
+                  <span>全難度混刷（C→A++ 一起刷）</span>
+                </label>
+                <label class="jhbe-check-pill">
+                  <input type="checkbox" id="chkShuffleOpts" checked />
+                  <span>選項隨機洗牌（同步重映詳解）</span>
+                </label>
+                <label class="jhbe-check-pill">
+                  <input type="checkbox" id="chkPrioritize" checked />
+                  <span>優先複習到期／曾錯／未做題（SRS）</span>
+                </label>
+                <label class="jhbe-check-pill is-diagram-filter">
+                  <input type="checkbox" id="chkDiagramOnly" />
+                  <span id="diagramOnlyLabel">僅篩選圖表題</span>
+                </label>
+              </div>
+              <span id="quizPoolSummary" class="ds-badge ds-badge-neutral">題庫載入中</span>
+            </div>
+
+            <div id="mockCapBanner" class="jhbe-mock-banner" hidden role="status">
+              <div class="jhbe-mock-banner-text">
+                <strong>模擬會考 25 題實戰模式</strong>
+                <span>依台灣國中教育會考自然科配比跨冊盲測（國七生物 13 題＋國九地科 12 題＝25 題），作答前自動隱藏學科與單元名稱，批改後完整揭露。</span>
+              </div>
+              <div class="jhbe-mock-banner-actions">
+                <button type="button" id="btnMockCapReshuffle" class="ds-btn ds-btn-primary ds-btn-sm">重抽新會考卷</button>
+                <button type="button" id="btnExitMockCap" class="ds-btn ds-btn-sm">結束模擬返回單元</button>
+              </div>
+            </div>
+
+            <div id="quizCoverageBar" class="jhbe-coverage-bar" aria-label="目前刷題範圍考點覆蓋說明"></div>
+
+            <div id="quizScoreboard" class="jhbe-quiz-scoreboard">
+              <span id="quizScoreText">本頁已批改 0 題・答對 0 題</span>
+              <span id="quizVariantHint">變體批次 #1</span>
+            </div>
+          </div>
+
+          <div id="quizList" class="jhbe-quiz-list"></div>
+          <div id="quizPagination" class="jhbe-pagination" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- SVG Lightbox 燈箱（開啟時對 defs/id 加 jhbe_lb_ 前綴去重，關閉時清空 DOM） -->
+  <div id="svgLightbox" class="jhbe-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="jhbe-lightbox-dialog">
+      <div class="jhbe-lightbox-bar">
+        <span id="lightboxTitle" class="jhbe-lightbox-title">SVG 生物地科圖解放大檢視</span>
+        <div class="jhbe-lightbox-tools">
+          <button type="button" id="lbZoomIn" class="jhbe-lightbox-btn">放大 ＋</button>
+          <button type="button" id="lbZoomOut" class="jhbe-lightbox-btn">縮小 －</button>
+          <button type="button" id="lbZoomReset" class="jhbe-lightbox-btn">重設 100%</button>
+          <button type="button" id="lbToggleAnno" class="jhbe-lightbox-btn">隱藏標註（抽考）</button>
+          <button type="button" id="lbClose" class="jhbe-lightbox-btn">關閉 Esc</button>
+        </div>
+      </div>
+      <div id="lightboxStage" class="jhbe-lightbox-stage">
+        <div id="lightboxInner" class="jhbe-lightbox-inner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾非商業開源版權聲明 -->
+  <footer class="jhbe-footer" role="contentinfo">
+    <div>
+      <strong>台灣國中部全科互動學習網・國中生物地科</strong>｜108 課綱會考純前端離線開源教學資源（零外部依賴、無廣告・實踐聯合國 UN SDG 4 優質教育 &amp; SDG 10 減少不平等）
+    </div>
+    <div>
+      雙軌非商業授權：程式碼採 <strong>PolyForm Noncommercial 1.0.0</strong>；講義、題庫、詳解與 SVG 圖解採 <strong>CC BY-NC-SA 4.0</strong>。歡迎個人自學與校園公益教學；任何形式之商業使用均須事先取得原作者書面同意。
+    </div>
+  </footer>
+
+  <!-- 共用引擎（務必於分冊資料檔之前載入） -->
+  <script src="../../shared/srs-engine.js"></script>
+  <script src="../../shared/stem-diagram.js"></script>
+
+  <!-- 分冊講義與 5 倍混合題庫腳本（國七生物＋國九地科，離線 file:// 友善，缺檔安全降級） -->
+  <script src="data/grade7.js"></script>
+  <script src="data/grade9.js"></script>
+  <script src="data/qbank_g7.js"></script>
+  <script src="data/qbank_g9.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.title = '台灣國中生物地科全年級互動學習網（七年級生物＋九年級地科會考）';
+
+      /* ======================================================================
+         常數、工具與國中部狀態契約
+         ====================================================================== */
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var VALID_LEVELS = { basic: true, standard: true, advanced: true, random: true };
+      var DOMAINS = ['生物', '地科'];
+      var LEVEL_META = {
+        basic: {
+          label: '基礎打底 C→B',
+          badgeClass: 'ds-badge-basic',
+          tag: '扶弱補底',
+          desc: '紮穩細胞胞器、光合呼吸、酵素恆定、顯隱性遺傳，以及岩石板塊、月相潮汐與高低氣壓核心觀念，協助從待加強（C）穩健邁向基礎（B）。'
+        },
+        standard: {
+          label: '會考精熟 B+→A',
+          badgeClass: 'ds-badge-standard',
+          tag: '預設模式',
+          desc: '精準對齊國中教育會考自然科素養題型，強化實驗變因對照、遺傳譜系與血糖曲線判讀、板塊地震分布、日地月幾何與氣象圖表推論。'
+        },
+        advanced: {
+          label: '拔尖銜接 A++',
+          badgeClass: 'ds-badge-advanced',
+          tag: '拔尖與高中先修',
+          desc: '攻克跨系統生理回饋、分子演化與地質天文跨尺度壓軸題，含 [超綱延伸] 並透過雙向直通卡無縫銜接高中生物／地球科學。'
+        },
+        random: {
+          label: '隨機抽測',
+          badgeClass: 'ds-badge-warning',
+          tag: '綜合檢核',
+          desc: '混合基礎、精熟與拔尖三階講義與題型，搭配 SRS 記憶曲線與防同模板連抽，模擬真實會考自然科臨場節奏。'
+        }
+      };
+
+      var STORAGE_DIFF = 'tw_hs_difficulty';
+      var STORAGE_PROGRESS = 'tw_jh_progress_bio_earth';
+      var STORAGE_QHIST = 'tw_jh_bio_earth_qhist';
+
+      function escHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* 原生 HTML5 MathML 安全呈現：含 <math 則保留 MathML 標籤，純文字則 escHtml */
+      function renderFormulaHtml(raw) {
+        if (raw === null || raw === undefined) return '';
+        var s = String(raw);
+        if (/<math[\s>]/i.test(s)) {
+          return s
+            .replace(/<script[\s\S]*?<\/script>/gi, '')
+            .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+        }
+        return escHtml(s);
+      }
+
+      function hashStr(s) {
+        var h = 2166136261 >>> 0;
+        var str = String(s || '');
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+
+      function mulberry32(seed) {
+        var a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function normCompareToken(s) {
+        return String(s || '').replace(/生物地科|生物|地科/g, '').replace(/\s+/g, '').trim();
+      }
+
+      function stripPrefix(str, prefix) {
+        var a = String(str || '').trim();
+        var b = String(prefix || '').trim();
+        if (!a || !b) return a;
+        if (a.indexOf(b) === 0) {
+          return a.slice(b.length).replace(/^[\s・·\-—:：]+/, '').trim();
+        }
+        return a;
+      }
+
+      function resolveDomain(u) {
+        if (!u) return '生物';
+        var raw = String(u.track || u.domain || '').trim();
+        if (raw.indexOf('地') !== -1) return '地科';
+        if (raw.indexOf('生') !== -1) return '生物';
+        var href = (u.seniorBridge && u.seniorBridge.href) || '';
+        if (/earth/i.test(href)) return '地科';
+        if (/bio/i.test(href)) return '生物';
+        if (u._gradeBucket === 'jh9' || /9|九/.test(String(u.gradeId || u.semesterLabel || ''))) return '地科';
+        return '生物';
+      }
+
+      function getDomainClass(dom) {
+        return dom === '地科' ? 'is-earth' : 'is-bio';
+      }
+
+      function readJsonStorage(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJsonStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      /* SVG ID 去重重寫（Lightbox 開啟時一律加 jhbe_lb_ 前綴） */
+      function rewriteSvgIds(svgMarkup, prefix) {
+        if (!svgMarkup || typeof svgMarkup !== 'string') return '';
+        var idMap = {};
+        var idx = 0;
+        var out = svgMarkup.replace(/\bid=(["'])([^"']+)\1/g, function (_, q, oldId) {
+          if (!idMap[oldId]) {
+            idMap[oldId] = prefix + '_' + (idx++) + '_' + oldId.replace(/[^A-Za-z0-9_-]/g, '');
+          }
+          return 'id=' + q + idMap[oldId] + q;
+        });
+        out = out.replace(/url\(#([^)\s'"]+)\)/g, function (m, oldId) {
+          return idMap[oldId] ? ('url(#' + idMap[oldId] + ')') : m;
+        });
+        out = out.replace(/(\b(?:xlink:)?href=)(["'])#([^"']+)\2/g, function (m, attr, q, oldId) {
+          return idMap[oldId] ? (attr + q + '#' + idMap[oldId] + q) : m;
+        });
+        return out;
+      }
+
+      /* ======================================================================
+         應用程式狀態
+         ====================================================================== */
+      var initialLevel = document.documentElement.dataset.level;
+      if (!VALID_LEVELS[initialLevel]) initialLevel = 'standard';
+
+      var state = {
+        level: initialLevel,
+        scopeMode: 'standard',  // 'standard' | 'custom'
+        domainFilter: 'all',    // 'all' | '生物' | '地科'
+        semesterFilter: 'all',
+        searchQuery: '',
+        activeUnitId: null,
+        customUnitIds: {},
+        activeTab: 'lessons',   // 'lessons' | 'confusions' | 'labs' | 'quiz'
+        activeLab: 'punnett',   // 'punnett' | 'enzyme' | 'moon' | 'weather'
+        hideAllAnno: false,
+        quizMode: 'round',      // 'round' | 'browse'
+        roundSize: 10,
+        browsePage: 1,
+        browsePerPage: 15,
+        variantSeed: 0,
+        roundSeed: 1,
+        shuffleOptions: true,
+        prioritizeUnseen: true,
+        diagramOnly: false,
+        selected: {},
+        checked: {},
+        currentQuestions: [],
+        lastTotalPoolLen: 0,
+        allLevelsInQuiz: false,
+        mockCapMode: false,
+        qhist: readJsonStorage(STORAGE_QHIST, {})
+      };
+
+      /* ======================================================================
+         載入分冊資料（JH_BIO_EARTH_DATA_G7/G9 與 JH_BIO_EARTH_EXTRA_G7/G9）與安全降級
+         ====================================================================== */
+      var DATA_SLOTS = [
+        { data: 'JH_BIO_EARTH_DATA_G7', extra: 'JH_BIO_EARTH_EXTRA_G7', label: '國七生物', gradeKey: 'jh7', defaultDomain: '生物' },
+        { data: 'JH_BIO_EARTH_DATA_G9', extra: 'JH_BIO_EARTH_EXTRA_G9', label: '國九地科', gradeKey: 'jh9', defaultDomain: '地科' }
+      ];
+
+      var grades = [];
+      var allUnits = [];
+      var unitMap = {};
+      var extraStaticByUnit = {};
+      var extraGeneratorsByUnit = {};
+      var missingLabels = [];
+
+      DATA_SLOTS.forEach(function (slot) {
+        var gData = window[slot.data];
+        if (!gData || !Array.isArray(gData.semesters)) {
+          missingLabels.push(slot.label);
+        } else {
+          var gWrap = Object.assign({}, gData, {
+            _gradeBucket: slot.gradeKey,
+            _defaultDomain: slot.defaultDomain
+          });
+          grades.push(gWrap);
+          gData.semesters.forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var unitObj = Object.assign({}, u, {
+                gradeId: u.gradeId || gData.gradeId || slot.gradeKey,
+                gradeLabel: u.gradeLabel || gData.gradeLabel || slot.label,
+                semesterId: u.semesterId || sem.semesterId,
+                semesterLabel: u.semesterLabel || sem.semesterLabel,
+                bookTitle: sem.bookTitle || u.bookLabel || '',
+                _gradeBucket: slot.gradeKey
+              });
+              unitObj._domain = resolveDomain(unitObj);
+              allUnits.push(unitObj);
+              unitMap[unitObj.id] = unitObj;
+            });
+          });
+        }
+
+        var ex = window[slot.extra];
+        if (ex && ex.staticByUnit) {
+          Object.keys(ex.staticByUnit).forEach(function (uid) {
+            if (!extraStaticByUnit[uid]) extraStaticByUnit[uid] = [];
+            extraStaticByUnit[uid] = extraStaticByUnit[uid].concat(ex.staticByUnit[uid] || []);
+          });
+        }
+        if (ex && Array.isArray(ex.generators)) {
+          ex.generators.forEach(function (g) {
+            if (!g || !g.unitId) return;
+            if (typeof g.build !== 'function' && typeof g.generate !== 'function') return;
+            if (!extraGeneratorsByUnit[g.unitId]) extraGeneratorsByUnit[g.unitId] = [];
+            extraGeneratorsByUnit[g.unitId].push(g);
+          });
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        var loadBanner = document.getElementById('loadBanner');
+        loadBanner.hidden = false;
+        loadBanner.textContent = '部分國中部生物地科分冊資料尚未載入（' + missingLabels.join('、') + '），系統已自動安全降級，您仍可瀏覽已就緒分冊並操作四大生物地科互動實驗室。';
+      }
+
+      if (allUnits.length > 0) {
+        state.activeUnitId = allUnits[0].id;
+        allUnits.slice(0, 3).forEach(function (u) { state.customUnitIds[u.id] = true; });
+      }
+
+      /* ======================================================================
+         題庫正規化（保留 templateId 與 svgDiagram）、5 倍混合合成與選項洗牌重映
+         ====================================================================== */
+      function normalizeQuestion(raw, unitId) {
+        if (!raw || !raw.stem) return null;
+        var opts = (raw.options || []).map(function (o, idx) {
+          if (typeof o === 'string') return { label: LETTERS[idx] || String(idx + 1), text: o };
+          return { label: o.label || LETTERS[idx] || String(idx + 1), text: o.text || '' };
+        });
+        if (opts.length < 2) return null;
+
+        var expObj = {};
+        if (typeof raw.explanation === 'string') {
+          expObj = {
+            steps: [raw.explanation],
+            conceptBasis: raw.conceptBasis || raw.keyConcept || '',
+            formula: raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.optionAnalysis || {})
+          };
+        } else if (raw.explanation && typeof raw.explanation === 'object') {
+          expObj = {
+            steps: Array.isArray(raw.explanation.steps) ? raw.explanation.steps.slice() : (raw.explanation.text ? [raw.explanation.text] : []),
+            conceptBasis: raw.explanation.conceptBasis || raw.conceptBasis || '',
+            formula: raw.explanation.formula || raw.formula || '',
+            optionAnalysis: Object.assign({}, raw.explanation.optionAnalysis || raw.optionAnalysis || {})
+          };
+        } else {
+          expObj = { steps: [], conceptBasis: '', formula: '', optionAnalysis: Object.assign({}, raw.optionAnalysis || {}) };
+        }
+
+        var svgStr = raw.svgDiagram || '';
+        var hasDiag = Boolean(svgStr && String(svgStr).indexOf('<svg') !== -1);
+
+        return {
+          id: raw.id || (unitId + '-q-' + hashStr(raw.stem)),
+          templateId: raw.templateId || '',
+          unitId: raw.unitId || unitId,
+          difficulty: raw.difficulty || 'standard',
+          isExtended: Boolean(raw.isExtended),
+          sourceTag: raw.sourceTag || raw.examTag || '',
+          stem: raw.stem,
+          svgDiagram: svgStr,
+          svgCaption: raw.svgCaption || '',
+          hasDiagram: hasDiag,
+          options: opts,
+          answer: String(raw.answer || 'A').trim().toUpperCase(),
+          explanation: expObj,
+          isGenerated: Boolean(raw.isGenerated)
+        };
+      }
+
+      function buildUnitQuestions(unitId, variantSeed) {
+        var unit = unitMap[unitId];
+        if (!unit) return [];
+        var list = [];
+        var seen = {};
+
+        function pushNorm(raw, isGen) {
+          var q = normalizeQuestion(raw, unitId);
+          if (!q || seen[q.id]) return;
+          if (isGen) q.isGenerated = true;
+          seen[q.id] = true;
+          list.push(q);
+        }
+
+        (unit.questions || []).forEach(function (q) { pushNorm(q, false); });
+        (extraStaticByUnit[unitId] || []).forEach(function (q) { pushNorm(q, false); });
+
+        (extraGeneratorsByUnit[unitId] || []).forEach(function (gen) {
+          var fn = typeof gen.build === 'function' ? gen.build : gen.generate;
+          if (typeof fn !== 'function') return;
+          var count = Math.max(1, Number(gen.defaultCount) || 3);
+          var tplId = gen.templateId || gen.id || (unitId + '-gen');
+          for (var i = 0; i < count; i++) {
+            try {
+              var idx = variantSeed * count + i;
+              var built = fn.call(gen, idx);
+              if (built) {
+                built.id = built.id || (tplId + '-v' + idx);
+                built.templateId = built.templateId || tplId;
+                built.difficulty = built.difficulty || gen.difficulty || 'standard';
+                built.isExtended = built.isExtended !== undefined ? built.isExtended : Boolean(gen.isExtended);
+                built.unitId = unitId;
+                pushNorm(built, true);
+              }
+            } catch (_) {}
+          }
+        });
+
+        return list;
+      }
+
+      function getUnitPoolCount(unitId) {
+        var u = unitMap[unitId];
+        if (!u) return 0;
+        var base = (u.questions || []).length + (extraStaticByUnit[unitId] || []).length;
+        var genCount = (extraGeneratorsByUnit[unitId] || []).reduce(function (acc, g) {
+          return acc + Math.max(1, Number(g.defaultCount) || 3);
+        }, 0);
+        return base + genCount;
+      }
+
+      function remapOptionRefs(text, oldToNew) {
+        if (!text || typeof text !== 'string') return text;
+        var out = text;
+        out = out.replace(/([\(（])([A-D])([\)）])/g, function (_, l, ch, r) {
+          return oldToNew[ch] ? (l + '__OPT_' + oldToNew[ch] + '__' + r) : (l + ch + r);
+        });
+        out = out.replace(/(選項|故選|應選|答案為|答案是|答案[:：]|正解為|正解[:：])\s*([A-D])(?![A-Za-z0-9])/g, function (_, pre, ch) {
+          return oldToNew[ch] ? (pre + ' __OPT_' + oldToNew[ch] + '__') : (pre + ch);
+        });
+        return out.replace(/__OPT_([A-D])__/g, '$1');
+      }
+
+      function prepareQuestionDisplay(q, shuffle, seedOffset) {
+        if (!shuffle || q.options.length !== 4) {
+          return Object.assign({}, q, {
+            displayOptions: q.options.map(function (o, i) { return { label: LETTERS[i], text: o.text }; }),
+            displayAnswer: q.answer,
+            displayExplanation: q.explanation
+          });
+        }
+        var rng = mulberry32(hashStr(q.id + ':' + seedOffset));
+        var indices = [0, 1, 2, 3];
+        for (var i = indices.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        var oldToNew = {};
+        var displayOptions = indices.map(function (oldIdx, newIdx) {
+          var oldLabel = q.options[oldIdx].label || LETTERS[oldIdx];
+          var newLabel = LETTERS[newIdx];
+          oldToNew[oldLabel] = newLabel;
+          return { label: newLabel, text: q.options[oldIdx].text };
+        });
+
+        var newAns = oldToNew[q.answer] || q.answer;
+        var oldOA = (q.explanation && q.explanation.optionAnalysis) || {};
+        var newOA = {};
+        Object.keys(oldOA).forEach(function (k) {
+          var nk = oldToNew[k] || k;
+          newOA[nk] = remapOptionRefs(oldOA[k], oldToNew);
+        });
+
+        var newSteps = ((q.explanation && q.explanation.steps) || []).map(function (s) {
+          return remapOptionRefs(s, oldToNew);
+        });
+
+        return Object.assign({}, q, {
+          displayOptions: displayOptions,
+          displayAnswer: newAns,
+          displayExplanation: {
+            steps: newSteps,
+            conceptBasis: remapOptionRefs((q.explanation && q.explanation.conceptBasis) || '', oldToNew),
+            formula: (q.explanation && q.explanation.formula) || '',
+            optionAnalysis: newOA
+          }
+        });
+      }
+
+      /* ======================================================================
+         進度寫入契約（tw_jh_progress_bio_earth & tw_jh_bio_earth_qhist + TW_SRS）
+         ====================================================================== */
+      function recordAnswerToHistory(qId, isCorrect) {
+        if (window.TW_SRS && typeof window.TW_SRS.recordAnswer === 'function') {
+          state.qhist[qId] = window.TW_SRS.recordAnswer(state.qhist[qId], isCorrect);
+        } else {
+          var prev = state.qhist[qId] || { status: 'unseen', correctCount: 0, wrongCount: 0 };
+          state.qhist[qId] = {
+            status: isCorrect ? 'correct' : 'wrong',
+            correctCount: (prev.correctCount || 0) + (isCorrect ? 1 : 0),
+            wrongCount: (prev.wrongCount || 0) + (isCorrect ? 0 : 1),
+            updatedAt: Date.now()
+          };
+        }
+        writeJsonStorage(STORAGE_QHIST, state.qhist);
+
+        var keys = Object.keys(state.qhist);
+        var answered = keys.length;
+        var correct = keys.filter(function (k) { return state.qhist[k] && state.qhist[k].status === 'correct'; }).length;
+        writeJsonStorage(STORAGE_PROGRESS, {
+          score: correct,
+          total: answered,
+          correct: correct,
+          answered: answered,
+          updatedAt: Date.now(),
+          level: state.level
+        });
+        renderHeroProgress();
+      }
+
+      /* ======================================================================
+         Hero 統計、難度切換與導引
+         ====================================================================== */
+      function extractLevelKeyPoints(lessonNode, lvlKey) {
+        if (!lessonNode) return [];
+        var arr = Array.isArray(lessonNode)
+          ? lessonNode
+          : (Array.isArray(lessonNode.keyPoints) ? lessonNode.keyPoints : []);
+        return arr.map(function (kp) {
+          return Object.assign({}, kp, { _level: lvlKey || '' });
+        });
+      }
+
+      function renderHeroStats() {
+        var totalUnits = allUnits.length;
+        var totalLessons = 0;
+        var totalPool = 0;
+        var totalDiagrams = 0;
+        allUnits.forEach(function (u) {
+          var ls = u.lessons || {};
+          totalLessons +=
+            extractLevelKeyPoints(ls.basic, 'basic').length +
+            extractLevelKeyPoints(ls.standard, 'standard').length +
+            extractLevelKeyPoints(ls.advanced, 'advanced').length;
+          var qs = buildUnitQuestions(u.id, 0);
+          totalPool += qs.length;
+          totalDiagrams += qs.filter(function (q) { return q.hasDiagram; }).length;
+        });
+
+        var row = document.getElementById('heroStatsRow');
+        row.innerHTML =
+          '<span class="jhbe-stat-chip"><strong>' + totalUnits + '</strong> 個生科地探單元</span>' +
+          '<span class="jhbe-stat-chip"><strong>' + totalLessons + '</strong> 則分級講義</span>' +
+          '<span class="jhbe-stat-chip"><strong>' + totalPool + '+</strong> 題混合題庫</span>' +
+          '<span class="jhbe-stat-chip"><strong>' + totalDiagrams + '+</strong> 題圖表判讀題</span>' +
+          '<span class="jhbe-stat-chip"><strong>4</strong> 座科學實驗室</span>';
+      }
+
+      function renderHeroProgress() {
+        var box = document.getElementById('heroProgressMini');
+        var keys = Object.keys(state.qhist);
+        var answered = keys.length;
+        if (!answered) {
+          box.innerHTML = '<span>尚無國中生物地科刷題紀錄，切換至「智慧刷題與詳解」立即挑戰！</span>';
+          return;
+        }
+        var correct = keys.filter(function (k) { return state.qhist[k] && state.qhist[k].status === 'correct'; }).length;
+        var rate = Math.round((correct / answered) * 100);
+        box.innerHTML =
+          '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+            '<span>累積作答：<strong>' + answered + '</strong> 題（答對 ' + correct + ' 題）</span>' +
+            '<span>正確率 <strong>' + rate + '%</strong></span>' +
+          '</div>' +
+          '<div class="jhbe-progress-bar-track"><div class="jhbe-progress-bar-fill" style="width:' + rate + '%"></div></div>';
+      }
+
+      function applyDifficulty(lvl, save) {
+        if (!VALID_LEVELS[lvl]) lvl = 'standard';
+        state.level = lvl;
+        document.documentElement.dataset.level = lvl;
+        if (save) {
+          try { window.localStorage.setItem(STORAGE_DIFF, lvl); } catch (_) {}
+        }
+
+        document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+          var active = btn.getAttribute('data-level-btn') === lvl;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        var meta = LEVEL_META[lvl];
+        var heroBadge = document.getElementById('heroLevelBadge');
+        heroBadge.className = 'ds-badge ' + meta.badgeClass;
+        heroBadge.textContent = '目前模式：' + meta.label;
+
+        document.getElementById('modeGuideTitle').textContent = meta.label + '模式';
+        var guideTag = document.getElementById('modeGuideTag');
+        guideTag.className = 'ds-badge ' + meta.badgeClass;
+        guideTag.textContent = meta.tag;
+        document.getElementById('modeGuideDesc').textContent = meta.desc;
+
+        var lessonHint = document.getElementById('lessonModeHint');
+        lessonHint.className = 'ds-badge ' + meta.badgeClass;
+        lessonHint.textContent = '目前講義難度：' + meta.label;
+
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') {
+          rebuildQuizAndRender(true);
+        } else {
+          updateTabCounts();
+        }
+      }
+
+      /* ======================================================================
+         範圍篩選（雙領域＋冊次）、單元目錄與自訂總複習
+         ====================================================================== */
+      function getFilteredUnits() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return allUnits.filter(function (u) {
+          if (state.domainFilter !== 'all' && u._domain !== state.domainFilter) return false;
+          if (state.semesterFilter !== 'all' && u.semesterId !== state.semesterFilter) return false;
+          if (q) {
+            var hay = [u.title, u.subtitle, u.summary, u.code, u.bookLabel, u.track, u._domain, (u.examTags || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFilters() {
+        var dWrap = document.getElementById('domainFilterGroup');
+        var bioCnt = allUnits.filter(function (u) { return u._domain === '生物'; }).length;
+        var earthCnt = allUnits.filter(function (u) { return u._domain === '地科'; }).length;
+        dWrap.innerHTML =
+          '<button type="button" class="jhbe-filter-pill' + (state.domainFilter === 'all' ? ' is-active' : '') + '" data-domain="all">全部領域（生物／地科）</button>' +
+          '<button type="button" class="jhbe-filter-pill' + (state.domainFilter === '生物' ? ' is-active' : '') + '" data-domain="生物">生物（國七・' + bioCnt + '）</button>' +
+          '<button type="button" class="jhbe-filter-pill' + (state.domainFilter === '地科' ? ' is-active' : '') + '" data-domain="地科">地科（國九・' + earthCnt + '）</button>';
+
+        var sWrap = document.getElementById('semesterFilterGroup');
+        var sHtml = '<button type="button" class="jhbe-filter-pill' + (state.semesterFilter === 'all' ? ' is-active' : '') + '" data-sem="all">全部冊次</button>';
+        grades.forEach(function (g) {
+          if (state.domainFilter === '生物' && g._defaultDomain !== '生物') return;
+          if (state.domainFilter === '地科' && g._defaultDomain !== '地科') return;
+          (g.semesters || []).forEach(function (sem) {
+            var label = sem.semesterLabel || sem.bookTitle || sem.semesterId;
+            sHtml += '<button type="button" class="jhbe-filter-pill' + (state.semesterFilter === sem.semesterId ? ' is-active' : '') + '" data-sem="' + escHtml(sem.semesterId) + '">' + escHtml(label) + '</button>';
+          });
+        });
+        sWrap.innerHTML = sHtml;
+      }
+
+      function renderUnitList() {
+        var list = getFilteredUnits();
+        document.getElementById('unitCountBadge').textContent = list.length + ' 單元';
+        var wrap = document.getElementById('unitList');
+        if (!list.length) {
+          wrap.innerHTML = '<div style="padding:14px;font-size:0.85rem;color:#64748b;">找不到符合條件的國中生物地科單元，請調整篩選或搜尋條件。</div>';
+          return;
+        }
+        if (!list.some(function (u) { return u.id === state.activeUnitId; })) {
+          state.activeUnitId = list[0].id;
+        }
+        wrap.innerHTML = list.map(function (u) {
+          var active = u.id === state.activeUnitId;
+          var cleanCode = stripPrefix(u.code, u.semesterLabel);
+          var metaLeft = [u.semesterLabel, cleanCode].filter(Boolean).join('・');
+          var domCls = getDomainClass(u._domain);
+          return (
+            '<button type="button" class="jhbe-unit-item' + (active ? ' is-active' : '') + '" data-uid="' + escHtml(u.id) + '">' +
+              '<span class="jhbe-unit-item-meta">' +
+                '<span><span class="jhbe-domain-dot ' + domCls + '">' + escHtml(u._domain) + '</span>' + escHtml(metaLeft) + '</span>' +
+                '<span>' + getUnitPoolCount(u.id) + ' 題</span>' +
+              '</span>' +
+              '<span class="jhbe-unit-item-title">' + escHtml(u.title) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderCustomGrid() {
+        var grid = document.getElementById('customUnitGrid');
+        grid.innerHTML = grades.map(function (g) {
+          var unitsInGrade = [];
+          (g.semesters || []).forEach(function (sem) {
+            (sem.units || []).forEach(function (u) {
+              var fullU = unitMap[u.id] || u;
+              unitsInGrade.push(fullU);
+            });
+          });
+          var items = unitsInGrade.map(function (u) {
+            var checked = Boolean(state.customUnitIds[u.id]);
+            var cleanCode = stripPrefix(u.code, u.semesterLabel);
+            var dom = u._domain || resolveDomain(u);
+            return (
+              '<label class="jhbe-custom-check-item">' +
+                '<input type="checkbox" data-custom-uid="' + escHtml(u.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                '<span><span class="jhbe-domain-dot ' + getDomainClass(dom) + '">' + escHtml(dom) + '</span>' + escHtml((u.semesterLabel ? u.semesterLabel + ' ' : '') + (cleanCode ? cleanCode + ' ' : '') + u.title) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+          return (
+            '<div class="jhbe-custom-grade-col">' +
+              '<h3 class="jhbe-custom-grade-title"><span>' + escHtml(g.gradeLabel || (g._defaultDomain === '地科' ? '國九地科' : '國七生物')) + '</span><span>' + unitsInGrade.length + ' 單元</span></h3>' +
+              '<div class="jhbe-custom-check-list">' + items + '</div>' +
+            '</div>'
+          );
+        }).join('');
+        updateCustomSummary();
+      }
+
+      function getSelectedCustomIds() {
+        return Object.keys(state.customUnitIds).filter(function (id) { return state.customUnitIds[id] && unitMap[id]; });
+      }
+
+      function updateCustomSummary() {
+        var ids = getSelectedCustomIds();
+        document.getElementById('customScopeSummary').textContent = '已勾選 ' + ids.length + ' 個單元';
+        document.getElementById('customCountBadge').textContent = ids.length ? ('已選 ' + ids.length) : '跨冊多選';
+      }
+
+      /* ======================================================================
+         單元標頭、核心講義（含 MathML）、雙向 A++ 高中先修銜接、易混淆比較表
+         ====================================================================== */
+      function getLessonsForUnit(unit, lvl) {
+        if (!unit || !unit.lessons) return [];
+        var ls = unit.lessons;
+        if (lvl === 'basic') return extractLevelKeyPoints(ls.basic, 'basic');
+        if (lvl === 'standard') return extractLevelKeyPoints(ls.standard, 'standard');
+        if (lvl === 'advanced') return extractLevelKeyPoints(ls.advanced, 'advanced');
+        return [].concat(
+          extractLevelKeyPoints(ls.basic, 'basic'),
+          extractLevelKeyPoints(ls.standard, 'standard'),
+          extractLevelKeyPoints(ls.advanced, 'advanced')
+        );
+      }
+
+      function getLessonMetaBlocks(unit, lvl) {
+        var focusList = [];
+        var quickCheckList = [];
+        if (!unit || !unit.lessons) return { focusList: focusList, quickCheckList: quickCheckList };
+        var ls = unit.lessons;
+        var keys = lvl === 'random' ? ['basic', 'standard', 'advanced'] : [lvl];
+        keys.forEach(function (k) {
+          var node = ls[k];
+          if (!node || Array.isArray(node)) return;
+          var tag = (LEVEL_META[k] && LEVEL_META[k].label) || k;
+          if (node.focus) focusList.push({ level: k, label: tag, text: node.focus });
+          if (node.quickCheck) quickCheckList.push({ level: k, label: tag, text: node.quickCheck });
+        });
+        return { focusList: focusList, quickCheckList: quickCheckList };
+      }
+
+      function getActiveScopeUnitIds() {
+        if (state.scopeMode === 'custom') {
+          var ids = getSelectedCustomIds();
+          return ids.length ? ids : (state.activeUnitId ? [state.activeUnitId] : []);
+        }
+        return state.activeUnitId ? [state.activeUnitId] : [];
+      }
+
+      function updateTabCounts() {
+        var u = unitMap[state.activeUnitId];
+        var lessons = u ? getLessonsForUnit(u, state.level) : [];
+        var confusions = u && Array.isArray(u.confusions) ? u.confusions : [];
+        var scopeIds = getActiveScopeUnitIds();
+        var poolCount = scopeIds.reduce(function (acc, uid) { return acc + getUnitPoolCount(uid); }, 0);
+
+        document.getElementById('tabCountLessons').textContent = String(lessons.length);
+        document.getElementById('tabCountConfusions').textContent = String(confusions.length);
+        document.getElementById('tabCountQuiz').textContent = String(poolCount);
+      }
+
+      function renderSeniorBridge(unit) {
+        var slot = document.getElementById('seniorBridgeSlot');
+        if (!unit || !unit.seniorBridge) {
+          slot.innerHTML = '';
+          return;
+        }
+        var b = unit.seniorBridge;
+        var defaultHref = unit._domain === '地科' ? '../../earth/index.html' : '../../bio/index.html';
+        var rawHref = b.href || defaultHref;
+        var baseHref = String(rawHref).split('?')[0];
+
+        var isEarthTarget = /earth/i.test(baseHref);
+        var targetSubj = isEarthTarget ? '高中部地科' : '高中部生物';
+        var targetCls = isEarthTarget ? ' is-earth-target' : '';
+
+        var isAPlusPlus = state.level === 'advanced';
+        var seniorHref = baseHref + '?level=basic';
+        var eyebrowText = isAPlusPlus
+          ? 'A++ 拔尖模式專屬｜' + targetSubj + '先修與銜接直通車（7–12 年級六年一貫）'
+          : targetSubj + '先修與銜接預告（切至 A++ 拔尖模式可解鎖完整先修觀念）';
+        var ctaText = isAPlusPlus ? ('以基礎模式先修' + targetSubj) : ('預覽' + targetSubj);
+        var extraHint = isAPlusPlus
+          ? '<div style="margin-top:8px;font-size:0.82rem;color:var(--ds-ink-muted);">已開啟 A++ 高中先修模式：上方「拔尖銜接」重點已同步納入 [超綱延伸] 與高中預備觀念，點擊右側即可直通' + targetSubj + '對應教材（預設由高中基礎觀念切入）。</div>'
+          : '';
+        slot.innerHTML =
+          '<aside class="jhbe-senior-bridge' + targetCls + (isAPlusPlus ? ' is-aplus-active' : '') + '" aria-label="A++ 高中先修與銜接">' +
+            '<div class="jhbe-senior-bridge-body">' +
+              '<div class="jhbe-senior-bridge-eyebrow">' +
+                '<svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<path d="M5 12h14"></path>' +
+                  '<polyline points="12 5 19 12 12 19"></polyline>' +
+                '</svg>' +
+                '<span>' + escHtml(eyebrowText) + '</span>' +
+              '</div>' +
+              '<h3 class="jhbe-senior-bridge-title">' + escHtml(b.title || ('銜接' + targetSubj + '核心脈絡與素養探究')) + '</h3>' +
+              '<p class="jhbe-senior-bridge-desc">' + escHtml(b.desc || ('完成本單元會考精熟後，可提前探索' + targetSubj + '對應核心理論與進階分析。')) + '</p>' +
+              extraHint +
+            '</div>' +
+            '<a class="jhbe-senior-bridge-cta" href="' + escHtml(seniorHref) + '">' +
+              '<span>' + escHtml(ctaText) + '</span>' +
+              '<svg class="jhbe-ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<polyline points="9 18 15 12 9 6"></polyline>' +
+              '</svg>' +
+            '</a>' +
+          '</aside>';
+      }
+
+      function renderActiveUnit() {
+        var u = unitMap[state.activeUnitId];
+        if (!u) {
+          document.getElementById('unitTitle').textContent = '尚無已載入之國中生物地科單元';
+          document.getElementById('unitSubtitle').textContent = '您可先切換至「四大互動實驗室」操作孟德爾遺傳與 ABO 血型、酵素活性與血糖恆定、日地月月相潮汐與北半球氣壓四季仰角模擬。';
+          document.getElementById('unitSummary').textContent = '';
+          document.getElementById('unitBadges').innerHTML = '';
+          document.getElementById('unitExamTags').innerHTML = '';
+          document.getElementById('lessonList').innerHTML = '<div class="jhbe-lesson-card">目前尚無分冊講義資料。</div>';
+          document.getElementById('seniorBridgeSlot').innerHTML = '';
+          document.getElementById('confusionList').innerHTML = '<div class="jhbe-confusion-card">目前尚無易混淆分析資料。</div>';
+          updateTabCounts();
+          return;
+        }
+
+        /* 單元標頭徽章：前綴去重防呆 */
+        var badges = [];
+        var seenNorm = {};
+        function pushBadge(text, cls) {
+          var t = String(text || '').trim();
+          if (!t) return;
+          var key = normCompareToken(t);
+          if (!key || seenNorm[key]) return;
+          seenNorm[key] = true;
+          badges.push('<span class="' + cls + '">' + escHtml(t) + '</span>');
+        }
+
+        var domCls = getDomainClass(u._domain);
+        pushBadge(u.bookLabel || u.semesterLabel, 'ds-badge ds-badge-neutral');
+        pushBadge(u.semesterLabel, 'ds-badge ds-badge-neutral');
+        pushBadge(u.track || u._domain, 'jhbe-badge-track ' + domCls);
+        var cleanCode = stripPrefix(u.code, u.semesterLabel);
+        if (cleanCode && normCompareToken(cleanCode) !== normCompareToken(u.bookLabel || '')) {
+          pushBadge(cleanCode, 'ds-badge ds-badge-standard');
+        }
+
+        document.getElementById('unitBadges').innerHTML = badges.join('');
+        document.getElementById('unitTitle').textContent = u.title || '';
+        document.getElementById('unitSubtitle').textContent = u.subtitle || '';
+        document.getElementById('unitSummary').textContent = u.summary || '';
+        document.getElementById('unitExamTags').innerHTML = (u.examTags || []).map(function (t) {
+          return '<span class="jhbe-exam-tag">#' + escHtml(t) + '</span>';
+        }).join('');
+
+        renderLessons(u);
+        renderSeniorBridge(u);
+        renderConfusions(u);
+        updateTabCounts();
+      }
+
+      function renderLessons(unit) {
+        var lessons = getLessonsForUnit(unit, state.level);
+        var metaBlocks = getLessonMetaBlocks(unit, state.level);
+        var wrap = document.getElementById('lessonList');
+        if (!lessons.length) {
+          wrap.innerHTML = '<div class="jhbe-lesson-card">此單元於目前難度下尚無講義卡片，請切換難度檢視。</div>';
+          return;
+        }
+
+        var focusHtml = '';
+        if (metaBlocks.focusList.length) {
+          focusHtml =
+            '<div class="jhbe-lesson-focus">' +
+              metaBlocks.focusList.map(function (f) {
+                var prefix = metaBlocks.focusList.length > 1 ? ('【' + escHtml(f.label) + '】') : '本級學習焦點：';
+                return '<div class="jhbe-lesson-focus-line"><strong>' + prefix + '</strong>' + escHtml(f.text) + '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        var cardsHtml = lessons.map(function (kp, idx) {
+          var heading = kp.heading || kp.title || ('核心重點 ' + (idx + 1));
+          var content = kp.content || kp.summary || kp.desc || '';
+          var formula = kp.formula || '';
+          var isExt = Boolean(kp.isExtended) ||
+            String(heading).indexOf('[超綱延伸]') !== -1 ||
+            String(content).indexOf('[超綱延伸]') !== -1 ||
+            String(formula).indexOf('[超綱延伸]') !== -1;
+
+          var badgeHtml = '';
+          if (isExt) badgeHtml += '<span class="jhbe-ext-pill">[超綱延伸]</span>';
+          if (state.level === 'random' && kp._level && LEVEL_META[kp._level]) {
+            badgeHtml += '<span class="ds-badge ' + LEVEL_META[kp._level].badgeClass + '">' + escHtml(LEVEL_META[kp._level].label) + '</span>';
+          }
+          if (kp.tag) badgeHtml += '<span class="ds-badge ds-badge-neutral">' + escHtml(kp.tag) + '</span>';
+
+          var bodyHtml = '';
+          if (content) {
+            bodyHtml += '<div class="jhbe-lesson-body">' + escHtml(content) + '</div>';
+          }
+          if (formula) {
+            bodyHtml +=
+              '<div class="jhbe-lesson-formula">' +
+                '<span class="jhbe-lesson-formula-label">核心公式／定律</span>' +
+                '<span class="jhbe-formula-expr">' + renderFormulaHtml(formula) + '</span>' +
+              '</div>';
+          }
+          if (Array.isArray(kp.points) && kp.points.length) {
+            bodyHtml += '<ul class="jhbe-lesson-points">' + kp.points.map(function (p) {
+              return '<li>' + escHtml(p) + '</li>';
+            }).join('') + '</ul>';
+          }
+          if (kp.examTip || kp.tip) {
+            bodyHtml += '<div class="jhbe-key-tip"><strong>會考自然科解題心法：</strong>' + escHtml(kp.examTip || kp.tip) + '</div>';
+          }
+
+          var svgHtml = '';
+          if (kp.svgDiagram && String(kp.svgDiagram).indexOf('<svg') !== -1) {
+            var caption = kp.svgCaption || (heading + '・圖解');
+            svgHtml =
+              '<div class="jhbe-svg-box" data-svg-card="' + idx + '">' +
+                '<div class="jhbe-svg-bar">' +
+                  '<span class="jhbe-svg-caption">' + escHtml(caption) + '</span>' +
+                  '<div class="jhbe-svg-actions">' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="toggle-anno">' + (state.hideAllAnno ? '顯示標註' : '隱藏標註抽考') + '</button>' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="open-lb" data-lb-title="' + escHtml(caption) + '">放大檢視</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="jhbe-svg-stage' + (state.hideAllAnno ? ' is-hide-anno' : '') + '">' + kp.svgDiagram + '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<article class="jhbe-lesson-card' + (isExt ? ' is-extended' : '') + '">' +
+              '<div class="jhbe-lesson-head">' +
+                '<h3 class="jhbe-lesson-title">' + escHtml(heading) + '</h3>' +
+                '<div class="jhbe-lesson-badges">' + badgeHtml + '</div>' +
+              '</div>' +
+              bodyHtml +
+              svgHtml +
+            '</article>'
+          );
+        }).join('');
+
+        var quickCheckHtml = '';
+        if (metaBlocks.quickCheckList.length) {
+          quickCheckHtml =
+            '<div class="jhbe-lesson-quickcheck">' +
+              '<div class="jhbe-lesson-qc-title">即時自我檢核（Quick Check）</div>' +
+              metaBlocks.quickCheckList.map(function (qc) {
+                var prefix = metaBlocks.quickCheckList.length > 1 ? ('【' + escHtml(qc.label) + '】') : '';
+                return '<div class="jhbe-lesson-qc-line">' + prefix + escHtml(qc.text) + '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        wrap.innerHTML = focusHtml + cardsHtml + quickCheckHtml;
+      }
+
+      function renderConfusions(unit) {
+        var list = Array.isArray(unit.confusions) ? unit.confusions : [];
+        var wrap = document.getElementById('confusionList');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="jhbe-confusion-card">此單元尚無易混淆觀念卡片。</div>';
+          return;
+        }
+
+        wrap.innerHTML = list.map(function (c, idx) {
+          var tbl = c.compareTable || c;
+          var tableHtml = '';
+          if (tbl && Array.isArray(tbl.headers) && tbl.headers.length && Array.isArray(tbl.rows) && tbl.rows.length) {
+            var thead = '<thead><tr>' + tbl.headers.map(function (h) { return '<th>' + escHtml(h) + '</th>'; }).join('') + '</tr></thead>';
+            var tbody = '<tbody>' + tbl.rows.map(function (row) {
+              return '<tr>' + (Array.isArray(row) ? row : [row]).map(function (cell) {
+                return '<td>' + escHtml(cell) + '</td>';
+              }).join('') + '</tr>';
+            }).join('') + '</tbody>';
+            tableHtml = '<div class="jhbe-table-wrap"><table class="jhbe-compare-table">' + thead + tbody + '</table></div>';
+          }
+
+          var subtitleText = c.subtitle || '';
+          var trapText = c.trap || c.misconception || c.description || '';
+          var alertText = c.tip || c.correct || c.correction || c.clarification || c.trapAlert || c.takeaway || '';
+          return (
+            '<article class="jhbe-confusion-card">' +
+              '<h3 class="jhbe-confusion-title">' + escHtml(c.title || ('易混淆陷阱 ' + (idx + 1))) + '</h3>' +
+              (subtitleText ? '<p class="jhbe-confusion-subtitle">' + escHtml(subtitleText) + '</p>' : '') +
+              (trapText ? '<p class="jhbe-confusion-trap">' + escHtml(trapText) + '</p>' : '') +
+              tableHtml +
+              (alertText ? '<div class="jhbe-confusion-fix"><strong>會考避雷與正確觀念：</strong>' + escHtml(alertText) + '</div>' : '') +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ======================================================================
+         智慧刷題引擎（TW_SRS 間隔重複、模擬會考 25 題雙領域盲測、svgDiagram 讀圖題）
+         ====================================================================== */
+      function getFilteredQuizPool() {
+        var scopeIds = getActiveScopeUnitIds();
+        var pool = [];
+        scopeIds.forEach(function (uid) {
+          pool = pool.concat(buildUnitQuestions(uid, state.variantSeed));
+        });
+
+        var levelFiltered = pool.filter(function (q) {
+          if (state.level === 'random' || state.allLevelsInQuiz) return true;
+          return q.difficulty === state.level;
+        });
+        if (!levelFiltered.length) levelFiltered = pool;
+
+        var totalDiagramInLevel = levelFiltered.filter(function (q) { return q.hasDiagram; }).length;
+        document.getElementById('diagramOnlyLabel').textContent = '僅篩選圖表題（' + totalDiagramInLevel + '）';
+
+        if (state.diagramOnly) {
+          levelFiltered = levelFiltered.filter(function (q) { return q.hasDiagram; });
+        }
+        return levelFiltered;
+      }
+
+      function renderQuizCoverageBar() {
+        var bar = document.getElementById('quizCoverageBar');
+        if (!bar) return;
+        if (state.mockCapMode) {
+          var allStatic = 0;
+          var allGenTpl = 0;
+          allUnits.forEach(function (u) {
+            allStatic += (u.questions || []).length + (extraStaticByUnit[u.id] || []).length;
+            allGenTpl += (extraGeneratorsByUnit[u.id] || []).length;
+          });
+          bar.innerHTML =
+            '<div class="jhbe-coverage-head">' +
+              '<strong>全 ' + allUnits.length + ' 單元模擬會考藍圖</strong>' +
+              '<span class="jhbe-coverage-meta">國七生物 13 題 ＋ 國九地科 12 題 ＝ 25 題（雙領域盲測）｜全庫含 ' + allStatic + ' 題靜態素養題＋' + allGenTpl + ' 類無限變體產生器（已驗算 ' + (allGenTpl * 20) + '+ 變體）</span>' +
+            '</div>';
+          return;
+        }
+        var scopeIds = getActiveScopeUnitIds();
+        var staticCount = 0;
+        var genTemplates = 0;
+        var diagramCount = 0;
+        var tagSet = {};
+        var tags = [];
+        scopeIds.forEach(function (uid) {
+          var u = unitMap[uid];
+          if (!u) return;
+          staticCount += (u.questions || []).length + (extraStaticByUnit[uid] || []).length;
+          genTemplates += (extraGeneratorsByUnit[uid] || []).length;
+          (u.examTags || []).forEach(function (t) {
+            if (!tagSet[t]) {
+              tagSet[t] = true;
+              tags.push(t);
+            }
+          });
+          var qs = buildUnitQuestions(uid, state.variantSeed);
+          diagramCount += qs.filter(function (q) { return q.hasDiagram; }).length;
+        });
+        var chipsHtml = tags.slice(0, 8).map(function (t) {
+          return '<span class="jhbe-coverage-chip">#' + escHtml(t) + '</span>';
+        }).join('');
+        var moreNote = tags.length > 8 ? '<span class="jhbe-coverage-chip">+' + (tags.length - 8) + ' 項</span>' : '';
+        bar.innerHTML =
+          '<div class="jhbe-coverage-head">' +
+            '<strong>考點覆蓋與題庫構成</strong>' +
+            '<span class="jhbe-coverage-meta">靜態精選 ' + staticCount + ' 題 ＋ ' + genTemplates + ' 類無限變體產生器（已驗算 ' + (genTemplates * 20) + '+ 變體・含 ' + diagramCount + ' 題圖表判讀題）</span>' +
+          '</div>' +
+          (chipsHtml ? '<div class="jhbe-coverage-chips">' + chipsHtml + moreNote + '</div>' : '');
+      }
+
+      function pickFromPool(pool, limit, nowMs, rng) {
+        if (!pool.length || limit <= 0) return [];
+        if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+          return window.TW_SRS.selectSmartRound(pool, state.qhist, {
+            limit: limit,
+            prioritizeSrs: state.prioritizeUnseen,
+            rng: rng,
+            nowMs: nowMs
+          });
+        }
+        var copy = pool.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy.slice(0, limit);
+      }
+
+      /* 模擬會考 25 題：國七生物 13 題 ＋ 國九地科 12 題 ＝ 25 題 */
+      function buildMockCapRound(nowMs, rng) {
+        var quotas = [
+          { domain: '生物', need: 13 },
+          { domain: '地科', need: 12 }
+        ];
+        var pickedAll = [];
+        var pickedIdSet = {};
+
+        quotas.forEach(function (cfg) {
+          var domPool = [];
+          allUnits.forEach(function (u) {
+            if (u._domain === cfg.domain) {
+              domPool = domPool.concat(buildUnitQuestions(u.id, state.variantSeed));
+            }
+          });
+          if (state.diagramOnly) {
+            var diagDom = domPool.filter(function (q) { return q.hasDiagram; });
+            if (diagDom.length) domPool = diagDom;
+          }
+          var chosen = pickFromPool(domPool, cfg.need, nowMs, rng);
+          chosen.forEach(function (q) {
+            if (!pickedIdSet[q.id]) {
+              pickedIdSet[q.id] = true;
+              pickedAll.push(q);
+            }
+          });
+        });
+
+        /* 若部分冊次缺檔導致不足 25 題，從全部已載入題庫補齊 */
+        if (pickedAll.length < 25) {
+          var fallbackPool = [];
+          allUnits.forEach(function (u) {
+            buildUnitQuestions(u.id, state.variantSeed).forEach(function (q) {
+              if (!pickedIdSet[q.id]) fallbackPool.push(q);
+            });
+          });
+          var extraAll = pickFromPool(fallbackPool, 25 - pickedAll.length, nowMs, rng);
+          extraAll.forEach(function (q) {
+            if (!pickedIdSet[q.id]) {
+              pickedIdSet[q.id] = true;
+              pickedAll.push(q);
+            }
+          });
+        }
+
+        var diffRank = { basic: 0, standard: 1, advanced: 2 };
+        pickedAll.sort(function (a, b) {
+          var da = diffRank[a.difficulty] !== undefined ? diffRank[a.difficulty] : 1;
+          var db = diffRank[b.difficulty] !== undefined ? diffRank[b.difficulty] : 1;
+          if (da !== db) return da - db;
+          return rng() - 0.5;
+        });
+
+        return pickedAll.map(function (q) {
+          return Object.assign({}, q, { _mockCap: true });
+        });
+      }
+
+      function setMockCapMode(active) {
+        state.mockCapMode = Boolean(active);
+        var banner = document.getElementById('mockCapBanner');
+        if (banner) banner.hidden = !state.mockCapMode;
+        var btnTop = document.getElementById('btnStartMockCapTop');
+        var btnQuiz = document.getElementById('btnStartMockCap');
+        if (btnTop) btnTop.classList.toggle('is-active', state.mockCapMode);
+        if (btnQuiz) btnQuiz.classList.toggle('is-active', state.mockCapMode);
+      }
+
+      function rebuildQuizAndRender(resetAnswers) {
+        if (resetAnswers) {
+          state.selected = {};
+          state.checked = {};
+          state.browsePage = 1;
+        }
+        var nowMs = Date.now();
+        var rng = mulberry32(hashStr('jh-bio-earth-quiz:' + state.roundSeed + ':' + state.variantSeed + ':' + state.level + ':' + (state.mockCapMode ? 'cap' : 'std')));
+
+        renderQuizCoverageBar();
+
+        if (state.mockCapMode) {
+          var capPicked = buildMockCapRound(nowMs, rng);
+          state.currentQuestions = capPicked.map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.roundSeed + state.variantSeed * 37);
+          });
+          state.lastTotalPoolLen = state.currentQuestions.length;
+          document.getElementById('quizPoolSummary').textContent =
+            '模擬會考 ' + state.currentQuestions.length + ' 題（國七生物 13＋國九地科 12｜盲測實戰）';
+          document.getElementById('quizVariantHint').textContent = '模擬卷 #' + state.roundSeed + '・變體批次 #' + (state.variantSeed + 1);
+          renderQuizList(state.lastTotalPoolLen);
+          return;
+        }
+
+        var pool = getFilteredQuizPool();
+        state.lastTotalPoolLen = pool.length;
+
+        var srsNote = '';
+        if (state.quizMode === 'round') {
+          var pickedRound;
+          if (window.TW_SRS && typeof window.TW_SRS.selectSmartRound === 'function') {
+            var srsStat = window.TW_SRS.summarizePool(pool, state.qhist, nowMs);
+            srsNote = '｜SRS 到期 ' + (srsStat.dueWrong + srsStat.dueReview) + ' 題（防同模板連抽）';
+            pickedRound = window.TW_SRS.selectSmartRound(pool, state.qhist, {
+              limit: state.roundSize,
+              prioritizeSrs: state.prioritizeUnseen,
+              rng: rng,
+              nowMs: nowMs
+            });
+          } else {
+            var ordered = pool.slice();
+            if (state.prioritizeUnseen) {
+              ordered.sort(function (a, b) {
+                function rank(q) {
+                  var h = state.qhist[q.id];
+                  if (!h) return 0;
+                  if (h.status === 'wrong') return 1;
+                  return 2;
+                }
+                var diff = rank(a) - rank(b);
+                if (diff !== 0) return diff;
+                return rng() - 0.5;
+              });
+            } else {
+              for (var i = ordered.length - 1; i > 0; i--) {
+                var j = Math.floor(rng() * (i + 1));
+                var tmp = ordered[i];
+                ordered[i] = ordered[j];
+                ordered[j] = tmp;
+              }
+            }
+            pickedRound = ordered.slice(0, state.roundSize);
+          }
+          state.currentQuestions = pickedRound.map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.roundSeed + state.variantSeed * 31);
+          });
+        } else {
+          var totalPages = Math.max(1, Math.ceil(pool.length / state.browsePerPage));
+          if (state.browsePage > totalPages) state.browsePage = totalPages;
+          var start = (state.browsePage - 1) * state.browsePerPage;
+          state.currentQuestions = pool.slice(start, start + state.browsePerPage).map(function (q) {
+            return prepareQuestionDisplay(q, state.shuffleOptions, state.variantSeed * 17);
+          });
+        }
+
+        document.getElementById('quizPoolSummary').textContent =
+          '目前篩選共 ' + pool.length + ' 題｜顯示 ' + state.currentQuestions.length + ' 題' + srsNote;
+        document.getElementById('quizVariantHint').textContent = '變體批次 #' + (state.variantSeed + 1);
+        renderQuizList(pool.length);
+      }
+
+      function renderQuizList(totalPoolLen) {
+        var wrap = document.getElementById('quizList');
+        if (!state.currentQuestions.length) {
+          wrap.innerHTML = '<div class="jhbe-q-card">此篩選條件下尚無題目（可關閉「僅篩選圖表題」或擴大選取單元）。</div>';
+          document.getElementById('quizPagination').hidden = true;
+          updateQuizScoreboard();
+          return;
+        }
+
+        var nowMs = Date.now();
+        wrap.innerHTML = state.currentQuestions.map(function (q, idx) {
+          var sel = state.selected[q.id];
+          var isChecked = Boolean(state.checked[q.id]);
+          var isCorrect = isChecked && sel === q.displayAnswer;
+          var diffLabel = (LEVEL_META[q.difficulty] && LEVEL_META[q.difficulty].label) || '會考精熟 B+→A';
+          var diffBadgeCls = (LEVEL_META[q.difficulty] && LEVEL_META[q.difficulty].badgeClass) || 'ds-badge-standard';
+
+          var srcTag = String(q.sourceTag || '').trim();
+          var blindCap = Boolean(state.mockCapMode && !isChecked);
+          var showSrc = !blindCap && Boolean(srcTag) && normCompareToken(srcTag) !== normCompareToken(diffLabel);
+          var unitRevealBadge = '';
+          if (state.mockCapMode) {
+            if (isChecked && unitMap[q.unitId]) {
+              var uRef = unitMap[q.unitId];
+              unitRevealBadge =
+                '<span class="jhbe-badge-track ' + getDomainClass(uRef._domain) + '">' + escHtml(uRef._domain) + '</span>' +
+                '<span class="ds-badge ds-badge-standard">' + escHtml(uRef.semesterLabel + ' ' + uRef.title) + '</span>';
+            } else if (!isChecked) {
+              unitRevealBadge = '<span class="ds-badge ds-badge-neutral">會考盲測（批改後揭露領域與單元）</span>';
+            }
+          }
+
+          var srsBadgeHtml = '';
+          if (window.TW_SRS && typeof window.TW_SRS.formatDueBadge === 'function') {
+            var srsInfo = window.TW_SRS.formatDueBadge(state.qhist[q.id], nowMs);
+            if (srsInfo && srsInfo.text) {
+              srsBadgeHtml = '<span class="jhbe-srs-badge is-' + escHtml(srsInfo.tone || 'neutral') + '">' + escHtml(srsInfo.text) + '</span>';
+            }
+          }
+
+          var statusHtml = '';
+          if (isChecked) {
+            statusHtml = isCorrect
+              ? '<span class="jhbe-q-status-badge is-correct">答對</span>'
+              : '<span class="jhbe-q-status-badge is-wrong">答錯（正解 ' + escHtml(q.displayAnswer) + '）</span>';
+          }
+
+          var optsHtml = q.displayOptions.map(function (opt) {
+            var cls = 'jhbe-opt-btn';
+            if (isChecked) {
+              if (opt.label === q.displayAnswer) cls += ' is-correct';
+              else if (opt.label === sel) cls += ' is-wrong';
+            } else if (opt.label === sel) {
+              cls += ' is-selected';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qopt="' + escHtml(opt.label) + '" data-qid="' + escHtml(q.id) + '"' + (isChecked ? ' disabled' : '') + '>' +
+                '<span class="jhbe-opt-label">' + escHtml(opt.label) + '</span>' +
+                '<span>' + escHtml(opt.text) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          var explainHtml = '';
+          if (isChecked) {
+            var exp = q.displayExplanation || {};
+            var formulaHtml = exp.formula
+              ? '<div class="jhbe-lesson-formula" style="margin-top:8px;margin-bottom:8px;"><span class="jhbe-lesson-formula-label">關鍵公式／依據</span><span class="jhbe-formula-expr">' + renderFormulaHtml(exp.formula) + '</span></div>'
+              : '';
+            var stepsHtml = (exp.steps || []).length
+              ? '<ol class="jhbe-q-steps">' + exp.steps.map(function (s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol>'
+              : '';
+            var oaKeys = LETTERS.filter(function (k) { return exp.optionAnalysis && exp.optionAnalysis[k]; });
+            var oaHtml = oaKeys.length
+              ? '<div class="jhbe-q-oa-list">' + oaKeys.map(function (k) {
+                  return '<div class="jhbe-q-oa-item' + (k === q.displayAnswer ? ' is-ans' : '') + '"><strong>(' + k + ')</strong> ' + escHtml(exp.optionAnalysis[k]) + '</div>';
+                }).join('') + '</div>'
+              : '';
+
+            explainHtml =
+              '<div class="jhbe-q-explain">' +
+                '<div class="jhbe-q-explain-head">' +
+                  '<span>正確答案：' + escHtml(q.displayAnswer) + '</span>' +
+                  (exp.conceptBasis ? '<span class="ds-badge ds-badge-neutral">' + escHtml(exp.conceptBasis) + '</span>' : '') +
+                '</div>' +
+                formulaHtml +
+                stepsHtml +
+                oaHtml +
+              '</div>';
+          }
+
+          var svgBlock = '';
+          if (q.hasDiagram) {
+            var diagCaption = q.svgCaption || ('第 ' + (idx + 1) + ' 題・科學圖表判讀');
+            svgBlock =
+              '<div class="jhbe-svg-box" style="margin-top:0;margin-bottom:12px;">' +
+                '<div class="jhbe-svg-bar">' +
+                  '<span class="jhbe-svg-caption">' + escHtml(diagCaption) + '</span>' +
+                  '<div class="jhbe-svg-actions">' +
+                    '<button type="button" class="ds-btn ds-btn-sm" data-act="open-lb" data-lb-title="' + escHtml(diagCaption) + '">放大檢視</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="jhbe-svg-stage">' + q.svgDiagram + '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<article class="jhbe-q-card" data-qcard="' + escHtml(q.id) + '">' +
+              '<div class="jhbe-q-head">' +
+                '<div class="jhbe-q-meta">' +
+                  '<span class="jhbe-q-num">第 ' + (idx + 1) + ' 題</span>' +
+                  '<span class="ds-badge ' + diffBadgeCls + '">' + escHtml(diffLabel) + '</span>' +
+                  unitRevealBadge +
+                  (q.hasDiagram ? '<span class="jhbe-badge-track is-earth">圖表題</span>' : '') +
+                  (q.isExtended ? '<span class="jhbe-ext-pill">[超綱延伸]</span>' : '') +
+                  srsBadgeHtml +
+                  (showSrc ? '<span class="ds-badge ds-badge-neutral">' + escHtml(srcTag) + '</span>' : '') +
+                '</div>' +
+                statusHtml +
+              '</div>' +
+              svgBlock +
+              '<p class="jhbe-q-stem">' + escHtml(q.stem) + '</p>' +
+              '<div class="jhbe-options">' + optsHtml + '</div>' +
+              '<div class="jhbe-q-actions">' +
+                '<button type="button" class="ds-btn ds-btn-sm" data-qcheck="' + escHtml(q.id) + '"' + (isChecked || !sel ? ' disabled' : '') + '>批改此題並看解析</button>' +
+                (q.isGenerated ? '<span style="font-size:0.75rem;color:#64748b;">參數化會考變體題</span>' : '') +
+              '</div>' +
+              explainHtml +
+            '</article>'
+          );
+        }).join('');
+
+        /* 分頁列（僅分頁瀏覽模式） */
+        var pag = document.getElementById('quizPagination');
+        if (!state.mockCapMode && state.quizMode === 'browse' && totalPoolLen > state.browsePerPage) {
+          var totalPages = Math.ceil(totalPoolLen / state.browsePerPage);
+          pag.hidden = false;
+          pag.innerHTML =
+            '<button type="button" class="ds-btn ds-btn-sm" data-page="' + (state.browsePage - 1) + '"' + (state.browsePage <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span class="ds-badge ds-badge-neutral">第 ' + state.browsePage + ' / ' + totalPages + ' 頁</span>' +
+            '<button type="button" class="ds-btn ds-btn-sm" data-page="' + (state.browsePage + 1) + '"' + (state.browsePage >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        } else {
+          pag.hidden = true;
+          pag.innerHTML = '';
+        }
+
+        updateQuizScoreboard();
+      }
+
+      function updateQuizScoreboard() {
+        var checkedCount = 0;
+        var correctCount = 0;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) {
+            checkedCount++;
+            if (state.selected[q.id] === q.displayAnswer) correctCount++;
+          }
+        });
+        document.getElementById('quizScoreText').textContent =
+          '本頁已批改 ' + checkedCount + ' / ' + state.currentQuestions.length + ' 題・答對 ' + correctCount + ' 題';
+      }
+
+      /* ======================================================================
+         SVG Lightbox 燈箱（rewriteSvgIds 加 jhbe_lb_ 前綴去重、關閉清空 DOM）
+         ====================================================================== */
+      var lbScale = 1;
+      var lbHideAnno = false;
+
+      function openLightbox(svgMarkup, title) {
+        var lb = document.getElementById('svgLightbox');
+        var inner = document.getElementById('lightboxInner');
+        lbScale = 1;
+        lbHideAnno = state.hideAllAnno;
+        document.getElementById('lightboxTitle').textContent = title || 'SVG 生物地科圖解放大檢視';
+        inner.innerHTML = rewriteSvgIds(svgMarkup, 'jhbe_lb_' + Date.now());
+        inner.style.transform = 'scale(1)';
+        inner.classList.toggle('is-hide-anno', lbHideAnno);
+        document.getElementById('lbToggleAnno').textContent = lbHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+        lb.hidden = false;
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('svgLightbox');
+        var inner = document.getElementById('lightboxInner');
+        lb.hidden = true;
+        inner.innerHTML = '';
+      }
+
+      /* ======================================================================
+         四大國中生物地科純 Canvas 互動實驗室（HiDPI DPR 清晰繪圖、390px 防溢出）
+         ====================================================================== */
+      var LAB_META = {
+        punnett: {
+          title: '孟德爾遺傳與 ABO 血型棋盤方格實驗室',
+          desc: '切換單性狀顯隱性（Aa）或 ABO 血型（Iᴬ/Iᴮ/i），選擇親代基因型，左側繪製 2×2 棋盤方格、右側繪製子代表現型理論比例長條圖，並可點擊「模擬生 100 胎」觀察實測頻率逼近理論值。'
+        },
+        enzyme: {
+          title: '酵素活性與血糖恆定動態實驗室',
+          desc: '切換「酵素活性（胃蛋白酶／唾液澱粉酶／胰蛋白酶 × 溫度 0–80°C × pH 1–13，標示低溫暫停與高溫不可逆變性）」或「人體血糖恆定曲線（進食／運動情境之血糖、胰島素、升糖素三線回饋）」。'
+        },
+        moon: {
+          title: '日地月月相、日月食與潮汐實驗室',
+          desc: '拖動農曆日期滑桿（1～30）或切換四大月相快捷，並勾選「對齊白道交點（觸發日月食）」，左側繪製太空俯視日-地-月與海水潮汐橢圓（大潮／小潮），右側繪製地球視角真實月相圖與即時解說。'
+        },
+        weather: {
+          title: '北半球氣壓風向與四季太陽仰角實驗室',
+          desc: '切換「北半球高低氣壓模擬（高氣壓順時針外流晴朗 vs 低氣壓逆時針內旋陰雨）」或「四季晝夜與台灣 23.5°N 正午太陽仰角模擬（地球斜軸 23.5°、直射點與 90°−|23.5°−δ| 仰角算式）」。'
+        }
+      };
+
+      function setupCanvas() {
+        var canvas = document.getElementById('jhbeLabCanvas');
+        var rect = canvas.getBoundingClientRect();
+        var w = Math.max(280, Math.floor(rect.width || 680));
+        var h = Math.max(320, Math.floor(rect.height || 390));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      function fmtNum(n, digits) {
+        var d = typeof digits === 'number' ? digits : 1;
+        if (!isFinite(n)) return '0';
+        var v = Math.abs(n) < 1e-9 ? 0 : n;
+        var s = v.toFixed(d);
+        return s.replace(/\.?0+$/, '') || '0';
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        var rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.lineTo(x + w - rr, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+        ctx.lineTo(x + w, y + h - rr);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+        ctx.lineTo(x + rr, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+        ctx.lineTo(x, y + rr);
+        ctx.quadraticCurveTo(x, y, x + rr, y);
+        ctx.closePath();
+      }
+
+      /* ---------- 實驗 1：孟德爾遺傳與 ABO 血型棋盤方格實驗室 (punnett) ---------- */
+      var PUN_GENOS = {
+        mono: [
+          { val: 'AA', label: 'AA（顯性同型合子）', alleles: ['A', 'A'] },
+          { val: 'Aa', label: 'Aa（顯性異型合子）', alleles: ['A', 'a'] },
+          { val: 'aa', label: 'aa（隱性同型合子）', alleles: ['a', 'a'] }
+        ],
+        abo: [
+          { val: 'IAIA', label: 'IᴬIᴬ（A 型純品系）', alleles: ['Iᴬ', 'Iᴬ'] },
+          { val: 'IAi',  label: 'Iᴬi（A 型異型合子）', alleles: ['Iᴬ', 'i'] },
+          { val: 'IBIB', label: 'IᴮIᴮ（B 型純品系）', alleles: ['Iᴮ', 'Iᴮ'] },
+          { val: 'IBi',  label: 'Iᴮi（B 型異型合子）', alleles: ['Iᴮ', 'i'] },
+          { val: 'IAIB', label: 'IᴬIᴮ（AB 型）',      alleles: ['Iᴬ', 'Iᴮ'] },
+          { val: 'ii',   label: 'ii（O 型）',         alleles: ['i', 'i'] }
+        ]
+      };
+
+      var punSimState = {
+        mode: 'mono',
+        p1: 'Aa',
+        p2: 'Aa',
+        totalTrials: 0,
+        counts: {}
+      };
+
+      function combineAlleles(mode, a1, a2) {
+        if (mode === 'mono') {
+          var g = (a1 === 'A' || a2 === 'A') ? (a1 === 'A' && a2 === 'A' ? 'AA' : 'Aa') : 'aa';
+          var p = g === 'aa' ? '隱性性狀' : '顯性性狀';
+          return { geno: g, pheno: p };
+        }
+        var pair = [a1, a2];
+        var order = { 'Iᴬ': 0, 'Iᴮ': 1, 'i': 2 };
+        pair.sort(function (x, y) { return order[x] - order[y]; });
+        var gAbo = pair[0] + pair[1];
+        var phenoAbo = 'O 型';
+        if (gAbo === 'IᴬIᴮ') phenoAbo = 'AB 型';
+        else if (gAbo.indexOf('Iᴬ') !== -1) phenoAbo = 'A 型';
+        else if (gAbo.indexOf('Iᴮ') !== -1) phenoAbo = 'B 型';
+        return { geno: gAbo, pheno: phenoAbo };
+      }
+
+      function populatePunnettSelects(mode) {
+        var opts = PUN_GENOS[mode] || PUN_GENOS.mono;
+        var s1 = document.getElementById('labPunP1');
+        var s2 = document.getElementById('labPunP2');
+        var html = opts.map(function (o) {
+          return '<option value="' + o.val + '">' + o.label + '</option>';
+        }).join('');
+        s1.innerHTML = html;
+        s2.innerHTML = html;
+        if (mode === 'mono') {
+          s1.value = 'Aa';
+          s2.value = 'Aa';
+        } else {
+          s1.value = 'IAi';
+          s2.value = 'IBi';
+        }
+        punSimState.mode = mode;
+        punSimState.p1 = s1.value;
+        punSimState.p2 = s2.value;
+        punSimState.totalTrials = 0;
+        punSimState.counts = {};
+      }
+
+      function getPunnettCells() {
+        var mode = document.getElementById('labPunMode').value || 'mono';
+        var p1Val = document.getElementById('labPunP1').value;
+        var p2Val = document.getElementById('labPunP2').value;
+        var list = PUN_GENOS[mode] || PUN_GENOS.mono;
+        var g1 = list.find(function (x) { return x.val === p1Val; }) || list[0];
+        var g2 = list.find(function (x) { return x.val === p2Val; }) || list[0];
+        var cells = [];
+        for (var r = 0; r < 2; r++) {
+          for (var c = 0; c < 2; c++) {
+            cells.push(combineAlleles(mode, g1.alleles[c], g2.alleles[r]));
+          }
+        }
+        return { mode: mode, g1: g1, g2: g2, cells: cells };
+      }
+
+      function drawPunnettLab() {
+        var data = getPunnettCells();
+        if (punSimState.mode !== data.mode || punSimState.p1 !== data.g1.val || punSimState.p2 !== data.g2.val) {
+          punSimState.mode = data.mode;
+          punSimState.p1 = data.g1.val;
+          punSimState.p2 = data.g2.val;
+          punSimState.totalTrials = 0;
+          punSimState.counts = {};
+        }
+        document.getElementById('labPunTrialsVal').textContent = '累積 ' + punSimState.totalTrials + ' 胎';
+
+        var phenoOrder = data.mode === 'mono' ? ['顯性性狀', '隱性性狀'] : ['A 型', 'B 型', 'AB 型', 'O 型'];
+        var phenoColors = {
+          '顯性性狀': { bg: '#d1fae5', stroke: '#059669', bar: '#059669' },
+          '隱性性狀': { bg: '#e0f2fe', stroke: '#0284c7', bar: '#0284c7' },
+          'A 型':     { bg: '#fee2e2', stroke: '#dc2626', bar: '#dc2626' },
+          'B 型':     { bg: '#dbeafe', stroke: '#2563eb', bar: '#2563eb' },
+          'AB 型':    { bg: '#f3e8ff', stroke: '#7c3aed', bar: '#7c3aed' },
+          'O 型':     { bg: '#d1fae5', stroke: '#059669', bar: '#059669' }
+        };
+
+        var theoryCounts = {};
+        phenoOrder.forEach(function (p) { theoryCounts[p] = 0; });
+        data.cells.forEach(function (cell) {
+          theoryCounts[cell.pheno] = (theoryCounts[cell.pheno] || 0) + 1;
+        });
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 520;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          data.mode === 'mono'
+            ? '孟德爾單性狀遺傳棋盤方格（2×2）與表現型比例'
+            : '人類 ABO 血型遺傳棋盤方格（2×2）與表現型比例',
+          w / 2,
+          22
+        );
+
+        /* 左側 2×2 棋盤方格，右側理論 vs 實測長條圖 */
+        var leftW = isNarrow ? Math.floor(w * 0.48) : Math.floor(w * 0.45);
+        var cellSize = Math.min(isNarrow ? 58 : 82, Math.floor((leftW - 44) / 2), Math.floor((h - 110) / 2));
+        var gridX = Math.max(38, Math.floor((leftW - cellSize * 2) / 2) + 14);
+        var gridY = Math.floor((h - cellSize * 2) / 2) + 18;
+
+        /* 配子標題 */
+        ctx.fillStyle = '#0369a1';
+        ctx.font = '800 ' + (isNarrow ? 10 : 11.5) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('親代一配子（' + data.g1.alleles.join('') + '）', gridX + cellSize, gridY - 26);
+
+        for (var c = 0; c < 2; c++) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 ' + (isNarrow ? 12 : 14) + 'px sans-serif';
+          ctx.fillText(data.g1.alleles[c], gridX + c * cellSize + cellSize / 2, gridY - 8);
+        }
+
+        ctx.save();
+        ctx.fillStyle = '#047857';
+        ctx.font = '800 ' + (isNarrow ? 10 : 11) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('親代二', gridX - 20, gridY - 8);
+        ctx.restore();
+
+        for (var r = 0; r < 2; r++) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 ' + (isNarrow ? 12 : 14) + 'px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(data.g2.alleles[r], gridX - 10, gridY + r * cellSize + cellSize / 2 + 5);
+        }
+
+        /* 繪製 4 格 */
+        for (var rr = 0; rr < 2; rr++) {
+          for (var cc = 0; cc < 2; cc++) {
+            var item = data.cells[rr * 2 + cc];
+            var col = phenoColors[item.pheno] || { bg: '#f1f5f9', stroke: '#64748b' };
+            var x0 = gridX + cc * cellSize;
+            var y0 = gridY + rr * cellSize;
+            roundRectPath(ctx, x0 + 3, y0 + 3, cellSize - 6, cellSize - 6, 8);
+            ctx.fillStyle = col.bg;
+            ctx.fill();
+            ctx.strokeStyle = col.stroke;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '800 ' + (isNarrow ? 13 : 16) + 'px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(item.geno, x0 + cellSize / 2, y0 + cellSize / 2 - 2);
+
+            ctx.fillStyle = col.stroke;
+            ctx.font = '700 ' + (isNarrow ? 9.5 : 11) + 'px sans-serif';
+            ctx.fillText(item.pheno, x0 + cellSize / 2, y0 + cellSize / 2 + 16);
+          }
+        }
+
+        /* 右側表現型理論比例（＋實測頻率）長條圖 */
+        var chartL = leftW + (isNarrow ? 18 : 26);
+        var chartR = w - 18;
+        var chartT = 56;
+        var chartB = h - 54;
+        var chartW = Math.max(100, chartR - chartL);
+        var chartH = chartB - chartT;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 10.5 : 12) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('子代表現型比例（實心：理論｜斜紋：實測）', chartL + chartW / 2, chartT - 12);
+
+        /* 水平百分比格線 */
+        [0, 25, 50, 75, 100].forEach(function (pct) {
+          var gy = chartB - (pct / 100) * chartH;
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(chartL, gy);
+          ctx.lineTo(chartR, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 9px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(pct + '%', chartL - 4, gy + 3);
+        });
+
+        /* 座標軸 */
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(chartL, chartT);
+        ctx.lineTo(chartL, chartB);
+        ctx.lineTo(chartR, chartB);
+        ctx.stroke();
+
+        var groupW = chartW / phenoOrder.length;
+        var hasSim = punSimState.totalTrials > 0;
+        var barW = Math.min(34, groupW * (hasSim ? 0.34 : 0.46));
+
+        phenoOrder.forEach(function (pheno, idx) {
+          var cx = chartL + groupW * (idx + 0.5);
+          var theoryPct = (theoryCounts[pheno] / 4) * 100;
+          var simPct = hasSim ? (((punSimState.counts[pheno] || 0) / punSimState.totalTrials) * 100) : 0;
+          var col = phenoColors[pheno] || { bar: '#059669' };
+
+          var bxTheory = hasSim ? (cx - barW - 2) : (cx - barW / 2);
+          var bhTheory = (theoryPct / 100) * chartH;
+          ctx.fillStyle = col.bar;
+          ctx.fillRect(bxTheory, chartB - bhTheory, barW, bhTheory);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 9.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(Math.round(theoryPct) + '%', bxTheory + barW / 2, chartB - bhTheory - 4);
+
+          if (hasSim) {
+            var bxSim = cx + 2;
+            var bhSim = (simPct / 100) * chartH;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+            ctx.fillRect(bxSim, chartB - bhSim, barW, bhSim);
+            ctx.strokeStyle = col.bar;
+            ctx.lineWidth = 1.8;
+            ctx.strokeRect(bxSim, chartB - bhSim, barW, bhSim);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = '700 9px sans-serif';
+            ctx.fillText(fmtNum(simPct, 1) + '%', bxSim + barW / 2, chartB - bhSim - 4);
+          }
+
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '800 ' + (isNarrow ? 9.5 : 11) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(pheno, cx, chartB + 16);
+        });
+
+        /* 下方判讀摘要 */
+        var genoCountMap = {};
+        data.cells.forEach(function (cItem) {
+          genoCountMap[cItem.geno] = (genoCountMap[cItem.geno] || 0) + 1;
+        });
+        var genoStr = Object.keys(genoCountMap).map(function (k) {
+          return k + ' (' + Math.round((genoCountMap[k] / 4) * 100) + '%)';
+        }).join('：');
+        var phenoStr = phenoOrder.filter(function (p) { return theoryCounts[p] > 0; }).map(function (p) {
+          return p + ' ' + Math.round((theoryCounts[p] / 4) * 100) + '%';
+        }).join('、');
+
+        var simHtml = hasSim
+          ? '｜<strong>模擬 ' + punSimState.totalTrials + ' 胎實測：</strong>' + phenoOrder.map(function (p) {
+              var cnt = punSimState.counts[p] || 0;
+              return p + ' ' + cnt + ' 胎 (' + fmtNum((cnt / punSimState.totalTrials) * 100, 1) + '%)';
+            }).join('、')
+          : '｜點擊「模擬生 100 胎」即可觀察實測頻率隨樣本數增加逼近理論比例！';
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>親代組合：</strong>' + data.g1.label + ' × ' + data.g2.label + '｜<strong>子代基因型比例：</strong>' + genoStr + '</div>' +
+          '<div style="margin-top:4px;"><strong>子代表現型理論比例：</strong><strong>' + phenoStr + '</strong>' + simHtml + '</div>';
+      }
+
+      /* ---------- 實驗 2：酵素活性與血糖恆定動態實驗室 (enzyme) ---------- */
+      var ENZYME_CFG = {
+        pepsin:  { name: '胃蛋白酶', optPh: 2.0, phSpread: 1.4, organ: '胃（強酸胃液，HCl）', sub: '蛋白質 → 較小分子胜肽' },
+        amylase: { name: '唾液澱粉酶', optPh: 7.0, phSpread: 1.6, organ: '口腔（中性唾液）', sub: '澱粉 → 麥芽糖' },
+        trypsin: { name: '胰蛋白酶', optPh: 8.5, phSpread: 1.5, organ: '小腸（弱鹼胰液／腸液）', sub: '蛋白質／胜肽 → 胺基酸' }
+      };
+
+      function calcTempActivity(t) {
+        if (t >= 65) return 0;
+        if (t <= 37) {
+          return Math.max(0.02, Math.exp(-Math.pow((t - 37) / 18, 2)));
+        }
+        /* 高溫區急劇下降並在 ~60°C 永久變性 */
+        var drop = Math.exp(-Math.pow((t - 37) / 10.5, 2));
+        return t > 60 ? 0 : drop;
+      }
+
+      function calcPhActivity(ph, optPh, spread) {
+        var val = Math.exp(-Math.pow((ph - optPh) / spread, 2));
+        return val < 0.015 ? 0 : val;
+      }
+
+      function drawEnzymeLab() {
+        var mode = document.getElementById('labEnzMode').value || 'enzyme';
+        var isEnz = mode === 'enzyme';
+        document.getElementById('grpEnzType').hidden = !isEnz;
+        document.getElementById('grpEnzTemp').hidden = !isEnz;
+        document.getElementById('grpEnzPh').hidden = !isEnz;
+        document.getElementById('grpGluScene').hidden = isEnz;
+        document.getElementById('grpGluTime').hidden = isEnz;
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 520;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        if (isEnz) {
+          var enzKey = document.getElementById('labEnzType').value || 'amylase';
+          var cfg = ENZYME_CFG[enzKey] || ENZYME_CFG.amylase;
+          var temp = Number(document.getElementById('labEnzTemp').value);
+          var ph = Number(document.getElementById('labEnzPh').value);
+
+          document.getElementById('labEnzTempVal').textContent = temp + ' °C';
+          document.getElementById('labEnzPhVal').textContent = 'pH ' + fmtNum(ph, 1);
+
+          var actT = calcTempActivity(temp);
+          var actPh = calcPhActivity(ph, cfg.optPh, cfg.phSpread);
+          var combined = Math.round(actT * actPh * 100);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(cfg.name + '活性曲線：溫度效應（左）× 酸鹼值 pH 效應（右）', w / 2, 22);
+
+          var midGap = isNarrow ? 26 : 38;
+          var gT = 50;
+          var gB = h - 52;
+          var gH = gB - gT;
+          var padL = isNarrow ? 34 : 44;
+          var padR = 16;
+          var eachW = Math.floor((w - padL - padR - midGap) / 2);
+
+          /* 左圖：溫度 0–80°C */
+          var tL = padL;
+          var tR = tL + eachW;
+          function tx(val) { return tL + (val / 80) * eachW; }
+          function ay(val) { return gB - val * gH; }
+
+          /* 標示低溫暫停區 (<15°C) 與高溫變性區 (>=60°C) */
+          ctx.fillStyle = 'rgba(2, 132, 199, 0.1)';
+          ctx.fillRect(tx(0), gT, tx(15) - tx(0), gH);
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.11)';
+          ctx.fillRect(tx(60), gT, tx(80) - tx(60), gH);
+
+          ctx.font = '700 9px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#0369a1';
+          ctx.fillText('低溫暫停', (tx(0) + tx(15)) / 2, gT + 14);
+          ctx.fillStyle = '#b91c1c';
+          ctx.fillText('高溫變性', (tx(60) + tx(80)) / 2, gT + 14);
+          ctx.fillText('(不可逆)', (tx(60) + tx(80)) / 2, gT + 26);
+
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tL, gT);
+          ctx.lineTo(tL, gB);
+          ctx.lineTo(tR, gB);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          for (var tt = 0; tt <= 80; tt += 1) {
+            var px = tx(tt);
+            var py = ay(calcTempActivity(tt));
+            if (tt === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          /* 當前溫度點 */
+          var curTx = tx(temp);
+          var curTy = ay(actT);
+          ctx.beginPath();
+          ctx.arc(curTx, curTy, 6, 0, Math.PI * 2);
+          ctx.fillStyle = temp >= 60 ? '#dc2626' : '#059669';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 9.5px sans-serif';
+          ctx.textAlign = 'center';
+          [0, 20, 37, 60, 80].forEach(function (tv) {
+            ctx.fillText(tv + '°', tx(tv), gB + 15);
+          });
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 10.5px sans-serif';
+          ctx.fillText('溫度 (°C)｜最適約 37°C', tL + eachW / 2, gB + 32);
+
+          /* 右圖：pH 1–13 */
+          var pL = tR + midGap;
+          var pR = pL + eachW;
+          function phx(val) { return pL + ((val - 1) / 12) * eachW; }
+
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(pL, gT);
+          ctx.lineTo(pL, gB);
+          ctx.lineTo(pR, gB);
+          ctx.stroke();
+
+          /* 淡色參考其他兩種酵素曲線 */
+          Object.keys(ENZYME_CFG).forEach(function (k) {
+            var item = ENZYME_CFG[k];
+            ctx.strokeStyle = k === enzKey ? '#0284c7' : 'rgba(148, 163, 184, 0.45)';
+            ctx.lineWidth = k === enzKey ? 2.8 : 1.3;
+            ctx.beginPath();
+            for (var pv = 1; pv <= 13; pv += 0.2) {
+              var qx = phx(pv);
+              var qy = ay(calcPhActivity(pv, item.optPh, item.phSpread));
+              if (pv === 1) ctx.moveTo(qx, qy);
+              else ctx.lineTo(qx, qy);
+            }
+            ctx.stroke();
+          });
+
+          var curPx = phx(ph);
+          var curPy = ay(actPh);
+          ctx.beginPath();
+          ctx.arc(curPx, curPy, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#0284c7';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 9.5px sans-serif';
+          ctx.textAlign = 'center';
+          [1, 4, 7, 10, 13].forEach(function (pv) {
+            ctx.fillText(String(pv), phx(pv), gB + 15);
+          });
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 10.5px sans-serif';
+          ctx.fillText('酸鹼值 pH｜最適 pH≈' + fmtNum(cfg.optPh, 1), pL + eachW / 2, gB + 32);
+
+          /* 左 Y 軸標題 */
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 9.5px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('100%', tL - 5, gT + 6);
+          ctx.fillText('0%', tL - 5, gB);
+
+          var stateDesc = '';
+          if (temp >= 60) {
+            stateDesc = '<strong style="color:#b91c1c;">高溫永久變性（活性 0%）</strong>：酵素主要成分為蛋白質，高溫破壞立體結構，降溫後<strong>無法恢復活性</strong>！';
+          } else if (temp <= 15) {
+            stateDesc = '<strong style="color:#0369a1;">低溫暫時抑制</strong>：分子動能低、反應極慢，但酵素結構未受破壞，回溫至 37°C 即可<strong>恢復活性</strong>。';
+          } else if (actPh < 0.25) {
+            stateDesc = '溫度適宜但<strong>酸鹼值偏離最適 pH（' + fmtNum(cfg.optPh, 1) + '）</strong>，導致綜合活性偏低。';
+          } else {
+            stateDesc = '溫度與 pH 皆接近最適條件，<strong>催化反應速率高</strong>！';
+          }
+
+          document.getElementById('labReadout').innerHTML =
+            '<div><strong>目前酵素：</strong>' + cfg.name + '（作用於' + cfg.organ + '，催化 ' + cfg.sub + '）｜<strong>綜合相對活性：</strong><strong>' + combined + '%</strong></div>' +
+            '<div style="margin-top:4px;"><strong>會考關鍵判讀：</strong>' + stateDesc + '</div>';
+          return;
+        }
+
+        /* 模式 B：人體血糖恆定曲線（進食後 vs 劇烈運動） */
+        var scene = document.getElementById('labGluScene').value || 'meal';
+        var tNow = Number(document.getElementById('labGluTime').value) || 0;
+        document.getElementById('labGluTimeVal').textContent = tNow + ' 分鐘';
+
+        function sampleGlucose(tMin) {
+          if (scene === 'meal') {
+            var rise = 55 * Math.exp(-Math.pow((tMin - 40) / 36, 2));
+            var glucose = 90 + rise - (tMin > 60 ? 6 * Math.exp(-Math.pow((tMin - 120) / 40, 2)) : 0);
+            var insulin = 22 + 65 * Math.exp(-Math.pow((tMin - 52) / 38, 2));
+            var glucagon = 48 - 26 * Math.exp(-Math.pow((tMin - 55) / 42, 2));
+            return { g: glucose, ins: insulin, glu: glucagon };
+          }
+          var drop = 24 * Math.exp(-Math.pow((tMin - 45) / 35, 2));
+          var glucoseE = 90 - drop + (tMin > 85 ? 10 * Math.exp(-Math.pow((tMin - 135) / 45, 2)) : 0);
+          var insulinE = 32 - 18 * Math.exp(-Math.pow((tMin - 50) / 40, 2));
+          var glucagonE = 26 + 60 * Math.exp(-Math.pow((tMin - 58) / 40, 2));
+          return { g: glucoseE, ins: insulinE, glu: glucagonE };
+        }
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          scene === 'meal'
+            ? '人體血糖恆定調節：進食後（血糖↑ → 胰島素↑ → 肝糖合成）'
+            : '人體血糖恆定調節：劇烈運動／空腹（血糖↓ → 升糖素↑ → 肝糖分解）',
+          w / 2,
+          22
+        );
+
+        var gL = isNarrow ? 44 : 56;
+        var gR = w - 22;
+        var gT2 = 46;
+        var gB2 = h - 54;
+        var gW2 = gR - gL;
+        var gH2 = gB2 - gT2;
+
+        function gx(tm) { return gL + (tm / 180) * gW2; }
+        function gyNorm(val, minV, maxV) { return gB2 - ((val - minV) / (maxV - minV)) * gH2; }
+
+        /* 正常血糖參考帶（80–100 mg/dL） */
+        var y100 = gyNorm(100, 50, 160);
+        var y80 = gyNorm(80, 50, 160);
+        ctx.fillStyle = 'rgba(5, 150, 105, 0.1)';
+        ctx.fillRect(gL, y100, gW2, y80 - y100);
+        ctx.fillStyle = '#047857';
+        ctx.font = '700 9px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('正常空腹血糖帶 (80–100 mg/dL)', gL + 6, y100 + 12);
+
+        /* 網格與軸線 */
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(gL, gT2);
+        ctx.lineTo(gL, gB2);
+        ctx.lineTo(gR, gB2);
+        ctx.stroke();
+
+        [60, 90, 120, 150].forEach(function (gv) {
+          var py = gyNorm(gv, 50, 160);
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 9.5px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(String(gv), gL - 6, py + 3);
+        });
+        [0, 30, 60, 90, 120, 150, 180].forEach(function (tm) {
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 9.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(tm + '分', gx(tm), gB2 + 15);
+        });
+
+        /* 繪製三條曲線：血糖（紅）、胰島素（藍）、升糖素（綠） */
+        function plotCurve(color, getter, minV, maxV, dashed) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.6;
+          if (dashed) ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          for (var t = 0; t <= 180; t += 3) {
+            var val = getter(sampleGlucose(t));
+            var x = gx(t);
+            var y = gyNorm(val, minV, maxV);
+            if (t === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        plotCurve('#dc2626', function (d) { return d.g; }, 50, 160, false);
+        plotCurve('#0284c7', function (d) { return d.ins; }, 0, 100, false);
+        plotCurve('#059669', function (d) { return d.glu; }, 0, 100, true);
+
+        /* 當前時間垂直游標線 */
+        var curX = gx(tNow);
+        var curSample = sampleGlucose(tNow);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(curX, gT2);
+        ctx.lineTo(curX, gB2);
+        ctx.stroke();
+
+        [
+          { y: gyNorm(curSample.g, 50, 160), c: '#dc2626' },
+          { y: gyNorm(curSample.ins, 0, 100), c: '#0284c7' },
+          { y: gyNorm(curSample.glu, 0, 100), c: '#059669' }
+        ].forEach(function (pt) {
+          ctx.beginPath();
+          ctx.arc(curX, pt.y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = pt.c;
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        });
+
+        /* 底部圖例 */
+        ctx.font = '800 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#dc2626';
+        ctx.fillText('— 血糖 (mg/dL)', w * 0.24, h - 10);
+        ctx.fillStyle = '#0284c7';
+        ctx.fillText('— 胰島素濃度', w * 0.52, h - 10);
+        ctx.fillStyle = '#059669';
+        ctx.fillText('-- 升糖素濃度', w * 0.78, h - 10);
+
+        var gluMsg = scene === 'meal'
+          ? '進食後小腸吸收葡萄糖使血糖上升 → 刺激<strong>胰島分泌胰島素增加</strong>（升糖素減少）→ 促進細胞利用葡萄糖並於肝臟／肌肉<strong>合成肝糖儲存</strong>，使血糖回降恆定。'
+          : '劇烈運動或空腹消耗葡萄糖使血糖偏低 → 刺激<strong>胰島分泌升糖素增加</strong>（運動時腎上腺素亦協同作用）→ 促進肝臟將<strong>肝糖分解為葡萄糖</strong>釋放至血液，回升血糖。';
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>第 ' + tNow + ' 分鐘即時數值：</strong>血糖 <strong>' + Math.round(curSample.g) + ' mg/dL</strong>｜胰島素相對量 ' + Math.round(curSample.ins) + '%｜升糖素相對量 ' + Math.round(curSample.glu) + '%</div>' +
+          '<div style="margin-top:4px;"><strong>負回饋機制：</strong>' + gluMsg + '</div>';
+      }
+
+      /* ---------- 實驗 3：日地月月相、日月食與潮汐實驗室 (moon) ---------- */
+      function getMoonPhaseInfo(day) {
+        if (day === 1 || day === 30) return { name: '朔（新月）', tide: '大潮（日地月成一直線，引力疊加）', tideType: 'spring' };
+        if (day >= 2 && day <= 6) return { name: '眉月（上娥眉月）', tide: '中潮（潮差漸減）', tideType: 'mid' };
+        if (day === 7 || day === 8) return { name: '上弦月（亮面在西／右）', tide: '小潮（日地月呈 90° 直角，引力部分抵銷）', tideType: 'neap' };
+        if (day >= 9 && day <= 14) return { name: '盈凸月', tide: '中潮（潮差漸增）', tideType: 'mid' };
+        if (day === 15 || day === 16) return { name: '望（滿月）', tide: '大潮（日地月成一直線，引力疊加）', tideType: 'spring' };
+        if (day >= 17 && day <= 21) return { name: '虧凸月', tide: '中潮（潮差漸減）', tideType: 'mid' };
+        if (day === 22 || day === 23) return { name: '下弦月（亮面在東／左）', tide: '小潮（日地月呈 90° 直角，引力部分抵銷）', tideType: 'neap' };
+        return { name: '殘月（下娥眉月）', tide: '中潮（潮差漸增）', tideType: 'mid' };
+      }
+
+      function drawMoonLab() {
+        var day = Number(document.getElementById('labMoonDay').value) || 15;
+        var alignNode = document.getElementById('labMoonEclipse').checked;
+        var info = getMoonPhaseInfo(day);
+        document.getElementById('labMoonDayVal').textContent = '農曆 ' + day + ' 日（' + info.name + '）';
+
+        /* 公轉角度：初一在太陽方向 (angle = 0，右方)，逆時針公轉（北極俯視） */
+        var frac = ((day - 1) % 29.53) / 29.53;
+        var theta = frac * Math.PI * 2; // 0 = 朔(右), π/2 = 上弦(上), π = 望(左), 3π/2 = 下弦(下)
+
+        var isSolarEclipse = alignNode && (day === 1 || day === 30);
+        var isLunarEclipse = alignNode && (day === 15 || day === 16);
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 520;
+
+        /* 深空背景 */
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 ' + (isNarrow ? 11 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('北極俯視日-地-月與潮汐橢圓（左）× 地球視角真實月相（右）', w / 2, 22);
+
+        /* 左側：太空俯視圖 */
+        var leftW = Math.floor(w * 0.58);
+        var earthX = Math.floor(leftW * 0.46);
+        var earthY = Math.floor(h * 0.54);
+        var orbitR = Math.min(isNarrow ? 66 : 96, Math.floor(leftW * 0.34), Math.floor(h * 0.32));
+
+        /* 右側平行太陽光線（指向地球） */
+        var sunEdgeX = leftW - 14;
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
+        ctx.lineWidth = 1.6;
+        for (var sy = earthY - orbitR + 8; sy <= earthY + orbitR - 8; sy += 26) {
+          ctx.beginPath();
+          ctx.moveTo(sunEdgeX, sy);
+          ctx.lineTo(sunEdgeX - 24, sy);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(sunEdgeX - 24, sy);
+          ctx.lineTo(sunEdgeX - 18, sy - 3.5);
+          ctx.lineTo(sunEdgeX - 18, sy + 3.5);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.65)';
+          ctx.fill();
+        }
+        ctx.fillStyle = '#fde047';
+        ctx.font = '800 10.5px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('☀ 太陽光', sunEdgeX, earthY - orbitR - 8);
+
+        /* 月球公轉軌道 */
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, orbitR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        /* 海水潮汐橢圓（長軸指向月球，大潮較扁長、小潮較圓） */
+        var tideStretch = info.tideType === 'spring' ? 1.48 : (info.tideType === 'neap' ? 1.14 : 1.3);
+        var earthR = isNarrow ? 17 : 21;
+        ctx.save();
+        ctx.translate(earthX, earthY);
+        ctx.rotate(-theta);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, earthR * tideStretch, earthR * (2.18 - tideStretch * 0.62), 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+
+        /* 地球（右半向陽晝、左半背陽夜） */
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, earthR, 0, Math.PI * 2);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, earthR, -Math.PI / 2, Math.PI / 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, earthR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = '800 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('地球', earthX, earthY + earthR + 15);
+
+        /* 月球位置（螢幕 Y 軸向下，故逆時針角度取 -sin(theta)） */
+        var moonX = earthX + Math.cos(theta) * orbitR;
+        var moonY = earthY - Math.sin(theta) * orbitR;
+        var moonR = isNarrow ? 9 : 11;
+
+        /* 若觸發日食或月食，繪製本影錐 */
+        if (isSolarEclipse) {
+          ctx.fillStyle = 'rgba(254, 202, 202, 0.28)';
+          ctx.beginPath();
+          ctx.moveTo(moonX, moonY - moonR);
+          ctx.lineTo(earthX + earthR, earthY - 4);
+          ctx.lineTo(earthX + earthR, earthY + 4);
+          ctx.lineTo(moonX, moonY + moonR);
+          ctx.closePath();
+          ctx.fill();
+        } else if (isLunarEclipse) {
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+          ctx.beginPath();
+          ctx.moveTo(earthX, earthY - earthR);
+          ctx.lineTo(moonX - moonR - 8, moonY - 12);
+          ctx.lineTo(moonX - moonR - 8, moonY + 12);
+          ctx.lineTo(earthX, earthY + earthR);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        /* 繪製月球（右半受日照） */
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fillStyle = isLunarEclipse ? '#991b1b' : '#334155';
+        ctx.fill();
+        if (!isLunarEclipse) {
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR, -Math.PI / 2, Math.PI / 2);
+          ctx.fillStyle = '#fef08a';
+          ctx.fill();
+        }
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        /* 潮汐狀態徽章 */
+        ctx.fillStyle = info.tideType === 'spring' ? '#38bdf8' : '#94a3b8';
+        ctx.font = '800 10.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(info.tideType === 'spring' ? '大潮（潮差最大）' : (info.tideType === 'neap' ? '小潮（潮差最小）' : '中潮'), earthX, h - 18);
+
+        /* 右側：地球視角真實月相圖（或日食／月食畫面） */
+        var rightX = leftW + Math.floor((w - leftW) / 2);
+        var rightY = Math.floor(h * 0.48);
+        var viewR = Math.min(isNarrow ? 46 : 64, Math.floor((w - leftW) * 0.34));
+
+        /* 分隔線 */
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(leftW, 38);
+        ctx.lineTo(leftW, h - 18);
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '800 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isSolarEclipse ? '地球視角：日全食奇觀' : (isLunarEclipse ? '地球視角：月全食（紅月亮）' : '地球視角月相'), rightX, 52);
+
+        if (isSolarEclipse) {
+          /* 日冕外光暈 + 黑月遮日 */
+          var grad = ctx.createRadialGradient(rightX, rightY, viewR * 0.85, rightX, rightY, viewR * 1.45);
+          grad.addColorStop(0, 'rgba(253, 224, 71, 0.95)');
+          grad.addColorStop(0.5, 'rgba(251, 146, 60, 0.4)');
+          grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(rightX, rightY, viewR * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#020617';
+          ctx.beginPath();
+          ctx.arc(rightX, rightY, viewR * 0.94, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (isLunarEclipse) {
+          ctx.fillStyle = '#991b1b';
+          ctx.beginPath();
+          ctx.arc(rightX, rightY, viewR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fca5a5';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else {
+          /* 精確月相繪製（北半球視角：農曆初一→十五右亮漸盈，十五→三十左亮漸虧） */
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.arc(rightX, rightY, viewR, 0, Math.PI * 2);
+          ctx.fill();
+
+          var waxing = frac <= 0.5;
+          var k = Math.cos(theta); // 1(朔) -> 0(上弦) -> -1(望) -> 0(下弦) -> 1(朔)
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(rightX, rightY, viewR, 0, Math.PI * 2);
+          ctx.clip();
+
+          /* 先畫亮半圓（上弦階段右半亮、下弦階段左半亮） */
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          if (waxing) {
+            ctx.arc(rightX, rightY, viewR, -Math.PI / 2, Math.PI / 2);
+          } else {
+            ctx.arc(rightX, rightY, viewR, Math.PI / 2, Math.PI * 1.5);
+          }
+          ctx.fill();
+
+          /* 再用橢圓修正明暗界線 */
+          var ellRx = Math.abs(k) * viewR;
+          ctx.beginPath();
+          ctx.ellipse(rightX, rightY, Math.max(0.5, ellRx), viewR, 0, 0, Math.PI * 2);
+          ctx.fillStyle = k > 0 ? '#1e293b' : '#fef08a';
+          ctx.fill();
+          ctx.restore();
+
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(rightX, rightY, viewR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '800 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(info.name, rightX, rightY + viewR + 24);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 10px sans-serif';
+        ctx.fillText('農曆第 ' + day + ' 日', rightX, rightY + viewR + 42);
+
+        var eclipseMsg = isSolarEclipse
+          ? '<strong style="color:#b91c1c;">觸發日食！</strong>月球位於日、地之間（農曆初一朔）且對齊白道交點，月球本影投射於地球表面。'
+          : (isLunarEclipse
+            ? '<strong style="color:#b91c1c;">觸發月食！</strong>地球位於日、月之間（農曆十五望）且對齊白道交點，月球進入地球本影區呈紅銅色。'
+            : (alignNode
+              ? '已對齊白道交點，但目前非初一（朔）或十五（望），故<strong>不會發生日月食</strong>。'
+              : '未對齊白道交點（白道與黃道夾角約 5°），故平時初一與十五多半不會發生日月食。'));
+
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>目前月相：</strong><strong>' + info.name + '</strong>（農曆 ' + day + ' 日）｜<strong>潮汐狀態：</strong>' + info.tide + '</div>' +
+          '<div style="margin-top:4px;"><strong>日月食判讀：</strong>' + eclipseMsg + '</div>';
+      }
+
+      /* ---------- 實驗 4：北半球氣壓風向與四季太陽仰角實驗室 (weather) ---------- */
+      var SEASON_CFG = {
+        spring: { name: '春分（3/21）', delta: 0,     direct: '赤道（0°）',       dayLen: '晝 12 小時／夜 12 小時（晝夜等長）', dayFrac: 0.50 },
+        summer: { name: '夏至（6/22）', delta: 23.5,  direct: '北回歸線（23.5°N）', dayLen: '晝約 13.6 小時／夜約 10.4 小時（晝最長）', dayFrac: 0.57 },
+        autumn: { name: '秋分（9/23）', delta: 0,     direct: '赤道（0°）',       dayLen: '晝 12 小時／夜 12 小時（晝夜等長）', dayFrac: 0.50 },
+        winter: { name: '冬至（12/22）', delta: -23.5, direct: '南回歸線（23.5°S）', dayLen: '晝約 10.4 小時／夜約 13.6 小時（夜最長）', dayFrac: 0.43 }
+      };
+
+      function drawWeatherLab() {
+        var mode = document.getElementById('labWeaMode').value || 'pressure';
+        var isPres = mode === 'pressure';
+        document.getElementById('grpWeaPres').hidden = !isPres;
+        document.getElementById('grpWeaSeason').hidden = isPres;
+
+        var s = setupCanvas();
+        var ctx = s.ctx, w = s.w, h = s.h;
+        var isNarrow = w < 520;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        if (isPres) {
+          var pType = document.getElementById('labWeaPresType').value || 'high';
+          var isHigh = pType === 'high';
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(
+            isHigh
+              ? '北半球高氣壓（H）：順時針外流（左）× 下沉氣流晴朗（右）'
+              : '北半球低氣壓（L）：逆時針內旋（左）× 上升氣流陰雨（右）',
+            w / 2,
+            22
+          );
+
+          var leftW = Math.floor(w * 0.54);
+          var cx = Math.floor(leftW * 0.5);
+          var cy = Math.floor(h * 0.54);
+          var maxR = Math.min(isNarrow ? 74 : 108, Math.floor(leftW * 0.4), Math.floor(h * 0.36));
+
+          /* 同心等壓線 */
+          var rings = isHigh ? ['1024', '1020', '1016'] : ['996', '1000', '1004'];
+          rings.forEach(function (lbl, i) {
+            var r = maxR * (0.42 + i * 0.28);
+            ctx.strokeStyle = isHigh ? 'rgba(2, 132, 199, 0.55)' : 'rgba(220, 38, 38, 0.55)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = isHigh ? '#0369a1' : '#b91c1c';
+            ctx.font = '700 9px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(lbl + ' hPa', cx, cy - r - 3);
+          });
+
+          /* 中心標記 H / L */
+          ctx.beginPath();
+          ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+          ctx.fillStyle = isHigh ? '#0284c7' : '#dc2626';
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 18px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(isHigh ? 'H' : 'L', cx, cy + 6);
+
+          /* 4 條螺旋風向箭頭（北半球：高壓順時針外流；低壓逆時針內旋） */
+          for (var k = 0; k < 4; k++) {
+            var baseAng = k * (Math.PI / 2) + 0.35;
+            ctx.strokeStyle = isHigh ? '#059669' : '#0284c7';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            var lastX = 0, lastY = 0, prevX = 0, prevY = 0;
+            for (var step = 0; step <= 18; step++) {
+              var u = step / 18;
+              var rad = isHigh ? (26 + u * (maxR - 20)) : (maxR + 4 - u * (maxR - 24));
+              /* 螢幕座標 Y 向下，角度增加為順時針，角度減少為逆時針 */
+              var ang = isHigh ? (baseAng + u * 0.95) : (baseAng - u * 0.95);
+              var px = cx + Math.cos(ang) * rad;
+              var py = cy + Math.sin(ang) * rad;
+              if (step === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+              if (step === 17) { prevX = px; prevY = py; }
+              if (step === 18) { lastX = px; lastY = py; }
+            }
+            ctx.stroke();
+
+            /* 箭頭 */
+            var headAng = Math.atan2(lastY - prevY, lastX - prevX);
+            ctx.fillStyle = isHigh ? '#059669' : '#0284c7';
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(lastX - 9 * Math.cos(headAng - 0.45), lastY - 9 * Math.sin(headAng - 0.45));
+            ctx.lineTo(lastX - 9 * Math.cos(headAng + 0.45), lastY - 9 * Math.sin(headAng + 0.45));
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 10.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(isHigh ? '地面風向：順時針向外流出' : '地面風向：逆時針向內旋入', cx, h - 18);
+
+          /* 右側：垂直剖面（下沉晴朗 vs 上升雲雨） */
+          var rL = leftW + 14;
+          var rW = w - rL - 16;
+          var rMid = rL + rW / 2;
+          var groundY = h - 54;
+          var skyTop = 58;
+
+          ctx.fillStyle = isHigh ? '#f0f9ff' : '#f1f5f9';
+          roundRectPath(ctx, rL, skyTop, rW, groundY - skyTop, 10);
+          ctx.fill();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          /* 地表 */
+          ctx.fillStyle = '#059669';
+          ctx.fillRect(rL, groundY - 8, rW, 8);
+
+          if (isHigh) {
+            /* 太陽 + 下沉箭頭 + 地表外散 */
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(rMid + rW * 0.25, skyTop + 34, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(rMid, skyTop + 30);
+            ctx.lineTo(rMid, groundY - 26);
+            ctx.stroke();
+            /* 向下箭頭 */
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.moveTo(rMid, groundY - 22);
+            ctx.lineTo(rMid - 6, groundY - 34);
+            ctx.lineTo(rMid + 6, groundY - 34);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#0369a1';
+            ctx.font = '800 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('下沉氣流增溫乾燥', rMid, skyTop + 92);
+            ctx.fillText('☀ 天氣晴朗少雲', rMid, skyTop + 112);
+          } else {
+            /* 積雨雲 + 雨滴 + 上升氣流箭頭 */
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath();
+            ctx.arc(rMid - 18, skyTop + 42, 18, 0, Math.PI * 2);
+            ctx.arc(rMid + 6, skyTop + 34, 22, 0, Math.PI * 2);
+            ctx.arc(rMid + 26, skyTop + 44, 16, 0, Math.PI * 2);
+            ctx.fill();
+
+            /* 雨絲 */
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 1.6;
+            for (var rx = rMid - 22; rx <= rMid + 22; rx += 11) {
+              ctx.beginPath();
+              ctx.moveTo(rx, skyTop + 62);
+              ctx.lineTo(rx - 4, skyTop + 78);
+              ctx.stroke();
+            }
+
+            /* 向上箭頭 */
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(rMid, groundY - 22);
+            ctx.lineTo(rMid, skyTop + 86);
+            ctx.stroke();
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.moveTo(rMid, skyTop + 82);
+            ctx.lineTo(rMid - 6, skyTop + 94);
+            ctx.lineTo(rMid + 6, skyTop + 94);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = '800 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('上升氣流冷卻凝結', rMid, groundY - 62);
+            ctx.fillText('🌧 易成雲致雨', rMid, groundY - 42);
+          }
+
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 10.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('垂直氣流剖面示意', rMid, h - 18);
+
+          document.getElementById('labReadout').innerHTML = isHigh
+            ? '<div><strong>北半球高氣壓（H）：</strong>中心氣壓高於四周，受科氏力向右偏折呈<strong>順時針向外流出</strong>；高空空氣下沉增溫、水氣不易凝結，故多為<strong>晴朗乾燥天氣</strong>。</div>'
+            : '<div><strong>北半球低氣壓（L）：</strong>中心氣壓低於四周，地面空氣受科氏力偏折呈<strong>逆時針向內旋入</strong>；中心氣流被迫上升冷卻凝結成雲，故多為<strong>陰雨天氣（颱風亦屬強烈低壓）</strong>。</div>';
+          return;
+        }
+
+        /* 模式 B：四季晝夜與台灣 23.5°N 正午太陽仰角模擬 */
+        var seaKey = document.getElementById('labWeaSeason').value || 'summer';
+        var sea = SEASON_CFG[seaKey] || SEASON_CFG.summer;
+        var latTW = 23.5;
+        var elev = 90 - Math.abs(latTW - sea.delta); // 90° - |23.5° - δ|
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + (isNarrow ? 11.5 : 13) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(sea.name + '：地球斜軸 23.5° 與直射點（左）× 台灣 23.5°N 正午仰角（右）', w / 2, 22);
+
+        /* 左側：地球斜軸與平行太陽光 */
+        var leftW2 = Math.floor(w * 0.5);
+        var ex = Math.floor(leftW2 * 0.48);
+        var ey = Math.floor(h * 0.52);
+        var er = Math.min(isNarrow ? 54 : 74, Math.floor(leftW2 * 0.34));
+
+        /* 太陽光來自右方（夏至北傾迎光）或左方（冬至北傾背光），為求統一均由右方入射並旋轉斜軸顯示直射點 */
+        var tiltSign = seaKey === 'summer' ? -1 : (seaKey === 'winter' ? 1 : 0);
+        var tiltRad = tiltSign * (23.5 * Math.PI / 180);
+
+        /* 平行陽光線自右方射入 */
+        var rayX1 = leftW2 - 10;
+        var rayX2 = ex + er + 10;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.8;
+        for (var ry = ey - er + 14; ry <= ey + er - 14; ry += 24) {
+          ctx.beginPath();
+          ctx.moveTo(rayX1, ry);
+          ctx.lineTo(rayX2, ry);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#d97706';
+        ctx.font = '800 10px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('☀ 平行陽光', rayX1, ey - er - 4);
+
+        /* 地球晝（右）夜（左）半球 */
+        ctx.beginPath();
+        ctx.arc(ex, ey, er, 0, Math.PI * 2);
+        ctx.fillStyle = '#1e293b';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ex, ey, er, -Math.PI / 2, Math.PI / 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(ex, ey, er, 0, Math.PI * 2);
+        ctx.stroke();
+
+        /* 自轉軸與赤道、北回歸線 */
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.rotate(tiltRad);
+
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -er - 18);
+        ctx.lineTo(0, er + 18);
+        ctx.stroke();
+
+        ctx.fillStyle = '#dc2626';
+        ctx.font = '800 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('N', 0, -er - 22);
+
+        /* 赤道線 */
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-er, 0);
+        ctx.lineTo(er, 0);
+        ctx.stroke();
+
+        /* 北回歸線 23.5°N */
+        var y235 = -er * Math.sin(23.5 * Math.PI / 180);
+        var x235 = er * Math.cos(23.5 * Math.PI / 180);
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-x235, y235);
+        ctx.lineTo(x235, y235);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        /* 陽光直射點紅點（右緣 ey） */
+        ctx.beginPath();
+        ctx.arc(ex + er, ey, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ef4444';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '800 10.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('陽光直射：' + sea.direct, ex, h - 18);
+
+        /* 右側：台灣 23.5°N 地平面正午太陽仰角與晝夜長短條 */
+        var rL2 = leftW2 + 12;
+        var rW2 = w - rL2 - 16;
+        var baseLineY = h - 98;
+        var obsX = rL2 + Math.floor(rW2 * 0.25);
+        var rayLen = Math.min(isNarrow ? 92 : 128, rW2 * 0.65);
+
+        /* 地平面 */
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(rL2 + 8, baseLineY);
+        ctx.lineTo(rL2 + rW2 - 8, baseLineY);
+        ctx.stroke();
+
+        /* 仰角射線（從地平面右側朝向正午仰角） */
+        var elevRad = elev * Math.PI / 180;
+        var sunX = obsX + Math.cos(elevRad) * rayLen;
+        var sunY = baseLineY - Math.sin(elevRad) * rayLen;
+
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(obsX, baseLineY);
+        ctx.lineTo(sunX, sunY);
+        ctx.stroke();
+
+        /* 仰角扇形弧 */
+        ctx.beginPath();
+        ctx.arc(obsX, baseLineY, 34, -elevRad, 0);
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        /* 太陽圓球 */
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 13, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#0369a1';
+        ctx.font = '800 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('正午仰角 ' + fmtNum(elev, 1) + '°', obsX + 42, baseLineY - 12);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('台灣 23.5°N 觀測者', obsX + 20, baseLineY + 16);
+
+        /* 晝夜長短比例條 */
+        var barX = rL2 + 10;
+        var barY = h - 56;
+        var barW = rW2 - 20;
+        var dayW = Math.round(barW * sea.dayFrac);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(barX, barY, dayW, 18);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(barX + dayW, barY, barW - dayW, 18);
+
+        ctx.fillStyle = '#78350f';
+        ctx.font = '800 9.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('晝', barX + dayW / 2, barY + 13);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText('夜', barX + dayW + (barW - dayW) / 2, barY + 13);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(sea.dayLen, rL2 + rW2 / 2, h - 18);
+
+        var deltaStr = sea.delta > 0 ? ('+' + sea.delta + '°') : (sea.delta + '°');
+        document.getElementById('labReadout').innerHTML =
+          '<div><strong>節氣：</strong>' + sea.name + '（太陽直射 ' + sea.direct + '，赤緯 δ = ' + deltaStr + '）｜<strong>台灣 23.5°N 正午仰角公式：</strong><strong>90° − |23.5° − (' + deltaStr + ')| = ' + fmtNum(elev, 1) + '°</strong></div>' +
+          '<div style="margin-top:4px;"><strong>晝夜與竿影判讀：</strong>' + sea.dayLen + '；' + (seaKey === 'summer' ? '夏至正午太陽直射北回歸線（仰角 90°），嘉義與花蓮立竿無影！' : (seaKey === 'winter' ? '冬至正午太陽仰角最低（43°），正午竿影全年最長且朝北。' : '春分／秋分全球晝夜等長，正午仰角 66.5°。')) + '</div>';
+      }
+
+      function renderActiveLab() {
+        var meta = LAB_META[state.activeLab] || LAB_META.punnett;
+        document.getElementById('labTitle').textContent = meta.title;
+        document.getElementById('labDesc').textContent = meta.desc;
+
+        document.getElementById('ctrlPunnett').hidden = state.activeLab !== 'punnett';
+        document.getElementById('ctrlEnzyme').hidden = state.activeLab !== 'enzyme';
+        document.getElementById('ctrlMoon').hidden = state.activeLab !== 'moon';
+        document.getElementById('ctrlWeather').hidden = state.activeLab !== 'weather';
+
+        document.querySelectorAll('.jhbe-lab-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-lab') === state.activeLab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (state.activeLab === 'punnett') drawPunnettLab();
+        else if (state.activeLab === 'enzyme') drawEnzymeLab();
+        else if (state.activeLab === 'moon') drawMoonLab();
+        else if (state.activeLab === 'weather') drawWeatherLab();
+      }
+
+      /* ======================================================================
+         事件委派與互動綁定
+         ====================================================================== */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.jhbe-tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.getElementById('panelLessons').hidden = tabName !== 'lessons';
+        document.getElementById('panelConfusions').hidden = tabName !== 'confusions';
+        document.getElementById('panelLabs').hidden = tabName !== 'labs';
+        document.getElementById('panelQuiz').hidden = tabName !== 'quiz';
+
+        if (tabName === 'labs') {
+          window.requestAnimationFrame(renderActiveLab);
+        } else if (tabName === 'quiz') {
+          rebuildQuizAndRender(false);
+        }
+      }
+
+      /* 難度切換器 */
+      document.querySelectorAll('[data-level-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyDifficulty(btn.getAttribute('data-level-btn'), true);
+        });
+      });
+
+      /* 瀏覽模式切換（標準 vs 自訂範圍） */
+      document.getElementById('btnModeStandard').addEventListener('click', function () {
+        setMockCapMode(false);
+        state.scopeMode = 'standard';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        var btnC = document.getElementById('btnModeCustom');
+        btnC.classList.remove('is-active');
+        btnC.setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = false;
+        document.getElementById('standardSearchWrap').hidden = false;
+        document.getElementById('customFilterBox').hidden = true;
+        updateTabCounts();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnModeCustom').addEventListener('click', function () {
+        setMockCapMode(false);
+        state.scopeMode = 'custom';
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+        var btnS = document.getElementById('btnModeStandard');
+        btnS.classList.remove('is-active');
+        btnS.setAttribute('aria-selected', 'false');
+        document.getElementById('standardFilterBox').hidden = true;
+        document.getElementById('standardSearchWrap').hidden = true;
+        document.getElementById('customFilterBox').hidden = false;
+        renderCustomGrid();
+        updateTabCounts();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      /* 搜尋框 */
+      var searchInput = document.getElementById('unitSearchInput');
+      var searchClear = document.getElementById('unitSearchClear');
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = this.value;
+        searchClear.hidden = !this.value;
+        renderUnitList();
+        renderActiveUnit();
+      });
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClear.hidden = true;
+        renderUnitList();
+        renderActiveUnit();
+      });
+
+      /* 雙領域與學期篩選 */
+      document.getElementById('domainFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-domain]');
+        if (!btn) return;
+        state.domainFilter = btn.getAttribute('data-domain');
+        state.semesterFilter = 'all';
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('semesterFilterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sem]');
+        if (!btn) return;
+        state.semesterFilter = btn.getAttribute('data-sem');
+        renderFilters();
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz') rebuildQuizAndRender(true);
+      });
+
+      /* 自訂範圍多選（全選／僅選國七生物／僅選國九地科／清空勾選／開始刷題） */
+      document.getElementById('customUnitGrid').addEventListener('change', function (e) {
+        var cb = e.target.closest('[data-custom-uid]');
+        if (!cb) return;
+        state.customUnitIds[cb.getAttribute('data-custom-uid')] = cb.checked;
+        updateCustomSummary();
+        updateTabCounts();
+      });
+
+      document.getElementById('btnCustomAll').addEventListener('click', function () {
+        allUnits.forEach(function (u) { state.customUnitIds[u.id] = true; });
+        renderCustomGrid();
+        updateTabCounts();
+      });
+
+      function selectCustomByDomain(targetDom) {
+        state.customUnitIds = {};
+        allUnits.forEach(function (u) {
+          if (u._domain === targetDom) state.customUnitIds[u.id] = true;
+        });
+        renderCustomGrid();
+        updateTabCounts();
+      }
+
+      document.getElementById('btnCustomBio').addEventListener('click', function () { selectCustomByDomain('生物'); });
+      document.getElementById('btnCustomEarth').addEventListener('click', function () { selectCustomByDomain('地科'); });
+
+      document.getElementById('btnCustomClear').addEventListener('click', function () {
+        state.customUnitIds = {};
+        renderCustomGrid();
+        updateTabCounts();
+      });
+
+      document.getElementById('btnCustomGoQuiz').addEventListener('click', function () {
+        setMockCapMode(false);
+        switchTab('quiz');
+        rebuildQuizAndRender(true);
+      });
+
+      /* 左側單元點選 */
+      document.getElementById('unitList').addEventListener('click', function (e) {
+        var item = e.target.closest('[data-uid]');
+        if (!item) return;
+        setMockCapMode(false);
+        state.activeUnitId = item.getAttribute('data-uid');
+        renderUnitList();
+        renderActiveUnit();
+        if (state.activeTab === 'quiz' && state.scopeMode === 'standard') {
+          rebuildQuizAndRender(true);
+        }
+      });
+
+      /* 四大分頁切換 */
+      document.querySelectorAll('.jhbe-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* 全局抽考標註切換 */
+      document.getElementById('btnToggleAllAnno').addEventListener('click', function () {
+        state.hideAllAnno = !state.hideAllAnno;
+        this.textContent = state.hideAllAnno ? '全局顯示標註' : '全局隱藏標註（抽考模式）';
+        document.querySelectorAll('#lessonList .jhbe-svg-stage').forEach(function (st) {
+          st.classList.toggle('is-hide-anno', state.hideAllAnno);
+        });
+        document.querySelectorAll('#lessonList [data-act="toggle-anno"]').forEach(function (b) {
+          b.textContent = state.hideAllAnno ? '顯示標註' : '隱藏標註抽考';
+        });
+      });
+
+      /* 單圖抽考與 Lightbox 開啟（講義區） */
+      document.getElementById('lessonList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var box = btn.closest('.jhbe-svg-box');
+        if (!box) return;
+        var stage = box.querySelector('.jhbe-svg-stage');
+        var act = btn.getAttribute('data-act');
+        if (act === 'toggle-anno' && stage) {
+          var hiddenNow = stage.classList.toggle('is-hide-anno');
+          btn.textContent = hiddenNow ? '顯示標註' : '隱藏標註抽考';
+        } else if (act === 'open-lb' && stage) {
+          openLightbox(stage.innerHTML, btn.getAttribute('data-lb-title'));
+        }
+      });
+
+      /* Lightbox 控制 */
+      document.getElementById('lbZoomIn').addEventListener('click', function () {
+        lbScale = Math.min(2.4, +(lbScale + 0.2).toFixed(2));
+        document.getElementById('lightboxInner').style.transform = 'scale(' + lbScale + ')';
+      });
+      document.getElementById('lbZoomOut').addEventListener('click', function () {
+        lbScale = Math.max(0.6, +(lbScale - 0.2).toFixed(2));
+        document.getElementById('lightboxInner').style.transform = 'scale(' + lbScale + ')';
+      });
+      document.getElementById('lbZoomReset').addEventListener('click', function () {
+        lbScale = 1;
+        document.getElementById('lightboxInner').style.transform = 'scale(1)';
+      });
+      document.getElementById('lbToggleAnno').addEventListener('click', function () {
+        lbHideAnno = !lbHideAnno;
+        document.getElementById('lightboxInner').classList.toggle('is-hide-anno', lbHideAnno);
+        this.textContent = lbHideAnno ? '顯示標註' : '隱藏標註（抽考）';
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('svgLightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !document.getElementById('svgLightbox').hidden) {
+          closeLightbox();
+        }
+      });
+
+      /* 四大實驗室切換與事件綁定 */
+      document.querySelectorAll('.jhbe-lab-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeLab = btn.getAttribute('data-lab');
+          renderActiveLab();
+        });
+      });
+
+      /* 實驗 1：遺傳模式切換與模擬生 100 胎 */
+      populatePunnettSelects('mono');
+      document.getElementById('labPunMode').addEventListener('change', function () {
+        populatePunnettSelects(this.value);
+        drawPunnettLab();
+      });
+      document.getElementById('btnPunSim100').addEventListener('click', function () {
+        var data = getPunnettCells();
+        for (var i = 0; i < 100; i++) {
+          var pick = data.cells[Math.floor(Math.random() * 4)];
+          punSimState.counts[pick.pheno] = (punSimState.counts[pick.pheno] || 0) + 1;
+        }
+        punSimState.totalTrials += 100;
+        drawPunnettLab();
+      });
+      document.getElementById('btnPunReset').addEventListener('click', function () {
+        punSimState.totalTrials = 0;
+        punSimState.counts = {};
+        drawPunnettLab();
+      });
+
+      /* 實驗 3：四大月相快捷定位 */
+      document.querySelectorAll('[data-moon-day]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('labMoonDay').value = btn.getAttribute('data-moon-day');
+          drawMoonLab();
+        });
+      });
+
+      [
+        'labPunP1', 'labPunP2',
+        'labEnzMode', 'labEnzType', 'labEnzTemp', 'labEnzPh', 'labGluScene', 'labGluTime',
+        'labMoonDay', 'labMoonEclipse',
+        'labWeaMode', 'labWeaPresType', 'labWeaSeason'
+      ].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', renderActiveLab);
+          el.addEventListener('change', renderActiveLab);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeTab === 'labs') renderActiveLab();
+      });
+
+      /* 智慧刷題工具列事件 */
+      function launchMockCapExam() {
+        setMockCapMode(true);
+        state.roundSeed++;
+        switchTab('quiz');
+        rebuildQuizAndRender(true);
+        document.getElementById('panelQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      document.getElementById('btnStartMockCapTop').addEventListener('click', launchMockCapExam);
+      document.getElementById('btnStartMockCap').addEventListener('click', launchMockCapExam);
+      document.getElementById('btnMockCapReshuffle').addEventListener('click', function () {
+        state.roundSeed++;
+        rebuildQuizAndRender(true);
+      });
+      document.getElementById('btnExitMockCap').addEventListener('click', function () {
+        setMockCapMode(false);
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkAllLevels').addEventListener('change', function () {
+        state.allLevelsInQuiz = this.checked;
+        if (!state.mockCapMode) rebuildQuizAndRender(true);
+      });
+
+      document.querySelectorAll('.jhbe-qmode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMockCapMode(false);
+          state.quizMode = btn.getAttribute('data-qmode');
+          document.querySelectorAll('.jhbe-qmode-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          document.getElementById('roundSizeSelect').hidden = state.quizMode !== 'round';
+          rebuildQuizAndRender(true);
+        });
+      });
+
+      document.getElementById('roundSizeSelect').addEventListener('change', function () {
+        state.roundSize = Number(this.value) || 10;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnNewRound').addEventListener('click', function () {
+        state.roundSeed++;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('btnNextVariant').addEventListener('click', function () {
+        state.variantSeed++;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkShuffleOpts').addEventListener('change', function () {
+        state.shuffleOptions = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkPrioritize').addEventListener('change', function () {
+        state.prioritizeUnseen = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      document.getElementById('chkDiagramOnly').addEventListener('change', function () {
+        state.diagramOnly = this.checked;
+        rebuildQuizAndRender(true);
+      });
+
+      /* 全部交卷批改：嚴格跳過未作答或已批改題 */
+      document.getElementById('btnSubmitAll').addEventListener('click', function () {
+        var changed = false;
+        state.currentQuestions.forEach(function (q) {
+          if (state.checked[q.id]) return;
+          var sel = state.selected[q.id];
+          if (!sel) return;
+          state.checked[q.id] = true;
+          recordAnswerToHistory(q.id, sel === q.displayAnswer);
+          changed = true;
+        });
+        if (changed) {
+          renderQuizList(state.lastTotalPoolLen);
+        }
+      });
+
+      document.getElementById('btnResetQuiz').addEventListener('click', function () {
+        state.selected = {};
+        state.checked = {};
+        renderQuizList(state.lastTotalPoolLen);
+      });
+
+      /* 題目卡片事件委派（選選項、單題批改、題目圖表 Lightbox 放大檢視） */
+      document.getElementById('quizList').addEventListener('click', function (e) {
+        var lbBtn = e.target.closest('[data-act="open-lb"]');
+        if (lbBtn) {
+          var box = lbBtn.closest('.jhbe-svg-box');
+          var stage = box && box.querySelector('.jhbe-svg-stage');
+          if (stage) openLightbox(stage.innerHTML, lbBtn.getAttribute('data-lb-title'));
+          return;
+        }
+
+        var optBtn = e.target.closest('[data-qopt]');
+        if (optBtn && !optBtn.disabled) {
+          var qid = optBtn.getAttribute('data-qid');
+          var lbl = optBtn.getAttribute('data-qopt');
+          if (!state.checked[qid]) {
+            state.selected[qid] = lbl;
+            renderQuizList(state.lastTotalPoolLen);
+          }
+          return;
+        }
+
+        var chkBtn = e.target.closest('[data-qcheck]');
+        if (chkBtn && !chkBtn.disabled) {
+          var cid = chkBtn.getAttribute('data-qcheck');
+          if (state.checked[cid] || !state.selected[cid]) return;
+          var qObj = state.currentQuestions.find(function (item) { return item.id === cid; });
+          if (!qObj) return;
+          state.checked[cid] = true;
+          recordAnswerToHistory(cid, state.selected[cid] === qObj.displayAnswer);
+          renderQuizList(state.lastTotalPoolLen);
+        }
+      });
+
+      document.getElementById('quizPagination').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        state.browsePage = Math.max(1, Number(btn.getAttribute('data-page')) || 1);
+        rebuildQuizAndRender(false);
+        document.getElementById('panelQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      /* ======================================================================
+         初始啟動
+         ====================================================================== */
+      renderHeroStats();
+      renderHeroProgress();
+      renderFilters();
+      renderUnitList();
+      applyDifficulty(state.level, false);
+    })();
+  </script>
+</body>
+</html>
