@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <title>台灣國高中全科互動學習網｜108 課綱 7–12 年級完全中學互動實驗室（高中部）</title>
   <meta name="description" content="台灣國高中全科純前端離線互動學習平台（7–12 年級完全中學｜對齊聯合國 UN SDG 4 優質教育與 SDG 10 減少不平等）：高中部全 10 科與國中部會考雙學部切換，支援四段難度同步、互動 SVG、Canvas 實驗室與跨裝置備份。" />
   <meta property="og:type" content="website" />
@@ -2385,24 +2386,50 @@
         showToast(msg);
       }
 
+      function safeJsonParse(raw) {
+        return JSON.parse(raw, function (key, val) {
+          if (key === '__proto__' || key === 'constructor' || key === 'prototype') return undefined;
+          return val;
+        });
+      }
+
       function importAllSiteBackup(file) {
         if (!file) return;
+        if (file.size > 1048576) {
+          showToast('匯入失敗：備份檔超過 1 MB 安全上限');
+          return;
+        }
         var reader = new FileReader();
         reader.onload = function () {
           try {
-            var parsed = JSON.parse(String(reader.result || ''));
+            var raw = String(reader.result || '');
+            if (raw.length > 1048576) throw new Error('檔案過大');
+            var parsed = safeJsonParse(raw);
             var map = parsed && typeof parsed === 'object' && parsed.keys && typeof parsed.keys === 'object'
               ? parsed.keys
               : parsed;
             if (!map || typeof map !== 'object' || Array.isArray(map)) {
               throw new Error('備份格式不符');
             }
+            var keys = Object.keys(map);
+            if (keys.length > 120) throw new Error('欄位數量過多');
+            var keyRe = /^(?:tw_hs_|tw_jh_)[a-z0-9_-]{1,64}$/i;
+            var validLevels = { basic: 1, standard: 1, advanced: 1, random: 1 };
             var imported = 0;
-            Object.keys(map).forEach(function (k) {
-              if ((k.indexOf('tw_hs_') === 0 || k.indexOf('tw_jh_') === 0) && typeof map[k] === 'string') {
-                window.localStorage.setItem(k, map[k]);
+            keys.forEach(function (k) {
+              var v = map[k];
+              if (!keyRe.test(k) || typeof v !== 'string' || v.length > 262144) return;
+              if (k === 'tw_hs_difficulty') {
+                if (!validLevels[v]) return;
+                window.localStorage.setItem(k, v);
                 imported++;
+                return;
               }
+              try {
+                var inner = safeJsonParse(v);
+                window.localStorage.setItem(k, JSON.stringify(inner));
+                imported++;
+              } catch (_) {}
             });
             if (imported === 0) {
               showToast('未在檔案中找到有效的 tw_hs_* 或 tw_jh_* 學習紀錄');
@@ -2421,6 +2448,18 @@
         };
         reader.readAsText(file, 'utf-8');
       }
+
+      /* 防第三方 iframe 盜框塞廣告提示 */
+      (function () {
+        try { if (window.top === window.self) return; } catch (_) {}
+        if (!document.body || document.getElementById('tw-hs-frame-notice')) return;
+        var bar = document.createElement('div');
+        bar.id = 'tw-hs-frame-notice';
+        bar.setAttribute('role', 'alert');
+        bar.style.cssText = 'background:#fef3c7;color:#1f2937;border-bottom:2px solid #d97706;padding:10px 14px;font-size:14px;font-weight:700;text-align:center;';
+        bar.textContent = '⚠️ 您正透過外部網站嵌入開啟。正版免費無廣告官方網址：https://shaojuchiu.github.io/tw-highschool-lab/';
+        document.body.insertBefore(bar, document.body.firstChild);
+      })();
 
       if (exportBackupBtn) {
         exportBackupBtn.addEventListener('click', exportAllSiteBackup);

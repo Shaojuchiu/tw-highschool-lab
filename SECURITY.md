@@ -6,7 +6,8 @@
 - 本站為 **100% 純前端離線專案**，免費、無廣告、免註冊、零追蹤器；任何要求付費、登入帳號或夾帶廣告之站點皆非官方版本。
 
 ## 內建資安與供應鏈防線
-1. **零後端與零個資收集**：全站無後端伺服器、無第三方追蹤腳本與外部 CDN；作答進度與錯題履歷（`tw_hs_*`、`tw_jh_*`）僅存於使用者本機瀏覽器 `localStorage`。
+1. **零後端、零個資收集與全站防外傳 CSP**：全站 19 個正式 HTML 頁面均已宣告 `<meta http-equiv="Content-Security-Policy">`（`default-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`），無後端伺服器、無第三方追蹤腳本與外部 CDN；作答進度與錯題履歷（`tw_hs_*`、`tw_jh_*`）僅存於使用者本機瀏覽器 `localStorage`。
+2. **備份匯入加固與防第三方 iframe 盜框**：高中部與國中部首頁 `importAllSiteBackup()` 實施選檔前 1 MB 上限、鍵名正則白名單（僅限 `tw_hs_*`／`tw_jh_*`）、鍵數與單鍵大小限制，並於 `JSON.parse` 剔除 `__proto__`/`constructor`/`prototype`；同時內建 `window.top !== window.self` 偵測橫幅防範外部網站以 iframe 盜嵌夾帶廣告。
 2. **PR 審查與驗證腳本沙箱加固**：
    - `scripts/verify.mjs` 載入各科 `data/*.js` 前先靜態攔截原型逃逸與危險執行模式（`__proto__`、`.constructor`、`eval`/`Function`、`require`/`child_process`/`process.*`），並以 `Object.create(null)` 根物件、V8 `codeGeneration: { strings: false, wasm: false }` 與 5 秒執行逾時強化 `node:vm` 隔離，降低本機與 CI 審查外部 PR 時之逃逸風險。
    - 全站內嵌 `<svg>` 教學圖解皆強制掃描禁止 `<script>`、`<foreignObject>`、`on*=` 行內事件與 `javascript:`／外部 `xlink:href`，杜絕供應鏈型 XSS。
