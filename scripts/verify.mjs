@@ -76,21 +76,68 @@ const SHARED_STEM_SVG_CODE = fs.existsSync(path.join(ROOT, 'shared/stem-diagram.
   ? fs.readFileSync(path.join(ROOT, 'shared/stem-diagram.js'), 'utf8')
   : '';
 
+const UNSAFE_DATA_PATTERNS = [
+  { re: /\b__proto__\b/, label: '__proto__ 原型存取' },
+  { re: /(?:\.|\[['"`])constructor\b/, label: '.constructor 原型鏈逃逸' },
+  { re: /\b(?:eval|Function)\s*\(/, label: '動態 eval/Function 執行' },
+  { re: /\brequire\s*\(/, label: 'require() 呼叫' },
+  { re: /\bchild_process\b/, label: 'child_process 呼叫' },
+  { re: /\bprocess\s*\.\s*(?:mainModule|env|exit|binding|dlopen)\b/, label: 'Node process 存取' },
+];
+
+function checkSvgSecurity(svgText, sourceLabel) {
+  if (/<script\b|<foreignObject\b/i.test(svgText)) {
+    fail(`[SEC-SVG] ${sourceLabel} 含禁止標籤（<script> 或 <foreignObject>）`);
+  }
+  if (/\bon[a-z]+\s*=/i.test(svgText)) {
+    fail(`[SEC-SVG] ${sourceLabel} 含行內事件處理器（on*=）`);
+  }
+  if (/javascript:|xlink:href\s*=\s*["']\s*https?:/i.test(svgText)) {
+    fail(`[SEC-SVG] ${sourceLabel} 含禁止協定或外部 xlink:href`);
+  }
+}
+
 function loadGlobalScript(relPath, globalName) {
   const code = readText(relPath);
   if (code == null) return null;
-  const ctx = { window: {}, console, Math, Date, JSON, Number, String, Array, Object, Boolean, RegExp, parseInt, parseFloat, isNaN, isFinite };
-  ctx.globalThis = ctx.window;
+  for (const pat of UNSAFE_DATA_PATTERNS) {
+    if (pat.re.test(code)) {
+      fail(`[SEC-DATA] ${relPath} 偵測到高危程式碼模式（${pat.label}），已拒絕執行`);
+      return null;
+    }
+  }
+  const win = Object.create(null);
+  const sandbox = Object.create(null);
+  Object.assign(sandbox, {
+    window: win,
+    globalThis: win,
+    Math,
+    Date,
+    JSON,
+    Number,
+    String,
+    Array,
+    Object,
+    Boolean,
+    RegExp,
+    parseInt,
+    parseFloat,
+    isNaN,
+    isFinite,
+  });
+  const ctx = vm.createContext(sandbox, {
+    codeGeneration: { strings: false, wasm: false },
+  });
   try {
     if (SHARED_STEM_SVG_CODE) {
-      vm.runInNewContext(SHARED_STEM_SVG_CODE, ctx, { filename: 'shared/stem-diagram.js' });
+      vm.runInContext(SHARED_STEM_SVG_CODE, ctx, { filename: 'shared/stem-diagram.js', timeout: 5000 });
     }
-    vm.runInNewContext(code, ctx, { filename: relPath });
+    vm.runInContext(code, ctx, { filename: relPath, timeout: 5000 });
   } catch (err) {
     fail(`[SYNTAX] ${relPath} 載入失敗：${err.message}`);
     return null;
   }
-  const data = ctx.window[globalName];
+  const data = win[globalName];
   if (!data) {
     fail(`[GLOBAL] ${relPath} 未掛載 window.${globalName}`);
     return null;
@@ -316,6 +363,7 @@ function verifyStaticAndData() {
         const svgs = collectSvgStrings(gradeData);
         subjSvgs += svgs.length;
         svgs.forEach((svg, idx) => {
+          checkSvgSecurity(svg, `${gradePath}#svg${idx + 1}`);
           if (!/viewBox\s*=\s*["'][^"']+["']/i.test(svg)) {
             fail(`[SVG] ${gradePath} 第 ${idx + 1} 張 SVG 缺少 viewBox`);
           }
@@ -400,6 +448,7 @@ function verifyStaticAndData() {
         const svgs = collectSvgStrings(gradeData);
         subjSvgs += svgs.length;
         svgs.forEach((svg, idx) => {
+          checkSvgSecurity(svg, `${gradePath}#svg${idx + 1}`);
           if (!/viewBox\s*=\s*["'][^"']+["']/i.test(svg)) {
             fail(`[SVG] ${gradePath} 第 ${idx + 1} 張 SVG 缺少 viewBox`);
           }
