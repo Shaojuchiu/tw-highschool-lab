@@ -12,6 +12,10 @@
   <code>Grades 7–12 All 16 Subjects</code> · <code>100% Offline (file://)</code> · <code>Smartphone-Ready (390px)</code> · <code>Zero External CDN</code> · <code>276 Units</code> · <code>3,822 Static Q + 828 Generators</code> · <code>1,709 Interactive SVGs</code> · <code>60+ Canvas Labs</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
+<p>
+  Sister Project (Grades 1–6 Elementary &amp; Early Literacy): <a href="https://shaojuchiu.github.io/tw-elementary-lab/"><strong>Live Demo</strong></a> · <a href="https://github.com/Shaojuchiu/tw-elementary-lab"><strong>GitHub Repo (tw-elementary-lab)</strong></a> (Together forming a free, offline-first K–12 OER ecosystem)
+</p>
+
 </div>
 
 ---
@@ -155,7 +159,7 @@ We warmly encourage teachers, students, NGOs, and open-source builders in **any 
 │   ├── srs-engine.js           # Shared SM-2 spaced repetition + anti-template-streak round selector
 │   └── stem-diagram.js         # Shared dynamic multi-variable STEM experiment SVG chart builder
 ├── mistakes/
-│   └── index.html              # Cross-subject personal mistake notebook with SRS due tracking
+│   └── index.html              # Cross-16-subject (10 Senior + 6 Junior) personal mistake notebook with SRS tracking
 ├── chinese/ english/ math/ physics/ chem/ bio/ earth/ history/ geo/ civics/
 │   ├── index.html & <subj>.css # Zero-build subject UI, Canvas labs & quiz engine
 │   └── data/                   # grade1~3.js & qbank_g1~3.js (loaded via <script> for file:// safety)
@@ -174,6 +178,13 @@ We warmly encourage teachers, students, NGOs, and open-source builders in **any 
 
 - **100% Original Lessons, Passages, Explanations & SVGs**: All modern reading texts, English long/dual-text passages, step-by-step explanations, confusion tables, and SVG diagrams are original. Classical texts use public-domain works only.
 - **Zero Third-Party Copyrighted Material**: Never copy copyrighted news/journal articles, modern literary excerpts still under copyright, commercial prep-book explanations, or textbook illustrations.
+
+---
+
+## Security & Privacy
+
+- **Zero Backend, Zero Tracking & Full-Site CSP**: All 19 HTML pages enforce a zero-exfiltration `Content-Security-Policy` (`connect-src 'none'`); progress and mistake history (`tw_hs_*` / `tw_jh_*`) stay 100% local in the browser, with a 1 MB / key-whitelist / prototype-pollution-guarded JSON backup importer and anti-iframe clickjacking notice.
+- **Supply-Chain Hardening**: `scripts/verify.mjs` sandboxes data scripts in `node:vm` (`codeGeneration: { strings: false, wasm: false }`) and scans all SVGs for XSS tags/handlers; GitHub Actions CI runs with least-privilege `contents: read`. See **[SECURITY.md](./SECURITY.md)** for full details and private vulnerability reporting.
 
 ---
 

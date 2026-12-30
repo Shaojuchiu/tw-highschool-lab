@@ -59,8 +59,8 @@ Senior High: <subj>/                  Junior High: junior/<subj>/
 ## 3. Shared Cross-Page State & Offline Backup Contract
 - **Difficulty Sync**: `localStorage['tw_hs_difficulty']` (`basic | standard | advanced | random`); `?level=` URL query overrides storage; invalid values default to `standard`.
 - **Progress Keys**: `tw_hs_progress_<subj>` (Senior) / `tw_jh_progress_<subj>` (Junior) store `{ score, total, correct, answered, updatedAt, level }` (`score` = correct count, never percentage).
-- **Question History & SRS Keys**: `tw_hs_<subj>_qhist` / `tw_jh_<subj>_qhist` store `{ [qId]: { status, correctCount, wrongCount, updatedAt, reps, ease, intervalDays, nextDueAt } }`.
-- **Cross-Device JSON Backup**: Both `index.html` and `junior/index.html` export/import all `tw_hs_*` and `tw_jh_*` keys in one click so offline smartphone/desktop learners never lose progress.
+- **Question History & SRS Keys**: `tw_hs_<subj>_qhist` / `tw_jh_<subj>_qhist` store `{ [qId]: { status, correctCount, wrongCount, updatedAt, reps, ease, intervalDays, nextDueAt } }` and sync automatically into the cross-16-subject mistake notebook (`mistakes/index.html`).
+- **Cross-Device JSON Backup & Security Guardrails (see `SECURITY.md`)**: Both `index.html` and `junior/index.html` export/import all `tw_hs_*` and `tw_jh_*` keys with a 1 MB pre-read cap, strict key regex whitelist, prototype-pollution filtering, and anti-iframe framing notice; all 19 HTML pages declare a zero-exfiltration CSP (`connect-src 'none'`).
 
 ---
 

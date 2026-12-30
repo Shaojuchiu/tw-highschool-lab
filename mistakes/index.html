@@ -1697,7 +1697,7 @@
             </h2>
             <span class="ds-badge ds-badge-neutral" id="qhist-total-badge">共 0 筆錯題紀錄</span>
           </div>
-          <p class="mk-qhist-sub">自動掃描本機全 10 科 <code>tw_hs_*_qhist</code>（國、英、數、物、化、生、地科、歷史、地理、公民）刷題紀錄，彙整曾答錯題目與複習進度。</p>
+          <p class="mk-qhist-sub">自動掃描本機全 16 科刷題紀錄——高中 10 科 <code>tw_hs_*_qhist</code>（國、英、數、物、化、生、地科、歷史、地理、公民）與國中 6 科 <code>tw_jh_*_qhist</code>（國、英、數、理化、生科地科、社會），彙整曾答錯題目與複習進度。</p>
         </div>
         <div class="mk-qhist-actions">
           <button type="button" class="ds-btn ds-btn-sm" id="btn-qhist-only-unreviewed" aria-pressed="false">只看待複習</button>
@@ -1857,10 +1857,19 @@
         history: { name: '歷史', color: 'var(--subj-history)', soft: 'var(--subj-history-soft)', hex: '#9e2a2b', href: '../history/index.html' },
         geo: { name: '地理', color: 'var(--subj-geo)', soft: 'var(--subj-geo-soft)', hex: '#0f766e', href: '../geo/index.html' },
         civics: { name: '公民', color: 'var(--subj-civics)', soft: 'var(--subj-civics-soft)', hex: '#6d28d9', href: '../civics/index.html' },
-        'geo-civics': { name: '地理與公民', color: 'var(--subj-geo-civics)', soft: 'var(--subj-geo-civics-soft)', hex: '#0f766e', href: '../civics/index.html' }
+        'geo-civics': { name: '地理與公民', color: 'var(--subj-geo-civics)', soft: 'var(--subj-geo-civics-soft)', hex: '#0f766e', href: '../civics/index.html' },
+        jh_chinese: { name: '國中國文', color: 'var(--subj-chinese)', soft: 'var(--subj-chinese-soft)', hex: '#4338ca', href: '../junior/chinese/index.html' },
+        jh_english: { name: '國中英文', color: 'var(--subj-english)', soft: 'var(--subj-english-soft)', hex: '#0284c7', href: '../junior/english/index.html' },
+        jh_math: { name: '國中數學', color: 'var(--subj-math)', soft: 'var(--subj-math-soft)', hex: '#2563eb', href: '../junior/math/index.html' },
+        jh_science: { name: '國中理化', color: 'var(--subj-chem)', soft: 'var(--subj-chem-soft)', hex: '#0d9488', href: '../junior/science/index.html' },
+        jh_bio_earth: { name: '國中生科地科', color: 'var(--subj-bio)', soft: 'var(--subj-bio-soft)', hex: '#059669', href: '../junior/bio-earth/index.html' },
+        jh_social: { name: '國中社會', color: 'var(--subj-history)', soft: 'var(--subj-history-soft)', hex: '#9e2a2b', href: '../junior/social/index.html' }
       };
 
-      const DEFAULT_V2_SUBJECTS = ['chinese', 'english', 'math', 'physics', 'chem', 'bio', 'earth', 'history', 'geo', 'civics'];
+      const DEFAULT_V2_SUBJECTS = [
+        'chinese', 'english', 'math', 'physics', 'chem', 'bio', 'earth', 'history', 'geo', 'civics',
+        'jh_chinese', 'jh_english', 'jh_math', 'jh_science', 'jh_bio_earth', 'jh_social'
+      ];
 
       /* ======================================================================
          工具函式：SVG DataURL 轉換、安全 URL 編碼、HTML 跳脫
@@ -2836,9 +2845,9 @@
         }
         const idStr = String(qid || '');
         const parts = [];
-        const gradeMatch = idStr.match(/(?:^|[_-])(?:g|m|c|p|e|b|h|zh|en|geo_g)(\d)(?:[_-]|$)/i);
+        const gradeMatch = idStr.match(/(?:^|[_-])(?:g|m|c|p|e|b|h|zh|en|geo_g|jh[_a-z]*g)(\d)(?:[_-]|$)/i);
         if (gradeMatch) {
-          const gMap = { '1': '高一', '2': '高二', '3': '高三' };
+          const gMap = { '1': '高一', '2': '高二', '3': '高三', '7': '國七', '8': '國八', '9': '國九' };
           if (gMap[gradeMatch[1]]) parts.push(gMap[gradeMatch[1]]);
         }
         const semMatch = idStr.match(/(?:^|[_-])(?:s([12])|(?:g|m|c|p|e|b|h|zh|en)\d[_-]([12]))(?:[_-]|$)/i);
@@ -2880,9 +2889,18 @@
           for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
             if (!k) continue;
-            const m = k.match(/^tw_hs_([a-z0-9_-]+)_qhist$/i);
-            if (m && m[1]) {
-              const subjKey = m[1].toLowerCase();
+            const mHs = k.match(/^tw_hs_([a-z0-9_-]+)_qhist$/i);
+            if (mHs && mHs[1]) {
+              const subjKey = mHs[1].toLowerCase();
+              if (!subjectSet.has(subjKey)) {
+                subjectSet.add(subjKey);
+                discoveredSubjects.push(subjKey);
+              }
+              continue;
+            }
+            const mJh = k.match(/^tw_jh_([a-z0-9_-]+)_qhist$/i);
+            if (mJh && mJh[1]) {
+              const subjKey = 'jh_' + mJh[1].toLowerCase();
               if (!subjectSet.has(subjKey)) {
                 subjectSet.add(subjKey);
                 discoveredSubjects.push(subjKey);
@@ -2897,7 +2915,9 @@
         const allWrongRecords = [];
 
         discoveredSubjects.forEach(function (subjKey) {
-          const storageKey = 'tw_hs_' + subjKey + '_qhist';
+          const storageKey = subjKey.indexOf('jh_') === 0
+            ? ('tw_jh_' + subjKey.slice(3) + '_qhist')
+            : ('tw_hs_' + subjKey + '_qhist');
           const rawObj = readStorageJson(storageKey, null);
           let trackedCount = 0;
           let wrongItemsCount = 0;

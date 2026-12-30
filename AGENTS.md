@@ -75,7 +75,7 @@
 - **資安與供應鏈治理紅線（詳見 `SECURITY.md`）**：
   - **PR 驗證沙箱隔離**：`scripts/verify.mjs` 載入 `data/*.js` 前須先靜態攔截 `__proto__`、`.constructor`、`eval`/`Function`、`require`/`child_process`/`process.*` 等高危模式，並使用 `Object.create(null)`＋`vm.createContext(..., { codeGeneration: { strings: false, wasm: false } })`＋5 秒逾時防範本機與 CI 審查外部 PR 時之 `node:vm` 逃逸。
   - **SVG 供應鏈 XSS 防護**：全站所有內嵌 `<svg>` 教學圖解皆由 `verify.mjs` 強制攔截 `<script>`、`<foreignObject>`、`on*=` 行內事件與 `javascript:`／外部 `xlink:href`。
-  - **CI 最小權限與同源治理**：`.github/workflows/verify.yml` 須強制宣告 `permissions: contents: read` 與 `persist-credentials: false`；與姊妹專案 `tw-elementary-lab` 共享 `shaojuchiu.github.io` Origin 時維持命名空間嚴格隔離（`tw_hs_*`／`tw_jh_*` vs `tw_el_*`），後續擴充或改版頁面建議逐步導入嚴格 CSP（`script-src 'self'; connect-src 'none'`）與獨立子網域隔離。
+  - **全站防外傳 CSP、CI 最小權限與同源治理**：全站 19 個正式 HTML 頁面均已宣告 `<meta http-equiv="Content-Security-Policy">`（`default-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`）；`.github/workflows/verify.yml` 強制宣告 `permissions: contents: read` 與 `persist-credentials: false`；與姊妹專案 `tw-elementary-lab` 共享 `shaojuchiu.github.io` Origin 時維持命名空間嚴格隔離（`tw_hs_*`／`tw_jh_*` vs `tw_el_*`），未來規模化營運建議以獨立子網域分離 Origin。
 
 ## 7. 國中部擴充規範（`junior/` 雙學部架構・國中教育會考／大陸中考對照）
 - **目錄與資源隔離**：

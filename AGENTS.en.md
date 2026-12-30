@@ -74,9 +74,9 @@
 - **Copyright Hygiene Red Lines**:
   - **Green Light**: 100% original lessons, passages, questions, explanations, SVGs, Canvas labs, and public-domain classical texts.
   - **Red Light**: Never include copyrighted third-party articles, news/journal passages, copyrighted modern literature, commercial prep-book explanations, textbook images, local absolute paths (`C:\...`, `G:\...`), secrets, or temp files.
-- **Portability & CI**:
+- **Portability, Security & CI (see `SECURITY.md`)**:
   - Use relative paths everywhere so the site works seamlessly on both `file://` (offline ZIP/USB/smartphone) and GitHub Pages subpaths (`https://<user>.github.io/<repo>/`).
-  - Maintain automated CI verification (`scripts/verify.mjs` + `.github/workflows/verify.yml`) and one-click JSON `localStorage` backup/restore (`tw_hs_*` + `tw_jh_*`).
+  - Enforce zero-exfiltration CSP (`default-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`) across all 19 HTML pages, 1 MB key-whitelisted JSON backup import (`tw_hs_*` + `tw_jh_*`) with prototype-pollution filtering, `node:vm` sandboxed PR verification (`codeGeneration: { strings: false, wasm: false }`) + SVG XSS scanning in `scripts/verify.mjs`, and least-privilege CI (`permissions: contents: read`, `persist-credentials: false`).
 
 ---
 

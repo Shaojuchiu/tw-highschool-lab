@@ -58,7 +58,7 @@ description: >-
 ## 3. 全站狀態互通契約
 - **4 難度同步**：`localStorage['tw_hs_difficulty']` 支援 `basic | standard | advanced | random`，優先讀取 `?level=` 並對無效值回退 `standard`；跨頁導覽自動附帶 `?level=<currentLevel>`。
 - **單科進度鍵**（供首頁儀表板讀取）：`tw_hs_progress_<subj>` 必寫入 `{ score: correct, total: answered, correct, answered, updatedAt, level }`（`score` 為答對題數、`total` 為已作答題數，禁止將百分比寫入 `score`）。
-- **刷題履歷鍵**（供跨科錯題本 `mistakes/index.html` 同步）：`tw_hs_<subj>_qhist` 結構為 `{ [qId]: { status, correctCount, wrongCount, updatedAt } }`；批次批改（`submit-all`）對未作答或已批改題目禁止重複累加計數。
+- **刷題履歷鍵**（供跨 16 科錯題本 `mistakes/index.html` 同步）：高中部使用 `tw_hs_<subj>_qhist`、國中部使用 `tw_jh_<subj>_qhist`，結構為 `{ [qId]: { status, correctCount, wrongCount, updatedAt } }`；批次批改（`submit-all`）對未作答或已批改題目禁止重複累加計數。
 
 ## 4. 視覺、SVG、MathML 與前端防呆清單
 - **100% 離線與相對路徑**：零外部 CDN（含字型、圖示、KaTeX/MathJax），所有 UI 圖示用內嵌 `<svg>`，所有資源用相對路徑（同時支援 `file://` 與 GitHub Pages 子路徑）。
@@ -85,7 +85,6 @@ description: >-
    - 全部內嵌 SVG 真實 `getBBox()` 檢測 `overlaps = 0`、`clips = 0`。
    - `.svg-anno` 切換、Lightbox 去重與 DOM 清空、互動實驗室滑桿與 Canvas 渲染、選項洗牌 `mismatch = 0`、首頁與錯題本 `qhist` 同步全綠。
    - DOM 渲染文字重詞稽核（`/([\u4e00-\u9fffA-Za-z0-9]{2,6})\s+\1/`）確認無前綴拼接撞詞。
-3. **開源發布前收官清單**：
-   - 建立根目錄 `LICENSE`（PolyForm Noncommercial 1.0.0 + CC BY-NC-SA 4.0 雙軌聲明與商用授權聯絡方式）、`README.md`、`CONTRIBUTING.md`、`.gitignore`。
-   - 整併 `scripts/verify.mjs` 與 `.github/workflows/verify.yml`（PR 自動跑驗證）。
-   - 於根目錄 `index.html` 加入全站 `tw_hs_*` 學習紀錄一鍵匯出／匯入 JSON 功能，並確認無任何本機絕對路徑殘留。
+3. **資安與供應鏈治理基準（詳見 `SECURITY.md`）**：
+   - 全站 19 個正式 HTML 頁面強制宣告防外傳 CSP（`default-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`）；雙學部首頁 JSON 備份匯入實施 1 MB 上限、鍵名正則白名單（`tw_hs_*`／`tw_jh_*`）與原型污染過濾，並內建防第三方 `<iframe>` 盜框橫幅。
+   - `scripts/verify.mjs` 以靜態高危語法攔截＋`node:vm`（`Object.create(null)`、`codeGeneration: { strings: false, wasm: false }`、5 秒逾時）與全站 SVG XSS 掃描防護 PR 供應鏈；`.github/workflows/verify.yml` 維持 `permissions: contents: read` 與 `persist-credentials: false`。

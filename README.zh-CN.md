@@ -12,6 +12,10 @@
   <code>7–12 年级全 16 科</code> · <code>100% 离线（file://）</code> · <code>手机完美适配（390px）</code> · <code>零外部 CDN</code> · <code>276 单元</code> · <code>3,822 静态题＋828 组生成器</code> · <code>1,709 互动 SVG</code> · <code>60+ Canvas 实验室</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
+<p>
+  姐妹项目（小学 1–6 年级与注音启蒙）：<a href="https://shaojuchiu.github.io/tw-elementary-lab/"><strong>在线体验</strong></a> · <a href="https://github.com/Shaojuchiu/tw-elementary-lab"><strong>GitHub Repo（tw-elementary-lab）</strong></a>（共同组成 K–12 十二年一贯免费公益教育生态）
+</p>
+
 </div>
 
 ---
@@ -175,7 +179,7 @@
 │   ├── srs-engine.js           # 共用 SM-2 间隔重复推题与防同模板连抽引擎
 │   └── stem-diagram.js         # 共用多变量数理实验动态 SVG 图表生成器
 ├── mistakes/
-│   └── index.html              # 跨 10 科个人错题本与考前冲刺专区
+│   └── index.html              # 跨 16 科（高中 10 科＋初中 6 科）个人错题本与考前冲刺专区
 ├── chinese/                    # 国文科 v2（其余 9 科均为一致的模块化结构）
 │   ├── index.html              # 学科交互界面、Canvas 实验室与防卡顿刷题引擎
 │   ├── chinese.css             # 学科专属配色主题与移动端响应式样式
@@ -206,9 +210,16 @@
 ```
 
 ### 本地存储键规范（`localStorage`）
-- `tw_hs_difficulty`：全局难度偏好（`basic` / `standard` / `advanced` / `random`），支持 URL 参数 `?level=` 覆盖。
-- `tw_hs_progress_<subj>`：各科最新测验成绩与时间戳。
-- `tw_hs_<subj>_qhist`：各科逐题作答次数与错题履历（自动同步至错题专区）。
+- `tw_hs_difficulty`：全局难度偏好（`basic` / `standard` / `advanced` / `random`），支持 URL 参数 `?level=` 覆盖，初高中跨学部同步。
+- `tw_hs_progress_<subj>`／`tw_jh_progress_<subj>`：高中 10 科与初中 6 科各科最新测验成绩与时间戳。
+- `tw_hs_<subj>_qhist`／`tw_jh_<subj>_qhist`：高中 10 科与初中 6 科逐题作答次数、SM-2 排程与错题履历（全部自动同步至跨 16 科错题专区）。
+
+---
+
+## 安全性与隐私保护
+
+- **100% 纯前端零追踪与全站防外传 CSP**：全站 19 个正式 HTML 页面均已启用 `Content-Security-Policy`（`connect-src 'none'`），无后端服务器与第三方追踪；双学部首页 JSON 备份导入内置 1 MB 上限、键名白名单与原型污染过滤，并具防第三方 iframe 盗嵌提示横幅。
+- **PR 审查与供应链加固**：`scripts/verify.mjs` 内置 `node:vm` 逃逸隔离与全站 SVG 恶意标签扫描，GitHub Actions CI 采用最小权限 `contents: read`。完整安全策略与漏洞私密通报方式请见 **[SECURITY.md](./SECURITY.md)**。
 
 ---
 

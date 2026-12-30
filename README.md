@@ -12,6 +12,10 @@
   <code>7–12 年級全 16 科</code> · <code>100% 離線（file://）</code> · <code>手機直覺可用（390px）</code> · <code>零外部 CDN</code> · <code>276 單元</code> · <code>3,822 靜態題＋828 組產生器</code> · <code>1,709 互動 SVG</code> · <code>60+ Canvas 實驗室</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
+<p>
+  姊妹專案（國小 1–6 年級＆小一注音先修）：<a href="https://shaojuchiu.github.io/tw-elementary-lab/"><strong>線上體驗</strong></a> · <a href="https://github.com/Shaojuchiu/tw-elementary-lab"><strong>GitHub Repo（tw-elementary-lab）</strong></a>（共同組成 K–12 十二年一貫免費公益教育生態系）
+</p>
+
 </div>
 
 ---
@@ -90,7 +94,7 @@
 | 社會 | **歷史** | [`history/`](./history/index.html) | 臺灣史／東亞史／世界史＋選修歷史 I–II | 108 張 SVG、4 座實驗室（跨文明同步年表／東亞白銀航線／制度演變雷達／時代錯置偵測）、**684 題** ＋變體 |
 | 社會 | **地理** | [`geo/`](./geo/index.html) | 必修地理＋選修地理 I–II（空間資訊 GIS／區域／經濟與環境） | 108 張 SVG、4 座地理 Canvas 實驗室、**720 題** ＋參數化變體 |
 | 社會 | **公民與社會** | [`civics/`](./civics/index.html) | 必修＋選修 I–II（含 18 歲成年、憲法訴訟法與國民法官法） | 108 張 SVG＋MathML、4 座實驗室（供需 DWL／並立聯立席次／特留分／羅倫茲比較利益）、**684 題** ＋參數化變體 |
-| 整合 | **個人錯題專區** | [`mistakes/`](./mistakes/index.html) | 跨 10 科高頻易錯題＋各科作答錯題自動匯入 | 支援「已搞懂／需再練」追蹤、拖放或貼圖自建個人題卡、考前衝刺篩選 |
+| 整合 | **個人錯題專區** | [`mistakes/`](./mistakes/index.html) | 跨 16 科（高中 10 科＋國中 6 科）自動匯入刷題錯題 | 支援「已搞懂／需再練」與 SM-2 到期追蹤、拖放或貼圖自建個人題卡、考前衝刺篩選 |
 
 ---
 
@@ -161,7 +165,7 @@
 │   ├── srs-engine.js           # 共用 SM-2 間隔重複推題與防同模板連抽引擎
 │   └── stem-diagram.js         # 共用多變因數理實驗動態 SVG 圖表產生器
 ├── mistakes/
-│   └── index.html              # 跨 10 科個人錯題本與考前衝刺專區
+│   └── index.html              # 跨 16 科（高中 10 科＋國中 6 科）個人錯題本與考前衝刺專區
 ├── chinese/                    # 國文科 v2（其餘 9 科皆採相同模組化結構）
 │   ├── index.html              # 學科互動介面、Canvas 實驗室與防卡頓刷題引擎
 │   ├── chinese.css             # 學科專屬視覺主題與 RWD 樣式
@@ -192,9 +196,9 @@
 ```
 
 ### 本機儲存鍵契約（`localStorage`）
-- `tw_hs_difficulty`：全局難度偏好（`basic` / `standard` / `advanced` / `random`），支援 URL 參數 `?level=` 覆寫。
-- `tw_hs_progress_<subj>`：各科最新測驗成績與時間戳。
-- `tw_hs_<subj>_qhist`：各科逐題作答次數與錯題履歷（自動同步至錯題專區）。
+- `tw_hs_difficulty`：全局難度偏好（`basic` / `standard` / `advanced` / `random`），支援 URL 參數 `?level=` 覆寫，高中／國中跨學部同步。
+- `tw_hs_progress_<subj>`／`tw_jh_progress_<subj>`：高中 10 科與國中 6 科各科最新測驗成績與時間戳。
+- `tw_hs_<subj>_qhist`／`tw_jh_<subj>_qhist`：高中 10 科與國中 6 科逐題作答次數、SM-2 排程與錯題履歷（全數自動同步至跨 16 科個人錯題專區）。
 
 ---
 
